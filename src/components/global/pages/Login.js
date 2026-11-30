@@ -222,7 +222,7 @@ const Login = () =>{
                             shrink={false}
                             htmlFor={"username"}
                         >
-                            <Typography variant='body1'>Enter Username*</Typography>
+                            <Typography variant='body1'><b>Enter Username</b><span className="req-asterisk">*</span></Typography>
                         </InputLabel>
 
                         <TextField
@@ -246,7 +246,7 @@ const Login = () =>{
                             htmlFor={"password"}
                             sx={{mt: 1}}
                         >
-                            <Typography variant='body1'>Enter Password*</Typography>
+                            <Typography variant='body1'><b>Enter Password</b><span className="req-asterisk">*</span></Typography>
                         </InputLabel>
                         <TextField
                             margin="dense"

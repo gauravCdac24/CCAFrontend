@@ -479,7 +479,15 @@ const IntentRegistration = () => {
 
                         <Grid container sx={{mt: 1, mb: 1}}>
                                 <Grid item >
-                                    <Typography variant='h6'>{uniCodeObj !==null ? "Unique Code": "Unique Code *"}</Typography>
+                                <Typography variant="h6">
+                                {uniCodeObj !== null ? (
+                                    "Unique Code"
+                                           ) : (
+                                    <>
+                                    Unique Code <span className="req-asterisk">*</span>
+                                     </>
+  )}
+                                </Typography>
                                 </Grid>
                             </Grid>
 

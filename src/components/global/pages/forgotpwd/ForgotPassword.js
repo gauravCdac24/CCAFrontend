@@ -206,7 +206,7 @@ const ForgotPassword = () =>{
                             shrink={false}
                             htmlFor={"username"}
                         >
-                            <Typography variant='body1'>Enter Email Id*</Typography>
+                            <Typography variant='body1'><b>Enter Email Id</b><span className="req-asterisk">*</span></Typography>
                         </InputLabel>
 
                         <TextField

@@ -438,7 +438,7 @@ const ViewAnnexure = () => {
               Final Submission — Annexure A2 Auditor Verification
             </Typography>
             <Typography variant="body2" align="center" color="text.secondary" sx={{ mb: 3 }}>
-              Save remarks on each section the applicant has filled, then submit below.
+              {/* Save remarks on each section the applicant has filled, then submit below. */}
             </Typography>
 
             <Grid container sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>

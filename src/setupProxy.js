@@ -7,7 +7,7 @@ module.exports = function (app) {
     createProxyMiddleware({
       // Local CRA dev server only. Test-profile gateway listens on 8080.
       // Production builds do not load this file.
-      target: "http://127.0.0.1:8080",
+      target: "http://127.0.0.1:80",
       changeOrigin: true,
       secure: false,
       logLevel: "warn",

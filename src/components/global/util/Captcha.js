@@ -170,7 +170,7 @@ const Captcha = ({setCaptcha, setCaptchaInput, captchaInput, captchaError, captc
                             shrink={false}
                             htmlFor={"captcha"}
                         >
-                        <Typography variant='body1'>Enter Captcha*</Typography>
+                        <Typography variant='body1'><b>Enter Captcha</b><span className="req-asterisk">*</span></Typography>
                 </InputLabel>
                 
                 <TextField
