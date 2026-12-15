@@ -182,7 +182,7 @@ return(
                 shrink={false}
                 htmlFor={"otp"}
             >
-                <Typography variant='body1' >Enter OTP*</Typography>
+                <Typography variant='body1' ><b>Enter OTP</b><span style={{color: 'red'}}>*</span></Typography>
             </InputLabel>
                         <TextField
                             margin="dense"
