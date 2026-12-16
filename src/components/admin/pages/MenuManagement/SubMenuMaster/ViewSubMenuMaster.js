@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import SubMenuMasterService from '../../../../../service/AdminService/SubMenuMasterService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -10,6 +7,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewSubMenuMasterDetails from './ViewSubMenuMasterDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewSubMenuMaster = () => {
     const [allSubMenuMasterList, setAllSubMenuMasterList] = useState([]);
@@ -140,12 +138,16 @@ const ViewSubMenuMaster = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewSubMenuMaster(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editSubMenuMaster(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewSubMenuMaster(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editSubMenuMaster(params.id)}
+                        />
                     </>
                 ),
             },

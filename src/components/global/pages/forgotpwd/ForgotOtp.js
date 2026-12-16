@@ -5,7 +5,7 @@ import CustomSnackBar from "../../util/CustomSanckBar";
 import AuthService from "../../../../service/AuthService/AuthService";
 import { useDispatch } from "react-redux";
 import {useNavigate} from 'react-router-dom';
-import {Dialog, DialogTitle, DialogContent} from '@mui/material';
+import { Dialog, DialogTitle, DialogContent } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import {decrypt} from "../../util/EncryptDecrypt" ;
@@ -182,7 +182,7 @@ return(
                 shrink={false}
                 htmlFor={"otp"}
             >
-                <Typography variant='body1' >Enter OTP*</Typography>
+                <Typography variant='body1' >Enter OTP<span className="req-asterisk">*</span></Typography>
             </InputLabel>
                         <TextField
                             margin="dense"

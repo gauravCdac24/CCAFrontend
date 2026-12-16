@@ -1,3 +1,4 @@
+import { activeOptions } from '../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
@@ -17,6 +18,7 @@ import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { Chip, Stack, OutlinedInput } from '@mui/material';
 import RoleMasterService from '../../../../service/AdminService/RoleMasterService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
     salutation: {
@@ -185,7 +187,7 @@ const AddRole = () => {
 
                 console.log("-------->",response.data)
 
-                const names = response.data.map(role => role.roleName); // Extract role names
+                const names = activeOptions(response.data).map(role => role.roleName); // Extract role names
                 setNames(names); 
                 
             })
@@ -324,18 +326,12 @@ const AddRole = () => {
     return (
         <> 
           <LoaderProgress open={isLoading} />
-          <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
                     <FormWrapper headingText="Assign Role">
                 
-                        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                        <Box component="form" noValidate onSubmit={handleFormSubmit}>
                            
 
                             <Grid container  spacing={2}>
@@ -343,7 +339,7 @@ const AddRole = () => {
                                 <Grid item xs={12} sm={2.4}>
 
                                     <InputLabel shrink={false} htmlFor={"salutation"}>
-                                        <Typography variant='body1'>Salutation*</Typography>
+                                        <Typography variant='body1'>Salutation<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
 
                                     <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
@@ -385,7 +381,7 @@ const AddRole = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"firstName"}>
-                                        <Typography variant='body1'>First Name*</Typography>
+                                        <Typography variant='body1'>First Name<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="firstName"
@@ -463,7 +459,7 @@ const AddRole = () => {
 
                             <Grid item xs={12} sm >
                                     <InputLabel shrink={false} htmlFor={"mobileNo"}>
-                                        <Typography variant='body1'>Mobile Number*</Typography>
+                                        <Typography variant='body1'>Mobile Number<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="mobileNo"
@@ -486,7 +482,7 @@ const AddRole = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"emailId"}>
-                                        <Typography variant='body1'>Email Id*</Typography>
+                                        <Typography variant='body1'>Email Id<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="emailId"
@@ -512,7 +508,7 @@ const AddRole = () => {
             {/* Designation Field */}
             <Grid item xs={12} sm>
                 <InputLabel shrink={false} htmlFor={"designation"}>
-                    <Typography variant="body1">Designation*</Typography>
+                    <Typography variant="body1">Designation<span className="req-asterisk">*</span></Typography>
                 </InputLabel>
                 <TextField
                     id="designation"
@@ -536,7 +532,7 @@ const AddRole = () => {
             {/* Roles Field */}
             <Grid item xs={12} sm>
     <InputLabel shrink={false} htmlFor={"Role"}>
-        <Typography variant='body1'>Role*</Typography>
+        <Typography variant='body1'>Role<span className="req-asterisk">*</span></Typography>
     </InputLabel>
 
     <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
@@ -600,12 +596,12 @@ const AddRole = () => {
                     </Grid>
                                     <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="Update" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                            <Button type="Update" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                                 Submit
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                                 Reset
                                             </Button>
                                         </Grid>

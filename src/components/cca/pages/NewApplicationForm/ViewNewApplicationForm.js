@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
 import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -22,6 +19,7 @@ import ApplicationReview from '../../../../service/NewLicenseService/Application
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PaymentIcon from "@mui/icons-material/Payment";
 import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/LicenseIssuanceService';
+import ActionButton from '../../../global/common/ActionButton';
 
 
 
@@ -444,24 +442,20 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
                     } else {
                         // If counts are not equal, show the VisibilityIcon
                         return (
-                            <Tooltip title="View">
-                                <GridActionsCellItem 
-                                    icon={<VisibilityIcon color="success" />} 
-                                    label="View" 
-                                    onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="View"
+                                color="success"
+                                onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)}
+                            />
                         );
                     }
                 } else if (params.row.applicationCurrentStatus === 'Recommended Reject For Review') {
                     return (
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem 
-                                icon={<EditIcon color="info" />} 
-                                label="Edit" 
-                                onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)} 
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)}
+                        />
                         
                     );
                 } else {

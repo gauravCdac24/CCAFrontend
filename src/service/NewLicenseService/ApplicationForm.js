@@ -222,10 +222,30 @@ const GET_ESIGNED_DOCUMENT_ID="/get-esign-document-id";
 		})
 	}
 
-	const generatePdf = (intentId) =>{
+	const getApplicationPackage = (userName, intentAppId) =>{
+		return API.get(NERLICENSE_SERVICE+"/get-application-package",{
+			params:{
+				userName:encrypt(userName),
+				intentAppId
+			}
+		})
+	}
+
+	const buildApplicationPackage = ({ userName, intentAppId, kind }, details, files) =>{
+		const formData = new FormData();
+		formData.append("userName", encrypt(userName));
+		formData.append("intentAppId", intentAppId);
+		formData.append("kind", kind);
+		formData.append("details", JSON.stringify(details));
+		files.forEach((file, index) => formData.append("files", file, `file-${index}`));
+		return API.post(NERLICENSE_SERVICE+"/build-application-package", formData, { responseType: 'blob' })
+	}
+
+	const generatePdf = (intentId, formOnly = false) =>{
 		return API.get(NERLICENSE_SERVICE+APPLICATION_FORM_GENERATE_FOR_INDIVIDUAL,{
 			params:{
-				intentId:intentId
+				intentId:intentId,
+				formOnly
 			},
 			responseType: 'blob', 
 			...sconfig
@@ -388,6 +408,8 @@ export default{
 				getApplicationDetailsFormByUsername,
 				addApplicationForm,
 				generatePdf,
+				getApplicationPackage,
+				buildApplicationPackage,
 				downloadFile,
 				downloadSixStepFile,
 				getApplicationPayment,

@@ -1,9 +1,10 @@
+import { isActiveOrSelected } from '../../../../global/util/activeOptions';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { Typography,FormControl,Select,FormHelperText,MenuItem,RadioGroup,Radio,FormControlLabel,Checkbox} from '@mui/material';
+import { Typography, FormControl, Select, FormHelperText, MenuItem, RadioGroup, Radio, FormControlLabel, Checkbox } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -20,6 +21,7 @@ import SubServiceMaster from '../../../../../service/AdminService/SubServiceMast
 import ApplicationType from '../../../../../service/AdminService/ApplicationType';
 import Undertaking from '../../../../../service/AdminService/Undertaking';
 import { decrypt, encrypt } from '../../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -204,28 +206,19 @@ useEffect(() => {
 
         <LoaderProgress open={isLoading} />
     
-        <Box component="div">
-    
-            <Grid container spacing={2} direction={'column'}>
-    
-                <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                    <Button variant="contained" onClick={handleBack}>
-                        <Typography variant="h6">Back</Typography>
-                    </Button>
-                </Grid>
-            </Grid>
-    
-        </Box>
+        <PageActions><Button variant="contained" onClick={handleBack}>
+                        Back
+                    </Button></PageActions>
     
         <FormWrapper headingText="Update Undertaking">
     
-            <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+            <Box component="form" noValidate onSubmit={handleFormSubmit} >
     
                 <Grid container spacing={2} direction="column">
     
                 <Grid item xs={12} sm>
     <InputLabel shrink={false} htmlFor={"undertakingsTitle"}>
-        <Typography variant="body1">Undertaking Title*</Typography>
+        <Typography variant="body1">Undertaking Title<span className="req-asterisk">*</span></Typography>
     </InputLabel>
 
     <FormControl fullWidth error={!!formErrors.undertakingsTitle} variant="outlined" margin="dense">
@@ -254,7 +247,7 @@ useEffect(() => {
     
 <Grid item xs={12} sm>
     <InputLabel shrink={false} htmlFor="appTypeMasterId">
-        <Typography variant='body1'>Application Type Name*</Typography>
+        <Typography variant='body1'>Application Type Name<span className="req-asterisk">*</span></Typography>
     </InputLabel>
     <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
         <Select
@@ -272,7 +265,7 @@ useEffect(() => {
                 Application Type Name
             </MenuItem>
             {/* Iterate through serviceData object */}
-            {Object.entries(serviceData).map(([key, item]) => (
+            {Object.entries(serviceData).filter(([, item]) => isActiveOrSelected(item, 'appTypeMasterId', subServiceFormValues.appTypeMasterId)).map(([key, item]) => (
                 <MenuItem key={key} value={item.appTypeMasterId}>
                     {item.appType}
                 </MenuItem>
@@ -287,7 +280,7 @@ useEffect(() => {
     
 <Grid item xs={12} sm>
     <InputLabel shrink={false} htmlFor="isMandatory">
-        <Typography variant='body1'>Is Mandatory*</Typography>
+        <Typography variant='body1'>Is Mandatory<span className="req-asterisk">*</span></Typography>
     </InputLabel>
     <FormControl component="fieldset" sx={{ mt: 1 }}>
         <RadioGroup
@@ -324,12 +317,12 @@ useEffect(() => {
     
                 <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                     <Grid item>
-                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                             Submit
                         </Button>
                     </Grid>
                     <Grid item>
-                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                             Reset
                         </Button>
                     </Grid>

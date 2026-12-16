@@ -1,10 +1,7 @@
 import { useState, useEffect } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import PreviewIcon from '@mui/icons-material/Preview';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import AuditAgency from '../../../../../service/AdminService/AuditAgency';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ActionCell = ({ auditAgencyId, params, ViewssAuditAgencyDetails, AuditAgencysDetails }) => {
     const [showPreviewIcon, setShowPreviewIcon] = useState(false);
@@ -34,17 +31,15 @@ const ActionCell = ({ auditAgencyId, params, ViewssAuditAgencyDetails, AuditAgen
     return (
         <>
             {showPreviewIcon ? (
-                <Tooltip title="View">
-                    <GridActionsCellItem
-                        icon={<PreviewIcon color="info" />}
-                        label="Edit"
-                        onClick={() => AuditAgencysDetails(params.id)}
-                    />
-                </Tooltip>
-            ) : (
-                <GridActionsCellItem
-                    icon={<VisibilityIcon color="success" />}
+                <ActionButton
                     label="View"
+                    color="info"
+                    onClick={() => AuditAgencysDetails(params.id)}
+                />
+            ) : (
+                <ActionButton
+                    label="View"
+                    color="success"
                     onClick={() => ViewssAuditAgencyDetails(params.id)}
                 />
             )}

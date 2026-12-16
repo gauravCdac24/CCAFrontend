@@ -11,7 +11,6 @@ const CustomPieChart = ({
   id,
   legend = false,
   height = 400,
-  width = 380,
   type = 'donut',
   toolbar = false,
 }) => {
@@ -24,9 +23,9 @@ const CustomPieChart = ({
   const mainChartPie ={
     series: safeSeries,
     options: {
+      ...(colors && { colors }),
       chart: {
         id: `mainchart${id}`,
-        width: width,
         type: type,
         toolbar: {
           show: toolbar,
@@ -59,18 +58,6 @@ const CustomPieChart = ({
     },
       
       labels: categories,
-      responsive: [{
-        breakpoint: 480,
-        options: {
-          chart: {
-            width: 200
-          },
-          legend: {
-            position: 'bottom',
-            
-          }
-        }
-      }]
     },
 }
 

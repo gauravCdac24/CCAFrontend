@@ -667,7 +667,7 @@ const specificDocs = documents
 
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Credit Card Details */}
 
             <Grid container spacing={2} sx={{ mt: 1 }}>
@@ -695,7 +695,7 @@ const specificDocs = documents
                         </Link>
                     </Box>
 
-                    <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                         <Grid item>
                             <Button
                                 component="label"
@@ -763,7 +763,7 @@ const specificDocs = documents
                             </InputLabel>
 
                             {/* Upload and Download Section */}
-                            <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                            <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                                 {/* Upload Button */}
                                 <Grid item>
                                     <Button
@@ -883,7 +883,7 @@ const specificDocs = documents
                                             </Typography>
                                         </InputLabel>
 
-                                        <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                                        <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                                             <Grid item>
                                                 <Button
                                                     component="label"

@@ -408,13 +408,8 @@ const handleRejectionSubmit = () => {
   <Grid item>
     <Button
       type="button"
-      variant="contained"
-      sx={{
-        maxWidth: 'auto', 
-        height: '40px',
-        color: '#FFFFFF',
-        backgroundColor: '#FF5722', 
-      }}
+      variant="outlined" color="error"
+      sx={{ minWidth: 110 }}
       onClick={handleRejectedSubmit}
       aria-label="Send To Applicant"
     >

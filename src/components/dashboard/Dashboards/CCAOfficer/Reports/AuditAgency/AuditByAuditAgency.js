@@ -1,3 +1,4 @@
+import { activeOptions } from '../../../../../global/util/activeOptions';
 import { useEffect, useMemo, useState } from "react";
 import DashboardService from "../../../../../../service/DashboardService/DashboardService";
 import Grid  from "@mui/material/Grid2";
@@ -11,6 +12,7 @@ import dayjs from 'dayjs';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
     
@@ -99,9 +101,10 @@ const AuditByAuditAgency = () => {
         try{
             setIsLoading(true);
             const response = await AuditAgency.getAllAuditAgencyList();
-            setAuditAgencyList(response.data);
-            if(response.data.length>0)
-                setSelectedAuditAgency(response.data[0].auditAgencyId)
+            const agencies = activeOptions(response.data);
+            setAuditAgencyList(agencies);
+            if(agencies.length>0)
+                setSelectedAuditAgency(agencies[0].auditAgencyId)
             
             setIsLoading(false);
         }catch(err){
@@ -197,17 +200,9 @@ const AuditByAuditAgency = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
 
         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', m: 2}}>
             <Grid container spacing={2}>
@@ -215,7 +210,7 @@ const AuditByAuditAgency = () => {
                 <Grid  size={{ xs: 12, sm: 12, md: 'grow' }}>
 
                         <InputLabel shrink={false} htmlFor={"AuditAgency"}>
-                            <Typography variant='body1' sx={{color: "#000000"}}>Audit Agency</Typography>
+                            <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Agency</Typography>
                         </InputLabel>
 
                         <FormControl variant="outlined" size="small" sx={{  mt: 1, width: {xs: '100%', sm: '100%', md: '220px'} }}>
@@ -250,7 +245,7 @@ const AuditByAuditAgency = () => {
                         <Grid  size={{ xs: 12, sm: 12, md: 'grow' }}>
 
                         <InputLabel shrink={false} htmlFor={"fromDate"}>
-                                <Typography variant='body1' >From Date*</Typography>
+                                <Typography variant='body1' >From Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                 <DatePicker
@@ -281,7 +276,7 @@ const AuditByAuditAgency = () => {
 
                         
                             <InputLabel shrink={false} htmlFor={"toDate"}>
-                                <Typography variant='body1' >To Date*</Typography>
+                                <Typography variant='body1' >To Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                 <DatePicker
@@ -314,7 +309,7 @@ const AuditByAuditAgency = () => {
                                 
 
                             <Button variant="contained"  onClick={downloadAuditConductedByAuditAgency}>
-                                <Typography variant="h6">Download Report</Typography>
+                                Download Report
                             </Button>
       
                         </Grid>

@@ -1,78 +1,50 @@
-import { Box, IconButton } from "@mui/material";
+import { Box, ButtonBase } from "@mui/material";
 import Grid from '@mui/material/Grid2';
+import { useCurrentMonth } from './useDataPeriods';
 
 /**
- * Shared metric card so icon + label + value keep the same alignment
- * and reflow together across all role dashboards.
+ * Solid metric card shared by all role dashboards. Pages pass `infobox.colorN` or `statcard.colorN`.
+ * `since` (dayjs) is when the counted data starts; with it the card shows the period up to this month.
  */
 const DashboardInfoCard = ({
-  bgColor = 'infobox.color1',
+  bgColor = 'statcard.color1',
   icon: Icon,
   label,
   value,
+  since,
   onClick,
 }) => {
+  const currentMonth = useCurrentMonth();
   return (
-    <Grid
-      size={{ xs: 12, sm: 6, md: 'grow' }}
-      sx={{
-        backgroundColor: bgColor,
-        borderRadius: '4px',
-        boxShadow: '0 5px 20px rgba(0, 0, 0, 0.1)',
-        p: 3,
-        m: 1,
-        minWidth: 0,
-        flex: { md: '1 1 0' },
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: onClick ? 'pointer' : 'default',
-        ...(onClick
-          ? {
-              '&:hover': {
-                boxShadow: 'rgba(0, 0, 0, 0.35) 0px -50px 36px -28px inset',
-              },
-            }
-          : {}),
-      }}
-      onClick={onClick}
-    >
+    <Grid size={{ xs: 12, sm: 6, md: 'grow' }} sx={{ minWidth: { md: 200 } }}>
       <Box
+        component={onClick ? ButtonBase : 'div'}
+        onClick={onClick}
         sx={{
           display: 'flex',
-          flexDirection: 'row',
           alignItems: 'center',
-          justifyContent: 'center',
-          gap: 1.5,
+          justifyContent: 'space-between',
+          gap: 1,
           width: '100%',
-          minWidth: 0,
+          height: '100%',
+          p: 2,
+          borderRadius: '8px',
+          textAlign: 'left',
+          backgroundColor: bgColor.replace('infobox.', 'statcard.'),
+          color: 'statcard.text',
+          ...(onClick && { '&:hover, &:focus-visible': { filter: 'brightness(0.9)' } }),
         }}
       >
-        <IconButton aria-label={label} sx={{ flexShrink: 0, p: 0.5 }}>
-          <Icon sx={{ fontSize: '40px' }} color="primary" />
-        </IconButton>
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minWidth: 0,
-            textAlign: 'center',
-            flex: '1 1 auto',
-          }}
-        >
-          <Box
-            sx={{
-              width: '100%',
-              lineHeight: 1.3,
-              wordBreak: 'break-word',
-            }}
-          >
-            {label}
-          </Box>
-          <Box sx={{ width: '100%', fontWeight: 500 }}>{value ?? 0}</Box>
+        <Box sx={{ minWidth: 0 }}>
+          <Box sx={{ fontSize: '14px', lineHeight: 1.3, overflowWrap: 'anywhere' }}>{label}</Box>
+          <Box sx={{ mt: 0.75, fontSize: '24px', fontWeight: 700, lineHeight: 1.2, overflowWrap: 'anywhere' }}>{value ?? 0}</Box>
+          {since && (
+            <Box sx={{ mt: 0.5, fontSize: '11px', lineHeight: 1.3 }}>
+              Period: {since.format('MM-YYYY')} to {currentMonth}
+            </Box>
+          )}
         </Box>
+        <Icon aria-hidden sx={{ fontSize: '30px', flexShrink: 0 }} />
       </Box>
     </Grid>
   );

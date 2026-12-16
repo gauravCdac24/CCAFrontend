@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import EsignDocTypeService from '../../../../service/AdminService/EsignDocTypeService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -12,6 +9,7 @@ import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import ViewDocumentDetails from './ViewDocumentDetails';
 import DocumentService from '../../../../service/AdminService/DocumentService';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewDocument = () => {
    
@@ -133,12 +131,16 @@ const ViewDocument = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewDocument(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editDocument(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewDocument(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editDocument(params.id)}
+                        />
                         
                     </>
                 ),

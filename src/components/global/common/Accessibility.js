@@ -25,7 +25,8 @@ const Accessibility = () =>{
   const drawerWidth = 220;
   const isDarkMode = useSelector((state) => state.colorMode.isDarkMode);
 
-  const themeColors=["#BD0F10", 
+  const themeColors=["#092E62",
+                "#BD0F10", 
                 "#27AE60", 
                 "#3498DB", 
                 "#7F00FF", 
@@ -39,6 +40,7 @@ const Accessibility = () =>{
                 "#FF1493"];
 
   const footerColors=[
+                "#092E62",
                 "#8B4513",
                 "#756464", 
                 "#FFFACD", 
@@ -53,6 +55,7 @@ const Accessibility = () =>{
                 "#373B45"];
   
   const appbarColors=[
+                "#092E62",
                 "#BD0F10",
                 "#FF7F7F",
                 "#756464",
@@ -150,6 +153,7 @@ const Accessibility = () =>{
       color: 'settingcolor.text',
       position: 'fixed',
       zIndex: 10002,
+      textAlign: 'left',
       boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px',
       transition: 'width 12s ease-in-out',
       overflowY: 'scroll'
@@ -363,20 +367,9 @@ return (
 
   <Box component="div">
 
-    <IconButton aria-label="setting"
-      sx={{
-        bottom: 30,
-        left: 20,
-        position: 'fixed',
-        color: 'primary.main',
-        fontSize: '32px',
-        backgroundColor: '#FFFFFF',
-        zIndex: (theme) => theme.zIndex.drawer - 2,
-        boxShadow: 'rgba(0, 0, 0, 0.35) 0px 5px 15px',
-        '&:hover':{
-          backgroundColor: '#FFFFFF'
-        }
-      }}
+    <IconButton aria-label="Display settings" title="Display settings"
+      size="small"
+      sx={{ color: 'inherit', fontSize: '20px' }}
       onClick={handleThemeSetting}
     >
       <SettingsIcon sx={{

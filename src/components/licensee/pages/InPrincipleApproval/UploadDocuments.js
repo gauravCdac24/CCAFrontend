@@ -344,7 +344,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
             <LoaderProgress open={isLoading} />
            
             <FormWrapper headingText="Upload Required Documents prior to commencement of operation as CA">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
 
                         {/*Bank Guarantee*/}
@@ -352,7 +352,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                         <Grid item  xs={12} sm>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                                 <InputLabel shrink={false} htmlFor={"bankGuarantee"} sx={fieldLabelSx}>
-                                    <Typography variant='body1'>Upload Bank Guarantee*</Typography>
+                                    <Typography variant='body1'>Upload Bank Guarantee<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <Link
                                     component="button"
@@ -365,7 +365,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 </Link>
                             </Box>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -410,7 +410,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                             <Grid item  xs={12} sm>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                                 <InputLabel shrink={false} htmlFor={"csr"} sx={fieldLabelSx}>
-                                    <Typography variant='body1'>Upload CSR*</Typography>
+                                    <Typography variant='body1'>Upload CSR<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <Link
                                     component="button"
@@ -423,7 +423,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 </Link>
                             </Box>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -469,7 +469,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                             <Grid item  xs={12} sm>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                                 <InputLabel shrink={false} htmlFor={"agreement"} sx={fieldLabelSx}>
-                                    <Typography variant='body1'>Upload Agreement*</Typography>
+                                    <Typography variant='body1'>Upload Agreement<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <Link
                                     component="button"
@@ -482,7 +482,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 </Link>
                             </Box>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -527,7 +527,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                             <Grid item  xs={12} sm>
                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                                 <InputLabel shrink={false} htmlFor={"crossCertificationArrangement"} sx={fieldLabelSx}>
-                                    <Typography variant='body1'>Upload Cross Certification Arrangement*</Typography>
+                                    <Typography variant='body1'>Upload Cross Certification Arrangement<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <Link
                                     component="button"
@@ -540,7 +540,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 </Link>
                             </Box>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"

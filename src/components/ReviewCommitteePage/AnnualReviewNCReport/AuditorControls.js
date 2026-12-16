@@ -1,23 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-  Tooltip,
-  InputLabel,
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Dialog, DialogContent } from "@mui/material";
+import NCTableContainer from "../../global/common/NCTableContainer";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -29,6 +12,7 @@ import useAnnualAuditRoute from "../../global/util/useAnnualAuditRoute";
 import AuditService from "../../../service/AuditService/AuditService";
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
+import CloseIcon from "@mui/icons-material/Close";
 import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import dateFormatter from "../../global/util/DateFormatter";
 import AnnualAuditService from "../../../service/AnnualAuditService/AnnualAuditService";
@@ -51,6 +35,63 @@ const AuditorControls = () => {
   const { userName: ApplicantUserName } = useAnnualAuditRoute();
   const [open, setOpen] = useState([]);
   const [isLoading, setLoading] = useState(false);
+  const [letterUrl, setLetterUrl] = useState(null);
+  const [letterOpen, setLetterOpen] = useState(false);
+
+  useEffect(() => () => {
+    if (letterUrl) {
+      window.URL.revokeObjectURL(letterUrl);
+    }
+  }, [letterUrl]);
+
+  const handleViewAcceptanceLetter = async () => {
+    try {
+      setLoading(true);
+      const pdfBlob = await AnnualAuditService.getAcceptanceLetterBlob(ApplicantUserName);
+      if (letterUrl) {
+        window.URL.revokeObjectURL(letterUrl);
+      }
+      const url = window.URL.createObjectURL(pdfBlob);
+      setLetterUrl(url);
+      setLetterOpen(true);
+    } catch (error) {
+      console.error("Error fetching and downloading file:", error);
+      showAlert({
+        messageTitle: "Error",
+        messageContent: "The eSigned Acceptance Letter is not available for this application.",
+        confirmText: "Ok",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownloadAcceptanceLetter = async () => {
+    try {
+      setLoading(true);
+      const pdfBlob = await AnnualAuditService.getAcceptanceLetterBlob(ApplicantUserName);
+      const url = window.URL.createObjectURL(
+        new Blob([pdfBlob], { type: "application/pdf" })
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "AcceptanceLetter.pdf");
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error fetching and downloading file:", error);
+      showAlert({
+        messageTitle: "Error",
+        messageContent: "The eSigned Acceptance Letter is not available for this application.",
+        confirmText: "Ok",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const [allAuditControlList, setAllAuditControlList] = useState([]);
   const [fileInputKey3, setFileInputKey3] = useState(Date.now());
   const [radioValue, setRadioValue] = useState({
@@ -591,9 +632,9 @@ const handleSubmit = () => {
   return (
     <>
       <LoaderProgress open={isLoading} />
-      <FormWrapper headingText="Review NC Details ">
+      <FormWrapper headingText="Review NC Details " wrapperWidth="100%">
         <Box component="form" noValidate>
-          <Typography variant="h4" gutterBottom sx={{ color: 'rgb(80, 0, 0)' }}>
+          <Typography variant="h4" gutterBottom sx={{ color: 'tracker.link' }}>
             3. Detailed Audit Controls
           </Typography>
 
@@ -601,10 +642,10 @@ const handleSubmit = () => {
             <React.Fragment key={`criteria-${criteriaIndex}`}>
               <Box sx={{ mb: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="h5" sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}>
+                  <Typography variant="h5" sx={{ color: 'tracker.link', flexGrow: 1 }}>
                     {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
                   </Typography>
-                  <IconButton onClick={() => handleToggle(criteriaIndex)} sx={{ backgroundColor: "rgb(120, 0, 0)", color: "white" }}>
+                  <IconButton onClick={() => handleToggle(criteriaIndex)} sx={{ backgroundColor: 'primary.main', color: "white" }}>
                     {open[criteriaIndex] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                   </IconButton>
                 </Box>
@@ -614,15 +655,15 @@ const handleSubmit = () => {
 
                     <React.Fragment key={`subCriteria-${subIndex}`}>
                       <Box sx={{ ml: 2, mt: 1 }}>
-                        <Typography variant="h6" sx={{ color: "rgb(80, 0, 0)", mb: 2 }}>
+                        <Typography variant="h6" sx={{ color: 'tracker.link', mb: 2 }}>
                           {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
                         </Typography>
                       </Box>
 
-                      <TableContainer sx={{ marginTop: "10px" }}>
+                      <NCTableContainer columns={8}>
                         <Table>
                           <TableHead>
-                            <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                            <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control No.</TableCell>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control</TableCell>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Audit Checks</TableCell>
@@ -705,7 +746,7 @@ const handleSubmit = () => {
 
                                       <a 
         onClick={() => downloadfile( fileName[controlIndex])} 
-        style={{ textDecoration: 'none', color: 'blue' }} // Optional styling
+        className="app-link" style={{ textDecoration: 'none' }} // Optional styling
         
     >
         <span>{fileName[controlIndex]}</span>
@@ -749,7 +790,7 @@ const handleSubmit = () => {
                             )})}
                           </TableBody>
                         </Table>
-                      </TableContainer>
+                      </NCTableContainer>
                     </React.Fragment>
                   ))}
                 </Collapse>
@@ -806,7 +847,7 @@ disabled
   <Grid item>
     <a
       onClick={() => downloadfile(auditNCReport.ncs)}
-      style={{ textDecoration: 'none', color: 'blue',  }} // Optional styling
+      className="app-link" style={{ textDecoration: 'none',  }} // Optional styling
     >
       <span>{auditNCReport.ncs}</span>
     </a>
@@ -835,6 +876,62 @@ disabled
             </Grid>
           </Grid>
 
+          <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
+            <Grid item>
+              <Typography variant="h6" sx={{ mt: 1 }}>
+                Acceptance Letter:
+              </Typography>
+            </Grid>
+
+            <Grid item>
+              <Grid container spacing={2} direction="row">
+              <Grid item>
+                <Button variant="text" color="primary" onClick={handleViewAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
+                >
+                  View
+                </Button>
+              </Grid>
+              <Grid item>
+                <Button variant="text" color="primary" onClick={handleDownloadAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
+                >
+                  Download
+                </Button>
+              </Grid>
+              </Grid>
+            </Grid>
+          </Grid>
+
+          <Dialog open={letterOpen} onClose={() => setLetterOpen(false)} fullWidth maxWidth="md">
+              <DialogContent style={{ padding: 0, overflow: "hidden" }}>
+                <IconButton
+                  aria-label="close"
+                  onClick={() => setLetterOpen(false)}
+                  style={{ position: "absolute", right: 8, top: 8 }}
+                >
+                  <CloseIcon />
+                </IconButton>
+                {letterUrl ? (
+                  <div>
+                    <iframe
+                      src={letterUrl}
+                      width="100%"
+                      height="600px"
+                      style={{ border: "none" }}
+                      title="PDF Preview"
+                    />
+                    <Typography>
+                      If the PDF does not display,{" "}
+                      <a href={letterUrl} download="AcceptanceLetter.pdf">
+                        download it here
+                      </a>.
+                    </Typography>
+                  </div>
+                ) : (
+                  <Typography>Loading PDF...</Typography>
+                )}
+              </DialogContent>
+            </Dialog>
+
           <Grid container spacing={2}>
             <Grid item xs={12}>
               <Typography variant="h6" style={{ marginTop: '10px' }}>Reviewer Remarks</Typography>
@@ -856,12 +953,12 @@ disabled
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}onClick={handleApprovedSubmit} >
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}onClick={handleApprovedSubmit} >
                                 Approve
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button"  color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }} onClick={handleRejectedSubmit}>
+                            <Button type="button"  color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }} onClick={handleRejectedSubmit}>
                             {applicationReview <= allShortComming.length? 'Recommand for Rejection' : 'Rejected'}
                             </Button>
                         </Grid>

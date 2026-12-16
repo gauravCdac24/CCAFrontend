@@ -158,15 +158,9 @@ const CCAOfficerReports = () => {
 
 
     return(
-        <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-
-            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                <Box>
-            <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-            
-            <TableContainer component={Box} sx={{backgroundColor: "bodycolor.main", border: 1, color: "#DDDDDD"}}>
+            <TableContainer component={Box} sx={{ backgroundColor: 'tablecolor.body', border: 1, borderColor: 'tablecolor.border', borderRadius: '8px' }}>
                 
-                <Table>
+                <Table sx={{ minWidth: 640 }}>
                     <TableHead>
                         <TableRow sx={{backgroundColor: 'primary.main'}}>
                             <TableCell sx={{color: 'primary.text', fontWeight: 600, fontSize: '14px'}}>Monthly</TableCell>
@@ -180,10 +174,10 @@ const CCAOfficerReports = () => {
                         {rows.map((row, index)=>(
                             <TableRow key={index}>
 
-                                {row.monthly.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{color: 'primary.main'}, color: 'bodycolor.text'}} onClick={row.monthly.navigateToReport}>{row.monthly.title}</TableCell>): (<TableCell></TableCell>)}
-                                {row.yearly.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{color: 'primary.main'}, color: 'bodycolor.text'}} onClick={row.yearly.navigateToReport}>{row.yearly.title}</TableCell>): (<TableCell></TableCell>)}
-                                {row.customized.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{color: 'primary.main'}, color: 'bodycolor.text'}} onClick={row.customized.navigateToReport}>{row.customized.title}</TableCell>): (<TableCell></TableCell>)}
-                                {row.others.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{color: 'primary.main'}, color: 'bodycolor.text'}} onClick={row.others.navigateToReport}>{row.others.title}</TableCell>): (<TableCell></TableCell>)}
+                                {row.monthly.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{ color: 'tracker.link', textDecoration: 'underline' }, color: 'bodycolor.text'}} onClick={row.monthly.navigateToReport}>{row.monthly.title}</TableCell>): (<TableCell></TableCell>)}
+                                {row.yearly.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{ color: 'tracker.link', textDecoration: 'underline' }, color: 'bodycolor.text'}} onClick={row.yearly.navigateToReport}>{row.yearly.title}</TableCell>): (<TableCell></TableCell>)}
+                                {row.customized.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{ color: 'tracker.link', textDecoration: 'underline' }, color: 'bodycolor.text'}} onClick={row.customized.navigateToReport}>{row.customized.title}</TableCell>): (<TableCell></TableCell>)}
+                                {row.others.title !== "" ? (<TableCell sx={{ cursor: 'pointer', '&:hover':{ color: 'tracker.link', textDecoration: 'underline' }, color: 'bodycolor.text'}} onClick={row.others.navigateToReport}>{row.others.title}</TableCell>): (<TableCell></TableCell>)}
                                 
                             </TableRow>
                         )) }
@@ -192,12 +186,6 @@ const CCAOfficerReports = () => {
                 </Table>
 
             </TableContainer>
-
-            </Box>
-
-            </Box>
-        </Box>
-    </Box>
     )
 
 }

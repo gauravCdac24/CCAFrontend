@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
+import { Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import AuditSubCriteriaService from '../../../../../service/AdminService/AuditSubCriteriaService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewAuditSubCriteriaDetails from './ViewAuditSubCriteriaDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewAuditSubCriteria = () => {
     const [allAuditSubCriteriaList, setAllAuditSubCriteriaList] = useState([]);
@@ -181,12 +179,16 @@ const ViewAuditSubCriteria = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewAuditSubCriteria(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editAuditSubCriteria(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewAuditSubCriteria(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editAuditSubCriteria(params.id)}
+                        />
                         
                     </>
                 ),

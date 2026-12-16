@@ -564,7 +564,7 @@ if (!basicDetailsFormValues.file3) {
 
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             <Grid container>
                 <Grid item sx={{ mt: 2, mb: 1 }}>
                     <Typography variant='h7'> <b>Income Tax PAN No.(21)</b></Typography>
@@ -597,7 +597,7 @@ if (!basicDetailsFormValues.file3) {
                         <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
                             <Button
                                 component="label"
@@ -719,7 +719,7 @@ if (!basicDetailsFormValues.file3) {
                         <Typography variant='body1'>Upload Net Worth Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
                             <Button
                                 component="label"
@@ -802,7 +802,7 @@ if (!basicDetailsFormValues.file3) {
                         <Typography variant='body1'>Upload Paid up Capital Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
                             <Button
                                 component="label"

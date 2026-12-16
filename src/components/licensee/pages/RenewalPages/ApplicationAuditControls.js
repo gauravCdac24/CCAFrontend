@@ -1,23 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-  Tooltip,
-  InputLabel,
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel } from "@mui/material";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../../service/AdminService/AuditControlService";
@@ -338,7 +320,7 @@ const handleConfrimSubmit = () => {
                         <Typography variant='body1'>Attached Any Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
                             <Button
                                 component="label"
@@ -385,12 +367,12 @@ const handleConfrimSubmit = () => {
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button"  color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button"  color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

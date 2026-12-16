@@ -1,5 +1,5 @@
 import React, {useEffect, useImperativeHandle, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button, Grid2 } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -224,7 +224,7 @@ const handleDownloadClick = async(id) => {
     <Box p={3}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+      <Box component="form" noValidate >
       <Grid container spacing={2}>
       {Object.keys(checklist).map((key) => {
   const item = checklist[key];

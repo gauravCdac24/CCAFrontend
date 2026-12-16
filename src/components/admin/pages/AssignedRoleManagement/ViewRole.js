@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import {Box, Link, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import {Box, Link } from '@mui/material';
 import CCAStaffService from '../../../../service/AdminService/CCAStaffService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -12,9 +9,9 @@ import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from "react-redux";
 // import ViewCCAStaffDetails from './ViewCCAStaffDetails';
 // import ViewRoleDetails from '../RoleManagement/ViewRoleDetails';
-import AddCircleIcon from '@mui/icons-material/AddCircle';
 import AddRole from './AddRole';
 import ViewRoleDetails from './ViewRoleDetails';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewRole = () => {
     const [allCCAStaffList, setAllCCAStaffList] = useState([]);
@@ -131,15 +128,21 @@ const ViewRole = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                    <Tooltip title="Add Role">
-                        <GridActionsCellItem icon={<AddCircleIcon color="primary" />} label="Add Role" onClick={() => addRole(params.id)} />
-                    </Tooltip>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewCCAStaff(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editCCAStaff(params.id)} />
-                        </Tooltip>
+                    <ActionButton
+                        label="Add Role"
+                        color="primary"
+                        onClick={() => addRole(params.id)}
+                    />
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewCCAStaff(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editCCAStaff(params.id)}
+                        />
 
                     </>
                 ),

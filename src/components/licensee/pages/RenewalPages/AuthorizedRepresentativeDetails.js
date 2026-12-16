@@ -1,4 +1,5 @@
 
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
 import { Box, Grid, TextField, FormControl, InputLabel, Button, Select, Tooltip, MenuItem, Typography, IconButton, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -105,7 +106,7 @@ const AuthorizedRepresentativeDetails = ({ handleNext, handleFormDataChange, han
 
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCities(filteredCities);
 
             updatedValues.city = '';
@@ -170,10 +171,10 @@ console.log("representativeData===>",JSON.stringify(representativeData));
                         userName: prevValues.userName || ''
                     }));
                       // You can also filter states and cities here as needed
-                      const filteredStates = states.filter(state => state.countryId.countryId === parseInt(addressData.country) && state.status === 'Active');
+                      const filteredStates = states.filter(state => state.countryId.countryId === parseInt(addressData.country) && isActiveOrSelected(state, 'stateId', addressData.state));
                       setFilteredStates(filteredStates);
       
-                      const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(addressData.state));
+                      const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(addressData.state) && isActiveOrSelected(city, 'cityId', addressData.city));
                       setFilteredCities(filteredCities);
                 })
                 .catch((err) => {
@@ -246,7 +247,7 @@ console.log("commication=====>"+JSON.stringify(communicationAddressFormValues))
     };
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Residential Address Section */}
          
      <Grid container sx={{ mt: 1, mb: 1, alignItems: 'center' }}>

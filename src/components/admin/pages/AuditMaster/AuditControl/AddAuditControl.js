@@ -1,8 +1,9 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -21,6 +22,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 //Errors
 const errorMsg = {
     controlDesc: {
@@ -310,29 +312,21 @@ const handleFormSubmit = (e) => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Add Audit Control">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                     <Grid container  spacing={2} direction="column">
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"controlDesc"}>
-                                <Typography variant='body1'>Audit Control*</Typography>
+                                <Typography variant='body1'>Audit Control<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <MyTextEditor editorText={editorText} setEditorText={setEditorText}/>
                             {formErrors.controlDesc && (
@@ -346,7 +340,7 @@ const handleFormSubmit = (e) => {
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"references"}>
-                                    <Typography variant='body1'>Reference*</Typography>
+                                    <Typography variant='body1'>Reference<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="references"
@@ -372,7 +366,7 @@ const handleFormSubmit = (e) => {
                     {/* Date of Birth Field */}
                     <Grid item xs={12} sm>
                         <InputLabel shrink={false} htmlFor={"effectiveDate"}>
-                            <Typography variant='body1'>Effective Date*</Typography>
+                            <Typography variant='body1'>Effective Date<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
                         <LocalizationProvider dateAdapter={AdapterDayjs}>
                             <DatePicker
@@ -403,7 +397,7 @@ const handleFormSubmit = (e) => {
                         <Grid item xs={12} sm>
 
                             <InputLabel shrink={false} htmlFor={"auditParameterId"}>
-                                <Typography variant='body1' sx={{color: "#000000"}}>Audit Parameter*</Typography>
+                                <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Parameter*</Typography>
                             </InputLabel>
 
                             <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -427,7 +421,7 @@ const handleFormSubmit = (e) => {
 
 
                                         {
-                                            auditParameterList.map((item, index)=>(
+                                            activeOptions(auditParameterList, 'auditParameterId', auditFormValues.auditParameterId).map((item, index)=>(
 
                                                 <MenuItem key={index} value={item.auditParameterId}>{item.auditParameterTitle} ({item.auditSubCriteriaId?.auditSubCriteriaTitle || '-'})</MenuItem>
 
@@ -447,7 +441,7 @@ const handleFormSubmit = (e) => {
                         <Grid item xs={12} sm>
 
                             <InputLabel shrink={false} htmlFor={"auditCheckId"}>
-                                <Typography variant='body1' sx={{color: "#000000"}}>Audit Check*</Typography>
+                                <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Check*</Typography>
                             </InputLabel>
 
                             <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -471,7 +465,7 @@ const handleFormSubmit = (e) => {
 
 
                                         {
-                                            auditCheckList.map((item, index)=>(
+                                            activeOptions(auditCheckList, 'auditCheckId', auditFormValues.auditCheckId).map((item, index)=>(
 
                                                 <MenuItem key={index} value={item.auditCheckId}>
                                                 <Box
@@ -501,7 +495,7 @@ const handleFormSubmit = (e) => {
                         <Grid item xs={12} sm>
 
                             <InputLabel shrink={false} htmlFor={"auditControlTypeId"}>
-                                <Typography variant='body1' sx={{color: "#000000"}}>Audit Control Type*</Typography>
+                                <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Control Type*</Typography>
                             </InputLabel>
 
                             <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -525,7 +519,7 @@ const handleFormSubmit = (e) => {
 
 
                                         {
-                                            auditControlTypeList.map((item, index)=>(
+                                            activeOptions(auditControlTypeList, 'auditControlTypeId', auditFormValues.auditControlTypeId).map((item, index)=>(
 
                                                 <MenuItem key={index} value={item.auditControlTypeId}>{item.auditControlDesc}</MenuItem>
 
@@ -545,7 +539,7 @@ const handleFormSubmit = (e) => {
                         <Grid item xs={12} sm>
 
                             <InputLabel shrink={false} htmlFor={"selfAuditControlId"}>
-                                <Typography variant='body1' sx={{color: "#000000"}}>Audit Control*</Typography>
+                                <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Control*</Typography>
                             </InputLabel>
 
                             <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -571,7 +565,7 @@ const handleFormSubmit = (e) => {
                                         <MenuItem value="notNow">Not Now</MenuItem>
 
                                         {
-                                            allAuditControlList.map((item, index)=>(
+                                            activeOptions(allAuditControlList, 'auditControlId', auditFormValues.selfAuditControlId).map((item, index)=>(
 
                                                 <MenuItem key={index} value={item.auditControlId}>
                                                 
@@ -608,12 +602,12 @@ const handleFormSubmit = (e) => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip } from '@mui/material';
+import { Box, Grid, Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import CountryService from '../../../../../service/AdminService/CountryService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewCountryDetails from './ViewCountryDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewCountry = () => {
     const [allCountryList, setAllCountryList] = useState([]);
@@ -177,12 +175,16 @@ const ViewCountry = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewCountry(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editCountry(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewCountry(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editCountry(params.id)}
+                        />
                        
                     </>
                 ),

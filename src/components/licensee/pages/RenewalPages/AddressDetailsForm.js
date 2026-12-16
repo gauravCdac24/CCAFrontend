@@ -1,5 +1,6 @@
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
-import { Box, Grid, TextField, FormControl, InputLabel, Select, MenuItem, Typography,Button, IconButton,FormHelperText, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import { Box, Grid, TextField, FormControl, InputLabel, Select, MenuItem, Typography, Button, IconButton, FormHelperText, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import StateService from '../../../../service/AdminService/StateService';
@@ -250,7 +251,7 @@ const isFieldEnabled = (fieldName) => {
     
             // Handle state change for residential
             if (fieldName === "state") {
-                const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+                const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
                 setFilteredCities(filteredCities);
                 updatedValues.residential.city = '';
             }
@@ -268,7 +269,7 @@ const isFieldEnabled = (fieldName) => {
     
             // Handle state change for official
             if (fieldName === "state") {
-                const filteredCitie = cities.filter(city => city.stateId.stateId === parseInt(value));
+                const filteredCitie = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
                 setFilteredCitie(filteredCitie);
                 updatedValues.official.city = '';
             }
@@ -336,24 +337,24 @@ const isFieldEnabled = (fieldName) => {
                     // Filter states and cities based on residential and official countries/states
                     if (official.country && official.state) {
                         const filteredState = states.filter(
-                            (state) => state.countryId.countryId === parseInt(official.country) && state.status === 'Active'
+                            (state) => state.countryId.countryId === parseInt(official.country) && isActiveOrSelected(state, 'stateId', official.state)
                         );
                         setFilteredState(filteredState);
     
                         const filteredCitie = cities.filter(
-                            (city) => city.stateId.stateId === parseInt(official.state)
+                            (city) => city.stateId.stateId === parseInt(official.state) && isActiveOrSelected(city, 'cityId', official.city)
                         );
                         setFilteredCitie(filteredCitie);
                     }
     
                     if (residential.country && residential.state) {
                         const filteredStates = states.filter(
-                            (state) => state.countryId.countryId === parseInt(residential.country) && state.status === 'Active'
+                            (state) => state.countryId.countryId === parseInt(residential.country) && isActiveOrSelected(state, 'stateId', residential.state)
                         );
                         setFilteredStates(filteredStates);
     
                         const filteredCities = cities.filter(
-                            (city) => city.stateId.stateId === parseInt(residential.state)
+                            (city) => city.stateId.stateId === parseInt(residential.state) && isActiveOrSelected(city, 'cityId', residential.city)
                         );
                         setFilteredCities(filteredCities);
                     }
@@ -610,7 +611,7 @@ const isFieldEnabled = (fieldName) => {
     
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Residential Address Section */}
             <Grid container sx={{ mt: 1, mb: 1 }}>
                 <Grid item>

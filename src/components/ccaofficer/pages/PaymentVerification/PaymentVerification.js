@@ -1,7 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import { useSelector } from 'react-redux';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
+import ActionButton from '../../../global/common/ActionButton';
 
 const PaymentVerification = () => {
     const [allApplicationList, setAllApplicationList] = useState([]);
@@ -74,25 +72,20 @@ const PaymentVerification = () => {
                     const actions = params.row.allowedActions || [];
                     if (hasLicenseAction(actions, 'VERIFY_PAYMENT')) {
                         return (
-                            <Tooltip title="Verify Payment">
-                                <GridActionsCellItem
-                                    //icon={<VerifiedIcon color="primary" />}
-                                    icon={<VisibilityIcon color="success" />}
-                                    label="Verify"
-                                    onClick={() => handlePaymentProofForm(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Verify Payment"
+                                color="success"
+                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
+                            />
                         );
                     }
                     if (hasLicenseAction(actions, 'VIEW')) {
                         return (
-                            <Tooltip title="View">
-                                <GridActionsCellItem
-                                    icon={<VisibilityIcon color="success" />}
-                                    label="View"
-                                    onClick={() => handlePaymentProofForm(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="View"
+                                color="success"
+                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
+                            />
                         );
                     }
                     return null;

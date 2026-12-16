@@ -1,25 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-  Tooltip,
-  InputLabel,
-  Link,
-  Dialog, DialogContent
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Link, Dialog, DialogContent } from "@mui/material";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -125,6 +105,53 @@ const AuditorControls = () => {
     }
   };
 
+  const handleViewAcceptanceLetter = async () => {
+    try {
+      setLoading(true);
+      const pdfBlob = await AuditService.getAcceptanceLetterBlob(ApplicantUserName);
+      if (pdfUrl) {
+        window.URL.revokeObjectURL(pdfUrl);
+      }
+      const url = window.URL.createObjectURL(pdfBlob);
+      setPdfUrl(url);
+      setOpen(true);
+    } catch (error) {
+      console.error("Error fetching and downloading file:", error);
+      showAlert({
+        messageTitle: "Error",
+        messageContent: "The eSigned Acceptance Letter is not available for this application.",
+        confirmText: "Ok",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownloadAcceptanceLetter = async () => {
+    try {
+      setLoading(true);
+      const pdfBlob = await AuditService.getAcceptanceLetterBlob(ApplicantUserName);
+      const url = window.URL.createObjectURL(
+        new Blob([pdfBlob], { type: "application/pdf" })
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "AcceptanceLetter.pdf");
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error fetching and downloading file:", error);
+      showAlert({
+        messageTitle: "Error",
+        messageContent: "The eSigned Acceptance Letter is not available for this application.",
+        confirmText: "Ok",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleChange = (event) => {
     setRadioValue((prevState) => ({
@@ -432,7 +459,30 @@ const downloadAuditorReviewDocument = async (filename) => {
             </Grid>
           </Grid>
 
+          <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
+            <Grid item>
+              <Typography variant="h6" sx={{ mt: 1 }}>
+                Acceptance Letter:
+              </Typography>
+            </Grid>
 
+            <Grid item>
+              <Grid container spacing={2} direction="row">
+              <Grid item>
+                <Button variant="text" color="primary" onClick={handleViewAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
+                >
+                  View
+                </Button>
+              </Grid>
+              <Grid item>
+                <Button variant="text" color="primary" onClick={handleDownloadAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
+                >
+                  Download
+                </Button>
+              </Grid>
+              </Grid>
+            </Grid>
+          </Grid>
 
           <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md">
               <DialogContent style={{ padding: 0, overflow: "hidden" }}>
@@ -500,7 +550,7 @@ const downloadAuditorReviewDocument = async (filename) => {
                     <Grid item>
                       <Typography
                         variant="body1"
-                        style={{ marginLeft: '10px', cursor: 'pointer', color: 'blue', textDecoration: 'underline' }}
+                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => downloadDigitallySignedDocument(item.shortcomingReport)}
                       >
                         {item.shortcomingReport}
@@ -548,7 +598,7 @@ const downloadAuditorReviewDocument = async (filename) => {
                     <Grid item>
                       <Typography
                         variant="body1"
-                        style={{ marginLeft: '10px', cursor: 'pointer', color: 'blue', textDecoration: 'underline' }}
+                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => downloadAuditorReviewDocument(item.auditorReviewReport	)}
                       >
                         {item.auditorReviewReport}
@@ -586,14 +636,14 @@ const downloadAuditorReviewDocument = async (filename) => {
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
             <Grid item  >
-              <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }} onClick={handleApprovedSubmit} >
+              <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }} onClick={handleApprovedSubmit} >
                 Approve
               </Button>
             </Grid>
             <Grid item  >
-              <Button type="button" color="reset" fullWidth variant="contained" sx={{
+              <Button type="button" color="inherit" fullWidth variant="outlined" sx={{
                 maxWidth: 'auto',
-                color: "#FFFFFF",
+                color: 'formcolor.text', borderColor: 'tablecolor.border',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',

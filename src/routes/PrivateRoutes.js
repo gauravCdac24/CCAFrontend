@@ -312,6 +312,7 @@ const ViewHistory = lazy(()=>import('../components/admin/pages/ViewHistory/Regis
 const LicenseeHistory = lazy(()=>import('../components/admin/pages/ViewHistory/ViewHistory'))
 const ApplicationHistory = lazy(()=>import('../components/admin/pages/ViewHistory/ApplicationHistory'))
 const AuditHistory = lazy(()=>import('../components/admin/pages/ViewHistory/AuditHistory'))
+const AuditorHistory = lazy(()=>import('../components/admin/pages/ViewHistory/AuditorHistory'))
 
 //Reports
 
@@ -2098,6 +2099,10 @@ const PrivateRoutesConfig = {
                                                 {
                                                 path: 'viewhistory/audithistory',
                                                 element:(<PrivateRoute component={AuditHistory} />)
+                                                },
+                                                {
+                                                path: 'viewhistory/audithistory/auditorhistory/:id',
+                                                element:(<PrivateRoute component={AuditorHistory} />)
                                                 },
 
 

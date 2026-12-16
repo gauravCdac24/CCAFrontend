@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip } from '@mui/material';
+import { Box, Grid, Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
 import CustomTable from '../../../../global/util/CustomTable';
@@ -13,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import ApplicationType from '../../../../../service/AdminService/ApplicationType';
 import ViewSubServiceDetails from './ViewSubServiceDetails';
 import SubServiceMaster from '../../../../../service/AdminService/SubServiceMaster';
+import ActionButton from '../../../../global/common/ActionButton';
 const ViewSubService = () => {
     const [allSubServiceList, setAllSubServiceList] = useState([]);
     const [isLoading, setLoading] = useState(false);
@@ -135,18 +133,16 @@ const ViewSubService = () => {
                 field: 'action', headerName: 'Action', resizable: false, flex: 1, minWidth: 150, sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="View"
-                                onClick={() => viewSubService(params.row.id)} // Use params.row.id
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewSubService(params.row.id)}
+                        />
                        { params.row.status === 'Active' && (
-          <GridActionsCellItem
-            icon={<EditIcon color="info" />}
-            label="Edit"
-            onClick={() => editSubService(params.row.id)}
+          <ActionButton
+              label="Edit"
+              color="info"
+              onClick={() => editSubService(params.row.id)}
           />
         )
     }

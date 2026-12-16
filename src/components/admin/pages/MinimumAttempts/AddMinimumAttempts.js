@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { Typography} from '@mui/material';
+import { Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useState } from 'react';
 import Captcha from '../../../global/util/Captcha';
@@ -13,6 +13,7 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
 import MinimumAttempt from '../../../../service/AdminService/MinimumAttempt';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -193,33 +194,21 @@ const AddAddMinimumAttempts = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Add Minimum Attempts">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"applicationReview"}>
-                                    <Typography variant='body1'>Application Review Attempt*</Typography>
+                                    <Typography variant='body1'>Application Review Attempt<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="applicationReview"
@@ -241,7 +230,7 @@ const AddAddMinimumAttempts = () => {
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"annualAuditReview"}>
-                                    <Typography variant='body1'>Annual Audit Review Attempt*</Typography>
+                                    <Typography variant='body1'>Annual Audit Review Attempt<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="annualAuditReview"
@@ -263,7 +252,7 @@ const AddAddMinimumAttempts = () => {
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"applicationAudit"}>
-                                    <Typography variant='body1'>Application Audit Attempt*</Typography>
+                                    <Typography variant='body1'>Application Audit Attempt<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="applicationAudit"
@@ -285,7 +274,7 @@ const AddAddMinimumAttempts = () => {
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"applicationScrutiny"}>
-                                    <Typography variant='body1'>Application Scrutiny Attempt*</Typography>
+                                    <Typography variant='body1'>Application Scrutiny Attempt<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="applicationScrutiny"
@@ -306,7 +295,7 @@ const AddAddMinimumAttempts = () => {
                             </Grid>
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"esignApplicationReview"}>
-                                    <Typography variant='body1'>eSign Application Review Attempt*</Typography>
+                                    <Typography variant='body1'>eSign Application Review Attempt<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="esignApplicationReview"
@@ -336,12 +325,12 @@ const AddAddMinimumAttempts = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

@@ -39,7 +39,7 @@ const AnnexureA2Main = () => {
            }
 
             >
-               <Typography variant="h6" sx={{flexGrow: 1 }}>
+               <Typography variant="h6" sx={{ flexGrow: 1, color: 'primary.contrastText' }}>
                     Details of CA (To be filled by CA & Verified by the Auditor)
                </Typography>
                <IconButton 
@@ -49,12 +49,12 @@ const AnnexureA2Main = () => {
                      backgroundColor: "transparent"
                    },
                    fontSize: '20px',
-                   color: 'primary.text'
+                   color: 'primary.contrastText'
                }}>
                  {isCollapse ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                </IconButton>
                </Box>
-               <Collapse in={isCollapse} sx={{pl: 1, pr: 1, m: 2, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+               <Collapse in={isCollapse} sx={{pl: 1, pr: 1, m: 2, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
                     <AuditDetails />
                     <InternalAuditDetails />
                     <EKYCAuditDetails />

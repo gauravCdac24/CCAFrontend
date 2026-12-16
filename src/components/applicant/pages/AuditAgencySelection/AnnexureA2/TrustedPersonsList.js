@@ -9,6 +9,7 @@ import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureSe
 import LoaderProgress from '../../../../global/common/LoaderProgress';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import ValidatePattern from '../../../../global/util/ValidatePattern';
+import trustedPersonsTable from '../../../../global/util/trustedPersonsTable';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 
@@ -423,7 +424,7 @@ const TrustedPersonsList = () => {
 
           <Box mt={2}>
             <TableContainer >
-              <Table>
+              <Table sx={trustedPersonsTable}>
                 <TableHead>
                   <TableRow sx={{ backgroundColor: 'tablecolor.main', color: 'tablecolor.text' }}>
                     <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>S. No.</TableCell>

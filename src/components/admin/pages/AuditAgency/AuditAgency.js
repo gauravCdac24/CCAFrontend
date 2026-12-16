@@ -1,9 +1,10 @@
-import { Box, Button, Grid, IconButton, Typography } from '@mui/material';
+import { Box, Button, IconButton } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import AddIcon from '@mui/icons-material/Add';
 import DownloadIcon from '@mui/icons-material/Download';
 import ViewAuditAgency from "./ViewAuditAgency";
 import AuditAgencys from '../../../../service/AdminService/AuditAgency';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const AuditAgency = () => {
 
@@ -40,21 +41,10 @@ const AuditAgency = () => {
 
     return (
         <Box component="div">
-            <Grid container spacing={2} direction={'column'}>
-                <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'center', mr: 2 }}>
-                <Button
-                        variant="contained"
-                        startIcon={<DownloadIcon />}
-                        onClick={downloadPdf}
-                        sx={{ marginRight: 2 }}
-                    >
-                      <Typography variant="h6">Audit Agency Report</Typography>  
-                    </Button>
-                    <Button variant="contained" startIcon={<AddIcon />} onClick={addAuditAgency}>
-                        <Typography variant="h6">Add Audit Agency</Typography>
-                    </Button>
-                </Grid>
-            </Grid>
+            <PageActions>
+                <Button variant="contained" startIcon={<DownloadIcon />} onClick={downloadPdf}>Audit Agency Report</Button>
+                <Button variant="contained" startIcon={<AddIcon />} onClick={addAuditAgency}>Add Audit Agency</Button>
+            </PageActions>
             <ViewAuditAgency />
         </Box>
     )

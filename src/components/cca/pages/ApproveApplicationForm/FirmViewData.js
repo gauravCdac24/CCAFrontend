@@ -1,33 +1,11 @@
+import PageActions from '../../../../layout/MainLayout/PageActions';
 import React, {
   forwardRef,
   useEffect,
   useImperativeHandle,
   useState,
 } from "react";
-import {
-  Typography,
-  Button,
-  Box,
-  Grid,
-  RadioGroup,
-  Radio,
-  FormControlLabel,
-  Link,
-  TableCell,
-  Tabs,
-  Tab,
-  IconButton,
-  TableRow,
-  TableBody,
-  Table,
-  TableHead,
-  TableContainer,
-  Paper,
-  Checkbox,
-  TextField,
-  Collapse,
-  InputLabel,
-} from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, Link, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, InputLabel } from "@mui/material";
 import { useSelector } from "react-redux";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -938,24 +916,14 @@ const FirmViewData = (props) => {
   };
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
       <Box component="div">
         <Grid container spacing={2} direction={"column"}>
-          <Grid
-            item
-            sx={{
-              display: "flex",
-              justifyContent: "right",
-              alignItems: "right",
-              mr: 2,
-            }}
-          >
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
         </Grid>
       </Box>
 
@@ -963,7 +931,6 @@ const FirmViewData = (props) => {
         value={tabValue}
         onChange={handleTabChange}
         aria-label="tabs"
-        variant="fullWidth"
       >
         <Tab label="Review Application" {...allyProps(0)} />
 
@@ -973,7 +940,7 @@ const FirmViewData = (props) => {
       <CustomTabPanel value={tabValue} index={0}>
         {basicDetailesValues?.reviewApplications &&
         Array.isArray(basicDetailesValues?.reviewApplications) &&
-        basicDetailesValues?.reviewApplications.length > 0 ? (
+        basicDetailesValues?.reviewApplications?.length > 0 ? (
           <>
             {basicDetailesValues?.reviewApplications
               .filter((element) => element.status === "Active")
@@ -981,7 +948,6 @@ const FirmViewData = (props) => {
                 <Box
                   component="form"
                   noValidate
-                  sx={{ mt: 2, p: 2 }}
                   autoComplete
                 >
                   <Box sx={{ width: "100%" }}>
@@ -2909,8 +2875,8 @@ const FirmViewData = (props) => {
                     <Grid item>
                       <Button
                         type="button"
-                        variant="contained"
-                        sx={{ maxWidth: "120px", height: "40px", color: "#FFFFFF", backgroundColor: "black" }}
+                        variant="outlined" color="error"
+                        sx={{ minWidth: 110 }}
                         aria-label="Reject"
                         onClick={handleApprovedSubmit}
                       >
@@ -2929,7 +2895,7 @@ const FirmViewData = (props) => {
       <CustomTabPanel value={tabValue} index={1}>
         {basicDetailesValues?.reviewApplications &&
         Array.isArray(basicDetailesValues?.reviewApplications) &&
-        basicDetailesValues?.reviewApplications.length > 0 ? (
+        basicDetailesValues?.reviewApplications?.length > 0 ? (
           <>
             {basicDetailesValues?.reviewApplications
               .filter((element) => element?.ccaRemarks) // Only elements with non-null ccaRemarks
@@ -2980,14 +2946,13 @@ const FirmViewData = (props) => {
                     sx={{
                       pl: 1,
                       pr: 1,
-                      backgroundColor: "primary.light",
+                      backgroundColor: "formcolor.main",
                       color: "bodycolor.text",
                     }}
                   >
                     <Box
                       component="form"
                       noValidate
-                      sx={{ mt: 2, p: 2 }}
                       autoComplete
                     >
                       <Box sx={{ width: "100%" }}>

@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
+import { Box, Grid, Switch, Typography } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -23,22 +20,21 @@ import FirmViewData from './FirmViewData';
 import GovernmentViewData from './GovernmentViewData';
 import IntentService from '../../../../service/AdminService/IntentService';
 import { setApplicationDetails } from '../../../../store/LicenseApplication/Reducer';
-import FileUploadIcon from '@mui/icons-material/FileUpload';
 import UploadDocuments from '../InPrincipleApproval/UploadDocuments';
 import AuditAgencySelection from '../AuditAgencySelection/AuditAgencySelection';
 import ChecklistIcon from '@mui/icons-material/Checklist';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import DownloadIcon from '@mui/icons-material/Download';
+import Esign from '../../../global/pages/Esign';
+import CallComponent from '../../../global/common/CallComponent/CallComponent';
+import LoaderProgress from '../../../global/common/LoaderProgress';
 import GovernmentAgencyForm from '../../../../service/NewLicenseService/GovernmentAgencyForm';
 import FirmApplicationForm from '../../../../service/NewLicenseService/FirmApplicationForm';
-import PaymentIcon from '@mui/icons-material/Payment';
 import PaymentProof from './PaymentProof';
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import dayjs from 'dayjs';
 import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 import OfflinePaymentPage from '../../../applicant/pages/ApplicationForm/OfflinePaymentPage';
 import RenewApplicationForm from '../../../../service/RenewLicenseService/ApplicationForm';
+import ActionButton from '../../../global/common/ActionButton';
 
 const calendarDay = (value) => {
     if (value == null || value === '') {
@@ -86,6 +82,10 @@ const ViewApplicationForm = () => {
     const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
 
     const userName = useSelector((state) => state.jwtAuthentication.username);
+    const signerName = useSelector((state) => state.jwtAuthentication.name);
+    const acceptanceFileInputRef = useRef(null);
+    const [acceptanceLetterStatus, setAcceptanceLetterStatus] = useState('NONE');
+    const [isLetterBusy, setLetterBusy] = useState(false);
     const [allApplicationTypeList, setAllApplicationTypeList] = useState([]);
 
 
@@ -522,6 +522,98 @@ const ViewApplicationForm = () => {
         return normalized.includes('pending audit acceptance');
     };
 
+    const loadAcceptanceLetterStatus = () =>
+        AuditService.getAcceptanceLetterStatus(userName)
+            .then((response) => {
+                setAcceptanceLetterStatus(
+                    String(response?.data?.acceptanceLetterStatus || 'NONE').toUpperCase()
+                );
+            })
+            .catch(() => setAcceptanceLetterStatus('NONE'));
+
+    useEffect(() => {
+        if (userName && isPendingAuditAcceptance(allApplicationFormList[0]?.status)) {
+            loadAcceptanceLetterStatus();
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [allApplicationFormList, userName]);
+
+    const handleAcceptanceFileSelected = async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) {
+            return;
+        }
+        if (!/\.pdf$/i.test(file.name)) {
+            showAlert({
+                messageTitle: 'Validation Error',
+                messageContent: 'Please upload the acceptance letter as a PDF.',
+                confirmText: 'Ok',
+            });
+            return;
+        }
+        setLetterBusy(true);
+        try {
+            await AuditService.uploadAcceptanceLetter(userName, file);
+            await loadAcceptanceLetterStatus();
+            showAlert({
+                messageTitle: 'Success',
+                messageContent: 'Acceptance letter uploaded. You can now eSign the letter.',
+                confirmText: 'Ok',
+            });
+        } catch (error) {
+            const message = error?.response?.data;
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: typeof message === 'string' && message
+                    ? message
+                    : 'Unable to upload the acceptance letter.',
+                confirmText: 'Ok',
+            });
+        } finally {
+            setLetterBusy(false);
+        }
+    };
+
+    // The licensee signs only the uploaded acceptance letter, not the audit report.
+    const startAcceptanceLetterEsign = async () => {
+        setLetterBusy(true);
+        try {
+            const prepRes = await AuditService.prepareAcceptanceEsign(userName);
+            const eSignedId = prepRes?.data?.eSignedId;
+            if (!eSignedId) {
+                throw new Error('Missing eSign record');
+            }
+            const letterRes = await AuditService.downloadUploadedAcceptanceLetter(userName);
+            const pdfFile = new File([letterRes.data], 'AcceptanceLetter.pdf', { type: 'application/pdf' });
+            CallComponent({
+                component: (
+                    <Esign
+                        efile={pdfFile}
+                        fullName={(signerName || userName).trim()}
+                        maxFileSize={15}
+                        serviceName="/audit-service"
+                        serviceUrl="/download-final-esigned-report"
+                        documentPath="/CoverLetter"
+                        orgFileId={String(eSignedId).trim()}
+                        redirectUrl={`${rolePath || '/licensee'}/renewallicense`}
+                    />
+                ),
+            });
+        } catch (error) {
+            const message = error?.response?.data;
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: typeof message === 'string' && message
+                    ? message
+                    : 'Unable to start eSign for the acceptance letter.',
+                confirmText: 'Ok',
+            });
+        } finally {
+            setLetterBusy(false);
+        }
+    };
+
     const saveDownloadedFile = (data, contentType, fileName) => {
         const blob = new Blob([data], { type: contentType || 'application/pdf' });
         const url = window.URL.createObjectURL(blob);
@@ -788,91 +880,97 @@ const ViewApplicationForm = () => {
                     //console.log('Row Status:', params.row.status);
                     if ( params.row.status !== 'LICENSE_ISSUED' ) {
                         actionButtons.push (
-                            <Tooltip title="View">
-                                <GridActionsCellItem 
-                                    icon={<VisibilityIcon color="success" />} 
-                                    label="View" 
-                                    onClick={() => viewApplicationForm(params.row)} 
-                                />
-                            </Tooltip>,
+                            <ActionButton
+                                label="View"
+                                color="success"
+                                onClick={() => viewApplicationForm(params.row)}
+                            />,
                             isPendingAuditAcceptance(params.row.status) ? (
-                            <Tooltip title="Download Audit Report">
-                            <GridActionsCellItem
-                                icon={<DownloadIcon color="info" />}
+                            <ActionButton
                                 label="Download Audit Report"
+                                color="info"
                                 onClick={() => handleDownloadAuditReport()}
                             />
-                            </Tooltip>
                             ) : (
-                            <Tooltip title="Download Application Form">
-                            <GridActionsCellItem 
-                                icon={<DownloadIcon color="info" />} 
-                                label="Edit" 
-                                onClick={() => handleDownload(params.row.intentAppId)} 
+                            <ActionButton
+                                label="Download Application Form"
+                                color="info"
+                                onClick={() => handleDownload(params.row.intentAppId)}
                             />
-                            </Tooltip>
                             ),
                             isPendingAuditAcceptance(params.row.status) && (
-                            <Tooltip title="Download Audit Acceptance Form">
-                            <GridActionsCellItem
-                                icon={<DownloadIcon color="success" />}
+                            <ActionButton
                                 label="Download Audit Acceptance Form"
+                                color="success"
                                 onClick={() => handleDownloadAuditAcceptanceForm()}
                             />
-                            </Tooltip>
                             )
                             
                         );
                     } 
                     
+                    if (isPendingAuditAcceptance(params.row.status)) {
+                        const letterUploaded = acceptanceLetterStatus === 'UPLOADED';
+                        actionButtons.push(
+                            <ActionButton
+                                key="acceptance-upload"
+                                label={letterUploaded ? 'Replace Acceptance Letter' : 'Upload Acceptance Letter'}
+                                color="info"
+                                onClick={() => acceptanceFileInputRef.current?.click()}
+                            />
+                        );
+                        if (letterUploaded) {
+                            actionButtons.push(
+                                <ActionButton
+                                    key="acceptance-esign"
+                                    label="eSign Acceptance Letter"
+                                    color="secondary"
+                                    onClick={() => startAcceptanceLetterEsign()}
+                                />
+                            );
+                        }
+                    }
+
                     const renewalOpen = isRenewalAvailable() && (
                         params.row.status === 'LICENSE_ISSUED' || renewalWindow?.window === 'EXTENDED'
                     );
                     if (renewalOpen) {
                         actionButtons.push (
-                            <Tooltip title="Renewal">
-                                <GridActionsCellItem 
-                                    icon={<EditIcon color="info" />} 
-                                    label="Renewal" 
-                                    onClick={() => handleEditApplicationForm()} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Renewal"
+                                color="info"
+                                onClick={() => handleEditApplicationForm()}
+                            />
                         );
                     } 
 
                     if (params.row.status === 'Edit Upon Review') {
                         actionButtons.push (
-                            <Tooltip title="Edit">
-                                <GridActionsCellItem 
-                                    icon={<EditIcon color="info" />} 
-                                    label="Edit" 
-                                    onClick={() => handleEditApplicationForm()} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Edit"
+                                color="info"
+                                onClick={() => handleEditApplicationForm()}
+                            />
                         );
                     } 
 
                     if (params.row.status === 'Submitted') {
                         actionButtons.push (
-                            <Tooltip title="Payment">
-                                <GridActionsCellItem 
-                                    icon={<PaymentIcon color="info" />} 
-                                    label="Payment" 
-                                    onClick={() => handlePaymentApplicationForm(params.row.intentAppId)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Payment"
+                                color="info"
+                                onClick={() => handlePaymentApplicationForm(params.row.intentAppId)}
+                            />
                         );
                     } 
 
                     if (params.row.status === 'Fee Payment') {
                         actionButtons.push (
-                            <Tooltip title="Payment Proof">
-                                <GridActionsCellItem 
-                                    icon={<CloudUploadIcon color="info" />} 
-                                    label="Payment Proof" 
-                                    onClick={() => handlePaymentProofForm(params.row.intentAppId)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Payment Proof"
+                                color="info"
+                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
+                            />
                         );
                     } 
 
@@ -884,13 +982,11 @@ const ViewApplicationForm = () => {
                         || allowedActions.includes("UPLOAD_LICENSE_DOCUMENTS")) {
 
                         actionButtons.push (
-                            <Tooltip title="Submission of Bank Guarantee, Agreement & CSR">
-                                <GridActionsCellItem 
-                                    icon={<FileUploadIcon color="danger" />} 
-                                    label="Upload" 
-                                    onClick={() => uploadRequiredDocuments(params.row.intentAppId)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Submission of Bank Guarantee, Agreement & CSR"
+                                color="error"
+                                onClick={() => uploadRequiredDocuments(params.row.intentAppId)}
+                            />
                         );
 
                     }
@@ -898,13 +994,11 @@ const ViewApplicationForm = () => {
                     if(params.row.status === "RECOMANDED_FOR_AUDIT"){
 
                         actionButtons.push (
-                            <Tooltip title="Select the Audit Agency">
-                                <GridActionsCellItem 
-                                    icon={<FileUploadIcon color="danger" />} 
-                                    label="select the audit agency" 
-                                    onClick={() => selectAuditAgency(params.row.intentAppId)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Select the Audit Agency"
+                                color="error"
+                                onClick={() => selectAuditAgency(params.row.intentAppId)}
+                            />
                         );
 
                     }
@@ -912,13 +1006,11 @@ const ViewApplicationForm = () => {
                     if(params.row.status === "NC Issued By Auditor"){
 
                         actionButtons.push (
-                            <Tooltip title="NC Issued By Auditor">
-                                <GridActionsCellItem 
-                                    icon={<ManageAccountsIcon  color="danger" />} 
-                                    label="select the audit agency" 
-                                    onClick={() => auditorControls(userName)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="NC Issued By Auditor"
+                                color="error"
+                                onClick={() => auditorControls(userName)}
+                            />
                         );
 
                     }
@@ -926,29 +1018,35 @@ const ViewApplicationForm = () => {
                     if(params.row.status === "Review NC Report"){
 
                         actionButtons.push (
-                            <Tooltip title="Review NC Report">
-                                <GridActionsCellItem 
-                                    icon={<ManageAccountsIcon  color="danger" />} 
-                                    label="select the audit agency" 
-                                    onClick={() => applicationAuditorControls(userName)} 
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                label="Review NC Report"
+                                color="error"
+                                onClick={() => applicationAuditorControls(userName)}
+                            />
                         );
 
                     }
 
 
-                    return <Box sx={{ display: 'flex', gap: '10px', mt: 1 }}>{actionButtons}</Box>;
+                    return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>{actionButtons}</Box>;
 
                 },
             },
         ],
-        [allApplicationFormList, licenseDetails, renewalWindow, clock]
+        [allApplicationFormList, licenseDetails, renewalWindow, clock, acceptanceLetterStatus]
     );
     
 
     return (
         <>
+            <LoaderProgress open={isLetterBusy} />
+            <input
+                ref={acceptanceFileInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                hidden
+                onChange={handleAcceptanceFileSelected}
+            />
             <CustomTable columns={columns} rows={allApplicationFormList} hideColumnsForExport={['Action']} pageSizeOptions={[10, 25, 50, 100]} hidePagination={true} hideToolbar={true}/>
         </>
     );

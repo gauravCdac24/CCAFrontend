@@ -25,6 +25,7 @@ const CustomAreaChart = ({
   const mainChart = {
     series: safeSeries,
     options: {
+      ...(colors && { colors }),
       chart: {
         id: `mainchart${id}`,
         type: 'area',
@@ -36,11 +37,15 @@ const CustomAreaChart = ({
         nonce: nonce
       },
       
+      grid: {
+        padding: { left: 40, right: 32 }
+      },
       xaxis: {
         type: 'category',
         categories: safeCategories,
         
         labels: {
+          trim: true,
           style: {
             colors: isDarkMode?'#FFFFFF':'#000000'  ,
             fontSize: '12px'

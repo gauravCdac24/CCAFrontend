@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Step, StepLabel, Stepper, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import PersonalDetailsForm from './PersonalDetailsForm';
 import AddressDetailsForm from './AddressDetailsForm';
 import FinancialDetails from './FinancialDetails';
@@ -24,6 +24,7 @@ import GovernmentDeclarization from './GovernmentDeclarization';
 import TimerApp from '../../../global/util/TimerApp';
 import StepTimerApp from '../../../global/util/StepTimerApp';
 import { clearCredentials } from '../../../../store/Auth/Reducer';
+import ProgressStepper from '../../../global/util/ProgressStepper';
 
 const STEP_TIME_LIMIT_SECONDS = 600; // 10 minutes per step
 
@@ -277,13 +278,7 @@ const AddApplicationForm = () => {
             <FormWrapper wrapperWidth="100%" headingText={`Application Form for ${applicationTypeData?.appTypeMasterId?.appType || '...'}`}>
                 {!isLoading && steps.length > 0 && (
                     <Box>
-                        <Stepper activeStep={activeStep}>
-                            {steps.map((label, index) => (
-                                <Step key={index}>
-                                    <StepLabel>{label}</StepLabel>
-                                </Step>
-                            ))}
-                        </Stepper>
+                        <ProgressStepper steps={steps} activeStep={activeStep} />
                         {renderStepContent(activeStep)}
                     </Box>
                 )}

@@ -1,36 +1,11 @@
+import PageActions from '../../../../layout/MainLayout/PageActions';
 import React, {
   forwardRef,
   useEffect,
   useImperativeHandle,
   useState,
 } from "react";
-import {
-  Typography,
-  Button,
-  Box,
-  Grid,
-  RadioGroup,
-  Radio,
-  FormControlLabel,
-  TableCell,
-  Table,
-  TableBody,
-  TableContainer,
-  TableHead,
-  TableRow,
-  IconButton,
-  Checkbox,
-  TextField,
-  Link,
-  TextareaAutosize,
-  Divider,
-  FormHelperText,
-  Collapse,
-  Tabs,
-  Tab,
-  AppBar,
-  InputLabel,
-} from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
 import CityService from "../../../../service/AdminService/CityService";
@@ -768,25 +743,15 @@ const ViewCessationApplication = (props) => {
 
       <Box component="div">
         <Grid container spacing={2} direction={"column"}>
-          <Grid
-            item
-            sx={{
-              display: "flex",
-              justifyContent: "right",
-              alignItems: "right",
-              mr: 2,
-            }}
-          >
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
         </Grid>
       </Box>
 
       {basicDetailesValues?.reviewApplications &&
       Array.isArray(basicDetailesValues?.reviewApplications) &&
-      basicDetailesValues?.reviewApplications.length > 0 ? (
+      basicDetailesValues?.reviewApplications?.length > 0 ? (
         <>
           {basicDetailesValues?.reviewApplications.map((element, index) => (
             <Box sx={{ mb: 1, pb: 2, color: "primary.text" }} key={index}>
@@ -835,7 +800,7 @@ const ViewCessationApplication = (props) => {
                 sx={{
                   pl: 1,
                   pr: 1,
-                  backgroundColor: "primary.light",
+                  backgroundColor: "formcolor.main",
                   color: "bodycolor.text",
                 }}
               >
@@ -3190,14 +3155,8 @@ const ViewCessationApplication = (props) => {
         <Grid item>
           <Button
             type="button"
-            variant="contained"
-            sx={{
-              minWidth: "160px",
-              height: "40px",
-              color: "#FFFFFF",
-              backgroundColor: "black",
-              whiteSpace: "nowrap",
-            }}
+            variant="outlined" color="error"
+            sx={{ minWidth: 110 }}
             aria-label="Reject"
             onClick={handleApprovedSubmit}
           >

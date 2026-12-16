@@ -7,6 +7,7 @@ import FormWrapper from '../../../global/util/FormWrapper';
 import { useSelector } from 'react-redux';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const MAX_FILE_SIZE_MB = 5; // Maximum file size in MB
 
@@ -282,18 +283,12 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
 
     <LoaderProgress open={isLoading} />
 
-      <Box component="div" sx={{mb: 2}}>
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
 
     <FormWrapper headingText="Edit License Cessation Checklist">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+                <Box component="form" noValidate >
                 <Grid container spacing={2}>
   {Object.keys(checklist).map((key) => {
     const item = checklist[key];
@@ -376,7 +371,7 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
         <Button 
             type="submit" 
             variant="contained" 
-            sx={{ maxWidth: '120px', height: '40px' }} 
+            sx={{ minWidth: 110, height: '40px' }} 
             onClick={handleApprove}
             aria-label=" Submit"
         >
@@ -386,8 +381,8 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
     <Grid item>
         <Button 
             type="button" 
-            variant="contained" 
-            sx={{ maxWidth: '120px', height: '40px', color: '#FFFFFF',backgroundColor:'black' }} 
+            variant="outlined" color="error" 
+            sx={{ minWidth: 110 }} 
             aria-label="Reset"
             onClick={handleReset}
         >

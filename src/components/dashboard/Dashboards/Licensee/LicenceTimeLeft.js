@@ -39,7 +39,7 @@ const LicenceTimeLeft = ({ expiryDate, issueDate }) => {
                     backgroundColor: expired ? "error.main" : "tablecolor.main",
                     color: expired ? "error.contrastText" : "tablecolor.text",
                     textAlign: "right",
-                    minWidth: 280,
+                    minWidth: 'min(280px, 100%)',
                     boxShadow: "0 5px 20px rgba(0, 0, 0, 0.1)",
                 }}
             >

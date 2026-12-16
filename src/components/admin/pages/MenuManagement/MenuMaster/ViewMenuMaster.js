@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import MenuMasterService from '../../../../../service/AdminService/MenuMasterService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import ViewMenuMasterDetails from './ViewMenuMasterDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import * as ReactIcons from '@mui/icons-material';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewMenuMaster = () => {
     const [allMenuMasterList, setAllMenuMasterList] = useState([]);
@@ -146,12 +144,16 @@ const ViewMenuMaster = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewMenuMaster(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editMenuMaster(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewMenuMaster(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editMenuMaster(params.id)}
+                        />
                     </>
                 ),
             },

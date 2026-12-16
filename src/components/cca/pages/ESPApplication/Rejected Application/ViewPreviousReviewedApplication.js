@@ -11,6 +11,7 @@ import {timeStampToDate} from '../../../../global/util/TimestampConverter';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../../global/util/DateFormatter';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
 
@@ -173,15 +174,9 @@ const handleBack = () => {
    <>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div" sx={{mb: 2}}>
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
 
     {
 
@@ -222,7 +217,7 @@ const handleBack = () => {
                     
         </Box>
 
-        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
         
         <Grid container>
             <Grid item xs={6} sx={{mt: 1}}>
@@ -395,7 +390,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs>
+          <Grid item xs={12} sm>
           <TextField
               multiline
               rows={3}
@@ -423,7 +418,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs>
+          <Grid item xs={12} sm>
           <TextField
               multiline
               rows={3}

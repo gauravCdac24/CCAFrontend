@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Link, Switch, Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Box, Link, Switch } from '@mui/material';
 import IntentUniqueCodeService from '../../../../service/AdminService/IntentUniqueCodeService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -9,8 +7,8 @@ import CustomTable from '../../../global/util/CustomTable';
 import ViewIntentUniqueCodeDetails from './ViewIntentUniqueCodeDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
-import EditIcon from '@mui/icons-material/Edit';
-import KeyIcon from '@mui/icons-material/Key';
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewIntentUniqueCode = () => {
     const [allUnicodeList, setAllUnicodeList] = useState([]);
@@ -171,17 +169,23 @@ const ViewIntentUniqueCode = () => {
                 renderCell: (params) => {
                     return (
                         <>
-                            <Tooltip title="View">
-                                <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewIntentUniqueCode(params.id)} />
-                            </Tooltip>
+                            <ActionButton
+                                label="View"
+                                color="success"
+                                onClick={() => viewIntentUniqueCode(params.id)}
+                            />
                             {params.row.status === 'Active' && (
                                 <>
-                                <Tooltip title="Edit">
-                                    <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editIntentUniqueCode(params.id)} />
-                                </Tooltip>
-                                <Tooltip title="Regenrate Unique Code">
-                                    <GridActionsCellItem icon={<KeyIcon color="info" />} label="Edit" onClick={() => regenerateIntentUniqueCode(params.id)} />
-                                </Tooltip>
+                                <ActionButton
+                                    label="Edit"
+                                    color="info"
+                                    onClick={() => editIntentUniqueCode(params.id)}
+                                />
+                                <ActionButton
+                                    label="Regenerate Unique Code"
+                                    color="info"
+                                    onClick={() => regenerateIntentUniqueCode(params.id)}
+                                />
                             </>
                             )}
                         </>

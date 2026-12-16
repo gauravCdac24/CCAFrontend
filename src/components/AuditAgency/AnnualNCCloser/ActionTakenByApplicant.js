@@ -1,22 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Alert,
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-} from "@mui/material";
+import { Alert, Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField } from "@mui/material";
+import NCTableContainer from "../../global/common/NCTableContainer";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
@@ -427,9 +411,9 @@ const ActionTakenByApplicant = () => {
   return (
     <>
       <LoaderProgress open={isLoading} />
-      <FormWrapper headingText="NC Closure Report">
+      <FormWrapper headingText="NC Closure Report" wrapperWidth="100%">
         <Box component="form" noValidate onSubmit={handleSubmit}>
-          <Typography variant="h5" sx={{ color: "rgb(80, 0, 0)", mt: 1, mb: 1 }}>
+          <Typography variant="h5" sx={{ color: 'tracker.link', mt: 1, mb: 1 }}>
             NC Control List
           </Typography>
           {controlsLoadError ? (
@@ -442,13 +426,13 @@ const ActionTakenByApplicant = () => {
             <React.Fragment key={`criteria-${criteriaIndex}`}>
               <Box sx={{ mb: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="h5" sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}>
+                  <Typography variant="h5" sx={{ color: 'tracker.link', flexGrow: 1 }}>
                     {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
                   </Typography>
                   <IconButton
                     onClick={() => handleToggle(criteriaIndex)}
                     disableRipple
-                    sx={{ backgroundColor: "rgb(120, 0, 0)", color: "white" }}
+                    sx={{ backgroundColor: 'primary.main', color: "white" }}
                   >
                     {open[criteriaIndex] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                   </IconButton>
@@ -459,7 +443,7 @@ const ActionTakenByApplicant = () => {
                     return (
                       <React.Fragment key={`subCriteria-${subIndex}`}>
                         <Box sx={{ ml: 2, mt: 1, display: "flex", alignItems: "center" }}>
-                          <Typography variant="h6" sx={{ color: "rgb(80, 0, 0)", mb: 2, flexGrow: 1 }}>
+                          <Typography variant="h6" sx={{ color: 'tracker.link', mb: 2, flexGrow: 1 }}>
                             {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
                           </Typography>
                           <IconButton
@@ -472,10 +456,10 @@ const ActionTakenByApplicant = () => {
                           </IconButton>
                         </Box>
                         <Collapse in={openSubCriteria[`${criteriaIndex}-${subIndex}`]}>
-                          <TableContainer sx={{ marginTop: "10px" }}>
+                          <NCTableContainer columns={13}>
                             <Table>
                               <TableHead>
-                                <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                                <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                                   <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control No.</TableCell>
                                   <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control</TableCell>
                                   <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Audit Checks</TableCell>
@@ -672,7 +656,7 @@ const ActionTakenByApplicant = () => {
                                 ))}
                               </TableBody>
                             </Table>
-                          </TableContainer>
+                          </NCTableContainer>
                         </Collapse>
                       </React.Fragment>
                     );
@@ -691,11 +675,11 @@ const ActionTakenByApplicant = () => {
             <Grid item>
               <Button
                 type="button"
-                color="reset"
-                variant="contained"
+                color="inherit"
+                variant="outlined"
                 disabled={ncReviewRejected}
                 onClick={handleReset}
-                sx={{ maxWidth: "120px", color: "#FFFFFF" }}
+                sx={{ maxWidth: "120px", color: 'formcolor.text', borderColor: 'tablecolor.border' }}
               >
                 Reset
               </Button>

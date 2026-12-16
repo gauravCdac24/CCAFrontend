@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
 import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -22,6 +20,7 @@ import ApplicationReview from '../../../../service/NewLicenseService/Application
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PaymentIcon from "@mui/icons-material/Payment";
 import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/LicenseIssuanceService';
+import ActionButton from '../../../global/common/ActionButton';
 
 
 
@@ -418,13 +417,11 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
 
                 if (status === normalizeApplicationStatus('Approved From Review')) {
                     return (
-                        <Tooltip title="Approve for audit">
-                            <GridActionsCellItem
-                                icon={<EditIcon color="info" />}
-                                label="Approve for audit"
-                                onClick={openApproval}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="Approve for audit"
+                            color="info"
+                            onClick={openApproval}
+                        />
                     );
                 }
 

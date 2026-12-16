@@ -14,6 +14,7 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import FormWrapper from '../../../global/util/FormWrapper';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import dayjs from 'dayjs';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -219,21 +220,15 @@ const EditCSRDoc = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="Update CSR Document">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor={"version"}>
-                                <Typography variant='body1'>Version*</Typography>
+                                <Typography variant='body1'>Version<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="version"
@@ -254,7 +249,7 @@ const EditCSRDoc = () => {
                         </Grid>
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor={"publishDate"}>
-                                <Typography variant='body1'>Publish Date*</Typography>
+                                <Typography variant='body1'>Publish Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs}>
                                 <DatePicker
@@ -283,7 +278,7 @@ const EditCSRDoc = () => {
                                         <Typography variant='body1'>Upload File (optional — leave blank to keep existing)</Typography>
                                     </InputLabel>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -331,12 +326,12 @@ const EditCSRDoc = () => {
                         
                         <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item>
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item>
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

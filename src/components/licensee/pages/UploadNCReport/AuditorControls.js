@@ -8,13 +8,13 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Button,
   Grid,
   TextField,
 } from "@mui/material";
+import NCTableContainer from "../../../global/common/NCTableContainer";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../../service/AdminService/AuditControlService";
@@ -177,10 +177,10 @@ const SubCriteriaControlsTable = ({
   let controlCounter = 0;
 
   return (
-    <TableContainer sx={{ marginTop: "10px" }}>
+    <NCTableContainer columns={11}>
       <Table size="small">
         <TableHead>
-          <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+          <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control No.</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Audit Checks</TableCell>
@@ -246,6 +246,9 @@ const SubCriteriaControlsTable = ({
                         type="file"
                         onChange={(event) => onFileChange(event, parameterKey)}
                       />
+                      {selectedFiles[parameterKey]?.name ? (
+                        <Box>{selectedFiles[parameterKey].name}</Box>
+                      ) : null}
                     </TableCell>
                     <TableCell sx={{ border: 0.5 }}>
                       <TextField
@@ -277,7 +280,7 @@ const SubCriteriaControlsTable = ({
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </NCTableContainer>
   );
 };
 
@@ -451,10 +454,10 @@ const AuditorControls = () => {
 
     setLoading(true);
     AnnualAuditService.changeTheStatusOfApplication(formData)
-      .then((response) => {
+      .then(() => {
         showAlert({
           messageTitle: "Success",
-          messageContent: response.data,
+          messageContent: "NC response submitted successfully.",
           confirmText: "Ok",
           onConfirm: () => {
             window.location.href = `${rolePath || "/licensee"}/annualncaudits`;
@@ -499,7 +502,7 @@ const AuditorControls = () => {
   };
 
   return (
-    <FormWrapper headingText="3. Detailed Audit Controls">
+    <FormWrapper headingText="3. Detailed Audit Controls" wrapperWidth="100%">
       <LoaderProgress open={isLoading} />
 
       {loadError ? (
@@ -519,14 +522,14 @@ const AuditorControls = () => {
           return (
             <Box key={`criteria-${criteria.auditCriteria}-${criteriaIndex}`} sx={{ mb: 2 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h5" sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}>
+                <Typography variant="h5" sx={{ color: 'tracker.link', flexGrow: 1 }}>
                   {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
                 </Typography>
                 <IconButton
                   onClick={() => handleToggle(criteriaIndex)}
                   disableRipple
                   sx={{
-                    backgroundColor: "rgb(120, 0, 0)",
+                    backgroundColor: 'primary.main',
                     color: "white",
                   }}
                 >
@@ -555,7 +558,7 @@ const AuditorControls = () => {
                         <Box sx={{ display: "flex", alignItems: "center" }}>
                           <Typography
                             variant="h6"
-                            sx={{ color: "rgb(80, 0, 0)", mb: 2, flexGrow: 1 }}
+                            sx={{ color: 'tracker.link', mb: 2, flexGrow: 1 }}
                           >
                             {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
                           </Typography>

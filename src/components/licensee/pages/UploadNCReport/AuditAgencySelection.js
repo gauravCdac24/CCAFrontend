@@ -229,11 +229,11 @@ const AuditAgencySelection = forwardRef(({userName,licenseId}, ref) => {
         <>
             <LoaderProgress open={isLoading} />
             <FormWrapper headingText="Select Audit Agency Name">
-            <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleSubmit}>
+            <Box component="form" noValidate onSubmit={handleSubmit}>
             <Grid container spacing={2} direction="column">
             <Grid item xs={12}>
     <InputLabel htmlFor="auditAgencyId">
-        <Typography variant="body1">Audit Agency Name*</Typography>
+        <Typography variant="body1">Audit Agency Name<span className="req-asterisk">*</span></Typography>
     </InputLabel>
     <FormControl variant="outlined" size="small" fullWidth>
         <Select

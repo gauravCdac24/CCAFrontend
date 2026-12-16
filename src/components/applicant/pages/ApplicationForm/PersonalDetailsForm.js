@@ -2305,7 +2305,7 @@ console.log(basicDetailsFormValues.intentAppId)
     
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             <Grid container spacing={2}>
                 <Grid container>
                     <Grid item >
@@ -2706,7 +2706,7 @@ console.log(basicDetailsFormValues.intentAppId)
                     />
                 </Grid>
                 </Grid>
-                <Grid item xs={12} sm={6} sx={{ mt: 2, ml: -2 }}>
+                <Grid item xs={12} sm={6} sx={{ mt: 2 }}>
       <InputLabel shrink={false} htmlFor={"nationality"}>
         <Typography variant='body1' sx={{ fontWeight: 'bold' }}>Nationality</Typography>
       </InputLabel>

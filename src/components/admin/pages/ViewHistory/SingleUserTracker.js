@@ -9,9 +9,17 @@ import {
   Box,
 } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
+import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import { parseStoredServices } from "../../../global/util/applicationServices";
+import DownloadRow from "./DownloadRow";
+import {
+  downloadAnnualAuditPackage,
+  downloadApplicationPackage,
+  downloadLicense,
+  loadLicenseeDownloads,
+} from "./applicationPackage";
 
 const statusFlow = [
   "Application Submitted",
@@ -39,6 +47,9 @@ const SingleUserTracker = ({ username }) => {
 
   const [allTimeline, setAllTimeline] = useState([]);
   const [services, setServices] = useState([]);
+  const isAdmin = useSelector((state) => state.jwtAuthentication.currentRole) === "ROLE_ADMIN";
+  const [downloads, setDownloads] = useState(null);
+  const [downloadsFailed, setDownloadsFailed] = useState(false);
   const [userData, setUserData] = useState({
     userName: userName,
     status: "",
@@ -83,6 +94,25 @@ const SingleUserTracker = ({ username }) => {
     fetchTimelineList();
   }, [userName]);
 
+  useEffect(() => {
+    let cancelled = false;
+    setDownloads(null);
+    setDownloadsFailed(false);
+    loadLicenseeDownloads(userName, isAdmin)
+      .then((data) => {
+        if (cancelled) return;
+        setDownloads(data);
+        setDownloadsFailed(data.failed);
+      })
+      .catch((error) => {
+        console.error("Error fetching applicant details:", error);
+        if (!cancelled) setDownloadsFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [userName, isAdmin]);
+
   const activeStep = statusFlow.indexOf(userData.status);
 
   const timelineMap = allTimeline.reduce((acc, item) => {
@@ -94,6 +124,42 @@ const SingleUserTracker = ({ username }) => {
     <Grid container spacing={2}>
       <Grid item xs={6}>
         <Typography><strong>User Name:</strong> {userData.userName}</Typography>
+        <Typography sx={{ mt: 1.5 }}>
+          <strong>Applicant Name:</strong> {downloads?.application.applicantName || "-"}
+        </Typography>
+        {isAdmin && downloads?.original && (
+          <DownloadRow
+            label="Preview Application"
+            onDownload={() => downloadApplicationPackage(userName, downloads.original)}
+          />
+        )}
+        {downloads?.license && (
+          <DownloadRow
+            label="License"
+            onDownload={() => downloadLicense(userName, downloads.license)}
+          />
+        )}
+        {isAdmin && downloads?.annualAudits.map((schedule) => (
+          <DownloadRow
+            key={schedule.auditScheduleId}
+            label={`Annual Audit (${dayjs(schedule.scheduleStartDate).format("DD-MM-YYYY")})`}
+            onDownload={() =>
+              downloadAnnualAuditPackage(userName, schedule, downloads.application)
+            }
+          />
+        ))}
+        {isAdmin && downloads?.renewals.map((renewal) => (
+          <DownloadRow
+            key={renewal.intentAppId}
+            label={`Renewal License (${dayjs(renewal.license.issueDate || renewal.license.created).format("DD-MM-YYYY")})`}
+            onDownload={() => downloadApplicationPackage(userName, renewal, true)}
+          />
+        ))}
+        {downloadsFailed && (
+          <Typography variant="body2" color="error" role="status" sx={{ mt: 1.5 }}>
+            Some downloads could not be loaded. Please open this again.
+          </Typography>
+        )}
       </Grid>
       <Grid item xs={6}>
         <Typography>

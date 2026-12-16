@@ -465,6 +465,22 @@ const downloadUploadedAcceptanceLetter = (userName) => {
 	});
 };
 
+/**
+ * Applicant's acceptance letter for the Review Committee: the separately
+ * eSigned letter when there is one, otherwise the letter the applicant uploaded.
+ */
+const getAcceptanceLetterBlob = async (applicantUserName) => {
+	const metaRes = await getEsignedDocumentId(applicantUserName);
+	const acceptanceSignedDocId = metaRes?.data?.acceptanceSignedDocId;
+	if (acceptanceSignedDocId) {
+		const EsignService = (await import("../EsignService/EsignService")).default;
+		const signedBlob = await EsignService.viewDigitallySignedDocument(acceptanceSignedDocId);
+		return new Blob([signedBlob], { type: "application/pdf" });
+	}
+	const letterRes = await downloadUploadedAcceptanceLetter(applicantUserName);
+	return new Blob([letterRes.data], { type: "application/pdf" });
+};
+
 const prepareAcceptanceEsign = (userName) => {
 	const formData = new FormData();
 	formData.append("userName", userName);
@@ -499,48 +515,30 @@ const downloadFinalReviewReport = (userName) => {
 };
 
 /**
- * Build Final eSigned Report for Review Committee:
- * auditor-signed NC report + applicant eSigned acceptance letter (when present).
+ * Final eSigned Report for Review Committee: the auditor-signed NC report exactly
+ * as signed. The acceptance letter is shown separately; merging would break signatures.
  */
 const getFinalReviewReportBlob = async (applicantUserName) => {
 	const metaRes = await getEsignedDocumentId(applicantUserName);
 	const signedDocId = metaRes?.data?.signedDocId;
-	const acceptanceSignedDocId = metaRes?.data?.acceptanceSignedDocId;
 	if (!signedDocId) {
 		throw new Error("No signed audit report found.");
 	}
-
 	const EsignService = (await import("../EsignService/EsignService")).default;
 	const reportBlob = await EsignService.viewDigitallySignedDocument(signedDocId);
-	const parts = [
-		new File([reportBlob], "AuditReport.pdf", { type: "application/pdf" }),
-	];
-
-	if (acceptanceSignedDocId) {
-		try {
-			const acceptanceBlob = await EsignService.viewDigitallySignedDocument(
-				acceptanceSignedDocId
-			);
-			parts.push(
-				new File([acceptanceBlob], "AcceptanceLetter.pdf", {
-					type: "application/pdf",
-				})
-			);
-		} catch (err) {
-			console.warn("Acceptance letter signed PDF unavailable:", err);
-		}
-	}
-
-	if (parts.length === 1) {
-		return parts[0];
-	}
-	const mergedRes = await mergePdfs(parts);
-	return new Blob([mergedRes.data], {
-		type: mergedRes.headers?.["content-type"] || "application/pdf",
-	});
+	return new Blob([reportBlob], { type: "application/pdf" });
 };
 
+/** The filled-in Annexure A-2 as a PDF. */
+const downloadAnnexureA2 = (userName) =>{
+	return API.get(AUDIT_SERVICE+"/annexure-a2-report",{
+		params:{ userName },
+		responseType: 'blob'
+	})
+}
+
 export default{
+				downloadAnnexureA2,
 
     addNewAuditAgencySlection,
 	getAllAuditSelectionList,
@@ -597,6 +595,7 @@ export default{
 				markAcceptanceDownloaded,
 				uploadAcceptanceLetter,
 				downloadUploadedAcceptanceLetter,
+				getAcceptanceLetterBlob,
 				prepareAcceptanceEsign,
 				mergePdfs,
 				downloadFinalReviewReport,

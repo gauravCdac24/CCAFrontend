@@ -1,21 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField } from "@mui/material";
+import NCTableContainer from "../../global/common/NCTableContainer";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -378,9 +363,9 @@ const downloadfile = async ( documentTitle) => {
   return (
     <>
       <LoaderProgress open={isLoading} />
-      <FormWrapper headingText="Auditors Controls">
+      <FormWrapper headingText="Auditors Controls" wrapperWidth="100%">
         <Box component="form" noValidate onSubmit={handleSubmit}>
-          <Typography variant="h4" gutterBottom sx={{ color: 'rgb(80, 0, 0)' }}>
+          <Typography variant="h4" gutterBottom sx={{ color: 'tracker.link' }}>
             3. Detailed Audit Controls
           </Typography>
 
@@ -388,10 +373,10 @@ const downloadfile = async ( documentTitle) => {
             <React.Fragment key={`criteria-${criteriaIndex}`}>
               <Box sx={{ mb: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="h5" sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}>
+                  <Typography variant="h5" sx={{ color: 'tracker.link', flexGrow: 1 }}>
                     {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
                   </Typography>
-                  <IconButton onClick={() => handleToggle(criteriaIndex)} sx={{ backgroundColor: "rgb(120, 0, 0)", color: "white" }}>
+                  <IconButton onClick={() => handleToggle(criteriaIndex)} sx={{ backgroundColor: 'primary.main', color: "white" }}>
                     {open[criteriaIndex] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                   </IconButton>
                 </Box>
@@ -401,15 +386,15 @@ const downloadfile = async ( documentTitle) => {
 
                     <React.Fragment key={`subCriteria-${subIndex}`}>
                       <Box sx={{ ml: 2, mt: 1 }}>
-                        <Typography variant="h6" sx={{ color: "rgb(80, 0, 0)", mb: 2 }}>
+                        <Typography variant="h6" sx={{ color: 'tracker.link', mb: 2 }}>
                           {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
                         </Typography>
                       </Box>
 
-                      <TableContainer sx={{ marginTop: "10px" }}>
+                      <NCTableContainer columns={8}>
                         <Table>
                           <TableHead>
-                            <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                            <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control No.</TableCell>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control</TableCell>
                               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Audit Checks</TableCell>
@@ -485,11 +470,14 @@ const downloadfile = async ( documentTitle) => {
 
                                     <TableCell sx={{ border: 0.5 }}>
                                       <input type="file" onChange={(event) => handleFileChange(event, controlIndex)} />
+                                      {selectedFiles[controlIndex]?.name ? (
+                                        <Box>{selectedFiles[controlIndex].name}</Box>
+                                      ) : null}
                                       {/* {<span>{fileName[controlIndex]}</span>} */}
 
                                       <a 
         onClick={() => downloadfile( fileName[controlIndex])} 
-        style={{ textDecoration: 'none', color: 'blue' }} // Optional styling
+        className="app-link" style={{ textDecoration: 'none' }} // Optional styling
     >
         <span>{fileName[controlIndex]}</span>
     </a>
@@ -532,7 +520,7 @@ const downloadfile = async ( documentTitle) => {
                             )})}
                           </TableBody>
                         </Table>
-                      </TableContainer>
+                      </NCTableContainer>
                     </React.Fragment>
                   ))}
                 </Collapse>
@@ -563,12 +551,12 @@ const downloadfile = async ( documentTitle) => {
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button"  color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button"  color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

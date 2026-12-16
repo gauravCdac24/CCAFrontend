@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Box, Chip, Link } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import CustomTable from "../../../global/util/CustomTable";
 import showAlert from "../../../global/common/MessageBox/AlertService";
-import { loadAuditorTracking } from "./auditTracking";
-import AuditHistoryPopup from "./AuditHistoryPopup";
+import ActionButton from "../../../global/common/ActionButton";
+import { encrypt } from "../../../global/util/EncryptDecrypt";
+import { auditorKey, loadAuditorTracking } from "./auditTracking";
 
 const statusColor = (status) => {
   const value = String(status || "").toLowerCase();
@@ -16,17 +19,13 @@ const AuditHistory = () => {
   const [auditorList, setAuditorList] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
+  const rolePath = useSelector((state) => state.jwtAuthentication.rolePath);
+
   const openAuditorTracker = useCallback((row) => {
-    showAlert({
-      messageTitle: "Auditor Tracking History",
-      messageContent: <AuditHistoryPopup auditor={row} />,
-      enableHeaderCloseBtn: true,
-      disableOutsideKeyDown: true,
-      fullWidth: true,
-      maxWidth: "lg",
-      closeText: "Close",
-    });
-  }, []);
+    const encryptedId = encodeURIComponent(encrypt(auditorKey(row)));
+    navigate(`${rolePath}/viewhistory/audithistory/auditorhistory/${encryptedId}`);
+  }, [navigate, rolePath]);
 
   const loadAuditors = useCallback(async () => {
     setLoading(true);
@@ -107,16 +106,31 @@ const AuditHistory = () => {
         align: "left",
         headerAlign: "left",
       },
+      {
+        field: "action",
+        headerName: "Action",
+        resizable: false,
+        sortable: false,
+        width: 120,
+        renderCell: (params) => (
+          <ActionButton
+            label="View"
+            color="success"
+            onClick={() => openAuditorTracker(params.row)}
+          />
+        ),
+      },
     ],
     [openAuditorTracker]
   );
 
   return (
     <CustomTable
-      customTitle={loading ? "Auditor Tracking (Loading...)" : "Auditor Tracking"}
+      customTitle="Auditor Tracking"
+      loading={loading}
       columns={columns}
       rows={auditorList}
-      hideColumnsForExport={[]}
+      hideColumnsForExport={["Action"]}
       pageSizeOptions={[10, 25, 50, 100]}
     />
   );

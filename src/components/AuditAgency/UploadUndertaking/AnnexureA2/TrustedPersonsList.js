@@ -9,6 +9,7 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureService';
 import ValidatePattern from '../../../global/util/ValidatePattern';
+import trustedPersonsTable from '../../../global/util/trustedPersonsTable';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 
@@ -354,7 +355,7 @@ const TrustedPersonsList = () => {
         <Collapse in={open}>
           <Box mt={2}>
             <TableContainer >
-              <Table>
+              <Table sx={trustedPersonsTable}>
                 <TableHead>
                   <TableRow sx={{ backgroundColor: 'tablecolor.main', color: 'tablecolor.text' }}>
                     <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>S. No.</TableCell>

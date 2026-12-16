@@ -14,6 +14,7 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import validatePattern from '../../../global/util/ValidatePattern';
 import { useSelector } from "react-redux";
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 
 const errorMsg = {
@@ -259,18 +260,12 @@ const EditCCAStaff = () => {
     return (
         <> 
           <LoaderProgress open={isLoading} />
-          <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
                     <FormWrapper headingText="Edit Registered Employee">
                 
-                        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                        <Box component="form" noValidate onSubmit={handleFormSubmit}>
                            
 
                             <Grid container  spacing={2}>
@@ -278,7 +273,7 @@ const EditCCAStaff = () => {
                                 <Grid item xs={12} sm={2.4}>
 
                                     <InputLabel shrink={false} htmlFor={"salutation"}>
-                                        <Typography variant='body1'>Salutation*</Typography>
+                                        <Typography variant='body1'>Salutation<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
 
                                     <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
@@ -320,7 +315,7 @@ const EditCCAStaff = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"firstName"}>
-                                        <Typography variant='body1'>First Name*</Typography>
+                                        <Typography variant='body1'>First Name<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="firstName"
@@ -395,7 +390,7 @@ const EditCCAStaff = () => {
 
                             <Grid item xs={12} sm >
                                     <InputLabel shrink={false} htmlFor={"mobileNo"}>
-                                        <Typography variant='body1'>Mobile Number*</Typography>
+                                        <Typography variant='body1'>Mobile Number<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="mobileNo"
@@ -417,7 +412,7 @@ const EditCCAStaff = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"emailId"}>
-                                        <Typography variant='body1'>Email Id*</Typography>
+                                        <Typography variant='body1'>Email Id<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="emailId"
@@ -439,7 +434,7 @@ const EditCCAStaff = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"designation"}>
-                                        <Typography variant='body1'>Designation*</Typography>
+                                        <Typography variant='body1'>Designation<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="designation"
@@ -474,12 +469,12 @@ const EditCCAStaff = () => {
                     </Grid>
                                     <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="Update" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                            <Button type="Update" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                                 Submit
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                                 Reset
                                             </Button>
                                         </Grid>

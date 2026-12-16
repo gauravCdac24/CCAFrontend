@@ -1,9 +1,10 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { Autocomplete, InputLabel } from '@mui/material';
-import {FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import {useState, useEffect } from 'react';
 import Captcha from '../../../../global/util/Captcha';
 import validatePattern from '../../../../global/util/ValidatePattern';
@@ -15,6 +16,7 @@ import FormWrapper from '../../../../global/util/FormWrapper';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
 import * as ReactIcons from '@mui/icons-material';
 import RoleMasterService from '../../../../../service/AdminService/RoleMasterService';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -288,33 +290,21 @@ const EditMenuMaster = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Update Menu">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"menuName"}>
-                                    <Typography variant='body1'>Menu Name*</Typography>
+                                    <Typography variant='body1'>Menu Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="menuName"
@@ -338,7 +328,7 @@ const EditMenuMaster = () => {
                             <Grid item >
 
                                 <InputLabel shrink={false} htmlFor={"menuIcon"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>Menu Icon*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>Menu Icon*</Typography>
                                 </InputLabel>
 
                                 <FormControl sx={{  mt: 1, width: '100%' }}>
@@ -388,7 +378,7 @@ const EditMenuMaster = () => {
                             <Grid item >
 
                                 <InputLabel shrink={false} htmlFor={"menuOrder"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>Menu Order*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>Menu Order*</Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -429,7 +419,7 @@ const EditMenuMaster = () => {
                                 <Grid item >
 
                                     <InputLabel shrink={false} htmlFor={"roleId"}>
-                                        <Typography variant='body1' sx={{color: "#000000"}}>Role Name*</Typography>
+                                        <Typography variant='body1' sx={{color: 'formcolor.text'}}>Role Name*</Typography>
                                     </InputLabel>
 
                                     <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -453,7 +443,7 @@ const EditMenuMaster = () => {
 
 
                                                 {
-                                                    allRoleMasterList.map((item, index)=>(
+                                                    activeOptions(allRoleMasterList, 'roleId', menuFormValues.roleId).map((item, index)=>(
 
                                                         <MenuItem key={index} value={item.roleId}>{item.roleName}</MenuItem>
 
@@ -473,7 +463,7 @@ const EditMenuMaster = () => {
                         
 
                         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Box sx={{width: '220px'}}>
+                            <Box sx={{width: '220px', maxWidth: '100%'}}>
                                 <Captcha setCaptcha={setCaptchaText} 
                                         setCaptchaInput={setCaptchaInput}
                                         captchaInput={captchaInput}
@@ -484,12 +474,12 @@ const EditMenuMaster = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

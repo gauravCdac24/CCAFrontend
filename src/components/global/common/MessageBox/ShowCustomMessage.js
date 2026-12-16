@@ -6,7 +6,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 export const SuccessMessage = (title, subtitle, handleConfirm) => {
     showAlert({
         messageTitle: 'Success',
-        messageContent: <Box sx={{display: "flex", justifyContent: "center", alignItems:"center", width: "220px",
+        messageContent: <Box sx={{display: "flex", justifyContent: "center", alignItems:"center", width: "220px", maxWidth: '100%',
                                     background: 'radial-gradient(circle at top, #cdffcd 60%, #FFFFFF 20%)',
                                 }}> 
                             
@@ -32,7 +32,7 @@ export const ErrorMessage = (title, subtitle) => {
 
     showAlert({
         messageTitle: 'Error',
-        messageContent: <Box sx={{display: "flex", justifyContent: "center", alignItems:"center", width: "220px",
+        messageContent: <Box sx={{display: "flex", justifyContent: "center", alignItems:"center", width: "220px", maxWidth: '100%',
                                     background: 'radial-gradient(circle at top, #ffcccb 60%, #FFFFFF 20%)',
                                 }}> 
                             <Box component="div">

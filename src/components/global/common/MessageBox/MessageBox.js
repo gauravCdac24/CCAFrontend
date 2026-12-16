@@ -1,4 +1,4 @@
-import {Dialog, DialogTitle, DialogContent, DialogActions} from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Button, Typography, CircularProgress } from '@mui/material';
@@ -43,18 +43,18 @@ const MessageBox = ({open,
             container={container}
             fullWidth = {fullWidth}
             maxWidth = {maxWidth}
-            sx={{zIndex: 10011}}
+            sx={{zIndex: 10011, '& .MuiDialog-paper': { m: { xs: 1.5, sm: 4 }, width: fullWidth ? { xs: 'calc(100% - 24px)', sm: 'calc(100% - 64px)' } : undefined, maxWidth: { xs: 'calc(100% - 24px) !important' , sm: undefined }, borderRadius: '8px' }}}
     >
 
       {showHeader && (
 
-          <DialogTitle id="alert-dialog-title"  sx={{backgroundColor:"primary.dark", color: "#FFFFFF"}}>
+          <DialogTitle id="alert-dialog-title"  sx={{backgroundColor:"primary.main", color: "primary.text"}}>
               
           
             <Box display="flex" alignItems="center" sx={{minHeight: "40px", gap: 1}}>
-                  <Box flexGrow={1} >
+                  <Box sx={{ flex: '1 1 0', minWidth: 0, overflowWrap: 'anywhere' }}>
                     <Typography variant="h6">
-                        {messageTitle.length>40?messageTitle.substring(0,40).trim()+"...":messageTitle}
+                        {messageTitle}
                     </Typography>
                   </Box>
                   {headerButtonText !== '' && (
@@ -78,8 +78,8 @@ const MessageBox = ({open,
                   </Box>)}
                   {enableHeaderCloseBtn && (
                   <Box>
-                      <IconButton onClick={handleClose}>
-                            <CloseIcon sx={{color: "#FFFFFF"}}/>
+                      <IconButton aria-label="Close" onClick={handleClose}>
+                            <CloseIcon sx={{color: "primary.text"}}/>
                       </IconButton>
                   </Box>)}
             </Box>
@@ -91,7 +91,7 @@ const MessageBox = ({open,
 
         <DialogContent dividers={divider} sx={{backgroundColor:"modalbody.main", p: removeDialogPadding? 0: ''}}>
             
-        <Box id="alert-dialog-description" sx={{width: 'auto', color: "modalbody.text", width: "100%"}}>
+        <Box id="alert-dialog-description" sx={{color: "modalbody.text", width: "100%", overflowWrap: 'anywhere'}}>
             {messageContent}
           </Box>
 
@@ -100,7 +100,8 @@ const MessageBox = ({open,
         {showFooter && (
 
           <DialogActions   sx={{
-    backgroundColor: showFooterBackgroundColor ? 'primary.dark' : '#FFFFFF',
+    backgroundColor: showFooterBackgroundColor ? 'bodycolor.main' : '#FFFFFF',
+    flexWrap: 'wrap',
     display: 'flex',
     justifyContent: 'center', 
     alignItems: 'center',    
@@ -108,11 +109,11 @@ const MessageBox = ({open,
     padding: 2               
   }}>
             <>
-            {buttonOneText !== ''?<Button variant="contained"  sx={{color: 'primary.text', height: '30px', backgroundColor: buttonOneColor===''?'primary.main':buttonOneColor}} onClick={handleButtonOne}>{buttonOneText}</Button>:''}
-            {buttonTwoText !== ''?<Button variant="contained"  onClick={handleButtonTwo} autoFocus sx={{color: "#FFFFFF", height: '30px', backgroundColor: buttonOneColor===''?'#000000':buttonOneColor}}>{buttonTwoText}</Button>: ''}
+            {buttonOneText !== ''?<Button variant="contained"  sx={{color: 'primary.text', minHeight: 34, backgroundColor: buttonOneColor===''?'primary.main':buttonOneColor}} onClick={handleButtonOne}>{buttonOneText}</Button>:''}
+            {buttonTwoText !== ''?<Button variant="outlined" color="inherit" onClick={handleButtonTwo} autoFocus sx={{color: 'formcolor.text', borderColor: 'tablecolor.border', minHeight: 34, backgroundColor: 'formcolor.main'}}>{buttonTwoText}</Button>: ''}
 
-            {confirmText !== ''?<Button variant="contained" color="primary" sx={{color: 'primary.text', height: '30px'}} onClick={handleConfirm}>{confirmText}</Button>:''}
-            {closeText !== ''?<Button variant="contained" color="reset" onClick={handleClose} autoFocus sx={{color: "#FFFFFF", height: '30px'}}>{closeText}</Button>: ''}
+            {confirmText !== ''?<Button variant="contained" color="primary" sx={{color: 'primary.text', minHeight: 34}} onClick={handleConfirm}>{confirmText}</Button>:''}
+            {closeText !== ''?<Button variant="outlined" color="inherit" onClick={handleClose} autoFocus sx={{color: 'formcolor.text', borderColor: 'tablecolor.border', height: '30px'}}>{closeText}</Button>: ''}
             </>
 
           </DialogActions>

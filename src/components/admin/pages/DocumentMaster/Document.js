@@ -1,8 +1,9 @@
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import AddIcon from '@mui/icons-material/Add';
 import { useSelector } from "react-redux";
 import ViewDocument from "./ViewDocument";
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const Document = () => {
 
@@ -19,14 +20,9 @@ const Document = () => {
         
             <Box component="div">
 
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  startIcon={<AddIcon />} onClick={addDocument}>
-                            <Typography variant="h6">Add Document</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
+                <PageActions><Button variant="contained"  startIcon={<AddIcon />} onClick={addDocument}>
+                            Add Document
+                        </Button></PageActions>
                 
                 <ViewDocument />
 

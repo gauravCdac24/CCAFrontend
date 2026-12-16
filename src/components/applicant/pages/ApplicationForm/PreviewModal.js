@@ -424,7 +424,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
   <Typography variant="h4" color="primary.tabletext">
     For Individual
   </Typography>
-  <Box style={{ borderBottom: '2px solid #000', width: '18%', marginTop: '1px' }} />
+  <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '18%', marginTop: '1px' }} />
 </Box>
 
   <Grid item sm={12}>

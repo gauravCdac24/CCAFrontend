@@ -4,16 +4,14 @@ import IntentService from '../../../../../service/AdminService/IntentService';
 import dateFormatter from '../../../../global/util/DateFormatter';
 import ViewIntentDetails from './ViewIntentDetails';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip, Switch, Box } from '@mui/material';
+import { Switch, Box } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Link } from 'react-router-dom';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewIntent = () => {
     const [allIntentList, setAllIntentList] = useState([]);
     const [isLoading, setLoading] = useState(false);
-    const label = { inputProps: { 'aria-label': 'Switch' } };
 
     const getAllIntentList = () => {
 
@@ -139,8 +137,14 @@ const ViewIntent = () => {
         .then((response)=>{
             getAllIntentList();
         })
-        .catch((err)=>{
-
+        .catch(()=>{
+            showAlert({
+                messageTitle: 'Login Status',
+                messageContent: 'Login status could not be changed. Please try again.',
+                confirmText: 'OK',
+                enableHeaderCloseBtn: true,
+                disableOutsideKeyDown: false,
+            });
         })
         .finally(()=>{
             setLoading(false);
@@ -193,16 +197,20 @@ const ViewIntent = () => {
             
             {
                 field: 'status',
-                headerName: 'Status',
+                headerName: 'Login Status',
                 resizable: false,
                 width: 150,
                 renderCell: (params) => (
                     <>
                         {params.row.intent.status === "Active" ? (
-                            <Switch
-                                checked={params.row.accountStatus === 'Active'}
-                                onClick={() => changeAccountStatus(params.row.intent.intentId)}
-                            />
+                            <>
+                                <Switch
+                                    checked={params.row.accountStatus === 'Active'}
+                                    onChange={() => changeAccountStatus(params.row.intent.intentId)}
+                                    inputProps={{ 'aria-label': `Login status of ${params.row.intent.fullName}` }}
+                                />
+                                {params.row.accountStatus}
+                            </>
                         ) : (
                             <>Not Verified</>
                         )}
@@ -218,9 +226,11 @@ const ViewIntent = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewIntent(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewIntent(params.id)}
+                        />
                     </>
                 ),
             },

@@ -177,7 +177,7 @@ const FirmDeclarization = ({ handlePreview, handleNext, handleBack,data  }) => {
 
 
   return (
-    <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+    <Box component="form" noValidate onSubmit={handleFormSubmit}>
       <Grid container spacing={2}>
         <Grid item xs={12} sx={{ mt: 2, mb: 1 }}>
           <Typography variant="h7"><b>Undertakings</b></Typography>

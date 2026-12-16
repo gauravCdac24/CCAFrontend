@@ -1,21 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import DashboardService from "../../../../service/DashboardService/DashboardService";
 import CustomTable from "../../../global/util/CustomTable";
 import { timeStampToDate } from "../../../global/util/TimestampConverter";
 import { formatLicenseCountdown, getLicenseCountdownTarget } from "../../../global/util/licenseCountdown";
 import DaysLeftCell from "../../../global/util/DaysLeftCell";
-import { Box, Button, Typography, Link,Grid2 } from "@mui/material";
+import { Box, Link } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import showAlert from "../../../global/common/MessageBox/AlertService";
-import SingleUserTracker from "./SingleUserTracker";
+import ActionButton from "../../../global/common/ActionButton";
 import { encrypt } from "../../../global/util/EncryptDecrypt";
 import { useSelector } from "react-redux";
 
 const RegisteredCA = () => {
     const [registeredCAList, setRegisteredCAList] = useState([]);
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
-const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
+    const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
+
     const getCAList = async () => {
+        setLoading(true);
         try {
             const response = await DashboardService.getAllActiveCA();
 
@@ -42,6 +45,13 @@ const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
             setRegisteredCAList(list);
         } catch (err) {
             console.error("Failed to fetch CA list", err);
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: 'Unable to load licensed CAs. Please try again.',
+                confirmText: 'Ok',
+            });
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -50,39 +60,18 @@ const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
     }, []);
 
 
- const openCATracker = (userName) => {
-     const userNames = (encrypt(userName));
-         showAlert({
-            messageTitle: 'Licensee History',
-            messageContent: <SingleUserTracker username={userNames} />,
-            enableHeaderCloseBtn: true,
-            disableOutsideKeyDown: true,
-            fullWidth: true,
-            maxWidth: 'md',
-            closeText: 'Close',
-          
-           
-        });
-
-
-        //   if (userName) {
-        //     const encryptedId = encodeURIComponent(encrypt(userName));
-        //     navigate(`${rolePath}/cawisehistory/licenseehistory/${encryptedId}`);
-        // } else {
-        //     showAlert({
-        //         messageTitle: ' Licensee History',
-        //         messageContent: 'Error in Licensee History, try after some time.',
-        //         confirmText: 'Ok',
-        //         enableHeaderCloseBtn: true,
-        //         disableOutsideKeyDown: true,
-        //     });
-        // }
-
-
-
-    };
-    
-
+    const openCATracker = useCallback((userName) => {
+        if (!userName) {
+            showAlert({
+                messageTitle: 'Licensee History',
+                messageContent: 'No username is recorded for this CA, so its history cannot be opened.',
+                confirmText: 'Ok',
+            });
+            return;
+        }
+        const encryptedId = encodeURIComponent(encrypt(userName));
+        navigate(`${rolePath}/cawisehistory/licenseehistory/${encryptedId}`);
+    }, [navigate, rolePath]);
 
     const columns = useMemo(() => [
         { field: 'id', headerName: 'Sl. No.', resizable: false, width: 90 },
@@ -112,32 +101,23 @@ const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
                 <DaysLeftCell target={params.row.countdownTarget} />
             ),
         },
-    ], [navigate]);
-
-    const handleBack = () => {
-        navigate(-1);
-    };
+        {
+            field: 'action', headerName: 'Action', resizable: false, sortable: false, width: 120,
+            renderCell: (params) => (
+                <ActionButton label="View" color="success" onClick={() => openCATracker(params.row.userName)} />
+            ),
+        },
+    ], [openCATracker]);
 
     return (
-        <>
-            {/* <Box component="div">
-                <Grid2 container spacing={2} direction="column">
-                    <Grid2 sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid2>
-                </Grid2>
-            </Box> */}
-
-            <CustomTable
-                customTitle="Licensed CA"
-                columns={columns}
-                rows={registeredCAList}
-                hideColumnsForExport={['']}
-                pageSizeOptions={[10, 25, 50, 100]}
-            />
-        </>
+        <CustomTable
+            customTitle="Licensed CA"
+            columns={columns}
+            rows={registeredCAList}
+            loading={loading}
+            hideColumnsForExport={['Action']}
+            pageSizeOptions={[10, 25, 50, 100]}
+        />
     );
 };
 

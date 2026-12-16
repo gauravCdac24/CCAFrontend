@@ -1,5 +1,6 @@
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
-import { Box, Grid, TextField, FormControl, InputLabel,Button, Select, MenuItem, Typography, IconButton ,FormControlLabel,Radio,RadioGroup, FormHelperText} from '@mui/material';
+import { Box, Grid, TextField, FormControl, InputLabel, Button, Select, MenuItem, Typography, IconButton, FormControlLabel, Radio, RadioGroup, FormHelperText } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import StateService from '../../../../service/AdminService/StateService';
@@ -186,10 +187,10 @@ const FirmDetails = ({handleNext,handleFormDataChange   }) => {
                     });
     
                     // You can also filter states and cities here as needed
-                    const filteredStates = states.filter(state => state.countryId.countryId === parseInt(residentialData.country) && state.status === 'Active');
+                    const filteredStates = states.filter(state => state.countryId.countryId === parseInt(residentialData.country) && isActiveOrSelected(state, 'stateId', residentialData.state));
                     setFilteredStates(filteredStates);
     
-                    const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(residentialData.state));
+                    const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(residentialData.state) && isActiveOrSelected(city, 'cityId', residentialData.city));
                     setFilteredCities(filteredCities);
                 })
                 .catch((err) => {
@@ -421,7 +422,7 @@ console.log("------------------->"+JSON.stringify(applicationTypeData))
 
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCities(filteredCities);
            
             updatedValues.city = '';
@@ -439,7 +440,7 @@ console.log("------------------->"+JSON.stringify(applicationTypeData))
 
         // Handle state change
         if (name === "state1") {
-            const filteredCitie = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCitie = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCitie(filteredCitie);
            
             updatedsValues.city1 = '';
@@ -494,7 +495,7 @@ console.log("------------------->"+JSON.stringify(applicationTypeData))
     
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Residential Address Section */}
             <Grid container sx={{ mt: 1, mb: 1 }}>
                 <Grid item>

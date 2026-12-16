@@ -1,23 +1,29 @@
-import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
+import { alpha } from '@mui/material/styles';
 import Link from '@mui/material/Link';
-import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Captcha from '../util/Captcha';
 import {  IconButton, Typography } from '@mui/material';
 import { useState, } from 'react';
-import {VisibilityOff, Visibility} from '@mui/icons-material';
+import {VisibilityOff, Visibility, Person, Security, Verified, Draw, AssignmentTurnedIn, ArrowForward} from '@mui/icons-material';
 import InputAdornment from '@mui/material/InputAdornment';
 import CustomSnackBar from '../util/CustomSanckBar';
-import { InputLabel } from '@mui/material';
-import { useSelector } from 'react-redux';
 import OTP from '../util/OTP';
 import AuthService from '../../../service/AuthService/AuthService';
 import {decrypt} from "../util/EncryptDecrypt" ;
 import LoaderProgress from '../common/LoaderProgress';
 import validatePattern from '../util/ValidatePattern';
-import FormWrapper from '../util/FormWrapper';
+import RequiredLabel from '../util/RequiredLabel';
+import WavingFlag from '../common/WavingFlag';
+
+const features = [
+    { icon: Security, title: 'Secure CA Licensing', text: 'Apply and track your application online' },
+    { icon: Verified, title: 'Manage DSCs', text: 'Submit monthly DSC and eSign data' },
+    { icon: Draw, title: 'eSign / ESP Services', text: 'Apply to become an eSign Service Provider' },
+    { icon: AssignmentTurnedIn, title: 'Audit & Compliance', text: 'Complete audits and close NCs online' },
+];
 
 const errorMsg = {
     captchaError: {
@@ -55,13 +61,6 @@ const Login = () =>{
     //Show & Hide Password
     const [showPassword, setShowPassowrd] = useState(false);
     
-    // Get Footer Height 
-    const footerHeight = useSelector((state)=>state.footerSize.fheight);
-    // Get Title Height
-    const titleHeight = useSelector((state)=>state.titleHeight.theight);
-    
-
-
     // Input Change
 
     const handleInputChange = (e) => {
@@ -166,47 +165,83 @@ const Login = () =>{
 
     <LoaderProgress open={isLoading} />
 
+    <WavingFlag />
 
-        <Box sx={{ display: 'flex', flexDirection: 'column',
-           }}>
 
-            
-
-        <Box 
+        <Box
             sx={{
-                display: 'flex',
+                position: 'relative',
+                overflow: 'hidden',
+                minHeight: '100%',
+                display: 'grid',
+                gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(340px, 430px)' },
                 alignItems: 'center',
-                justifyContent: 'center',  
-                minHeight: `calc(100vh - ${footerHeight + titleHeight}px)`
+                gap: { xs: 4, md: 6, lg: 12 },
+                maxWidth: 1440,
+                mx: 'auto',
+                px: { xs: 2, sm: 4, lg: 6 },
+                py: { xs: 3, sm: 5 },
             }}
         >
-            
-            
-            <FormWrapper>
 
-                
+            <Box
+                sx={{
+                    order: { xs: 2, md: 1 },
+                    minWidth: 0,
+                    p: { xs: 2.5, sm: 4 },
+                    borderRadius: '18px',
+                    boxShadow: '0 8px 30px rgba(0, 53, 110, 0.10)',
+                    // Mostly opaque, so the text stays readable while the flag moves behind it.
+                    backgroundColor: (theme) => alpha(theme.palette.formcolor.main, 0.78),
+                    color: 'formcolor.text',
+                }}
+            >
+                <Typography component="h1" sx={{ fontSize: { xs: '24px !important', sm: '32px !important' }, fontWeight: 700, lineHeight: 1.25, textWrap: 'balance', color: 'tracker.link' }}>
+                    Apply online for a Certifying Authority License
+                </Typography>
+                <Box aria-hidden sx={{ width: 110, height: 4, my: 2, background: 'linear-gradient(to right, #FF9933 33%, #FFFFFF 33% 66%, #138808 66%)' }} />
+                <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 1.5 }}>
+                    This portal enables individuals and organizations to apply online for a license to operate as a Certifying Authority (CA). Licenses are granted by the Controller of Certifying Authorities (CCA) under the Information Technology Act, 2000, and only a licensed CA may issue Digital Signature Certificates (DSCs).
+                </Typography>
+                <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 3 }}>
+                    Applicants can complete the application form, upload the required supporting documents and receive updates at each stage of the process by email, SMS and on their dashboard.
+                </Typography>
+                <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' } }}>
+                    {features.map(({ icon: Icon, title, text }) => (
+                        <Box component="li" key={title} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5, border: 1, borderColor: 'tablecolor.border', borderRadius: '12px', backgroundColor: 'formcolor.main' }}>
+                            <Box aria-hidden sx={{ flexShrink: 0, display: 'grid', placeContent: 'center', width: 44, height: 44, borderRadius: '10px', backgroundColor: 'primary.main', color: 'primary.text' }}>
+                                <Icon />
+                            </Box>
+                            <Box sx={{ minWidth: 0 }}>
+                                <Box sx={{ fontWeight: 700, color: 'tracker.link' }}>{title}</Box>
+                                <Box sx={{ fontSize: '13px', lineHeight: 1.4 }}>{text}</Box>
+                            </Box>
+                        </Box>
+                    ))}
+                </Box>
+                <Button variant="contained" href="/guides/becoming-ca" endIcon={<ArrowForward />} sx={{ mt: 3 }}>
+                    See how to apply
+                </Button>
+            </Box>
 
-                    <Paper elevation={4} sx={{mt: -3, 
-                            backgroundColor: "primary.main", 
-                            color: "#FFFFFF",
-                            maxWidth: "420px", 
-                            minHeight: "70px", 
-                            borderRadius: "10px",
-                            display:"flex", 
-                            justifyContent: "center", 
-                            alignItems: "center" ,
-                            padding: 0,
-                        }}>
-
-                        <Grid container direction="column" sx={{ display:"flex", 
-                            justifyContent: "center", 
-                            alignItems: "center"}}>
-                            <Grid item><Typography variant='h3'> Sign In </Typography></Grid>
-                            
-                            
-                        </Grid>
-
-                    </Paper>
+            <Paper
+                elevation={0}
+                sx={{
+                    order: { xs: 1, md: 2 },
+                    width: '100%',
+                    maxWidth: 430,
+                    mx: 'auto',
+                    px: { xs: 2, sm: 3.5 },
+                    py: 3,
+                    borderRadius: '18px',
+                    boxShadow: '0 8px 30px rgba(0, 53, 110, 0.15)',
+                    backgroundColor: 'formcolor.main',
+                    color: 'formcolor.text',
+                }}
+            >
+                    <Typography component="h2" variant="h6" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, px: 2, py: 0.75, borderRadius: '25px', backgroundColor: 'primary.main', color: 'primary.text' }}>
+                        <Person fontSize="small" aria-hidden /> Login
+                    </Typography>
 
                     <Box component="form"  noValidate sx={{ mt: 2 }} onSubmit={handleFormSubmit}>
 
@@ -218,12 +253,7 @@ const Login = () =>{
                         />
 
 
-                        <InputLabel
-                            shrink={false}
-                            htmlFor={"username"}
-                        >
-                            <Typography variant='body1'>Enter Username*</Typography>
-                        </InputLabel>
+                        <RequiredLabel htmlFor="username">Username</RequiredLabel>
 
                         <TextField
                             id="username"
@@ -241,13 +271,10 @@ const Login = () =>{
                             size="small"
                             inputProps={{ maxLength: 20 }}
                         />
-                        <InputLabel
-                            shrink={false}
-                            htmlFor={"password"}
-                            sx={{mt: 1}}
-                        >
-                            <Typography variant='body1'>Enter Password*</Typography>
-                        </InputLabel>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 1, mt: 1 }}>
+                            <RequiredLabel htmlFor="password">Password</RequiredLabel>
+                            <Link href="/forgotpwd" sx={{ fontSize: '13px', fontWeight: 600, color: 'tracker.link' }}>Forgot password?</Link>
+                        </Box>
                         <TextField
                             margin="dense"
                             required
@@ -288,38 +315,17 @@ const Login = () =>{
                         type="submit"
                         fullWidth
                         variant="contained"
-                        sx={{ mt: 1}}
+                        sx={{ mt: 2, py: 1.25 }}
                         >
-                        Sign In
+                        Login
                         </Button>
-                        <Grid container  sx={{
-                            marginTop: "2%",
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                        }} direction="row">
 
-                            <Grid item xs={5} sx={{textAlign: 'right'}}>
-                                <Link href="/forgotpwd" variant="body1">
-                                Forgot password?
-                                </Link>
-                            </Grid>
-
-                            <Grid item xs={1} sx={{textAlign: 'right'}}>
-                               
-                            </Grid>
-                            
-                            <Grid item xs={5} sx={{textAlign: 'left'}}>
-                                <Link href="/intentregistration" variant="body1">
-                                New Registration
-                                </Link>
-                            </Grid>
-                        </Grid>
+                        <Typography variant="body1" sx={{ mt: 2, textAlign: 'center' }}>
+                            New User? <Link href="/intentregistration" sx={{ fontWeight: 600, color: 'tracker.link' }}>Register Here</Link>
+                        </Typography>
                     </Box>
-                
-            </FormWrapper>
-        </Box> 
-    </Box>
+            </Paper>
+        </Box>
 
     <OTP userName={loginFormValues.username} open={openOTP} handleClose={()=>setOpenOTP(false)} />
 

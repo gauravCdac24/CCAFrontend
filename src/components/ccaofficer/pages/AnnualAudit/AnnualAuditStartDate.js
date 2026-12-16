@@ -147,7 +147,7 @@ useEffect(() => {
 
 
       <FormWrapper headingText="Annual Audit Start Date">
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+        <Box component="form" noValidate >
 
                                       <Grid container spacing={2}>
                                         <Grid item xs>
@@ -195,7 +195,7 @@ useEffect(() => {
         Annual Audit Start Date:
       </Typography>
     </Grid>
-    <Grid item xs>
+    <Grid item xs={12} sm>
       <LocalizationProvider dateAdapter={AdapterDayjs} sx={{ zIndex: 10015 }}>
         <DatePicker
           id="startDate"
@@ -249,10 +249,10 @@ useEffect(() => {
             <Grid item>
               <Button
                 type="button"
-                color="reset"
+                color="inherit"
                 fullWidth
-                variant="contained"
-                sx={{ maxWidth: '120px',color:'white' }}
+                variant="outlined"
+                sx={{ minWidth: 110,color:'white' }}
                // onClick={handleReject}
               >
                 Reset

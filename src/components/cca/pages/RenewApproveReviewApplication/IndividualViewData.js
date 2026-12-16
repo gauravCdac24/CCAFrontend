@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField ,Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel} from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from '@mui/material';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../../service/AdminService/CityService';
@@ -16,6 +16,7 @@ import dateFormatter from '../../../global/util/DateFormatter';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import { isRenewalReviewRemark, useLicenseIssueDate } from '../../../global/util/renewalReviewRemarks';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
 
@@ -774,15 +775,9 @@ const downloads = async (momFile) => {
     <Box p={3}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-          <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
 
 
   {
@@ -830,7 +825,7 @@ const downloads = async (momFile) => {
 
               </Box>
 
-             <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+             <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
 
 
 
@@ -841,7 +836,7 @@ const downloads = async (momFile) => {
   <Typography variant="h4" color="primary.tabletext">
     For Individual
   </Typography>
-  <Box style={{ borderBottom: '2px solid #000', width: '18%', marginTop: '1px' }} />
+  <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '18%', marginTop: '1px' }} />
 </Box>
 
 <Grid item sm={12}>
@@ -2434,8 +2429,8 @@ const downloads = async (momFile) => {
             <Grid item>
               <Button
                 type="button"
-                variant="contained"
-                sx={{ minWidth: '160px', height: '40px', color: '#FFFFFF', backgroundColor: 'black', whiteSpace: 'nowrap' }}
+                variant="outlined" color="error"
+                sx={{ minWidth: 110 }}
                 aria-label="Reject"
                 onClick={handleRejectedSubmit}
               >

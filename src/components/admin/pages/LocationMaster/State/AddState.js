@@ -8,6 +8,7 @@ import LoaderProgress from '../../../../global/common/LoaderProgress';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import FormWrapper from '../../../../global/util/FormWrapper';
 import StateService from '../../../../../service/AdminService/StateService';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -126,21 +127,15 @@ const AddState = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="Add State">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"stateName"}>
-                                <Typography variant='body1'>State Name*</Typography>
+                                <Typography variant='body1'>State Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="stateName"
@@ -162,7 +157,7 @@ const AddState = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="countryId">
-                                <Typography variant='body1'>Country Name*</Typography>
+                                <Typography variant='body1'>Country Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -199,12 +194,12 @@ const AddState = () => {
 
                     <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item>
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item>
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

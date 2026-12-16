@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, InputLabel, Tooltip, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField ,Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar} from '@mui/material';
+import { Typography, Button, Box, Grid, InputLabel, Tooltip, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
 import ApplicationForm from '../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../service/AdminService/CityService';
@@ -22,6 +22,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import PageActions from '../../../layout/MainLayout/PageActions';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -834,24 +835,17 @@ const handleDownload = async (appDocId, documentTitle) => {
   
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-          <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
 
       <Tabs
         value={tabValue}
         onChange={handleTabChange}
         aria-label="tabs"
-        variant="fullWidth"
       >
 
         <Tab
@@ -869,13 +863,13 @@ const handleDownload = async (appDocId, documentTitle) => {
 
 
       <CustomTabPanel value={tabValue} index={0}>
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+        <Box component="form" noValidate autoComplete>
   <Box sx={{ width: '100%', padding: 2 }}>
           {/* Title Section */}
           <Typography variant="h4" sx={{ display: 'inline-block' }}>
     For Government Ministry/Department/Agency/Authority
 </Typography>
-<Box sx={{ borderBottom: '2px solid #000', width: '76%', marginTop: '1px' }} />
+<Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '76%', marginTop: '1px' }} />
 
     
         {/* Organisation Details Section */}
@@ -1501,7 +1495,7 @@ const handleDownload = async (appDocId, documentTitle) => {
             <Typography variant='body1'>Upload Committee MoM Document</Typography>
         </InputLabel>
 
-        <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+        <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
             <Grid item >
                 <Button
                     component="label"
@@ -1555,7 +1549,7 @@ const handleDownload = async (appDocId, documentTitle) => {
                        <Button
                          type="submit"
                          variant="contained"
-                         sx={{ maxWidth: '120px', height: '40px' }}
+                         sx={{ minWidth: 110, height: '40px' }}
                          //onClick={R}
                          aria-label="Submit"
                         onClick={handleRejectedSubmit}
@@ -1567,20 +1561,12 @@ const handleDownload = async (appDocId, documentTitle) => {
                      <Grid item>
                       <Button
                         type="button"
-                        variant="contained"
-                        sx={{
-                          maxWidth: '150px',
-                          height: '40px',
-                          color: '#FFFFFF',
-                          backgroundColor: 'black',
-                          whiteSpace: 'nowrap', // Prevent text wrapping
-                          overflow: 'hidden', // Optional: hides text that overflows
-                          textOverflow: 'ellipsis', // Optional: adds ellipsis for overflowed text
-                        }}
+                        variant="outlined" color="primary"
+                        sx={{ minWidth: 110 }}
                         aria-label="Reset"
                         onClick={handleApprovedSubmit}
                       >
-                       {2 <= basicDetailesValues?.reviewApplications.length
+                       {2 <= basicDetailesValues?.reviewApplications?.length
                   ? 'Recommand for Rejection'
                   : 'Review the Application'}
                       </Button>
@@ -1596,7 +1582,7 @@ const handleDownload = async (appDocId, documentTitle) => {
   <CustomTabPanel value={tabValue} index={1}>
 
   {
-     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications.length > 0 ? (<>
+     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications?.length > 0 ? (<>
     {
       basicDetailesValues?.reviewApplications.map((element, index)=>(
       
@@ -1640,7 +1626,7 @@ const handleDownload = async (appDocId, documentTitle) => {
 
               </Box>
 
-              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text' }}>
+              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text' }}>
 
 
 
@@ -1649,7 +1635,7 @@ const handleDownload = async (appDocId, documentTitle) => {
           <Typography variant="h4" sx={{ display: 'inline-block' }}>
     For Government Ministry/Department/Agency/Authority
 </Typography>
-<Box sx={{ borderBottom: '2px solid #000', width: '76%', marginTop: '1px' }} />
+<Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '76%', marginTop: '1px' }} />
 
     
         {/* Organisation Details Section */}

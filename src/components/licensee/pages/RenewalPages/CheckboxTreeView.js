@@ -118,7 +118,7 @@ const CheckboxTreeView = ({ data = MUI_X_PRODUCTS, preSelectedParentId = '1', on
   const secondTreeData = data.filter(item => item.id === '2');
 
   return (
-    <Box sx={{ minHeight: 200, minWidth: 350 }}>
+    <Box sx={{ minHeight: 200, minWidth: 'min(350px, 100%)' }}>
       <Grid container spacing={2}>
         <Grid item xs={6}>
           <RichTreeView

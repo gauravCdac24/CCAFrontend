@@ -1,23 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-  Alert,
-
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Alert } from "@mui/material";
+import NCTableContainer from "../../global/common/NCTableContainer";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -827,7 +810,7 @@ const AuditorControls = () => {
               src={previewUrl}
               width="100%"
               height="100%"
-              style={{ border: "none", minWidth: "1100px" }}
+              style={{ border: "none", minWidth: 'min(1100px, 100%)' }}
             />
           </Box>
         ),
@@ -1124,7 +1107,7 @@ const AuditorControls = () => {
     <>
       <LoaderProgress open={isLoading} />
       {!isLoading && (
-        <FormWrapper headingText="3. Detailed Audit Controls">
+        <FormWrapper headingText="3. Detailed Audit Controls" wrapperWidth="100%">
         <Box component="form" noValidate onSubmit={handleSubmit}>
           {controlsLoadError ? (
             <Alert severity="info" sx={{ mb: 2 }}>
@@ -1137,7 +1120,7 @@ const AuditorControls = () => {
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography
                     variant="h5"
-                    sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}
+                    sx={{ color: 'tracker.link', flexGrow: 1 }}
                   >
                     {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
                   </Typography>
@@ -1145,7 +1128,7 @@ const AuditorControls = () => {
                     onClick={() => handleToggle(criteriaIndex)}
                     disableRipple
                     sx={{
-                      backgroundColor: "rgb(120, 0, 0)",
+                      backgroundColor: 'primary.main',
                       color: "white",
                     }}
                   >
@@ -1166,7 +1149,7 @@ const AuditorControls = () => {
                       >
                         <Typography
                           variant="h6"
-                          sx={{ color: "rgb(80, 0, 0)", mb: 2, flexGrow: 1 }}
+                          sx={{ color: 'tracker.link', mb: 2, flexGrow: 1 }}
                         >
                           {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
                         </Typography>
@@ -1190,10 +1173,10 @@ const AuditorControls = () => {
                         </IconButton>
                       </Box>
                       <Collapse in={openSubCriteria[`${criteriaIndex}-${subIndex}`]}>
-                        <TableContainer sx={{ marginTop: "10px" }}>
+                        <NCTableContainer columns={12}>
                           <Table>
                             <TableHead>
-                              <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                              <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                                 <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>
                                   Control No.
                                 </TableCell>
@@ -1242,7 +1225,7 @@ const AuditorControls = () => {
                                   <React.Fragment key={`parameter-${paramIndex}`}>
                                     <TableRow>
                                       <TableCell
-                                        colSpan={9}
+                                        colSpan={12}
                                         sx={{
                                           border: 0.5,
                                           fontWeight: "bold",
@@ -1368,7 +1351,7 @@ const AuditorControls = () => {
                                             <TableCell sx={{ border: 0.5 }}>
                                               <a
                                                 onClick={() => downloadfile(matchedData?.document || '')}
-                                                style={{ textDecoration: 'none', color: 'blue' }}
+                                                className="app-link" style={{ textDecoration: 'none' }}
                                               >
                                                 <span>{matchedData?.document || ''}</span>
                                               </a>
@@ -1380,7 +1363,7 @@ const AuditorControls = () => {
                                             <TableCell sx={{ border: 0.5 }}>
                                               <a
                                                 onClick={() => downloadfiles(actionTakenData?.actionReport || '')}
-                                                style={{ textDecoration: 'none', color: 'blue' }}
+                                                className="app-link" style={{ textDecoration: 'none' }}
                                               >
                                                 <span>{actionTakenData?.actionReport || ''}</span>
                                               </a>
@@ -1451,7 +1434,7 @@ const AuditorControls = () => {
                               )}
                             </TableBody>
                           </Table>
-                        </TableContainer>
+                        </NCTableContainer>
                       </Collapse>
                     </React.Fragment>
                   ))}
@@ -1463,7 +1446,7 @@ const AuditorControls = () => {
           {/* ---------------------------- upload / view annexures ---------------------------- */}
           <Typography
             variant="h5"
-            sx={{ color: "rgb(80, 0, 0)", mt: 3, mb: 1 }}
+            sx={{ color: 'tracker.link', mt: 3, mb: 1 }}
           >
             Upload Audit Report &amp; Annexures
           </Typography>
@@ -1481,10 +1464,10 @@ const AuditorControls = () => {
             <Typography
               variant="h6"
               sx={{
-                color: "rgb(80, 0, 0)",
+                color: 'tracker.link',
                 mb: -1,
                 width: "40%",
-                minWidth: 250,
+                minWidth: 'min(250px, 100%)',
                 mr: 1,
               }}
             >
@@ -1518,7 +1501,7 @@ const AuditorControls = () => {
             <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
               <Typography
                 variant="h6"
-                sx={{ color: "rgb(80, 0, 0)", flexGrow: 1 }}
+                sx={{ color: 'tracker.link', flexGrow: 1 }}
               >
                 2. Main Audit Report — Annexure A2 (Approved by Auditor Remarks):
               </Typography>
@@ -1540,13 +1523,13 @@ const AuditorControls = () => {
 
           {/* 3. CA Details — auditor details from undertaking (view) */}
           <Box sx={{ my: 2 }}>
-            <Typography variant="h6" sx={{ color: "rgb(80, 0, 0)", mb: 1 }}>
+            <Typography variant="h6" sx={{ color: 'tracker.link', mb: 1 }}>
               3. Annexure A2 — CA Details (filled by auditor, approved by CA):
             </Typography>
             <TableContainer>
               <Table size="small">
                 <TableHead>
-                  <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                  <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Auditor Name</TableCell>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Certificate Type</TableCell>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Certificate Expiry</TableCell>
@@ -1596,13 +1579,13 @@ const AuditorControls = () => {
 
           {/* 4. Audit Schedule — from undertaking (view) */}
           <Box sx={{ my: 2 }}>
-            <Typography variant="h6" sx={{ color: "rgb(80, 0, 0)", mb: 1 }}>
+            <Typography variant="h6" sx={{ color: 'tracker.link', mb: 1 }}>
               4. Annexure A4 — Audit Schedule (filled by audit agency, approved by CA):
             </Typography>
             <TableContainer>
               <Table size="small">
                 <TableHead>
-                  <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+                  <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Audit Title</TableCell>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Description</TableCell>
                     <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Start Date</TableCell>
@@ -1646,10 +1629,10 @@ const AuditorControls = () => {
               <Typography
                 variant="h6"
                 sx={{
-                  color: "rgb(80, 0, 0)",
+                  color: 'tracker.link',
                   mb: -1,
                   width: "40%",
-                  minWidth: 250,
+                  minWidth: 'min(250px, 100%)',
                   mr: 1,
                 }}
               >
@@ -1692,10 +1675,10 @@ const AuditorControls = () => {
             <Typography
               variant="h6"
               sx={{
-                color: "rgb(80, 0, 0)",
+                color: 'tracker.link',
                 mb: -1,
                 width: "40%",
-                minWidth: 250,
+                minWidth: 'min(250px, 100%)',
                 mr: 1,
               }}
             >

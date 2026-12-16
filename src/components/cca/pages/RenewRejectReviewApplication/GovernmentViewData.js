@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField ,Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar} from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../../service/AdminService/CityService';
@@ -17,6 +17,7 @@ import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import { isRenewalReviewRemark, useLicenseIssueDate } from '../../../global/util/renewalReviewRemarks';
 import GovernmentAgencyForm from '../../../../service/NewLicenseService/GovernmentAgencyForm';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
 
@@ -638,24 +639,17 @@ const handleDownload = async (appDocId, documentTitle) => {
 
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-          <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
 
       <Tabs
         value={tabValue}
         onChange={handleTabChange}
         aria-label="tabs"
-        variant="fullWidth"
       >
 
         <Tab
@@ -673,13 +667,13 @@ const handleDownload = async (appDocId, documentTitle) => {
 
 
       <CustomTabPanel value={tabValue} index={0}>
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+        <Box component="form" noValidate autoComplete>
   <Box sx={{ width: '100%', padding: 2 }}>
           {/* Title Section */}
           <Typography variant="h4" sx={{ display: 'inline-block' }}>
     For Government Ministry/Department/Agency/Authority
 </Typography>
-<Box sx={{ borderBottom: '2px solid #000', width: '76%', marginTop: '1px' }} />
+<Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '76%', marginTop: '1px' }} />
 
     
         {/* Organisation Details Section */}
@@ -1223,7 +1217,7 @@ const handleDownload = async (appDocId, documentTitle) => {
                        <Button
                          type="submit"
                          variant="contained"
-                         sx={{ maxWidth: '120px', height: '40px' }}
+                         sx={{ minWidth: 110, height: '40px' }}
                          //onClick={R}
                          aria-label="Submit"
                         onClick={handleRejectedSubmit}
@@ -1234,12 +1228,12 @@ const handleDownload = async (appDocId, documentTitle) => {
                      <Grid item>
                        <Button
                          type="button"
-                         variant="contained"
-                         sx={{ maxWidth: '120px', height: '40px', color: '#FFFFFF', backgroundColor: 'black' }}
+                         variant="outlined" color="error"
+                         sx={{ minWidth: 110 }}
                          aria-label="Reset"
                         onClick={handleApprovedSubmit}
                        >
-                  {2<=  basicDetailesValues?.reviewApplications.length? 'Recommand for Rejection' : 'Rejected'}
+                  {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommand for Rejection' : 'Rejected'}
                        </Button>
                      </Grid>
                    </Grid>
@@ -1297,7 +1291,7 @@ const handleDownload = async (appDocId, documentTitle) => {
 
               </Box>
 
-              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text' }}>
+              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text' }}>
 
 
 
@@ -1306,7 +1300,7 @@ const handleDownload = async (appDocId, documentTitle) => {
           <Typography variant="h4" sx={{ display: 'inline-block' }}>
     For Government Ministry/Department/Agency/Authority
 </Typography>
-<Box sx={{ borderBottom: '2px solid #000', width: '76%', marginTop: '1px' }} />
+<Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '76%', marginTop: '1px' }} />
 
     
         {/* Organisation Details Section */}

@@ -33,12 +33,17 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
         
 
                 palette: {
-                        
-                        
+                        // Gives checkboxes, icons, placeholders and menus readable defaults in dark mode
+                        mode: isDarkMode ? 'dark' : 'light',
+                        background: {
+                                default: isDarkMode ? darkModeColor : "#EEF3F8",
+                                paper: isDarkMode ? tinycolor(darkModeColor).lighten(4).toHexString() : "#FFFFFF",
+                        },
+
                         primary:{
                                 main: isDarkMode? tinycolor(darkModeColor).lighten(30).toHexString(): colorMode,
                                 text: isDarkMode? "#FFFFFF" : tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
-                                tabletext:  tinycolor(colorMode).darken(30).toHexString(),
+                                tabletext: isDarkMode ? "#FFFFFF" : tinycolor(colorMode).darken(30).toHexString(),
                                 light: isDarkMode? tinycolor(darkModeColor).lighten(50).toHexString(): tinycolor(colorMode).lighten(50).toHexString(),
 
                         },
@@ -48,16 +53,18 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
                         },
                         
                         tablecolor:{
-                                main: isDarkMode? tinycolor(darkModeColor).lighten(10).toHexString():  getLightestColor(colorMode, 170),
-                                body: isDarkMode? tinycolor(darkModeColor).lighten(4).toHexString():  getLightestColor(colorMode, 253),
-                                text: isDarkMode? "#FFFFFF": tinycolor( getLightestColor(colorMode, 170)).isLight()? "#000000" : "#FFFFFF",
-                                toolbar: isDarkMode? "#FFFFFF": getLightestColor(colorMode, 170),
+                                main: isDarkMode? tinycolor(darkModeColor).lighten(10).toHexString():  colorMode,
+                                body: isDarkMode? tinycolor(darkModeColor).lighten(4).toHexString(): "#FFFFFF",
+                                bodytext: isDarkMode? "#FFFFFF": "#18304D",
+                                border: isDarkMode? tinycolor(darkModeColor).lighten(20).toHexString(): "#DBE3ED",
+                                text: isDarkMode? "#FFFFFF": tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
+                                toolbar: isDarkMode? "#FFFFFF": tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
                                 toolbarsearch: isDarkMode? "#FFFFFF": "#000000"
                         },
 
                        
                         bodycolor:{
-                                main: isDarkMode ? darkModeColor : getLightestColor(colorMode, 253), 
+                                main: isDarkMode ? darkModeColor : "#EEF3F8", 
                                 text: isDarkMode? "#FFFFFF" : "#000000",
                                 
                         },
@@ -156,6 +163,17 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
 
                                 text: isDarkMode? "#FFFFFF" : "#000000",
                         },
+                        //solid metric cards on the dashboards (always white text)
+                        statcard: {
+                                color1: isDarkMode ? getLightestColor(darkModeColor, 60) : '#16804B',
+                                color2: isDarkMode ? getLightestColor(darkModeColor, 60) : '#B65B15',
+                                color3: isDarkMode ? getLightestColor(darkModeColor, 60) : '#7041A6',
+                                color4: isDarkMode ? getLightestColor(darkModeColor, 60) : '#2166AD',
+                                color5: isDarkMode ? getLightestColor(darkModeColor, 60) : '#16804B',
+                                color6: isDarkMode ? getLightestColor(darkModeColor, 60) : '#B65B15',
+                                color7: isDarkMode ? getLightestColor(darkModeColor, 60) : '#7041A6',
+                                text: "#FFFFFF",
+                        },
                         modalbody:{
                                 main: isDarkMode? tinycolor(darkModeColor).lighten(35).toHexString(): "#FFFFFF",
                                 text: isDarkMode? "#FFFFFF" : "#000000",
@@ -163,8 +181,8 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
                         },
                         textcolor:{
                                 text: isDarkMode? "#FFFFFF" : "#000000",
-                                active: isDarkMode? tinycolor(darkModeColor).lighten(40).toHexString() : "",
-                                disabled: isDarkMode? tinycolor(darkModeColor).lighten(20).toHexString() : "",
+                                active: isDarkMode? "#FFFFFF" : "",
+                                disabled: isDarkMode? tinycolor(darkModeColor).lighten(55).toHexString() : "",
                         },
                         checkboxbg:{
                                 main: isDarkMode?  tinycolor(darkModeColor).lighten(10).toHexString() : "#F8F8F8",

@@ -1,19 +1,19 @@
 import {createSlice} from '@reduxjs/toolkit'
 
 const storedColorMode = localStorage.getItem("ccaColorMode");
-const initialColorMode = storedColorMode ? storedColorMode : "#27AE60";
+const initialColorMode = storedColorMode ? storedColorMode : "#092E62";
 
 const storedFooterColor = localStorage.getItem("ccaFooterColor");
-const initialFooterColor = storedFooterColor ? storedFooterColor : "#373B45";
+const initialFooterColor = storedFooterColor ? storedFooterColor : "#092E62";
 
 const storedDarkMode = localStorage.getItem("ccaDarkModeColor");
 const initialDarkMode = storedDarkMode ? (storedDarkMode === 'true') : false;
 
 const storedSidebarColor = localStorage.getItem("ccaSidebarColor");
-const initialSidebarColor = storedSidebarColor ? storedSidebarColor : "#373B45";
+const initialSidebarColor = storedSidebarColor ? storedSidebarColor : "#092E62";
 
 const storedAppbarColor = localStorage.getItem("ccaAppbarColor");
-const initialAppbarColor = storedAppbarColor ? storedAppbarColor : "#FFFFFF";
+const initialAppbarColor = storedAppbarColor ? storedAppbarColor : "#092E62";
 
 const colorModeSlice = createSlice({
     name: 'colorMode',

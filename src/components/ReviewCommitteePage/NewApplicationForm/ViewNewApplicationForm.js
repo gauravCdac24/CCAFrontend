@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
 import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../global/util/DateFormatter';
 import CustomTable from '../../global/util/CustomTable';
@@ -22,6 +20,7 @@ import ApplicationReview from '../../../service/NewLicenseService/ApplicationRev
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PaymentIcon from "@mui/icons-material/Payment";
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
+import ActionButton from '../../global/common/ActionButton';
 
 
 
@@ -430,37 +429,31 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
                     }
 
                     return (
-                        <Tooltip title="Review">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="Review"
-                                onClick={openReview}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="Review"
+                            color="success"
+                            onClick={openReview}
+                        />
                     );
                 }
 
                 if (isEditUponReview) {
                     return (
-                        <Tooltip title="Review">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="Review"
-                                onClick={openReview}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="Review"
+                            color="success"
+                            onClick={openReview}
+                        />
                     );
                 }
 
                 if (hasLicenseAction(actions, 'VIEW')) {
                     return (
-                        <Tooltip title="View">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="View"
-                                onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => handleDownload(params.row.applicationType, params.row.applicantUserName)}
+                        />
                     );
                 }
 

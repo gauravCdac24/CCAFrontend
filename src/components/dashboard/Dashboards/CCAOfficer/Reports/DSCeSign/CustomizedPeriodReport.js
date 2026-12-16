@@ -5,6 +5,7 @@ import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } fr
 import { useNavigate } from "react-router-dom";
 import CustomTable from "../../../../../global/util/CustomTable";
 import LoaderProgress from "../../../../../global/common/LoaderProgress";
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 const CustomizedPeriodReport = () => {
 
@@ -130,17 +131,9 @@ const CustomizedPeriodReport = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
 
         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', m: 2}}>
             <Grid container spacing={2}>
@@ -153,7 +146,7 @@ const CustomizedPeriodReport = () => {
                     <Typography variant='body1' sx={{color: "bodycolor.text"}}>Month</Typography>
                 </InputLabel>
 
-                <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px' }}>
+                <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px', maxWidth: '100%' }}>
 
                     
                     <Select
@@ -188,7 +181,7 @@ const CustomizedPeriodReport = () => {
                             <Typography variant='body1' sx={{color: "bodycolor.text"}}>Year</Typography>
                         </InputLabel>
 
-                        <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px' }}>
+                        <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px', maxWidth: '100%' }}>
 
                             
                             <Select
@@ -229,7 +222,7 @@ const CustomizedPeriodReport = () => {
                         <Typography variant='body1' sx={{color: "bodycolor.text"}}>Month</Typography>
                     </InputLabel>
 
-                    <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px' }}>
+                    <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px', maxWidth: '100%' }}>
 
                         
                         <Select
@@ -264,7 +257,7 @@ const CustomizedPeriodReport = () => {
                                 <Typography variant='body1' sx={{color: "bodycolor.text"}}>Year</Typography>
                             </InputLabel>
 
-                            <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px' }}>
+                            <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px', maxWidth: '100%' }}>
 
                                 
                                 <Select
@@ -302,7 +295,7 @@ const CustomizedPeriodReport = () => {
                                 
 
                             <Button variant="contained"  onClick={downloadCustomizedPeriodDSCEsignDataReport}>
-                                <Typography variant="h6">Download Report</Typography>
+                                Download Report
                             </Button>
       
                         </Grid>

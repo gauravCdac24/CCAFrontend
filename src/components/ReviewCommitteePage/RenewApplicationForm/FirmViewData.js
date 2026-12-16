@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, InputLabel, Tooltip, FormControlLabel, Link, TableCell, Tabs, Tab,IconButton,TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, FormHelperText } from '@mui/material';
+import { Typography, Button, Box, Grid, InputLabel, Tooltip, FormControlLabel, Link, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, FormHelperText } from '@mui/material';
 import { useSelector } from 'react-redux';
 import ApplicationForm from '../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -23,6 +23,7 @@ import dayjs from 'dayjs';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
+import PageActions from '../../../layout/MainLayout/PageActions';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -911,7 +912,7 @@ console.log("dgghgf=-->",checkedRows)
       
       const formData=new FormData();
       checkedRows.isApproved = false;
-      if(2<=  basicDetailesValues?.reviewApplications.length){
+      if(2<=  basicDetailesValues?.reviewApplications?.length){
         checkedRows.isRejected = true;
       }
   
@@ -1016,24 +1017,17 @@ console.log("dgghgf=-->",checkedRows)
 
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
     <LoaderProgress open={isLoading} />
 
-    <Box component="div">
-      <Grid container spacing={2} direction={'column'}>
-        <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-          <Button variant="contained" onClick={handleBack}>
-            <Typography variant="h6">Back</Typography>
-          </Button>
-        </Grid>
-      </Grid>
-    </Box>
+    <PageActions><Button variant="contained" onClick={handleBack}>
+            Back
+          </Button></PageActions>
 
     <Tabs
       value={tabValue}
       onChange={handleTabChange}
       aria-label="tabs"
-      variant="fullWidth"
     >
 
       <Tab
@@ -1051,14 +1045,14 @@ console.log("dgghgf=-->",checkedRows)
 
 
     <CustomTabPanel value={tabValue} index={0}>
-      <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+      <Box component="form" noValidate autoComplete>
         <Box sx={{ width: '100%' }}>
 
 
     <Typography variant="h4" sx={{  overflow: 'hidden', textOverflow: 'ellipsis' }}>
         For Company/Firm/Body of Individuals/Association of Persons/Local Authority
     </Typography>
-    <Box sx={{ borderBottom: '2px solid #000', width: '93%', marginTop: '1px' }} />
+    <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '93%', marginTop: '1px' }} />
 </Box>
 
 <Box display="flex" alignItems="center">
@@ -2126,7 +2120,7 @@ console.log("dgghgf=-->",checkedRows)
             <Typography variant='body1'>Upload Committee MoM Document</Typography>
         </InputLabel>
 
-        <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+        <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
             <Grid item >
                 <Button
                     component="label"
@@ -2177,7 +2171,7 @@ console.log("dgghgf=-->",checkedRows)
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ maxWidth: '120px', height: '40px' }}
+                sx={{ minWidth: 110, height: '40px' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleRejectedSubmit}
@@ -2189,16 +2183,8 @@ console.log("dgghgf=-->",checkedRows)
             <Grid item>
   <Button
     type="button"
-    variant="contained"
-    sx={{
-      maxWidth: '180px',
-      height: '40px',
-      color: '#FFFFFF',
-      backgroundColor: 'black',
-      whiteSpace: 'nowrap', 
-      overflow: 'hidden', 
-      textOverflow: 'ellipsis',
-    }}
+    variant="outlined" color="primary"
+    sx={{ minWidth: 110 }}
     aria-label="Reset"
     onClick={handleApprovedSubmit}
   >
@@ -2214,7 +2200,7 @@ console.log("dgghgf=-->",checkedRows)
   <CustomTabPanel value={tabValue} index={1}>
 
   {
-     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications.length > 0 ? (<>
+     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications?.length > 0 ? (<>
     {
       basicDetailesValues?.reviewApplications.map((element, index)=>(
       
@@ -2258,14 +2244,14 @@ console.log("dgghgf=-->",checkedRows)
 
               </Box>
 
-             <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+             <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
              <Box sx={{ width: '100%' }}>
 
 
     <Typography variant="h4">
         For Company/Firm/Body of Individuals/Association of Persons/Local Authority
     </Typography>
-    <Box sx={{ borderBottom: '2px solid #000', width: '93%', marginTop: '1px' }} />
+    <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '93%', marginTop: '1px' }} />
 </Box>
 
 <Box display="flex" alignItems="center">

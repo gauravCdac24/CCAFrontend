@@ -1,8 +1,9 @@
+import { isActiveOrSelected } from '../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid2 from '@mui/material/Grid2';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import {FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Captcha from '../../global/util/Captcha';
@@ -20,6 +21,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import StateService from '../../../service/AdminService/StateService';
 import CountryService from '../../../service/AdminService/CountryService';
 import { decrypt } from '../../global/util/EncryptDecrypt';
+import PageActions from '../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -110,7 +112,7 @@ const EditASP = () => {
                     setStateList(states.data);
     
                     const filteredStates = states.data.filter(
-                        state => state.countryId.countryId === parseInt(decrypt(aspResponse.data.countryId)) && state.status === 'Active'
+                        state => state.countryId.countryId === parseInt(decrypt(aspResponse.data.countryId)) && isActiveOrSelected(state, 'stateId', decrypt(aspResponse.data.stateId))
                     );
                     setFilteredState(filteredStates);
     
@@ -297,33 +299,21 @@ const EditASP = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid2 container spacing={2} direction={'column'}>
-
-                        <Grid2  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid2>
-                    </Grid2>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Edit Application Service Provider">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid2 container  spacing={2} direction="row">
 
                             <Grid2 size={{ xs: 12, sm: 6 }}>
                                 <InputLabel shrink={false} htmlFor={"aspName"}>
-                                    <Typography variant='body1'>ASP Name*</Typography>
+                                    <Typography variant='body1'>ASP Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="aspName"
@@ -351,7 +341,7 @@ const EditASP = () => {
 
                             <Grid2 size={{ xs: 12, sm: 6 }}>
                                 <InputLabel shrink={false} htmlFor={"emailId"}>
-                                    <Typography variant='body1'>Email Id*</Typography>
+                                    <Typography variant='body1'>Email Id<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="emailId"
@@ -382,7 +372,7 @@ const EditASP = () => {
 
                             <Grid2 size={{ xs: 12, sm: 6 }}>
                                 <InputLabel shrink={false} htmlFor={"onBoardingDate"}>
-                                    <Typography variant='body1' >Onboarding Date*</Typography>
+                                    <Typography variant='body1' >Onboarding Date<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                     <DatePicker
@@ -444,7 +434,7 @@ const EditASP = () => {
                         <Grid2 container spacing={2} sx={{ mt: 2 }}>
                         <Grid2 size={{ xs: 12, sm: 6 }} >
                             <InputLabel shrink={false} htmlFor="countryId">
-                                <Typography variant='body1'>Country*</Typography>
+                                <Typography variant='body1'>Country<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -472,7 +462,7 @@ const EditASP = () => {
                         </Grid2>
                         <Grid2 size={{ xs: 12, sm: 6 }} >
                             <InputLabel shrink={false} htmlFor="stateId">
-                                <Typography variant='body1'>State/Province*</Typography>
+                                <Typography variant='body1'>State/Province<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -511,12 +501,12 @@ const EditASP = () => {
 
                         <Grid2 container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid2   >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid2>
                                     <Grid2   >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid2>

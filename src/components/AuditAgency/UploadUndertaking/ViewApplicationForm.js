@@ -1,9 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { GridActionsCellItem } from "@mui/x-data-grid";
-import { Box, Tooltip, Typography } from "@mui/material";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import FileUploadIcon from "@mui/icons-material/FileUpload";
-import AttachFileIcon from "@mui/icons-material/AttachFile";
+import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -23,6 +19,7 @@ import AnnexureService from "../../../service/AnnexureA2Service/AnnexureService"
 import IndividualViewData from "./IndividualViewData";
 import FirmViewData from "./FirmViewData";
 import GovernmentViewData from "./GovernmentViewData";
+import ActionButton from '../../global/common/ActionButton';
 
 const APP_STATUS = {
   PENDING: "pending",
@@ -256,50 +253,42 @@ const ViewNewApplicationForm = () => {
           if (applicationCurrentStatus === APP_STATUS.PENDING) return null;
 
           return (
-            <Box sx={{ display: "flex", gap: "5px", mt: 1 }}>
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
               {/* 1. View Application */}
-              <Tooltip title="View Application">
-                <GridActionsCellItem
-                  icon={<VisibilityIcon color="success" />}
-                  label="View"
+              <ActionButton
+                  label="View Application"
+                  color="success"
                   onClick={() => viewApplicationForms(applicationType, applicantUserName)}
-                />
-              </Tooltip>
+              />
 
               {/* 2. Annexure View */}
               {isAnnexureReviewStatus(applicationCurrentStatus) &&
                 (auditorTracker == null ||
                   auditorTracker === "NOT FOUND" ||
                   parseInt(auditorTracker, 10) < 18) && (
-                <Tooltip title="View Annexure-A2">
-                  <GridActionsCellItem
-                    icon={<AttachFileIcon color="success" />}
-                    label="View Annexure"
+                <ActionButton
+                    label="View Annexure-A2"
+                    color="success"
                     onClick={() => handleEncryptedNavigate(applicantUserName, "annexurea")}
-                  />
-                </Tooltip>
+                />
               )}
 
               {isUploadUndertakingStatus(applicationCurrentStatus) && !undertakingFilled && (
-                <Tooltip title="Upload Undertaking & Auditors Details">
-                  <GridActionsCellItem
-                    icon={<FileUploadIcon color="error" />}
-                    label="Upload"
+                <ActionButton
+                    label="Upload Undertaking & Auditors Details"
+                    color="error"
                     onClick={() => handleEncryptedNavigate(applicantUserName, "auditordetails")}
-                  />
-                </Tooltip>
+                />
               )}
 
               {isAnnexureReviewStatus(applicationCurrentStatus) &&
                 normalizeStatus(applicationCurrentStatus) ===
                   normalizeStatus(APP_STATUS.APPROVE_FROM_CCA) && (
-                <Tooltip title="Fill NC Details">
-                  <GridActionsCellItem
-                    icon={<FileUploadIcon color="error" />}
+                <ActionButton
                     label="Fill NC Details"
+                    color="error"
                     onClick={() => handleEncryptedNavigate(applicantUserName, "auditorcontrols")}
-                  />
-                </Tooltip>
+                />
               )}
 
             </Box>

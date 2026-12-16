@@ -443,7 +443,7 @@ const isFieldEnabled = (fieldName) => isReviewFieldEnabled(applicationReviewData
  }
 
   return (
-    <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+    <Box component="form" noValidate onSubmit={handleFormSubmit}>
       <br/>
       <Grid container spacing={2}>
         <Grid container spacing={2}>

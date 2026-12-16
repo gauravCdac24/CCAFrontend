@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Avatar, Box, Collapse, Divider, Drawer, Grid, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Toolbar, Typography } from '@mui/material';
+import { Box, Collapse, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ExpandLess, ExpandMore, Lens} from '@mui/icons-material';
-import { drawerWidth } from '../Util/Constant';
+import { ChevronRight, ExpandMore, Lens } from '@mui/icons-material';
+import { drawerWidth, fixedShell } from '../Util/Constant';
 import { formatMenuDisplayLabel } from '../Util/menuLabelUtils';
 import { useDispatch } from 'react-redux';
 import { clearCredentials } from '../../../store/Auth/Reducer';
@@ -12,7 +13,7 @@ import SubMenuMasterService from '../../../service/AdminService/SubMenuMasterSer
 import LoaderProgress from '../../../components/global/common/LoaderProgress';
 import * as ReactIcons from '@mui/icons-material';
 
-const Sidebar = ({ open, handleDrawerClose }) => {
+const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
     const [expandMenu, setExpandMenu] = useState(null);
     const [menuItems, setMenuItems] = useState([]);
     const navigate = useNavigate();
@@ -52,6 +53,8 @@ const Sidebar = ({ open, handleDrawerClose }) => {
 
     const handleNavigation = (path) => {
 
+        handleMobileClose();
+
         if(path==="/logout"){
             logout(path);
         }
@@ -60,34 +63,24 @@ const Sidebar = ({ open, handleDrawerClose }) => {
         }
     };
 
-    const isPathMatching = (itemPath, children) => {
+    const getChildPath = (child) => '/'+child.menuId.roleId.path+'/'+child.subMenuPath;
 
-        
+    // Match whole path segments, so /admin/audit does not also match /admin/auditacceptance.
+    const isChildPathMatching = (child) => {
+        const childPath = getChildPath(child);
+        return location.pathname === childPath || location.pathname.startsWith(childPath + '/');
+    }
 
-        if (itemPath && (location.pathname === itemPath)) {
-          return true;
+    const isPathMatching = (itemPath, children) =>
+        (!!itemPath && location.pathname === itemPath) || children.some(isChildPathMatching);
+
+    // Keep the section that contains the current page open.
+    useEffect(() => {
+        const activeItem = menuItems.find((item) => item.children.some(isChildPathMatching));
+        if (activeItem) {
+            setExpandMenu(activeItem.menuId);
         }
-        if (children && children.some(child => location.pathname === ('/'+child.menuId.roleId.path+'/'+child.subMenuPath))) {
-            
-          return true;
-        }
-        return children.some(child => {
-            if(location.pathname.startsWith(('/'+child.menuId.roleId.path+'/'+child.subMenuPath)))
-                return true;
-            else 
-                return false;
-            }
-        );
-      };
-
-      const isChildPathMatching = (child) =>{
-        if(location.pathname === ('/'+child.menuId.roleId.path+'/'+child.subMenuPath))
-            return true;
-
-        if(location.pathname.startsWith(('/'+child.menuId.roleId.path+'/'+child.subMenuPath)))
-            return true;
-      }
-      
+    }, [menuItems, location.pathname]);
 
     const logout = () => {
 
@@ -115,127 +108,100 @@ const Sidebar = ({ open, handleDrawerClose }) => {
       };
 
 
-    const drawer = (
-        <>
-            <LoaderProgress open={isLoading}/>
+    const highlight = (theme) => alpha(theme.palette.sidebar.text, 0.15);
 
-        <Box component="div">
-             <Toolbar>
-            </Toolbar>
-            {/* <Divider />  */}
-            <List>
-                {menuItems.map((item, index) => (
-                    <div key={index}>
+    const drawer = (
+        <List component="nav" aria-label="Sections" sx={{ py: 1 }}>
+            {menuItems.map((item) => {
+                const hasChildren = item.children.length > 0;
+                const expanded = hasChildren && expandMenu === item.menuId;
+                const active = isPathMatching(item.path, item.children);
+
+                return (
+                    <Box key={item.menuId}>
                         <ListItem disablePadding>
                             <ListItemButton
-                                onClick={() => (item.children.length > 0 ? handleToggleSubMenu(item.menuId) : handleNavigation(item.path))}
-                                
+                                onClick={() => (hasChildren ? handleToggleSubMenu(item.menuId) : handleNavigation(item.path))}
+                                aria-expanded={hasChildren ? expanded : undefined}
                                 sx={{
-
-                                    ...(isPathMatching(item.path, item.children) && {backgroundColor: 'primary.main', 
-                                                                            color: 'primary.text',
-                                                                            borderRadius: '0px 25px 25px 0px',
-                                                                            mr: 2,
-                                                                            '&:hover':{
-                                                                                backgroundColor: 'primary.light', 
-                                                                                color: 'primary.text',
-                                                                                borderRadius: '0px 25px 25px 0px',
-                                                                                mr: 2,
-                                                                            }
-                                                                        }),
-                                    
+                                    minHeight: 42,
+                                    px: 1.75,
+                                    py: 0.75,
+                                    ...(active && { backgroundColor: highlight }),
+                                    '&:hover, &.Mui-focusVisible': { backgroundColor: highlight },
                                 }}
                             >
-                                <ListItemIcon sx={{color: "inherit"}}><DynamicIcon iconName={item.menuIcon} /></ListItemIcon>
-                                <ListItemText disableTypography primary={formatMenuDisplayLabel(item.menuName)} sx={{fontSize: '13px', fontWeight: 600}}/>
-                                {item.children.length > 0 && (expandMenu === item.menuId ? <ExpandLess /> : <ExpandMore />)}
+                                <ListItemIcon sx={{ color: 'inherit', minWidth: 32, '& svg': { fontSize: '20px' } }}>
+                                    <DynamicIcon iconName={item.menuIcon} />
+                                </ListItemIcon>
+                                <ListItemText disableTypography primary={formatMenuDisplayLabel(item.menuName)} sx={{ fontSize: '14px', lineHeight: 1.35, overflowWrap: 'anywhere' }} />
+                                {hasChildren && (expanded ? <ExpandMore sx={{ fontSize: '20px' }} /> : <ChevronRight sx={{ fontSize: '20px' }} />)}
                             </ListItemButton>
                         </ListItem>
-                        {item.children.length > 0 && (
-                            <Collapse in={expandMenu === item.menuId} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding>
-                                    {item.children.map((child, index) => (
-                                        <ListItem key={index} disablePadding>
-                                            <ListItemButton
-                                                onClick={(event) => {
-                                                    event.stopPropagation();
-                                                    handleNavigation(('/'+child.menuId.roleId.path+'/'+child.subMenuPath));
-                                                }}
-
-                                                sx={{
-                                                    transition: (theme) => theme.transitions.create(['margin', 'width'], {
-                                                        easing: theme.transitions.easing.sharp,
-                                                        duration: theme.transitions.duration.leavingScreen,
-                                                    }),
-                                                }}
-
-                                            >
-                                                <ListItemIcon sx={{ display: 'flex', 
-                                                                    justifyContent: 'center', 
-                                                                    alignItems: 'center' }}>
-                                                    <Lens sx={{ fontSize: '8px',
-                                                                ...(isChildPathMatching(child) ? {color: 'primary.light', fontSize: '12px'} : {color: 'sidebar.text'}), 
-                                                     }} />
-                                                </ListItemIcon>
-                                                
-                                                <ListItemText disableTypography primary={formatMenuDisplayLabel(child.subMenuName)} sx={{
-                                                    ...(isChildPathMatching(child) && {fontWeight: 900}), 
-                                                    fontSize: '13px',
-                                                }}/>
-                                            </ListItemButton>
-                                        </ListItem>
-                                    ))}
+                        {hasChildren && (
+                            <Collapse in={expanded} timeout="auto" unmountOnExit>
+                                <List disablePadding sx={{ pl: 1.75, pr: 1.5, py: 0.75 }}>
+                                    {item.children.map((child, index) => {
+                                        const childActive = isChildPathMatching(child);
+                                        return (
+                                            <ListItem key={index} disablePadding sx={{ gap: 1.25, py: 0.25 }}>
+                                                <Lens aria-hidden sx={{ fontSize: '6px', flexShrink: 0 }} />
+                                                <ListItemButton
+                                                    aria-current={childActive ? 'page' : undefined}
+                                                    onClick={() => handleNavigation(getChildPath(child))}
+                                                    sx={{
+                                                        minHeight: 32,
+                                                        px: 1,
+                                                        py: 0.5,
+                                                        borderRadius: '4px',
+                                                        ...(childActive && { backgroundColor: highlight }),
+                                                        '&:hover, &.Mui-focusVisible': { backgroundColor: highlight },
+                                                    }}
+                                                >
+                                                    <ListItemText
+                                                        disableTypography
+                                                        primary={formatMenuDisplayLabel(child.subMenuName)}
+                                                        sx={{ my: 0.25, fontSize: '14px', lineHeight: 1.35, fontWeight: childActive ? 700 : 400, overflowWrap: 'anywhere' }}
+                                                    />
+                                                </ListItemButton>
+                                            </ListItem>
+                                        );
+                                    })}
                                 </List>
                             </Collapse>
                         )}
-                    </div>
-                ))}
-            </List>
-        </Box>
-        </>
+                    </Box>
+                );
+            })}
+        </List>
     );
+
+    const surface = { width: drawerWidth, backgroundColor: 'sidebar.main', color: 'sidebar.text' };
 
     return (
         <>
-            {/* Mobile Drawer */}
+            <LoaderProgress open={isLoading} />
+
+            {/* Phones and tablets: overlay */}
             <Drawer
-                open={open}
+                open={mobileOpen}
                 variant="temporary"
-                onClose={handleDrawerClose}
-                ModalProps={{
-                    keepMounted: true,
-                }}
+                onClose={handleMobileClose}
+                ModalProps={{ keepMounted: true }}
                 sx={{
-                    display: { xs: 'block', sm: 'none' },
-                    '& .MuiDrawer-paper': {
-                        boxSizing: 'border-box',
-                        width: drawerWidth,
-                        overflowY: 'auto',
-                        backgroundColor: "sidebar.main",
-                        color: "sidebar.text"
-                    },
+                    display: { xs: 'block', md: 'none' },
+                    '& .MuiDrawer-paper': { ...surface, maxWidth: '85vw', boxSizing: 'border-box' },
                 }}
             >
                 {drawer}
             </Drawer>
 
-            {/* Desktop Drawer */}
-            <Drawer
-                open={open}
-                variant="persistent"
-                sx={{
-                    display: { xs: 'none', sm: 'block'},
-                    '& .MuiDrawer-paper': {
-                        
-                        width: drawerWidth,
-                    overflowY: 'auto',
-                    backgroundColor: "sidebar.main",
-                    color: "sidebar.text"
-                    },
-                }}
-            >
-                {drawer}
-            </Drawer>
+            {/* Desktop: column beside the page */}
+            {desktopOpen && (
+                <Box sx={{ ...surface, display: { xs: 'none', md: 'block' }, flexShrink: 0, [fixedShell]: { overflowY: 'auto' } }}>
+                    {drawer}
+                </Box>
+            )}
         </>
     );
 };

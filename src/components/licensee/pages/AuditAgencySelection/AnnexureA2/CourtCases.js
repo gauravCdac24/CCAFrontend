@@ -1,3 +1,4 @@
+import TableContainer from '@mui/material/TableContainer';
 import React, { useEffect, useState } from 'react';
 import { Box, Table, TableHead, TableRow, TableCell, TableBody, TextField, Button, Typography } from '@mui/material';
 import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureService';
@@ -146,7 +147,7 @@ console.log(initialRAAuditData);
         6. No ofCourt Cases / Police Complaints
       </Typography>
 
-      <Table>
+      <TableContainer sx={{ maxWidth: '100%' }}><Table>
         <TableHead>
           <TableRow sx={{ backgroundColor: 'tablecolor.main', color: 'tablecolor.text' }}>
             <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>S. No.</TableCell>
@@ -201,7 +202,7 @@ console.log(initialRAAuditData);
             </TableCell>
           </TableRow>
         </TableBody>
-      </Table>
+      </Table></TableContainer>
 
       <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
         <Button variant="contained" color="primary" onClick={handleSubmit}>

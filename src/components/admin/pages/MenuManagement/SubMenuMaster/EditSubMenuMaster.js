@@ -1,8 +1,9 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import {FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import {useEffect, useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -14,6 +15,7 @@ import showAlert from '../../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -283,33 +285,21 @@ const EditSubMenuMaster = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Update Sub Menu">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"subMenuName"}>
-                                    <Typography variant='body1'>Sub Menu Name*</Typography>
+                                    <Typography variant='body1'>Sub Menu Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="subMenuName"
@@ -331,7 +321,7 @@ const EditSubMenuMaster = () => {
                         
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"subMenuPath"}>
-                                    <Typography variant='body1'>Sub Menu Path*</Typography>
+                                    <Typography variant='body1'>Sub Menu Path<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="subMenuPath"
@@ -354,7 +344,7 @@ const EditSubMenuMaster = () => {
 
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"trackerHeading"}>
-                                    <Typography variant='body1'>Tracker Heading*</Typography>
+                                    <Typography variant='body1'>Tracker Heading<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="trackerHeading"
@@ -378,7 +368,7 @@ const EditSubMenuMaster = () => {
                             <Grid item >
 
                                 <InputLabel shrink={false} htmlFor={"menuId"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>Menu Name*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>Menu Name*</Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -402,7 +392,7 @@ const EditSubMenuMaster = () => {
 
 
                                             {
-                                                allMenuMasterList.map((item, index)=>(
+                                                activeOptions(allMenuMasterList, 'menuId', subMenuFormValues.menuId).map((item, index)=>(
 
                                                     <MenuItem key={index} value={item.menuId}>{item.menuName} {`(${item.roleId.roleName})`}</MenuItem>
 
@@ -418,7 +408,7 @@ const EditSubMenuMaster = () => {
 
                                     <Grid item>
                                         <InputLabel shrink={false} htmlFor={"subMenuOrder"}>
-                                            <Typography variant='body1' sx={{color: "#000000"}}>Sub Menu Order*</Typography>
+                                            <Typography variant='body1' sx={{color: 'formcolor.text'}}>Sub Menu Order*</Typography>
                                         </InputLabel>
 
                                         <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -464,7 +454,7 @@ const EditSubMenuMaster = () => {
                         
 
                         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Box sx={{width: '220px'}}>
+                            <Box sx={{width: '220px', maxWidth: '100%'}}>
                                 <Captcha setCaptcha={setCaptchaText} 
                                         setCaptchaInput={setCaptchaInput}
                                         captchaInput={captchaInput}
@@ -475,12 +465,12 @@ const EditSubMenuMaster = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

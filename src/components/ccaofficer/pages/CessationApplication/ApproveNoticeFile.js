@@ -7,6 +7,7 @@ import CessationService from '../../../../service/CessationService/CessationServ
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ApproveNoticeFile = () => {
   const { id } = useParams();
@@ -163,18 +164,12 @@ console.log("cessationList==-=-=-=->",cessationList)
     <>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div" sx={{mb: 2}}>
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
 
       <FormWrapper headingText="Approve Notice File">
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+        <Box component="form" noValidate >
           <Grid container spacing={2} direction="column">
             <Grid container sx={{ mt: 2 }}>
               <Grid item xs={6}>
@@ -206,7 +201,7 @@ console.log("cessationList==-=-=-=->",cessationList)
                 type="button"
                 fullWidth
                 variant="contained"
-                sx={{ maxWidth: '120px' }}
+                sx={{ minWidth: 110 }}
                 onClick={handleApprove}
               >
                 Approve
@@ -215,10 +210,10 @@ console.log("cessationList==-=-=-=->",cessationList)
             <Grid item>
               <Button
                 type="button"
-                color="reset"
+                color="inherit"
                 fullWidth
-                variant="contained"
-                sx={{ maxWidth: '120px',color:'white' }}
+                variant="outlined"
+                sx={{ minWidth: 110,color:'white' }}
                 onClick={handleReject}
               >
                 Reject

@@ -426,7 +426,7 @@ const handleDownload = async (appDocId, documentTitle, event) => {
           <Typography variant="h4" sx={{ display: 'inline-block' }}>
     For Government Ministry/Department/Agency/Authority
 </Typography>
-<Box sx={{ borderBottom: '2px solid #000', width: '76%', marginTop: '1px' }} />
+<Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '76%', marginTop: '1px' }} />
 
     
           {/* Organisation Details Section */}

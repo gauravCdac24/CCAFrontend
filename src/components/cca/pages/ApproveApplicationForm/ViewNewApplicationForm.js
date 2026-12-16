@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GridActionsCellItem } from "@mui/x-data-grid";
-import { Box, Grid, Switch, Tooltip, Typography } from "@mui/material";
+import { Box, Grid, Switch, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import dateFormatter from "../../../global/util/DateFormatter";
 import CustomTable from "../../../global/util/CustomTable";
@@ -22,7 +20,8 @@ import ApplicationReview from "../../../../service/NewLicenseService/Application
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PaymentIcon from "@mui/icons-material/Payment";
 import LicenseIssuanceService from "../../../../service/LicenseIssuanceService/LicenseIssuanceService";
-import FileUploadIcon from "@mui/icons-material/FileUpload";
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewNewApplicationForm = () => {
   const [isLoading, setLoading] = useState(false);
@@ -615,7 +614,7 @@ const ViewNewApplicationForm = () => {
   //       }
 
   //       return (
-  //         <Box sx={{ display: "flex", gap: "10px", mt: 1 }}>
+  //         <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
   //           {actionButtons}
   //         </Box>
   //       );
@@ -681,18 +680,17 @@ const ViewNewApplicationForm = () => {
           params.row.applicationCurrentStatus.toLowerCase() !== "pending"
         ) {
           actionButtons.push(
-            <Tooltip title="View the Renewal Application" key="view-renewal">
-              <GridActionsCellItem
-                icon={<VisibilityIcon color="success" />}
-                label="View"
+            <ActionButton
+                key="view-renewal"
+                label="View the Renewal Application"
+                color="success"
                 onClick={() =>
                   viewApplicationForms(
                     params.row.applicationType,
                     params.row.applicantUserName
                   )
                 }
-              />
-            </Tooltip>
+            />
           );
         }
 
@@ -701,34 +699,29 @@ const ViewNewApplicationForm = () => {
           params.row.applicationCurrentStatus === "Recomanded For Audit Agency"
         ) {
           actionButtons.push(
-            <Tooltip
-              title="Upload Undertaking & Auditors Details"
-              key="upload-undertaking"
-            >
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
-                label="Upload"
+            <ActionButton
+                key="upload-undertaking"
+                label="Upload Undertaking & Auditors Details"
+                color="error"
                 onClick={() => auditorDetails(params.row.applicantUserName)}
-              />
-            </Tooltip>
+            />
           );
         }
 
         // 3. REJECTION BUTTON
         if (params.row.applicationCurrentStatus === "Send To Rejection") {
           actionButtons.push(
-            <Tooltip title="Send To Rejection" key="Send To Rejection">
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
-                label="Guideline"
+            <ActionButton
+                key="Send To Rejection"
+                label="Send To Rejection"
+                color="error"
                 onClick={() => sendToRejection(params.row.applicantUserName)}
-              />
-            </Tooltip>
+            />
           );
         }
 
         return (
-          <Box sx={{ display: "flex", gap: "10px", mt: 1 }}>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
             {actionButtons}
           </Box>
         );

@@ -1,8 +1,9 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -14,6 +15,7 @@ import showAlert from '../../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -246,29 +248,21 @@ const EditAuditSubCriteria = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Update Audit Sub Criteria">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"auditSubCriteriaTitle"}>
-                                    <Typography variant='body1'>Audit Sub Criteria Title*</Typography>
+                                    <Typography variant='body1'>Audit Sub Criteria Title<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="auditSubCriteriaTitle"
@@ -295,7 +289,7 @@ const EditAuditSubCriteria = () => {
                         <Grid item xs={12} sm>
 
                             <InputLabel shrink={false} htmlFor={"auditCriteriaId"}>
-                                <Typography variant='body1' sx={{color: "#000000"}}>Audit Criteria*</Typography>
+                                <Typography variant='body1' sx={{color: 'formcolor.text'}}>Audit Criteria*</Typography>
                             </InputLabel>
 
                             <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -319,7 +313,7 @@ const EditAuditSubCriteria = () => {
 
 
                                         {
-                                            auditCriteriaList.map((item, index)=>(
+                                            activeOptions(auditCriteriaList, 'auditCriteriaId', auditFormValues.auditCriteriaId).map((item, index)=>(
 
                                                 <MenuItem key={index} value={item.auditCriteriaId}>{item.auditCriteriaTitle}</MenuItem>
 
@@ -339,7 +333,7 @@ const EditAuditSubCriteria = () => {
                             <Grid item xs={12} sm>
 
                                 <InputLabel shrink={false} htmlFor={"visible"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>Do you want to make it visible?*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>Do you want to make it visible?*</Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -385,12 +379,12 @@ const EditAuditSubCriteria = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

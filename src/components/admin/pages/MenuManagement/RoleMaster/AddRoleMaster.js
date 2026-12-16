@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import {Typography} from '@mui/material';
+import { Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import {useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -12,6 +12,7 @@ import LoaderProgress from '../../../../global/common/LoaderProgress';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 
 //Errors
@@ -192,33 +193,21 @@ const AddRoleMaster = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Add Role">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item xs={6} sm>
                                 <InputLabel shrink={false} htmlFor={"roleName"}>
-                                    <Typography variant='body1'>Role*</Typography>
+                                    <Typography variant='body1'>Role<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="roleName"
@@ -241,7 +230,7 @@ const AddRoleMaster = () => {
                         <Grid container  spacing={2} direction="column">
                             <Grid item xs={6} sm>
                                 <InputLabel shrink={false} htmlFor={"description"}>
-                                    <Typography variant='body1'>Role Name*</Typography>
+                                    <Typography variant='body1'>Role Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="description"
@@ -268,7 +257,7 @@ const AddRoleMaster = () => {
 
                             <Grid item xs={6} sm>
                                 <InputLabel shrink={false} htmlFor={"path"}>
-                                    <Typography variant='body1'>Path*</Typography>
+                                    <Typography variant='body1'>Path<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="path"
@@ -291,7 +280,7 @@ const AddRoleMaster = () => {
                         <Grid container  spacing={2} direction="column">
                             <Grid item xs={6} sm>
                                 <InputLabel shrink={false} htmlFor={"homePage"}>
-                                    <Typography variant='body1'>Home Page*</Typography>
+                                    <Typography variant='body1'>Home Page<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="homePage"
@@ -315,7 +304,7 @@ const AddRoleMaster = () => {
 
 
                         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Box sx={{width: '220px'}}>
+                            <Box sx={{width: '220px', maxWidth: '100%'}}>
                                 <Captcha setCaptcha={setCaptchaText} 
                                         setCaptchaInput={setCaptchaInput}
                                         captchaInput={captchaInput}
@@ -326,12 +315,12 @@ const AddRoleMaster = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

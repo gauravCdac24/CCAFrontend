@@ -270,11 +270,11 @@ const handlePurposeChange = (event) => {
         <>
             <LoaderProgress open={isLoading} />
 
-            <Box component='form' noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit}>
+            <Box component='form' noValidate onSubmit={handleFormSubmit}>
             
             <Grid item xs={12} sm>
                 <InputLabel shrink={false} htmlFor={"purpose"}>
-                    <Typography variant='body1'><b>1. Select the Purpose*</b></Typography>
+                    <Typography variant='body1'><b>1. Select the Purpose<span className="req-asterisk">*</span></b></Typography>
                 </InputLabel>
 
                 <RadioGroup
@@ -312,7 +312,7 @@ const handlePurposeChange = (event) => {
                 <Grid item xs={12} sm>
 
                     <InputLabel shrink={false} htmlFor={"ekycMode"}>
-                        <Typography variant='body1'><b>2. Select eKYC Mode(s)*</b></Typography>
+                        <Typography variant='body1'><b>2. Select eKYC Mode(s)<span className="req-asterisk">*</span></b></Typography>
                     </InputLabel>
 
                     <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -320,7 +320,7 @@ const handlePurposeChange = (event) => {
 
                         <FormGroup>
 
-                        {eKYCModeList.length>0 && eKYCModeList.map((item, index)=>(
+                        {eKYCModeList.length>0 && eKYCModeList.filter((item) => item.status === 'Active' || (formValues.ekycMode || []).includes(item.ekycModeId)).map((item, index)=>(
 
                             <FormControlLabel
                                 key={index}
@@ -361,7 +361,7 @@ const handlePurposeChange = (event) => {
 
                     <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
                                  <Button
-                                    sx={{ mr: 1, backgroundColor: "#000", color: "#FFFFFF" }}
+                                    sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
                                     variant="contained"
                                     disabled   
                                 >

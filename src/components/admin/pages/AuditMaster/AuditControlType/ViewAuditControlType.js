@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
+import { Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import AuditControlTypeService from '../../../../../service/AdminService/AuditControlTypeService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewAuditControlTypeDetails from './ViewAuditControlTypeDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewAuditControlType = () => {
     const [allAuditControlTypeList, setAllAuditControlTypeList] = useState([]);
@@ -176,12 +174,16 @@ const ViewAuditControlType = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewAuditControlType(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editAuditControlType(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewAuditControlType(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editAuditControlType(params.id)}
+                        />
                         
                     </>
                 ),

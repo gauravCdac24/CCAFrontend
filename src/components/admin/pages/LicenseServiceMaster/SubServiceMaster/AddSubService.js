@@ -1,9 +1,10 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { Typography,FormControl,Select,FormHelperText,MenuItem,RadioGroup,Radio,FormControlLabel,Checkbox} from '@mui/material';
+import { Typography, FormControl, Select, FormHelperText, MenuItem, RadioGroup, Radio, FormControlLabel, Checkbox } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -17,6 +18,7 @@ import { CheckBox } from '@mui/icons-material';
 import ServiceMaster from '../../../../../service/AdminService/ServiceMaster';
 import { useEffect } from 'react';
 import SubServiceMaster from '../../../../../service/AdminService/SubServiceMaster';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -171,28 +173,19 @@ useEffect(() => {
 
         <LoaderProgress open={isLoading} />
     
-        <Box component="div">
-    
-            <Grid container spacing={2} direction={'column'}>
-    
-                <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                    <Button variant="contained" onClick={handleBack}>
-                        <Typography variant="h6">Back</Typography>
-                    </Button>
-                </Grid>
-            </Grid>
-    
-        </Box>
+        <PageActions><Button variant="contained" onClick={handleBack}>
+                        Back
+                    </Button></PageActions>
     
         <FormWrapper headingText="Add Sub Service">
     
-            <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+            <Box component="form" noValidate onSubmit={handleFormSubmit} >
     
                 <Grid container spacing={2} direction="column">
     
                     <Grid item xs={12} sm>
                         <InputLabel shrink={false} htmlFor={"subServiceName"}>
-                            <Typography variant='body1'>Sub Service Name*</Typography>
+                            <Typography variant='body1'>Sub Service Name<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
                         <TextField
                             id="subServiceName"
@@ -214,7 +207,7 @@ useEffect(() => {
     
                     <Grid item xs={12} sm>
                         <InputLabel shrink={false} htmlFor="serviceId">
-                            <Typography variant='body1'>Service Name*</Typography>
+                            <Typography variant='body1'>Service Name<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
                         <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                             <Select
@@ -231,7 +224,7 @@ useEffect(() => {
                                 <MenuItem disabled value="">
                                     Service Name
                                 </MenuItem>
-                                {serviceData.map((item, index) => (
+                                {activeOptions(serviceData, 'serviceId', subServiceFormValues.serviceId).map((item, index) => (
                                     <MenuItem key={index} value={item.serviceId}>{item.serviceTitle}</MenuItem>
                                 ))}
                             </Select>
@@ -243,7 +236,7 @@ useEffect(() => {
     
                     <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="isMandatory">
-                                <Typography variant='body1'>Is Mandatory*</Typography>
+                                <Typography variant='body1'>Is Mandatory<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl component="fieldset" sx={{ mt: 1 }}>
                                 <Grid container direction="row" spacing={4}>
@@ -282,12 +275,12 @@ useEffect(() => {
     
                 <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                     <Grid item>
-                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                             Submit
                         </Button>
                     </Grid>
                     <Grid item>
-                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                             Reset
                         </Button>
                     </Grid>

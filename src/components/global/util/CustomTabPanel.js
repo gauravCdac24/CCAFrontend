@@ -14,7 +14,15 @@ const CustomTabPanel = (props) => {
             {...other}
         >
             {value === index && (
-                <Box sx={{p: 3}}>
+                <Box sx={{
+                    mt: 2,
+                    p: { xs: 2, sm: 3 },
+                    border: 1,
+                    borderColor: 'tablecolor.border',
+                    borderRadius: '8px',
+                    backgroundColor: 'formcolor.main',
+                    color: 'formcolor.text',
+                }}>
                     <Box>{children}</Box>
                 </Box>
             )}

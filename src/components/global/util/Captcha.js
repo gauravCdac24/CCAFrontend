@@ -1,10 +1,10 @@
 import {useState, useEffect, useRef} from 'react';
-import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import useTextToSpeech from './useTextToSpeech';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
-import { Typography, InputLabel, Box, useTheme } from '@mui/material';
+import { Box, IconButton, useTheme } from '@mui/material';
+import RequiredLabel from './RequiredLabel';
 
 const Captcha = ({setCaptcha, setCaptchaInput, captchaInput, captchaError, captchaErrorMsg}) =>{
 
@@ -124,55 +124,35 @@ const Captcha = ({setCaptcha, setCaptchaInput, captchaInput, captchaError, captc
     }, []);
 
 
+    const buttonStyle = {
+        width: 42,
+        height: 42,
+        flexShrink: 0,
+        color: 'formcolor.text',
+        border: 1,
+        borderColor: 'tablecolor.border',
+        borderRadius: '6px',
+    };
+
     return (
         <Box component='div' sx={{mt: 2}}>
-        
-        <Grid container  sx={{
-                    margin: "0%",
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    
-                }}>
 
-                    <Grid item>
-                        <Grid container spacing={1}>
-                            <Grid  item xs="auto" >
-                                <canvas style={{backgroundColor: "transparent", marginTop: "2px"}} ref={canvasRef} width="150" height="45"></canvas> 
-                            </Grid>
-                            <Grid  item xs="auto" 
-                                   sx={{
-                                        height: "45",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        
-                                      }} 
-                            >
-                                <Grid container direction="column">
-                                    <Grid  item xs="auto" sx={{backgroundColor: "primary.main", borderRadius: "50%", height: "24px" }}>
-                                        <RefreshIcon  onClick={generateCaptcha} sx={{cursor: 'pointer', color: "#FFFFFF"}} />
-                                    </Grid>
-                                {isSpeechSupported ? 
-                                    <Grid  item xs="auto" sx={{backgroundColor: "primary.main", borderRadius: "50%", height: "24px", marginTop: "4px" }}> 
-                                        <VolumeUpIcon  onClick={speakEachCharacter} sx={{cursor: 'pointer', color: "#FFFFFF"}} />
-                                    </Grid> : ''}
-                                    </Grid>
-                                
-                            </Grid>
-                        </Grid>
-                    </Grid>
+                <RequiredLabel htmlFor="captcha">Enter Captcha</RequiredLabel>
 
-                               
-                </Grid>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
+                    <Box sx={{ flex: '1 1 auto', minWidth: 0, display: 'flex', justifyContent: 'center', borderRadius: '6px', backgroundColor: theme.palette.formcolor.text === '#FFFFFF' ? 'formcolor.textfield' : '#E5EDF7' }}>
+                        <canvas style={{ display: 'block', maxWidth: '100%' }} ref={canvasRef} width="150" height="45" aria-label="Captcha image"></canvas>
+                    </Box>
+                    <IconButton aria-label="Get a new captcha" title="Get a new captcha" onClick={generateCaptcha} sx={buttonStyle}>
+                        <RefreshIcon />
+                    </IconButton>
+                    {isSpeechSupported && (
+                        <IconButton aria-label="Listen to the captcha" title="Listen to the captcha" onClick={speakEachCharacter} sx={buttonStyle}>
+                            <VolumeUpIcon />
+                        </IconButton>
+                    )}
+                </Box>
 
-                <InputLabel
-                            shrink={false}
-                            htmlFor={"captcha"}
-                        >
-                        <Typography variant='body1'>Enter Captcha*</Typography>
-                </InputLabel>
-                
                 <TextField
                             margin="dense"
                             required

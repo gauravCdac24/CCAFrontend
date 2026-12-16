@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import LicenseIssuanceService from "../../../service/LicenseIssuanceService/LicenseIssuanceService";
 import LoaderProgress from "../../global/common/LoaderProgress";
-import { Box, Button, Grid, IconButton, Link, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tooltip, Typography } from "@mui/material";
+import { Box, Button, Grid, Link, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material";
 import { timeStampToDate } from "../../global/util/TimestampConverter";
 import showAlert from "../../global/common/MessageBox/AlertService";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import ESPApplicationService from "../../../service/ESPApplicationService/ESPApplicationService";
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import PreviewApplication from "./ESPApplication/PreviewApplication";
 import dayjs from "dayjs";
 import PreviewPreviousApplication from "./ESPApplication/PreviewPreviousApplication";
@@ -17,7 +15,8 @@ import CessationService from "../../../service/CessationService/CessationService
 import LicenseCessationChecklist from "./CessationLicense/LicenseCessationChecklist";
 import { encrypt } from "../../global/util/EncryptDecrypt";
 import ViewCessationApplication from "./CessationLicense/ViewCessationApplication";
-import DownloadIcon from '@mui/icons-material/Download';
+
+import ActionButton from '../../global/common/ActionButton';
 
 const ViewLicense = () => {
 
@@ -378,12 +377,11 @@ useEffect(() => {
                         <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
 
                             <Box sx={{
-                                backgroundImage: 'url("/images/calicensebg.jpg")',
-                                backgroundPosition: 'center',
-                                backgroundRepeat: 'no-repeat',
-                                backgroundSize: 'cover',
-                                boxShadow: 'rgba(17, 17, 26, 0.1) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 48px',
-                                width: '600px',
+                                border: 1,
+                                borderColor: 'tablecolor.border',
+                                backgroundColor: 'formcolor.main',
+                                color: 'formcolor.text',
+                                width: '600px', maxWidth: '100%',
                                 p: 2,
                                 borderRadius: '10px',
                             }}
@@ -427,7 +425,7 @@ useEffect(() => {
                                         </Grid>
                                         <Grid item xs>
                                             <Typography > <Link onClick={() => handleDownload(licenseDetails.licenseId)}
-                                                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
+                                                sx={{ color: 'tracker.link', cursor: 'pointer', textDecoration: 'underline' }}
                                             >
                                                 Download
                                             </Link></Typography>
@@ -483,7 +481,7 @@ useEffect(() => {
                 mt: 6,
             }}
         >
-            <Grid container mt={2} sx={{ width: "600px" }}>
+            <Grid container mt={2} sx={{ width: "600px", maxWidth: '100%' }}>
                 <Grid item xs={12}>
                     <TableContainer>
                         <Table sx={{ border: 0.5, borderColor: "grey.500" }}>
@@ -593,25 +591,17 @@ useEffect(() => {
                                         }}
                                     >
                                         <>
-                                            <Tooltip title="View">
-                                                <IconButton
-                                                    aria-label="view"
-                                                    color="success"
-                                                    onClick={viewCessationApplication}
-                                                >
-                                                    <VisibilityIcon />
-                                                </IconButton>
-                                            </Tooltip>
+                                            <ActionButton
+                                                label="View"
+                                                color="success"
+                                                onClick={viewCessationApplication}
+                                            />
                                             {getAllLicenseId?.status === "reject_from_cca_officer" && (
-                                                <Tooltip title="Edit">
-                                                    <IconButton
-                                                        aria-label="edit"
-                                                        color="info"
-                                                        onClick={handleEditApplySubmit}
-                                                    >
-                                                        <EditIcon />
-                                                    </IconButton>
-                                                </Tooltip>
+                                                <ActionButton
+                                                    label="Edit"
+                                                    color="info"
+                                                    onClick={handleEditApplySubmit}
+                                                />
                                             )}
                                         </>
                                     </TableCell>
@@ -643,7 +633,7 @@ useEffect(() => {
                                 mt: 6
                             }}>
 
-                                <Grid container mt={2} sx={{ width: '600px' }}>
+                                <Grid container mt={2} sx={{ width: '600px', maxWidth: '100%' }}>
                                     <Grid item xs={12}>
                                         <TableContainer>
                                             <Table sx={{ border: 0.5, borderColor: 'grey.500' }}>
@@ -667,31 +657,25 @@ useEffect(() => {
                                                         <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1 }}>
 
                                                             <>
-                                                                <Tooltip title="View">
-                                                                    <IconButton
-                                                                        aria-label="view"
-                                                                        color="success"
-                                                                        onClick={viewApplication}
-                                                                    ><VisibilityIcon /></IconButton>
-                                                                </Tooltip>
+                                                                <ActionButton
+                                                                    label="View"
+                                                                    color="success"
+                                                                    onClick={viewApplication}
+                                                                />
 
                                                                 {(applicationDetails.applicationStatus === "Not Completed" || applicationDetails.applicationStatus === "Under Review") && (
-                                                                    <Tooltip title="Edit">
-                                                                        <IconButton
-                                                                            aria-label="edit"
-                                                                            color="info"
-                                                                            onClick={editApplication}
-                                                                        ><EditIcon /></IconButton>
-                                                                    </Tooltip>
+                                                                    <ActionButton
+                                                                        label="Edit"
+                                                                        color="info"
+                                                                        onClick={editApplication}
+                                                                    />
                                                                 )}
                                                             {applicationDetails.applicationStatus !== "Not Completed" && (
-                                                            <Tooltip title="Download">
-                                                                <IconButton
-                                                                    aria-label="download"
-                                                                    color="info"
-                                                                    onClick={downloadApplicationForm} 
-                                                                ><DownloadIcon /></IconButton>
-                                                                </Tooltip>)}
+                                                            <ActionButton
+                                                                label="Download"
+                                                                color="info"
+                                                                onClick={downloadApplicationForm}
+                                                            />)}
                                                             </>
                                                         </TableCell>
 
@@ -714,7 +698,7 @@ useEffect(() => {
                                         alignItems: 'center',
                                         mt: 6
                                     }}>
-                                        <TableContainer component={Box} sx={{ width: '600px', border: '1px solid', color: 'primary.main', borderRadius: '10px' }}>
+                                        <TableContainer component={Box} sx={{ width: '600px', maxWidth: '100%', border: '1px solid', color: 'primary.main', borderRadius: '10px' }}>
                                             <Table aria-label="customized table">
                                                 <TableBody>
                                                     <TableRow>
@@ -759,7 +743,7 @@ useEffect(() => {
                                     <TableContainer
                                         component={Box}
                                         sx={{
-                                            width: "600px",
+                                            width: "600px", maxWidth: '100%',
                                             border: "1px solid",
                                             color: "primary.main",
                                             borderRadius: "10px",
@@ -824,7 +808,7 @@ useEffect(() => {
                         mt: 6
                     }}>
 
-                        <Grid container mt={2} sx={{ width: '600px' }}>
+                        <Grid container mt={2} sx={{ width: '600px', maxWidth: '100%' }}>
                             <Grid item xs={12} sx={{ textAlign: 'center', mb: 2 }}>
                                 <Typography variant="h5">Previous Application</Typography>
                             </Grid>
@@ -857,13 +841,11 @@ useEffect(() => {
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1 }}>
 
                                                         <>
-                                                            <Tooltip title="View">
-                                                                <IconButton
-                                                                    aria-label="view"
-                                                                    color="success"
-                                                                    onClick={() => viewPrevApplicationDetails(item.esignLicenseeAppId)}
-                                                                ><VisibilityIcon /></IconButton>
-                                                            </Tooltip>
+                                                            <ActionButton
+                                                                label="View"
+                                                                color="success"
+                                                                onClick={() => viewPrevApplicationDetails(item.esignLicenseeAppId)}
+                                                            />
 
 
                                                         </>

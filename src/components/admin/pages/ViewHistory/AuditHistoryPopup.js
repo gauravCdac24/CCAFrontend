@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Box,
-  Chip,
-  CircularProgress,
-  Divider,
-  InputAdornment,
-  List,
-  ListItemButton,
-  Paper,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Box, Chip, CircularProgress, Divider, InputAdornment, List, ListItemButton, Paper, TextField, Typography } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import dateFormatter from "../../../global/util/DateFormatter";
 import { esignLabel, loadApplicantAuditHistory } from "./auditTracking";
@@ -134,7 +123,7 @@ const AuditHistoryPopup = ({ auditor }) => {
           mb: 2,
         }}
       >
-        <Box sx={{ flex: 1, minWidth: 220 }}>
+        <Box sx={{ flex: 1, minWidth: 'min(220px, 100%)' }}>
           <Typography variant="subtitle1" fontWeight={700}>
             {auditor?.auditorName || "-"}
           </Typography>

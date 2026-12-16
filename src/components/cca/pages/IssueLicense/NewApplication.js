@@ -1,7 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import {Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import ClientService from '../../../../service/NewLicenseService/ClientService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -9,6 +6,7 @@ import CustomTable from '../../../global/util/CustomTable';
 import ApplicationTypeService from '../../../../service/AdminService/ApplicationType'
 import LicenseCcaReview from './LicenseCcaReview';
 import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
+import ActionButton from '../../../global/common/ActionButton';
 
 const formatApplicationStatus = (status) => {
     if (!status) {
@@ -110,9 +108,11 @@ const NewApplication = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="Review License Details">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="Review" onClick={() => reviewLicense(params.row)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="Review License Details"
+                            color="success"
+                            onClick={() => reviewLicense(params.row)}
+                        />
                         
                     </>
                 ),

@@ -3,6 +3,8 @@ import AuditService from "../../../../service/AuditService/AuditService";
 import AnnexureService from "../../../../service/AnnexureA2Service/AnnexureService";
 import ApplicationReviewCommittee from "../../../../service/RenewLicenseService/ApplicationReviewCommittee";
 import { encrypt } from "../../../global/util/EncryptDecrypt";
+import { withRequestHeaders } from "../../../global/util/requestHeaders";
+import { getFullNames, plainUserName } from "../../../global/util/userName";
 
 const ANNEXURE_SECTIONS = [
   { apiNum: "1", title: "1. Annual Audit Period Details" },
@@ -214,12 +216,13 @@ const pullDetails = (node, fields = REMARK_FIELDS) => {
   return details;
 };
 
+const pullActorUserName = (node) =>
+  plainUserName(
+    textOf(node?.reviewerUserName) || textOf(node?.createdBy) || textOf(node?.updatedBy)
+  );
+
 const pullActor = (node, fallback = "") => {
-  const actor =
-    textOf(node?.reviewerUserName) ||
-    textOf(node?.createdBy) ||
-    textOf(node?.updatedBy) ||
-    textOf(node?.auditorName);
+  const actor = pullActorUserName(node) || textOf(node?.auditorName);
   if (!actor || actor.length > 80) return fallback;
   return actor;
 };
@@ -277,6 +280,7 @@ const eventsFromPayload = (payload, { category, title, actor, order, fields }) =
       category,
       title: controlNo ? `${title} (${controlNo})` : title,
       actor: pullActor(node, actor),
+      actorUserName: pullActorUserName(node),
       rawTime: pullTime(node),
       order: order + index,
       details: pullDetails(node, fields),
@@ -317,7 +321,7 @@ const sortEvents = (events) => {
   return [...start, ...middle, ...end];
 };
 
-const safe = async (fn) => {
+const settle = async (fn) => {
   try {
     return await fn();
   } catch (error) {
@@ -393,6 +397,10 @@ export const esignLabel = (status) => {
   if (value === "FAILED") return "eSign failed";
   return "Not eSigned";
 };
+
+/** Identifies one auditor row across page loads; row ids depend on list order. */
+export const auditorKey = (row) =>
+  [row.agencyId, row.userName, row.auditorName].map((part) => String(part ?? "")).join("::");
 
 export async function loadAuditorTracking() {
   const [agencyRes, userRes, selectionRes, applicationRes] = await Promise.all([
@@ -478,7 +486,7 @@ export async function loadAuditorTracking() {
   );
 
   const assignedLists = await mapPool(knownUserNames, 4, async (userName) => {
-    const response = await safe(() =>
+    const response = await settle(() =>
       ApplicationReviewCommittee.getAllApplicationForAuditor(userName)
     );
     return { userName, applications: asList(response) };
@@ -512,8 +520,8 @@ export async function loadAuditorTracking() {
 
   const enriched = await mapPool(Array.from(applicantSeeds.values()), 5, async (seed) => {
     const [formRes, esignRes] = await Promise.all([
-      safe(() => AuditService.getAuditorApplicationbyApplicatantUserName(seed.applicantUserName)),
-      safe(() => AuditService.getAuditEsignStatus(seed.applicantUserName)),
+      settle(() => AuditService.getAuditorApplicationbyApplicatantUserName(seed.applicantUserName)),
+      settle(() => AuditService.getAuditEsignStatus(seed.applicantUserName)),
     ]);
     const form = formRes?.data && typeof formRes.data === "object" ? formRes.data : {};
     const auditorNames = (Array.isArray(form.auditorDesscription) ? form.auditorDesscription : [])
@@ -713,11 +721,21 @@ const esignEvent = (esign, signed) => {
   };
 };
 
-export async function loadApplicantAuditHistory(applicant) {
+/**
+ * Reads the application audit by default. Another audit is chosen with headers; an
+ * annual audit also needs its service and a check for the rows that belong to it.
+ */
+export async function loadApplicantAuditHistory(
+  applicant,
+  { headers, auditService = AuditService, belongs } = {}
+) {
   const userName = applicant?.applicantUserName;
   if (!userName) {
     return { events: [], error: "Applicant username is missing." };
   }
+  const belonging = (rows) =>
+    belongs && Array.isArray(rows) ? rows.filter(belongs) : rows;
+  const safe = (fn) => settle(() => (headers ? withRequestHeaders(headers, fn) : fn()));
 
   const [
     selectionRes,
@@ -733,18 +751,18 @@ export async function loadApplicantAuditHistory(applicant) {
     esignRes,
     signedRes,
   ] = await Promise.all([
-    safe(() => AuditService.getAllAuditSelectionByUsername(userName)),
-    safe(() => AuditService.getAuditorApplicationbyApplicatantUserName(userName)),
-    safe(() => AuditService.getByApplicantUserNames(userName)),
-    safe(() => AuditService.viewRemarks(userName)),
-    safe(() => AuditService.getByAllAuditorRemarksByApplicantUserName(userName)),
+    safe(() => auditService.getAllAuditSelectionByUsername(userName)),
+    safe(() => auditService.getAuditorApplicationbyApplicatantUserName(userName)),
+    safe(() => auditService.getByApplicantUserNames(userName)),
+    safe(() => auditService.viewRemarks(userName)),
+    safe(() => auditService.getByAllAuditorRemarksByApplicantUserName?.(userName)),
     safe(() => AnnexureService.getAnnexureMainByUsername(userName)),
-    safe(() => AuditService.auditNCReport(userName)),
-    safe(() => AuditService.getAllShortComming(userName)),
-    safe(() => AuditService.getByAllShortCommingReportApplicantUserName(userName)),
-    safe(() => AuditService.getByApplicantActionTaken(userName)),
-    safe(() => AuditService.getAuditEsignStatus(userName)),
-    safe(() => AuditService.getEsignedDocumentId(userName)),
+    safe(() => auditService.auditNCReport(userName)),
+    safe(() => auditService.getAllShortComming(userName)),
+    safe(() => auditService.getByAllShortCommingReportApplicantUserName?.(userName)),
+    safe(() => auditService.getByApplicantActionTaken(userName)),
+    safe(() => auditService.getAuditEsignStatus?.(userName)),
+    safe(() => auditService.getEsignedDocumentId?.(userName)),
   ]);
 
   const annexureSections = await mapPool(ANNEXURE_SECTIONS, 6, async (section) => {
@@ -781,7 +799,7 @@ export async function loadApplicantAuditHistory(applicant) {
   if (undertaking) events.push(undertaking);
 
   events.push(
-    ...eventsFromPayload(criteriaRes?.data, {
+    ...eventsFromPayload(belonging(criteriaRes?.data), {
       category: "audit",
       title: "Audit application review",
       actor: "Auditor",
@@ -857,7 +875,7 @@ export async function loadApplicantAuditHistory(applicant) {
       actor: "Reviewer",
       order: 480,
     }),
-    ...eventsFromPayload(actionRes?.data, {
+    ...eventsFromPayload(belonging(actionRes?.data), {
       category: "nc",
       title: "Applicant response on NC",
       actor: "Applicant",
@@ -867,8 +885,14 @@ export async function loadApplicantAuditHistory(applicant) {
 
   events.push(esignEvent(esignRes?.data, signedRes?.data));
 
+  const fullNames = await getFullNames(events.map((event) => event.actorUserName));
+  const namedEvents = events.map((event) => ({
+    ...event,
+    actor: fullNames[event.actorUserName] || event.actor,
+  }));
+
   return {
-    events: sortEvents(dedupeEvents(events)),
+    events: sortEvents(dedupeEvents(namedEvents)),
     error: "",
   };
 }

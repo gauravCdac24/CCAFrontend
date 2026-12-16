@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import SubMenuInternalMasterService from '../../../../../service/AdminService/SubMenuInternalMasterService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -10,6 +7,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewSubMenuInternalMasterDetails from './ViewSubMenuInternalMasterDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewSubMenuInternalMaster = () => {
     const [allSubMenuInternalMasterList, setAllSubMenuInternalMasterList] = useState([]);
@@ -134,12 +132,16 @@ const ViewSubMenuInternalMaster = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewSubMenuInternalMaster(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editSubMenuInternalMaster(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewSubMenuInternalMaster(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editSubMenuInternalMaster(params.id)}
+                        />
                     </>
                 ),
             },

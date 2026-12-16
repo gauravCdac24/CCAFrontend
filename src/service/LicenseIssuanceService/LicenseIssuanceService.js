@@ -20,6 +20,7 @@ const GET_RENEWAL_START_DATE_BY_USERNAME = "/get-renewal-start-date-by-username"
 const GET_RENEWAL_WINDOW_BY_USERNAME = "/renewal-window-by-username";
 const GET_RENEWAL_EXTENSION_CANDIDATES = "/renewal-extension-candidates";
 const GRANT_RENEWAL_EXTENSION = "/grant-renewal-extension";
+const GET_PUBLIC_REGISTERED_CAS = "/public/registered-cas";
 
 const auth = () => {
   const state = store.getState();
@@ -181,6 +182,15 @@ const uploadBankGuaranteeProof = (obj)=>{
   })
 
   }
+  /** Every license issued to a CA, latest first. This endpoint expects the username as plain text. */
+  const getAllLicenseDetailsByUserName = (username) => {
+    return API.get(LICENSE_ISSUANCE_SERVICE_BASE_URL + "/get-all-license-details-by-username", {
+      params: {
+        id: username,
+      }
+    })
+  }
+
   const getRenewalStartDateByUsername = (username) => {
 
    
@@ -214,8 +224,11 @@ const uploadBankGuaranteeProof = (obj)=>{
       remarks: obj.remarks || '',
     });
   }
-  
-  
+  // Public page: visitors have no session, so a 401 must not show "Session Expired".
+  const getPublicRegisteredCAs = () => {
+    return API.get(LICENSE_ISSUANCE_SERVICE_BASE_URL + GET_PUBLIC_REGISTERED_CAS, { publicRequest: true });
+  }
+
 export default {grantInLicneseApproval,
                 uploadBankGuaranteeProof,
                 getLicenseFormDefaults,
@@ -227,8 +240,10 @@ export default {grantInLicneseApproval,
                 viewLicenseDocument,
                 getAllLicenseDetails,
                 getLicenseDetailsByUserName,
+                getAllLicenseDetailsByUserName,
                 getRenewalStartDateByUsername,
                 getRenewalWindowByUsername,
                 getRenewalExtensionCandidates,
                 grantRenewalExtension,
+                getPublicRegisteredCAs,
 };

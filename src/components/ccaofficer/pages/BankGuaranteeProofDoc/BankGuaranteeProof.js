@@ -421,11 +421,11 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
             <LoaderProgress open={isLoading} />
 
             <FormWrapper headingText="Fill Bank Guarantee Proof Details">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+                <Box component="form" noValidate >
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="bankGuaranteeNumber">
-                                <Typography variant='body1'>Bank Guarantee Number*</Typography>
+                                <Typography variant='body1'>Bank Guarantee Number<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="bankGuaranteeNumber"
@@ -447,7 +447,7 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="bankName">
-                                <Typography variant='body1'>Bank Name*</Typography>
+                                <Typography variant='body1'>Bank Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl fullWidth margin="dense" size="small" error={!!formErrors.bankName}>
                                 <Select
@@ -471,7 +471,7 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="bankGuaranteeIssueDate">
-                                <Typography variant='body1'>Bank Guarantee Issue Date*</Typography>
+                                <Typography variant='body1'>Bank Guarantee Issue Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="bankGuaranteeIssueDate"
@@ -492,7 +492,7 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="issueDate">
-                                <Typography variant='body1'>Issue Date*</Typography>
+                                <Typography variant='body1'>Issue Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="issueDate"
@@ -513,7 +513,7 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="expiryDate">
-                                <Typography variant='body1'>Expiry Date*</Typography>
+                                <Typography variant='body1'>Expiry Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="expiryDate"
@@ -534,9 +534,9 @@ const BankGuaranteeProof = forwardRef(({intentAppId, applicantUsername, grantApp
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="file" sx={{ mb: 1 }}>
-                                <Typography variant='body1'>Upload Bank Guarantee Proof*</Typography>
+                                <Typography variant='body1'>Upload Bank Guarantee Proof<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
-                            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                                 <Grid item>
                                     <Button
                                         component="label"

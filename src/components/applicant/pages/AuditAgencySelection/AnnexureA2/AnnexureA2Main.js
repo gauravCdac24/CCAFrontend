@@ -54,7 +54,7 @@ const AnnexureA2Main = () => {
                  {isCollapse ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                </IconButton>
                </Box>
-               <Collapse in={isCollapse} sx={{pl: 1, pr: 1, m: 2, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+               <Collapse in={isCollapse} sx={{pl: 1, pr: 1, m: 2, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
                     <AuditDetails />
                     <InternalAuditDetails />
                     <EKYCAuditDetails />

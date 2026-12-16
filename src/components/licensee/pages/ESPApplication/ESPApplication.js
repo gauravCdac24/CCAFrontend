@@ -1,10 +1,11 @@
-import { Box, Button, Grid, Step, StepLabel, Stepper } from "@mui/material";
+import { Box, Button, Grid, } from "@mui/material";
 import { useState } from "react";
 import ESPApplicationStepOne from "./ESPApplicationStepOne";
 import FormWrapper from "../../../global/util/FormWrapper";
 import ESPApplicationStepTwo from "./ESPApplicationStepTwo";
 import ESPApplicationStepThree from "./ESPApplicationStepThree";
 import ESPApplicationStepFinal from "./ESPApplicationStepFinal";
+import ProgressStepper from '../../../global/util/ProgressStepper';
 
 const steps = [
     'Selection of eKYC Mode',
@@ -42,17 +43,9 @@ const ESPApplication = () => {
     }
 
     return (
-        <FormWrapper headingText="eSign Service Provider Application">
+        <FormWrapper wrapperWidth="100%" headingText="eSign Service Provider Application">
 
-            <Stepper activeStep={activeStep}>
-                {
-                    steps.map((label, index)=>(
-                        <Step key={index}>
-                            <StepLabel>{label}</StepLabel>
-                        </Step>
-                    ))
-                }
-            </Stepper>
+            <ProgressStepper steps={steps} activeStep={activeStep} />
 
             <Box sx={{mt: 2, mb: 2}}>                
                  {renderStep(activeStep)}           

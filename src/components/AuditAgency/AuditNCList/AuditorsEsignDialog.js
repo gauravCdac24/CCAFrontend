@@ -217,7 +217,7 @@ const AuditorsEsignDialog = ({
       <TableContainer>
         <Table size="small">
           <TableHead>
-            <TableRow sx={{ backgroundColor: "tablecolor.main" }}>
+            <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Sl. No.</TableCell>
               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Auditor Name</TableCell>
               <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Certificate Type</TableCell>

@@ -126,10 +126,11 @@ const deleteApplicationType = (id) =>{
 	})
 }
 
-const generatePdf = (intentId) =>{
+const generatePdf = (intentId, formOnly = false) =>{
 	return API.get(ADMIN_SERVICE+APPLICATION_FORM_GENERATE_FOR_COMPANY,{
 		params:{
-			intentId:intentId
+			intentId:intentId,
+			formOnly
 		},
 		responseType: 'blob', 
 		...sconfig

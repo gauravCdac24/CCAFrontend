@@ -162,7 +162,7 @@ const AuditControls = ({ selectedAuditAgencyId }) => {
         sx={{
           pl: 1,
           pr: 1,
-          backgroundColor: "primary.light",
+          backgroundColor: "formcolor.main",
           color: "text.primary",
           mt: 1,
           borderRadius: 1,

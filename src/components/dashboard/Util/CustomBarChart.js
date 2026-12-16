@@ -31,6 +31,7 @@ const CustomBarChart = ({
   const mainChartBar = {
     series: safeSeries,
     options: {
+      ...(colors && { colors }),
       chart: {
         id: `mainchart${id}`,
         type: 'bar',
@@ -69,6 +70,7 @@ const CustomBarChart = ({
         position: 'bottom',
         offsetY: 10,
         show: legend,
+        labels: { colors: isDarkMode ? '#FFFFFF' : '#000000' },
       },
       fill: {
         opacity: 1,

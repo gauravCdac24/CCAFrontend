@@ -160,14 +160,14 @@ console.log(requiredDoc)
     <>
       <LoaderProgress open={isLoading} />
       <FormWrapper headingText="Fill Payment Proof Details">
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
           <Grid container spacing={2} sx={{ maxWidth: 600, margin: "auto", p: 3 }}>
             {/* File Upload */}
             <Grid item xs={12}>
               <InputLabel shrink={false} htmlFor="netWorthDoc">
                 <Typography variant="body1">Upload Payment Proof Document (Only PDF, Max 5MB)<span className="req-asterisk">*</span></Typography>
               </InputLabel>
-              <Grid container direction="row" sx={{ border: "1px solid #cfcfcf", borderRadius: "5px" }}>
+              <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: "5px" }}>
                 <Grid item>
                   <Button component="label" variant="contained" startIcon={<CloudUploadIcon />}>
                     Upload file

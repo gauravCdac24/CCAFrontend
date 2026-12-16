@@ -26,7 +26,7 @@ const MyTheme = ({ children }) => {
   const appbarColor = useSelector((state) => state.colorMode.appbarColor);
   const increment = useSelector((state)=>state.fontSize.incdec);
   
-  const themeTypography = Typography(`'Public Sans', sans-serif`, increment);
+  const themeTypography = Typography(`Arial, Helvetica, sans-serif`, increment);
   const themePalette = Palette(colorMode,footerColor,isDarkMode, sidebarColor, appbarColor);
 
   const dispatch = useDispatch();
@@ -84,6 +84,21 @@ const MyTheme = ({ children }) => {
             <CssBaseline />
             <GlobalStyles
               styles={{
+                '.MuiTypography-root, .MuiTableCell-body': { overflowWrap: 'break-word' },
+                '.MuiGrid-item > .MuiTypography-root, h1.MuiTypography-root, h2.MuiTypography-root, h3.MuiTypography-root, h4.MuiTypography-root, h5.MuiTypography-root, h6.MuiTypography-root': { overflowWrap: 'anywhere' },
+                // Text boxes inside tables keep a usable width on phones; the table scrolls
+                '.MuiTableCell-body .MuiTextField-root': { minWidth: '150px' },
+                // Year / month / state pickers (react-multi-select-component)
+                'div.rmsc': {
+                  '--rmsc-main': theme.palette.primary.main,
+                  '--rmsc-bg': theme.palette.formcolor.textfield,
+                  '--rmsc-border': theme.palette.tablecolor.border,
+                  '--rmsc-hover': theme.palette.action.hover,
+                  '--rmsc-selected': theme.palette.action.selected,
+                  '--rmsc-gray': theme.palette.text.secondary,
+                  color: theme.palette.formcolor.text,
+                },
+                '.app-link': { color: theme.palette.tracker.link, textDecoration: 'underline !important', cursor: 'pointer' },
                 '.req-asterisk': {
                   color: '#d32f2f',
                 },

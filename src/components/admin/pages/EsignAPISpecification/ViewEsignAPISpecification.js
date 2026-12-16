@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import EsignAPISpecificationService from '../../../../service/AdminService/EsignAPISpecificationService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import ViewEsignAPISpecificationDetails from './ViewEsignAPISpecificationDetails
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewEsignAPISpecification = () => {
     const [apiSpecificationList, setApiSpecificationList] = useState([]);
@@ -130,12 +128,16 @@ const ViewEsignAPISpecification = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewEsignAPISpecification(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editEsignAPISpecification(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewEsignAPISpecification(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editEsignAPISpecification(params.id)}
+                        />
                         
                     </>
                 ),

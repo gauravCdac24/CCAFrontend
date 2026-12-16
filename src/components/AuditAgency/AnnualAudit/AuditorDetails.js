@@ -2,20 +2,7 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import DeleteIcon from '@mui/icons-material/Delete';
-import {
-    FormControl, FormHelperText, Typography, InputLabel, Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Paper,
-    Select,
-    MenuItem,
-    Tooltip,
-    IconButton,
-} from '@mui/material';
+import { FormControl, FormHelperText, Typography, InputLabel, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Select, MenuItem, Tooltip } from '@mui/material';
 import react, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import Captcha from '../../global/util/Captcha';
@@ -28,6 +15,7 @@ import styled from '@emotion/styled';
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
 import useAnnualAuditRoute from '../../global/util/useAnnualAuditRoute';
 import FormWrapper from '../../global/util/FormWrapper';
+import ActionButton from '../../global/common/ActionButton';
 
 const EMPTY_AUDITOR_ROW = { auditorName: '', certificateType: '', file: null, date: '' };
 const FALLBACK_CERTIFICATE_TYPES = ['ISO 27001', 'CISA'];
@@ -655,7 +643,7 @@ const AuditorDetails = (() => {
                         <Grid item xs={12}>
                             {audiAgencyFormValues?.name && (
                                 <>
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item sm>
                                             <Typography variant="body2"><strong>Name:</strong></Typography>
                                         </Grid>
@@ -664,7 +652,7 @@ const AuditorDetails = (() => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
                                         </Grid>
@@ -679,7 +667,7 @@ const AuditorDetails = (() => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Email ID:</strong></Typography>
                                         </Grid>
@@ -777,9 +765,11 @@ const AuditorDetails = (() => {
                                                         />
                                                     </TableCell>
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
-                                                        <IconButton color="error" onClick={() => handleDeleteRow(index)}>
-                                                            <DeleteIcon />
-                                                        </IconButton>
+                                                        <ActionButton
+                                                            label="Delete"
+                                                            color="error"
+                                                            onClick={() => handleDeleteRow(index)}
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ))}
@@ -866,9 +856,11 @@ const AuditorDetails = (() => {
                                                         />
                                                     </TableCell>
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
-                                                        <IconButton color="error" onClick={() => handleDeleteAuditScopeRow(index)}>
-                                                            <DeleteIcon />
-                                                        </IconButton>
+                                                        <ActionButton
+                                                            label="Delete"
+                                                            color="error"
+                                                            onClick={() => handleDeleteAuditScopeRow(index)}
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ))}
@@ -887,7 +879,7 @@ const AuditorDetails = (() => {
                             <Typography variant="body1"><strong>3. Upload Undertaking: (Only PDF and Max allowed size 5 MB)</strong></Typography>
                         </Grid>
                         <Grid item sm={11}>
-                            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                                 <Grid item>
                                     <Button
                                         component="label"
@@ -959,7 +951,7 @@ const AuditorDetails = (() => {
                         alignItems="center"
                     >
                         <Grid item>
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
@@ -967,10 +959,10 @@ const AuditorDetails = (() => {
                             <Button
                                 type="button"
                                 onClick={handleReset}
-                                color="reset"
+                                color="inherit"
                                 fullWidth
-                                variant="contained"
-                                sx={{ maxWidth: '120px', color: '#FFFFFF' }}
+                                variant="outlined"
+                                sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}
                             >
                                 Reset
                             </Button>

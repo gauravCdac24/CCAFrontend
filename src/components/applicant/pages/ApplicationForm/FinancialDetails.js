@@ -788,7 +788,7 @@ const handleFileChange4 = (e) => {
     const showPanFields = selectedIdCard === 'pan';
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             <Grid container spacing={2}>
                 <Grid container>
                     <Grid item >
@@ -990,7 +990,7 @@ const handleFileChange4 = (e) => {
                         <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
 
-                    <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                         <Grid item>
                             <Button
                                 component="label"
@@ -1076,7 +1076,7 @@ const handleFileChange4 = (e) => {
                         <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
 
-                    <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                         <Grid item>
                             <Button
                                 component="label"
@@ -1157,7 +1157,7 @@ const handleFileChange4 = (e) => {
                         <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
 
-                    <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                         <Grid item>
                             <Button
                                 component="label"
@@ -1333,7 +1333,7 @@ const handleFileChange4 = (e) => {
                         <Typography variant='body1'>Upload Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                         <Grid item>
                             <Button
                                 component="label"

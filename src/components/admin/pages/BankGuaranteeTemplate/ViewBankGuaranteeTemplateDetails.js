@@ -1,5 +1,6 @@
-import { Grid, Box, Typography, IconButton, Tooltip } from "@mui/material";
-import DownloadIcon from '@mui/icons-material/Download';
+import { Grid, Box, Typography } from "@mui/material";
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewBankGuaranteeTemplateDetails = ({ templateObj, downloadTemplateFile }) => {
     if (!templateObj) {
@@ -11,18 +12,18 @@ const ViewBankGuaranteeTemplateDetails = ({ templateObj, downloadTemplateFile })
     }
 
     return (
-        <Box sx={{ width: '500px' }}>
+        <Box sx={{ width: '500px', maxWidth: '100%' }}>
             <Grid container spacing={2}>
                 <Grid item sm={6}>
                     <Typography variant="h6">File Name:</Typography>
                 </Grid>
                 <Grid item sm={6}>
                     <Typography variant="h6">{templateObj.fileName}</Typography>
-                    <Tooltip title="Download Bank Guarantee Template">
-                        <IconButton onClick={() => downloadTemplateFile(templateObj.templateId, templateObj.fileName)} color="primary">
-                            <DownloadIcon />
-                        </IconButton>
-                    </Tooltip>
+                    <ActionButton
+                        label="Download Bank Guarantee Template"
+                        color="primary"
+                        onClick={() => downloadTemplateFile(templateObj.templateId, templateObj.fileName)}
+                    />
                 </Grid>
             </Grid>
             <Grid container spacing={2}>

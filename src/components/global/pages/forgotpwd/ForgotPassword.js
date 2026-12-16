@@ -1,14 +1,12 @@
-import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import TextField from '@mui/material/TextField';
 import Captcha from '../../util/Captcha';
-import {Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { useState, } from 'react';
 import CustomSnackBar from '../../util/CustomSanckBar';
 import { InputLabel } from '@mui/material';
-import { useSelector } from 'react-redux';
 import AuthService from '../../../../service/AuthService/AuthService';
 import {decrypt} from "../../util/EncryptDecrypt" ;
 import LoaderProgress from '../../common/LoaderProgress';
@@ -42,10 +40,6 @@ const ForgotPassword = () =>{
     const [openOTP, setOpenOTP] = useState(false);
     const [isLoading, setLoading] = useState(false);
     
-    // Get Footer Height 
-    const footerHeight = useSelector((state)=>state.footerSize.fheight);
-    // Get Title Height
-    const titleHeight = useSelector((state)=>state.titleHeight.theight);
     
 
 
@@ -151,47 +145,8 @@ const ForgotPassword = () =>{
     <LoaderProgress open={isLoading} />
 
 
-        <Box sx={{ display: 'flex', flexDirection: 'column',
-           }}>
-
-            
-
-        <Box 
-            sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',  
-                minHeight: `calc(100vh - ${footerHeight + titleHeight}px)`
-            }}
-        >
-            
-            
-            <FormWrapper>
-
-                
-
-                    <Paper elevation={4} sx={{mt: -3, 
-                            backgroundColor: "primary.main", 
-                            color: "#FFFFFF",
-                            maxWidth: "420px", 
-                            minHeight: "70px", 
-                            borderRadius: "10px",
-                            display:"flex", 
-                            justifyContent: "center", 
-                            alignItems: "center" ,
-                            padding: 0,
-                        }}>
-
-                        <Grid container direction="column" sx={{ display:"flex", 
-                            justifyContent: "center", 
-                            alignItems: "center"}}>
-                            <Grid item><Typography variant='h3'> Forgot Password </Typography></Grid>
-                            
-                            
-                        </Grid>
-
-                    </Paper>
-
+        <Box sx={{ maxWidth: 460, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: { xs: 3, sm: 6 } }}>
+            <FormWrapper wrapperWidth="100%" headingText="Forgot Password">
                     <Box component="form"  noValidate sx={{ mt: 2 }} onSubmit={handleFormSubmit}>
 
                         <CustomSnackBar open={snackBarOpen} 
@@ -206,7 +161,7 @@ const ForgotPassword = () =>{
                             shrink={false}
                             htmlFor={"username"}
                         >
-                            <Typography variant='body1'>Enter Email Id*</Typography>
+                            <Typography variant='body1'>Enter Email Id<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
 
                         <TextField
@@ -241,18 +196,12 @@ const ForgotPassword = () =>{
                         >
                         Submit
                         </Button>
-                        <Grid container  sx={{
-                            marginTop: "1%",
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                        }}>
-                        </Grid>
+                        <Typography variant="body1" sx={{ mt: 2, textAlign: 'center' }}>
+                            <Link href="/login" sx={{ fontWeight: 600, color: 'tracker.link' }}>Back to Login</Link>
+                        </Typography>
                     </Box>
-                
             </FormWrapper>
-        </Box> 
-    </Box>
+        </Box>
 
     <ForgotOtp emailid={formValues.emailid} setOpen={setOpenOTP} open={openOTP} handleClose={()=>setOpenOTP(false)} />
 

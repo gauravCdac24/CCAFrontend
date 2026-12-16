@@ -1,3 +1,4 @@
+import { activeOptions } from '../../../global/util/activeOptions';
 import { Box, Button, FormControl, FormHelperText, Grid, InputLabel, Link, MenuItem, Select, styled, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import LoaderProgress from "../../../global/common/LoaderProgress";
@@ -319,7 +320,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
         <>
             <LoaderProgress open={isLoading} />
 
-            <Box component='form' noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit}>
+            <Box component='form' noValidate onSubmit={handleFormSubmit}>
             
             <Grid container>
                 <Grid item>
@@ -331,9 +332,9 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
 
             <Grid container spacing={2} direction="row">
 
-                <Grid item xs={6}>
+                <Grid item xs={12} sm={6}>
                     <InputLabel shrink={false} htmlFor={"esignApiSpecId"}>
-                        <Typography variant='body1' sx={{color: "#000000"}}>eSign API Specification*</Typography>
+                        <Typography variant='body1' sx={{color: 'formcolor.text'}}>eSign API Specification*</Typography>
                     </InputLabel>
 
                     <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -356,7 +357,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
 
 
                                 {
-                                    apiSpecificationList.map((item, index)=>(
+                                    activeOptions(apiSpecificationList, 'esignApiSpecId', formValues.esignApiSpecId).map((item, index)=>(
 
                                         <MenuItem key={index} value={item.esignApiSpecId}>{item.apiSpecification}</MenuItem>
 
@@ -370,9 +371,9 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
                     </Grid>
 
 
-                    <Grid item xs={6}>
+                    <Grid item xs={12} sm={6}>
                     <InputLabel shrink={false} htmlFor={"apiVersionId"}>
-                        <Typography variant='body1' sx={{color: "#000000"}}>eSign API Version*</Typography>
+                        <Typography variant='body1' sx={{color: 'formcolor.text'}}>eSign API Version*</Typography>
                     </InputLabel>
 
                     <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -395,7 +396,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
 
 
                                 {
-                                    filteredAPIVersionList.map((item, index)=>(
+                                    activeOptions(filteredAPIVersionList, 'esignApiVerId', formValues.apiVersionId).map((item, index)=>(
 
                                         <MenuItem key={index} value={item.esignApiVerId}>{item.apiVersion}</MenuItem>
 
@@ -418,7 +419,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
                                     <Typography variant='body1'><b>2. Upload Audit Report</b> (Only PDF and Max allowed size is 5MB)</Typography>
                                 </InputLabel>
 
-                                        <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                        <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                             <Grid item xs>
                                                 <Button
                                                 component="label"
@@ -474,7 +475,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
                                         <Typography variant='body1'><b>3. Upload CPS Document</b> (Only PDF and Max allowed size is 5MB)</Typography>
                                     </InputLabel>
 
-                                            <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                            <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                                 <Grid item xs>
                                                     <Button
                                                     component="label"
@@ -524,7 +525,7 @@ const ESPApplicationStepThree = ({handleNext, handleBack}) => {
 
                     <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
                                 <Button
-                                    sx={{ mr: 1, backgroundColor: "#000", color: "#FFFFFF" }}
+                                    sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
                                     variant="contained"
                                     onClick = {handleBack}
                                 >

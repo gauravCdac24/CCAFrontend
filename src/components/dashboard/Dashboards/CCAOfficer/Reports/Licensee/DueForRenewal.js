@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import DashboardService from "../../../../../../service/DashboardService/DashboardService";
 import Grid  from "@mui/material/Grid2";
-import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } from "@mui/material";
+import { Button, FormControl, InputLabel, MenuItem, Select } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import CustomTable from "../../../../../global/util/CustomTable";
 import LoaderProgress from "../../../../../global/common/LoaderProgress";
 import { timeStampToDate } from "../../../../../global/util/TimestampConverter";
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 const DueForRenewal = () => {
 
@@ -83,21 +84,12 @@ const DueForRenewal = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadCALicenseDueForRenewal}>
-                            <Typography variant="h6">Download Report</Typography>
+            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadCALicenseDueForRenewal}>
+                            Download Report
                         </Button>
                         <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-
-                </Grid>
-            </Box>
+                            Back
+                        </Button></PageActions>
 
         <CustomTable customTitle = "CAs licenses due for renewal" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
 

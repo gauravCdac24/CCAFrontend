@@ -156,7 +156,7 @@ const RenewalExtensionForm = forwardRef(({ details, refreshList }, ref) => {
                     {readOnlyField('caName', 'CA Name', details.caName || details.licenseName || details.applicantName)}
                     <Grid item xs={12}>
                         <InputLabel shrink={false} htmlFor="extensionDate">
-                            <Typography variant="body1">Renewal application extension date*</Typography>
+                            <Typography variant="body1">Renewal application extension date<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
                         <TextField
                             id="extensionDate"

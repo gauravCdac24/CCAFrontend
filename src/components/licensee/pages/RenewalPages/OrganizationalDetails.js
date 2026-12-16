@@ -1,3 +1,4 @@
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
 import { Box, Grid, TextField, FormControl, InputLabel, Button, Select, MenuItem, Typography, IconButton, FormControlLabel, Radio, RadioGroup, FormHelperText, TextareaAutosize } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -197,7 +198,7 @@ const OrganizationalDetails = ({ handleNext, handleFormDataChange }) => {
 
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCities(filteredCities);
 
             updatedValues.city = '';
@@ -252,10 +253,10 @@ const OrganizationalDetails = ({ handleNext, handleFormDataChange }) => {
                         intentId: govtOrgApp.intentAppId.intentAppId || '',
                     });
                  
-                        const filteredStates = states.filter(state => state.countryId.countryId === parseInt(communicationAddressFormValues.country) && state.status === 'Active');
+                        const filteredStates = states.filter(state => state.countryId.countryId === parseInt(communicationAddressFormValues.country) && isActiveOrSelected(state, 'stateId', residentialAddress.state));
                         setFilteredStates(filteredStates);
                
-                        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(communicationAddressFormValues.state));
+                        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(communicationAddressFormValues.state) && isActiveOrSelected(city, 'cityId', residentialAddress.city));
                         setFilteredCities(filteredCities);
             
                       
@@ -538,7 +539,7 @@ return isEnabled;
     
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Residential Address Section */}
             <Grid container sx={{ mt: 1, mb: 1 }}>
                 <Grid item>

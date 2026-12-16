@@ -171,8 +171,7 @@ const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) 
               checked={isAnySelected}
               indeterminate={false}
               onChange={handleSelectAllChange}
-              color="success"
-             
+              sx={{ color: 'primary.contrastText', '&.Mui-checked': { color: 'primary.contrastText' } }}
             />
           }
           label={
@@ -185,7 +184,7 @@ const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) 
           }
         />
 
-        <IconButton onClick={toggleAll} size="large" disableRipple>
+        <IconButton onClick={toggleAll} size="large" disableRipple sx={{ color: 'primary.contrastText' }}>
           <ExpandMoreIcon
             style={{
               transform: allExpanded ? "rotate(180deg)" : "rotate(0deg)",
@@ -199,7 +198,7 @@ const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) 
         sx={{
           pl: 1,
           pr: 1,
-          backgroundColor: "primary.light",
+          backgroundColor: "formcolor.main",
           color: "text.primary",
           mt: 1,
           borderRadius: 1,

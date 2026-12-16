@@ -1,14 +1,14 @@
-import { Box, Button, FormHelperText, Grid, IconButton, InputLabel, Link, styled, TextField, Tooltip, Typography } from "@mui/material";
+import { Box, Button, FormHelperText, Grid, InputLabel, Link, styled, TextField, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import ESPApplicationService from "../../../../service/ESPApplicationService/ESPApplicationService";
 import CloudUploadIcon from '@mui/icons-material/CloudUpload'; 
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import showAlert from "../../../global/common/MessageBox/AlertService";
-import EditNoteIcon from '@mui/icons-material/EditNote';
 import Esign from "../../../global/pages/Esign";
 import CallComponent from "../../../global/common/CallComponent/CallComponent";
 import EsignService from "../../../../service/EsignService/EsignService";
+import ActionButton from '../../../global/common/ActionButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -472,7 +472,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
         <>
             <LoaderProgress open={isLoading} />
 
-            <Box component='form' noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit}>
+            <Box component='form' noValidate onSubmit={handleFormSubmit}>
             
 
             <Grid container spacing={2} direction="row" sx={{mt:1}}>
@@ -483,7 +483,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                                 <Typography variant='body1'><b>1. Upload Cover Letter</b> (Only PDF and Max allowed size is 5MB)</Typography>
                             </InputLabel>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item xs>
                                             <Button
                                             component="label"
@@ -526,14 +526,11 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                     </Grid>
 
                     <Grid item xs={1} sx={{mt: {md: 4, sm: 4}}}>{coverLetterDoc.fid && !coverLetterDoc.signedId && (
-                        <Tooltip title="eSign the Document">
-                            <IconButton
-                                aria-label="eSign"
-                                color="info"
-                                onClick={eSignDocument} 
-                            ><EditNoteIcon />
-                            </IconButton>
-                        </Tooltip>)}
+                        <ActionButton
+                            label="eSign the Document"
+                            color="info"
+                            onClick={eSignDocument}
+                        />)}
                     </Grid>
                     
                     <Grid item xs sx={{mt: {md: 5, sm: 5}}}>{coverLetterDoc.fid && (<Grid item>
@@ -571,7 +568,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                         const textField = (field, label) => (
                             <Box sx={{ mt: 1.5 }} key={field}>
                                 <InputLabel shrink={false} htmlFor={`${field}-${index}`}>
-                                    <Typography variant='body2'><b>{label}*</b></Typography>
+                                    <Typography variant='body2'><b>{label}<span className="req-asterisk">*</span></b></Typography>
                                 </InputLabel>
                                 <TextField
                                     id={`${field}-${index}`}
@@ -599,7 +596,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                                     {textField('integrationDetails', 'Bank eKYC Integration')}
                                     <Box sx={{ mt: 1.5, maxWidth: 280 }}>
                                         <InputLabel shrink={false} htmlFor={`integrationDate-${index}`}>
-                                            <Typography variant='body2'><b>Date*</b></Typography>
+                                            <Typography variant='body2'><b>Date<span className="req-asterisk">*</span></b></Typography>
                                         </InputLabel>
                                         <TextField
                                             id={`integrationDate-${index}`}
@@ -622,7 +619,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                                     {textField('integrationDetails', 'Organisational eKYC Integration')}
                                     <Box sx={{ mt: 1.5, maxWidth: 280 }}>
                                         <InputLabel shrink={false} htmlFor={`integrationDate-${index}`}>
-                                            <Typography variant='body2'><b>Date*</b></Typography>
+                                            <Typography variant='body2'><b>Date<span className="req-asterisk">*</span></b></Typography>
                                         </InputLabel>
                                         <TextField
                                             id={`integrationDate-${index}`}
@@ -647,7 +644,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                             {kind !== 'aadhaarOffline' && (
                             <Grid container spacing={1} direction="row" sx={{ mt: 1.5 }} alignItems="center">
                             <Grid item xs={12} sm={8}>
-                            <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                            <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item xs>
                                             <Button
                                             component="label"
@@ -709,7 +706,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
 
                     <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
                                 <Button
-                                    sx={{ mr: 1, backgroundColor: "#000", color: "#FFFFFF" }}
+                                    sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
                                     variant="contained"
                                     onClick = {handleBack}
                                 >

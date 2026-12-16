@@ -6,6 +6,7 @@ import showAlert from "../components/global/common/MessageBox/AlertService";
 import { encrypt } from "../components/global/util/EncryptDecrypt";
 import { getAnnualAuditScheduleId } from "../components/global/util/annualAuditSchedule";
 import { getRenewalIntentAppId } from "../components/global/util/renewalIntentApp";
+import { getRequestHeaders } from "../components/global/util/requestHeaders";
 
 const API = axios.create({
   baseURL: "/api",
@@ -18,6 +19,12 @@ API.interceptors.request.use(
 
     if (jwtToken) {
       config.headers["Authorization"] = "Bearer " + jwtToken;
+    }
+
+    const requestHeaders = getRequestHeaders();
+    if (requestHeaders) {
+      Object.assign(config.headers, requestHeaders);
+      return config;
     }
 
     const auditScheduleId = getAnnualAuditScheduleId();
@@ -34,7 +41,9 @@ API.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
+  // withRequestHeaders relies on the headers being read while the request is started.
+  { synchronous: true }
 );
 
 let sessionAlertShown = false;
@@ -71,7 +80,7 @@ API.interceptors.response.use(
     const requestUrl = originalRequest.url || "";
     const isRefreshRequest = requestUrl.includes("/refreshtoken");
 
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status === 401 && !originalRequest.publicRequest) {
       if (isRefreshRequest) {
         showSessionExpired();
         return Promise.reject(error);

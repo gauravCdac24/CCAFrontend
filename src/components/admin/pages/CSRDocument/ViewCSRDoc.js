@@ -1,9 +1,5 @@
 import {useState,useEffect} from 'react';
-import {GridActionsCellItem} from '@mui/x-data-grid';
 import {Box, Tooltip} from '@mui/material';
-import  EditIcon  from '@mui/icons-material/Edit';
-import  VisibilityIcon  from '@mui/icons-material/Visibility';
-import  DeleteIcon  from '@mui/icons-material/Delete';
 import { Switch } from '@mui/material';
 import dateFormatter from '../../../global/util/DateFormatter';
 import ViewCSRDocDetails from './ViewCSRDocDetails';
@@ -13,6 +9,7 @@ import { encrypt } from '../../../global/util/EncryptDecrypt';
 import CSRDocService from '../../../../service/AdminService/CSRDocService';
 import CustomTable from '../../../global/util/CustomTable';
 import {timeStampToDate} from '../../../global/util/TimestampConverter';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewCSRDoc = () => {
 
@@ -168,7 +165,7 @@ const ViewCSRDoc = () => {
         {field: 'fileName', headerName: 'File Name', resizable: false, width: 150, renderCell: (params) => (
             <Tooltip title="Click here to download">
                 <Box component="span"
-                    sx={{ cursor: 'pointer', color: 'blue', textDecoration: 'underline' }}
+                    sx={{ cursor: 'pointer', color: 'tracker.link', textDecoration: 'underline' }}
                     onClick={() => handleDownload(params.row.csrDocId, params.row.fileName)}
                 >
                     {params.value}
@@ -192,27 +189,21 @@ const ViewCSRDoc = () => {
         {field: 'action', headerName: 'Action', resizable: false, flex: 1, minWidth: 120, sortable: false,
             renderCell: (params)=>(
             <>
-                <Tooltip title="View">
-                    <GridActionsCellItem
-                    icon={<VisibilityIcon color="success" />}
+                <ActionButton
                     label="View"
+                    color="success"
                     onClick={() => ViewCSRDoc(params.id)}
-                    />
-                </Tooltip>
-                <Tooltip title="Edit">
-                    <GridActionsCellItem
-                    icon={<EditIcon color="info" />}
+                />
+                <ActionButton
                     label="Edit"
+                    color="info"
                     onClick={() => editCSRDoc(params.id)}
-                    />
-                </Tooltip>
-                <Tooltip title="Delete">
-                    <GridActionsCellItem
-                    icon={<DeleteIcon color="error" />}
+                />
+                <ActionButton
                     label="Delete"
+                    color="error"
                     onClick={() => confirmDeleteCSRDoc(params.row.csrDocId)}
-                    />
-                </Tooltip>
+                />
             </>
          )},
     ]

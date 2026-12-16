@@ -1,88 +1,96 @@
-import Toolbar from '@mui/material/Toolbar';
-import { Avatar, Box, Grid, Tooltip, Typography } from '@mui/material';
-import {useDispatch} from "react-redux";
+import { Box, ButtonBase, Link, Menu, MenuItem } from '@mui/material';
+import { ExpandMore } from '@mui/icons-material';
+import { useDispatch } from 'react-redux';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { setTitleHeight } from '../../../store/TitleHeight/Reducer';
-import { useEffect, useRef } from 'react';
+import UtilityBar from './UtilityBar';
+import BrandHeader from './BrandHeader';
+import Accessibility from './Accessibility';
 
-const Cheader = () =>{
-  
+const navItems = [
+    { label: 'Home', path: '/login' },
+    { label: 'Registered CAs', path: '/registeredcas' },
+];
+
+const guideItems = [
+    { label: 'Validate Intent and Register on CCALMS Portal', path: '/guides/intent-registration' },
+    { label: 'Apply for CA', path: '/guides/becoming-ca' },
+    { label: 'Apply for eSign Service Provider', path: '/guides/esign-service-provider' },
+    { label: 'Apply for Annual Audit', path: '/guides/annual-audit' },
+    { label: 'Add DSC and eSign ASP', path: '/guides/dsc-esign-asp' },
+];
+
+const navStyle = (active) => ({
+    px: 2,
+    py: 1.5,
+    color: 'inherit',
+    fontSize: '14px',
+    fontWeight: 600,
+    lineHeight: 1.5,
+    boxShadow: active ? 'inset 0 -3px 0 currentColor' : 'none',
+    '&:hover, &:focus-visible': { backgroundColor: 'rgba(128, 170, 215, 0.3)' },
+});
+
+const Cheader = () => {
+
     const cheaderRef = useRef(null);
     const dispatch = useDispatch();
-    
-    const handleResize = () => {
-        dispatch(setTitleHeight(cheaderRef.current.offsetHeight));
-    };
+    const { pathname } = useLocation();
+    const [menuAnchor, setMenuAnchor] = useState(null);
+    const onGuide = pathname.startsWith('/guides/');
 
-    useEffect(()=>{
-
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => {
-
-            window.removeEventListener('resize', handleResize);
-            
-        };
-
-    },[]);
+    useEffect(() => {
+        // Covers window resizes as well as text-size changes and image loads.
+        const observer = new ResizeObserver(() => {
+            if (cheaderRef.current) {
+                dispatch(setTitleHeight(cheaderRef.current.offsetHeight));
+            }
+        });
+        observer.observe(cheaderRef.current);
+        return () => observer.disconnect();
+    }, [dispatch]);
 
     return (
-        <Box
-            
-            
-            ref={cheaderRef}
-            sx={{
-                zIndex: { 
-                    xs: 1000, 
-                    sm: 10001 
-                  },
-                width: '100%',
-                transition: (theme) =>
-                    theme.transitions.create(['width', 'margin'], {
-                        easing: theme.transitions.easing.sharp,
-                        duration: theme.transitions.duration.leavingScreen,
-                    }),
-                    backgroundColor: 'appbar.main',
-                    color: 'appbar.text',
-                    height: '64px'
-            }}
-        >
-            <Toolbar>
-                
-
-              
-            <Grid container >
-
-            <Grid item sm sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-            
-            <Box sx={{ m:1, display: 'flex', justifyContent: 'center', alignItems: 'center', width: "100%", display: {xs: 'block', sm: 'none'} }}>
-                    <Tooltip title="Licensing of Certifying Authorities and Dashboard for DSCs">
-                        <>
-                            <Avatar alt="CCA Logo" src="/images/ccalogo.png" sx={{ml: 1}}/>
-                        </>
-                    </Tooltip>
-
-                </Box>
-
-                <Box sx={{ m:1, display: 'flex', justifyContent: 'center', alignItems: 'center', display: {xs: 'none', sm: 'block'} }}>
-                    <Grid container sx={{width: 'auto'}}>
-                        <Grid item>
-                            <Avatar alt="CCA Logo" src="/images/ccalogo.png" sx={{ml: 1}}/>
-                        </Grid>
-                        <Grid>
-                            <Typography variant='h6' sx={{m: 1}}>Licensing of Certifying Authorities and Dashboard for DSCs</Typography>
-                        </Grid>
-                    </Grid>
-
-                    
-                </Box>
-                
-            </Grid>
-
-            </Grid>
-
-            </Toolbar>
+        <Box ref={cheaderRef} sx={{ width: '100%', flexShrink: 0 }}>
+            <UtilityBar>
+                <Accessibility />
+            </UtilityBar>
+            <BrandHeader />
+            <Box
+                component="nav"
+                aria-label="Main"
+                sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: { xs: 0, sm: 1.5 }, backgroundColor: 'appbar.main', color: 'appbar.text' }}
+            >
+                {navItems.map(({ label, path }) => {
+                    const active = pathname === path || (path === '/login' && pathname === '/');
+                    return (
+                        <Link
+                            key={path}
+                            href={path}
+                            underline="none"
+                            aria-current={active ? 'page' : undefined}
+                            sx={navStyle(active)}
+                        >
+                            {label}
+                        </Link>
+                    );
+                })}
+                <ButtonBase
+                    aria-haspopup="true"
+                    aria-expanded={Boolean(menuAnchor)}
+                    onClick={(event) => setMenuAnchor(event.currentTarget)}
+                    sx={navStyle(onGuide)}
+                >
+                    How To Apply <ExpandMore fontSize="small" sx={{ ml: 0.5 }} />
+                </ButtonBase>
+                <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
+                    {guideItems.map(({ label, path }) => (
+                        <MenuItem key={path} component="a" href={path} selected={pathname === path} sx={{ whiteSpace: 'normal' }}>{label}</MenuItem>
+                    ))}
+                </Menu>
+            </Box>
         </Box>
-       
     );
 }
 

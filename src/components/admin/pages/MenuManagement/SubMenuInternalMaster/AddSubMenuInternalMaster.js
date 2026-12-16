@@ -1,8 +1,9 @@
+import { activeOptions } from '../../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import {FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import {useEffect, useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
@@ -13,6 +14,7 @@ import LoaderProgress from '../../../../global/common/LoaderProgress';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -213,33 +215,21 @@ const AddSubMenuInternalMaster = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Add Sub Menu Internal">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"subMenuInternalName"}>
-                                    <Typography variant='body1'>Sub Menu Internal Name*</Typography>
+                                    <Typography variant='body1'>Sub Menu Internal Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="subMenuInternalName"
@@ -261,7 +251,7 @@ const AddSubMenuInternalMaster = () => {
                         
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"subMenuInternalPath"}>
-                                    <Typography variant='body1'>Sub Menu Internal Path*</Typography>
+                                    <Typography variant='body1'>Sub Menu Internal Path<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="subMenuInternalPath"
@@ -283,7 +273,7 @@ const AddSubMenuInternalMaster = () => {
 
                             <Grid item >
                                 <InputLabel shrink={false} htmlFor={"trackerHeading"}>
-                                    <Typography variant='body1'>Tracker Heading*</Typography>
+                                    <Typography variant='body1'>Tracker Heading<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="trackerHeading"
@@ -306,7 +296,7 @@ const AddSubMenuInternalMaster = () => {
                             <Grid item >
 
                                 <InputLabel shrink={false} htmlFor={"subMenuId"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>Sub Menu Name*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>Sub Menu Name*</Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -330,7 +320,7 @@ const AddSubMenuInternalMaster = () => {
 
 
                                             {
-                                                allSubMenuMasterList.map((item, index)=>(
+                                                activeOptions(allSubMenuMasterList, 'subMenuId', subMenuInternalFormValues.subMenuId).map((item, index)=>(
 
                                                     <MenuItem key={index} value={item.subMenuId}>{item.subMenuName}{" ("}{item.menuId.roleId.roleName}{")"}</MenuItem>
 
@@ -351,7 +341,7 @@ const AddSubMenuInternalMaster = () => {
                         
 
                         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Box sx={{width: '220px'}}>
+                            <Box sx={{width: '220px', maxWidth: '100%'}}>
                                 <Captcha setCaptcha={setCaptchaText} 
                                         setCaptchaInput={setCaptchaInput}
                                         captchaInput={captchaInput}
@@ -362,12 +352,12 @@ const AddSubMenuInternalMaster = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

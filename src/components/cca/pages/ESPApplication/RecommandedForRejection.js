@@ -1,7 +1,4 @@
 import { useEffect, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import {Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -9,6 +6,7 @@ import ESPApplicationService from '../../../../service/ESPApplicationService/ESP
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
+import ActionButton from '../../../global/common/ActionButton';
 
 const RecommandedForRejection = () => {
     const [allApplicationList, setAllApplicationList] = useState([]);
@@ -69,9 +67,11 @@ useEffect(() => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewApplication(params.row.esignLicenseeAppId)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewApplication(params.row.esignLicenseeAppId)}
+                        />
                         
                     </>
                 ),

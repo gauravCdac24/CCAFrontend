@@ -19,6 +19,7 @@ import RoleMasterService from '../../../../service/AdminService/RoleMasterServic
 import CCAStaffService from '../../../../service/AdminService/CCAStaffService';
 import { useSelector } from 'react-redux';
 import { WidthFull } from '@mui/icons-material';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewRoleDetails = () => {
     const [roleFormValues, setRoleFormValues] = useState([]);
@@ -175,15 +176,9 @@ const ViewRoleDetails = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="View Assign Role" >
                 <Box component="form" noValidate sx={{width: {md: '630px'}, mt: 2}} onSubmit={handleFormSubmit}>
 

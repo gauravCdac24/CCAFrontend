@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
+import { Box, Grid, Switch, Typography } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../global/util/DateFormatter';
 import CustomTable from '../../global/util/CustomTable';
@@ -19,8 +17,8 @@ import GovernmentViewData from './GovernmentViewData';
 import MinimumAttempt from '../../../service/AdminService/MinimumAttempt';
 import ApplicationReview from '../../../service/RenewLicenseService/ApplicationReview';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import FileUploadIcon from '@mui/icons-material/FileUpload';
 import AuditService from '../../../service/AuditService/AuditService';
+import ActionButton from '../../global/common/ActionButton';
 
 const ViewNewApplicationForm = () => {
     const [isLoading, setLoading] = useState(false);
@@ -431,26 +429,24 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
                 // Check if the application status is not "pending"
                 if (applicationCurrentStatus !== 'pending') {
                     actionButtons.push(
-                        <Tooltip title="View the Application" key="view-application">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="View"
-                                onClick={() => viewApplicationForms(applicationType, applicantUserName)}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            key="view-application"
+                            label="View the Application"
+                            color="success"
+                            onClick={() => viewApplicationForms(applicationType, applicantUserName)}
+                        />
                     );
                 }
         
                 // Check if the status is "Review NC Report"
                 if (applicationCurrentStatus === 'Review NC Report') {
                     actionButtons.push(
-                        <Tooltip title="Review NC Report" key="review-nc-report">
-                            <GridActionsCellItem
-                                icon={<FileUploadIcon color="error" />}
-                                label="Upload"
-                                onClick={() => reviewncreport(applicantUserName)}
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            key="review-nc-report"
+                            label="Review NC Report"
+                            color="error"
+                            onClick={() => reviewncreport(applicantUserName)}
+                        />
                     );
                 }
         

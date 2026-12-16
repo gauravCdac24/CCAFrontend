@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import CustomTable from '../../../global/util/CustomTable';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import RenewalExtensionForm from './RenewalExtensionForm';
+import ActionButton from '../../../global/common/ActionButton';
 
 const RenewalApplicationExtension = () => {
     const [rows, setRows] = useState([]);
@@ -69,13 +67,11 @@ const RenewalApplicationExtension = () => {
             width: 120,
             sortable: false,
             renderCell: (params) => (
-                <Tooltip title="View">
-                    <GridActionsCellItem
-                        icon={<VisibilityIcon color="success" />}
-                        label="View"
-                        onClick={() => openExtension(params.row)}
-                    />
-                </Tooltip>
+                <ActionButton
+                    label="View"
+                    color="success"
+                    onClick={() => openExtension(params.row)}
+                />
             ),
         },
     ];

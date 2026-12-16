@@ -1,55 +1,47 @@
-import { Typography, Grid} from '@mui/material';
-import { useEffect, useState, useRef } from 'react';
-import {useDispatch, useSelector} from "react-redux";
+import { Box } from '@mui/material';
+import { useEffect, useRef } from 'react';
+import { useDispatch } from 'react-redux';
 import { setFooterHeight } from '../../../store/FooterSize/Reducer';
 
-const Footer = () =>{
+const Footer = () => {
 
-    const [cyear, setCyear] = useState(2024);
     const footerRef = useRef(null);
     const dispatch = useDispatch();
-    
 
-    const getCurrentYear = () =>{
+    useEffect(() => {
+        const observer = new ResizeObserver(() => {
+            if (footerRef.current) {
+                dispatch(setFooterHeight(footerRef.current.offsetHeight));
+            }
+        });
+        observer.observe(footerRef.current);
+        return () => observer.disconnect();
+    }, [dispatch]);
 
-         setCyear(new Date().getFullYear());
-    }
-
-    const handleResize = () => {
-        dispatch(setFooterHeight(footerRef.current.offsetHeight));
-    };
-
-    useEffect(()=>{
-
-        getCurrentYear();
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => {
-
-            window.removeEventListener('resize', handleResize);
-            
-        };
-
-        
-        
-    },[]);
-
-    return(
-
-            <Grid ref={footerRef} container direction="column" sx={{backgroundColor: "footer.main", 
-                                                    color: "footer.text", 
-                                                    padding: "0%"}}>
-                <Grid item>
-                    <Typography sx={{textAlign: "center"}} variant='body1'>&#169; {cyear} Controller of Certifying Authorities (CCA),MeitY, Govt. of India </Typography>
-                </Grid>
-           
-                <Grid item>
-                    <Typography variant='body1' sx={{textAlign: "center"}}>  Website owned by Controller of Certifying Authorities (CCA) & maintained by C-DAC, Delhi.</Typography>
-                </Grid>
-            </Grid>
-
-    )
-
+    return (
+        <Box
+            component="footer"
+            ref={footerRef}
+            sx={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: { xs: 'center', md: 'space-between' },
+                textAlign: { xs: 'center', md: 'left' },
+                columnGap: 3,
+                rowGap: 0.5,
+                px: { xs: 2, sm: 3 },
+                py: 1.5,
+                flexShrink: 0,
+                backgroundColor: 'footer.main',
+                color: 'footer.text',
+                fontSize: '12px',
+                lineHeight: 1.5,
+            }}
+        >
+            <span>&#169; {new Date().getFullYear()} Controller of Certifying Authorities (CCA), MeitY, Govt. of India</span>
+            <span>Website owned by Controller of Certifying Authorities (CCA) &amp; maintained by C-DAC, Delhi.</span>
+        </Box>
+    );
 }
 
 export default Footer;

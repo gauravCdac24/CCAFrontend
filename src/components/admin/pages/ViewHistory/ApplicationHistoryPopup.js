@@ -9,12 +9,13 @@ import {
   Typography,
 } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
-import ApplicationReview from "../../../../service/NewLicenseService/ApplicationReview";
 import dateFormatter from "../../../global/util/DateFormatter";
+import { loadReviewRemarks } from "./reviewRemarks";
 import {
   APPLICATION_STATUS_FLOW,
   getActiveStepIndex,
   getNextStepLabel,
+  getStatusLabel,
 } from "../../../global/util/applicationStatusFlow";
 
 const ApplicationHistoryPopup = ({
@@ -41,16 +42,11 @@ const ApplicationHistoryPopup = ({
       setError("");
 
       try {
-        const [timelineRes, reviewRes, reviewDetailRes] = await Promise.all([
+        const [timelineRes, { reviews: reviewList }] = await Promise.all([
           ApplicationForm.getAllApplicationTimelineList(userName).catch(() => ({
             data: [],
           })),
-          ApplicationReview.getApplicationForm6ByUsername(userName).catch(
-            () => ({ data: null })
-          ),
-          ApplicationReview.getAllApplicationReviewByUserNames(userName).catch(
-            () => ({ data: [] })
-          ),
+          loadReviewRemarks(userName),
         ]);
 
         if (cancelled) return;
@@ -61,54 +57,10 @@ const ApplicationHistoryPopup = ({
             )
           : [];
 
-        const reviewApplications = Array.isArray(
-          reviewRes?.data?.reviewApplications
-        )
-          ? reviewRes.data.reviewApplications
-          : [];
-
-        const reviewDetails = Array.isArray(reviewDetailRes?.data)
-          ? reviewDetailRes.data
-          : [];
-
-        const detailById = reviewDetails.reduce((acc, item) => {
-          if (item?.reviewId != null) {
-            acc[String(item.reviewId)] = item;
-          }
-          return acc;
-        }, {});
-
-        const mergedReviews = reviewApplications.map((review) => {
-          const detail = detailById[String(review?.reviewId)] || {};
-          return {
-            ...detail,
-            ...review,
-            reviewerUserName:
-              review?.reviewerUserName ||
-              detail?.reviewerUserName ||
-              review?.createdBy ||
-              detail?.createdBy ||
-              "",
-          };
-        });
-
-        const finalReviews =
-          mergedReviews.length > 0
-            ? mergedReviews
-            : reviewDetails.map((item) => ({
-                ...item,
-                reviewerUserName:
-                  item?.reviewerUserName || item?.createdBy || "",
-              }));
+        if (cancelled) return;
 
         setTimeline(timelineData);
-        setReviews(
-          [...finalReviews].sort(
-            (a, b) =>
-              new Date(a.created || a.reviewDate || 0) -
-              new Date(b.created || b.reviewDate || 0)
-          )
-        );
+        setReviews(reviewList);
       } catch (err) {
         console.error("Error loading application history:", err);
         if (!cancelled) {
@@ -175,7 +127,7 @@ const ApplicationHistoryPopup = ({
               <strong>Current Status:</strong>
             </Typography>
             <Chip
-              label={resolvedStatus || "-"}
+              label={getStatusLabel(resolvedStatus)}
               color="info"
               variant="outlined"
               size="small"
@@ -265,7 +217,7 @@ const ApplicationHistoryPopup = ({
                     }}
                   >
                     <Typography variant="subtitle2" fontWeight={600}>
-                      {statusLabel}
+                      {getStatusLabel(statusLabel)}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
                       {stamp || "-"}
@@ -303,8 +255,7 @@ const ApplicationHistoryPopup = ({
             review?.created || review?.reviewDate
           );
           const reviewer =
-            review?.reviewerUserName ||
-            review?.createdBy ||
+            review?.reviewerName ||
             (review?.ccaRemarks ? "CCA" : "Review Committee");
 
           return (

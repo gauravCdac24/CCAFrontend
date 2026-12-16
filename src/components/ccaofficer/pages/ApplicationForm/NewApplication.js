@@ -1,7 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import {Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import ClientService from '../../../../service/NewLicenseService/ClientService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -13,6 +10,7 @@ import GovernmentViewData from '../../../applicant/pages/ApplicationForm/Governm
 import BankGuranteeProof, { findGrantApprovalValue } from '../BankGuaranteeProofDoc/BankGuaranteeProof';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
+import ActionButton from '../../../global/common/ActionButton';
 
 const NewApplication = () => {
     const [allApplicationList, setAllApplicationList] = useState([]);
@@ -145,9 +143,11 @@ const NewApplication = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewApplication(params.row.applicantUserName, params.row.applicationType, params.row.applicationCurrentStatus, params.row.intentAppId, params.row.allowedActions)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewApplication(params.row.applicantUserName, params.row.applicationType, params.row.applicationCurrentStatus, params.row.intentAppId, params.row.allowedActions)}
+                        />
                         
                     </>
                 ),

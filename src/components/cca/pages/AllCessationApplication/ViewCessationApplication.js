@@ -1,5 +1,5 @@
 import React, {useEffect, useImperativeHandle, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button, Grid2 } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
     
@@ -668,12 +669,12 @@ const handleDownloadClick = async(id) => {
         <Grid item xs={12} key={item.id}>
           <Box>
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={6}>
+              <Grid item xs={12} sm={6}>
                 <Typography variant="h6" fontWeight="bold">
                   {`${item.id}. ${item.label}`}
                 </Typography>
               </Grid>
-              <Grid item xs={4}>
+              <Grid item xs={9} sm={4}>
                 {relatedUndertaking.length > 0 ? (
                   <Link
                     href="#"
@@ -704,20 +705,14 @@ const handleDownloadClick = async(id) => {
     });
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
 
-      <Tabs value={tabValue} onChange={handleTabChange} aria-label="tabs" variant="fullWidth">
+      <Tabs value={tabValue} onChange={handleTabChange} aria-label="tabs">
         <Tab label="Review Application" {...allyProps(0)} />
         <Tab label="Previous Reviewed Details" {...allyProps(1)} />
       </Tabs>
@@ -768,7 +763,7 @@ const handleDownloadClick = async(id) => {
                 <Grid item>
                   <Button
                     variant="contained"
-                    sx={{ maxWidth: '120px', height: '40px' }}
+                    sx={{ minWidth: 110, height: '40px' }}
                     onClick={handleReject}
                   >
                     Approval
@@ -776,8 +771,8 @@ const handleDownloadClick = async(id) => {
                 </Grid>
                 <Grid item>
                   <Button
-                    variant="contained"
-                    sx={{ maxWidth: '120px', height: '40px', color: '#FFFFFF', backgroundColor: '#FF5722' }}
+                    variant="outlined" color="error"
+                    sx={{ minWidth: 110 }}
                     onClick={handleApprove}
                   >
                     Reject
@@ -828,7 +823,7 @@ const handleDownloadClick = async(id) => {
                 </IconButton>
               </Box>
 
-              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text' }}>
+              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text' }}>
                 <Grid container spacing={2}>
                   {renderChecklistRows()}
                   <Grid item xs={12}>

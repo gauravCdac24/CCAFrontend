@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
+import { Box, Grid, Switch, Typography } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -20,20 +17,12 @@ import FirmViewData from './FirmViewData';
 import GovernmentViewData from './GovernmentViewData';
 import IntentService from '../../../../service/AdminService/IntentService';
 import { setApplicationDetails } from '../../../../store/LicenseApplication/Reducer';
-import FileUploadIcon from '@mui/icons-material/FileUpload';
 import UploadDocuments from '../InPrincipleApproval/UploadDocuments';
 import AuditAgencySelection from '../AuditAgencySelection/AuditAgencySelection';
-import ChecklistIcon from '@mui/icons-material/Checklist';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import DownloadIcon from '@mui/icons-material/Download';
-import DrawIcon from '@mui/icons-material/Draw';
 import GovernmentAgencyForm from '../../../../service/NewLicenseService/GovernmentAgencyForm';
 import FirmApplicationForm from '../../../../service/NewLicenseService/FirmApplicationForm';
-import PaymentIcon from '@mui/icons-material/Payment';
 import PaymentProof from './PaymentProof';
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import SingleUserTracker from './SingleUserTracker';
-import TrackChangesIcon from '@mui/icons-material/TrackChanges';
 import Esign from '../../../global/pages/Esign';
 import CallComponent from '../../../global/common/CallComponent/CallComponent';
 import EsignService from '../../../../service/EsignService/EsignService';
@@ -42,6 +31,7 @@ import { canSelectAuditAgency, hasLicenseAction } from '../../../global/util/lic
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 import AuditService from '../../../../service/AuditService/AuditService';
 import AuditAcceptanceService from '../../../../service/AdminService/AuditAcceptanceService';
+import ActionButton from '../../../global/common/ActionButton';
 
 
 const ViewApplicationForm = () => {
@@ -326,24 +316,11 @@ const ViewApplicationForm = () => {
                 throw new Error("Unable to prepare acceptance letter eSign.");
             }
 
-            // Sign the auditor-signed PDF itself so CDAC appends the applicant
-            // signature (CDAC_ESIGN_SIG_2+) without rewriting earlier signatures.
-            let pdfFile;
-            if (prep.needsFullReport && prep.previousSignedDocId) {
-                const reportBlob = await EsignService.viewDigitallySignedDocument(
-                    prep.previousSignedDocId
-                );
-                pdfFile = new File(
-                    [reportBlob],
-                    `AuditReport_Acceptance_${eSignedId}.pdf`,
-                    { type: "application/pdf" }
-                );
-            } else {
-                const letterRes = await AuditService.downloadUploadedAcceptanceLetter(userName);
-                pdfFile = new File([letterRes.data], "AcceptanceLetter.pdf", {
-                    type: letterRes.headers["content-type"] || "application/pdf",
-                });
-            }
+            // The applicant signs only the uploaded acceptance letter, not the audit report.
+            const letterRes = await AuditService.downloadUploadedAcceptanceLetter(userName);
+            const pdfFile = new File([letterRes.data], "AcceptanceLetter.pdf", {
+                type: "application/pdf",
+            });
 
             const fullName = (signerFullName || "").trim() || userName;
             CallComponent({
@@ -936,97 +913,89 @@ const createIndivReport = async (userName) => {
 
                     if (hasLicenseAction(actions, 'VIEW')) {
                         actionButtons.push(
-                            <Tooltip key="view" title="View">
-                                <GridActionsCellItem
-                                    icon={<VisibilityIcon color="success" />}
-                                    label="View"
-                                    onClick={() => viewApplicationForm(params.row)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="view"
+                                label="View"
+                                color="success"
+                                onClick={() => viewApplicationForm(params.row)}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'DOWNLOAD')) {
                         if (isPendingAuditAcceptance(params.row.status, actions)) {
                             actionButtons.push(
-                                <Tooltip key="download-audit-report" title="Download Audit Report">
-                                    <GridActionsCellItem
-                                        icon={<DownloadIcon color="info" />}
-                                        label="Download Audit Report"
-                                        onClick={() => handleDownloadAuditReport()}
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="download-audit-report"
+                                    label="Download Audit Report"
+                                    color="info"
+                                    onClick={() => handleDownloadAuditReport()}
+                                />
                             );
                         } else {
                             actionButtons.push(
-                                <Tooltip key="download" title="Download Application Form">
-                                    <GridActionsCellItem
-                                        icon={<DownloadIcon color="info" />}
-                                        label="Download"
-                                        onClick={() => handleDownload(params.row.intentAppId)}
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="download"
+                                    label="Download Application Form"
+                                    color="info"
+                                    onClick={() => handleDownload(params.row.intentAppId)}
+                                />
                             );
                         }
                     }
 
                     if (hasLicenseAction(actions, 'TRACKER')) {
                         actionButtons.push(
-                            <Tooltip key="tracker" title="Application Tracker">
-                                <GridActionsCellItem
-                                    icon={<TrackChangesIcon color="info" />}
-                                    label="Application Tracker"
-                                    onClick={() => viewTracker(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="tracker"
+                                label="Application Tracker"
+                                color="info"
+                                onClick={() => viewTracker(params.row.intentAppId)}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'EDIT_FORM')) {
                         actionButtons.push(
-                            <Tooltip key="edit" title="Edit">
-                                <GridActionsCellItem
-                                    icon={<EditIcon color="info" />}
-                                    label="Edit"
-                                    onClick={() => handleEditApplicationForm()}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="edit"
+                                label="Edit"
+                                color="info"
+                                onClick={() => handleEditApplicationForm()}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'PAYMENT')) {
                         actionButtons.push(
-                            <Tooltip key="payment" title="Payment">
-                                <GridActionsCellItem
-                                    icon={<PaymentIcon color="info" />}
-                                    label="Payment"
-                                    onClick={() => handlePaymentApplicationForm(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="payment"
+                                label="Payment"
+                                color="info"
+                                onClick={() => handlePaymentApplicationForm(params.row.intentAppId)}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'UPLOAD_PAYMENT_PROOF')) {
                         actionButtons.push(
-                            <Tooltip key="payment-proof" title="Payment Proof">
-                                <GridActionsCellItem
-                                    icon={<CloudUploadIcon color="info" />}
-                                    label="Payment Proof"
-                                    onClick={() => handlePaymentProofForm(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="payment-proof"
+                                label="Payment Proof"
+                                color="info"
+                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'UPLOAD_LICENSE_DOCUMENTS')) {
                         actionButtons.push(
-                            <Tooltip key="upload-docs" title="Submission of Bank Guarantee, Agreement & CSR">
-                                <GridActionsCellItem
-                                    icon={<FileUploadIcon color="danger" />}
-                                    label="Upload"
-                                    onClick={() => uploadRequiredDocuments(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="upload-docs"
+                                label="Submission of Bank Guarantee, Agreement & CSR"
+                                color="error"
+                                onClick={() => uploadRequiredDocuments(params.row.intentAppId)}
+                            />
                         );
                     }
 
@@ -1035,25 +1004,23 @@ const createIndivReport = async (userName) => {
                         canSelectAuditAgency(params.row.status)
                     ) {
                         actionButtons.push(
-                            <Tooltip key="select-audit" title="Select the Audit Agency">
-                                <GridActionsCellItem
-                                    icon={<FileUploadIcon color="danger" />}
-                                    label="Select Audit Agency"
-                                    onClick={() => selectAuditAgency(params.row.intentAppId)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="select-audit"
+                                label="Select the Audit Agency"
+                                color="error"
+                                onClick={() => selectAuditAgency(params.row.intentAppId)}
+                            />
                         );
                     }
 
                     if (hasLicenseAction(actions, 'NC_ACTION')) {
                         actionButtons.push(
-                            <Tooltip key="nc-issued" title="NC Issued By Auditor">
-                                <GridActionsCellItem
-                                    icon={<ManageAccountsIcon color="danger" />}
-                                    label="NC Action"
-                                    onClick={() => auditorControls(userName)}
-                                />
-                            </Tooltip>
+                            <ActionButton
+                                key="nc-issued"
+                                label="NC Issued By Auditor"
+                                color="error"
+                                onClick={() => auditorControls(userName)}
+                            />
                         );
                     }
 
@@ -1061,48 +1028,44 @@ const createIndivReport = async (userName) => {
                         const letterStatus = String(acceptanceLetterStatus || "NONE").toUpperCase();
                         if (letterStatus === "NONE") {
                             actionButtons.push(
-                                <Tooltip key="acceptance-download" title="Download Audit acceptance letter">
-                                    <GridActionsCellItem
-                                        icon={<DownloadIcon color="info" />}
-                                        label="Download Audit acceptance letter"
-                                        onClick={() => downloadAuditAcceptanceLetter()}
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="acceptance-download"
+                                    label="Download Audit acceptance letter"
+                                    color="info"
+                                    onClick={() => downloadAuditAcceptanceLetter()}
+                                />
                             );
                         } else if (letterStatus === "DOWNLOADED") {
                             actionButtons.push(
-                                <Tooltip key="acceptance-upload" title="Upload the Audit acceptance letter">
-                                    <GridActionsCellItem
-                                        icon={<CloudUploadIcon color="info" />}
-                                        label="Upload Audit acceptance letter"
-                                        onClick={() => handleAcceptanceUploadClick()}
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="acceptance-upload"
+                                    label="Upload the Audit acceptance letter"
+                                    color="info"
+                                    onClick={() => handleAcceptanceUploadClick()}
+                                />
                             );
                         } else if (letterStatus === "UPLOADED") {
                             actionButtons.push(
-                                <Tooltip key="acceptance-esign" title="eSign Audit acceptance letter">
-                                    <GridActionsCellItem
-                                        icon={<DrawIcon color="secondary" />}
-                                        label="eSign Audit acceptance letter"
-                                        onClick={() => startAcceptanceLetterEsign()}
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="acceptance-esign"
+                                    label="eSign Audit acceptance letter"
+                                    color="secondary"
+                                    onClick={() => startAcceptanceLetterEsign()}
+                                />
                             );
                         } else if (letterStatus === "SIGNED") {
                             actionButtons.push(
-                                <Tooltip key="acceptance-signed" title="Audit acceptance letter eSigned">
-                                    <GridActionsCellItem
-                                        icon={<ChecklistIcon color="success" />}
-                                        label="Acceptance letter signed"
-                                        disabled
-                                    />
-                                </Tooltip>
+                                <ActionButton
+                                    key="acceptance-signed"
+                                    label="Audit acceptance letter eSigned"
+                                    color="success"
+                                    disabled
+                                />
                             );
                         }
                     }
 
-                    return <Box sx={{ display: 'flex', gap: '10px', mt: 1 }}>{actionButtons}</Box>;
+                    return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>{actionButtons}</Box>;
                 },
             },
         ],

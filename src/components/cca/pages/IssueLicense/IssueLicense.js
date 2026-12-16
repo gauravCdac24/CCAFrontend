@@ -363,7 +363,7 @@ const IssueLicense = forwardRef(({ intentAppId, applicantName, applicantUsername
         <>
             <LoaderProgress open={isLoading} />
             <FormWrapper headingText="Fill License Details">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }}>
+                <Box component="form" noValidate >
                     {loadError && (
                         <Typography color="error" variant="body2" sx={{ mb: 2 }}>{loadError}</Typography>
                     )}
@@ -381,7 +381,7 @@ const IssueLicense = forwardRef(({ intentAppId, applicantName, applicantUsername
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor="serialNo">
-                                <Typography variant="body1">License Serial Number*</Typography>
+                                <Typography variant="body1">License Serial Number<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="serialNo"
@@ -409,7 +409,7 @@ const IssueLicense = forwardRef(({ intentAppId, applicantName, applicantUsername
 
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor="issueDate">
-                                <Typography variant="body1">Issue Date*</Typography>
+                                <Typography variant="body1">Issue Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs}>
                                 <DatePicker
@@ -428,7 +428,7 @@ const IssueLicense = forwardRef(({ intentAppId, applicantName, applicantUsername
 
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor="expiryDate">
-                                <Typography variant="body1">Expiry Date*</Typography>
+                                <Typography variant="body1">Expiry Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs}>
                                 <DatePicker
@@ -443,7 +443,7 @@ const IssueLicense = forwardRef(({ intentAppId, applicantName, applicantUsername
 
                         <Grid item xs={12}>
                             <InputLabel shrink={false} htmlFor="publicKey">
-                                <Typography variant="body1">Public Key*</Typography>
+                                <Typography variant="body1">Public Key<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="publicKey"

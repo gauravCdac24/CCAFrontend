@@ -253,7 +253,7 @@ const IntentRegistration = () => {
                 city: ''
             });
         } else if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCities(filteredCities);
             setIntentFormValues({
                 ...intentFormValues,
@@ -469,8 +469,8 @@ const IntentRegistration = () => {
         <> 
           <LoaderProgress open={isLoading} />
           
-    <Box component='div' sx={{mb: 2}}>
-    <FormWrapper headingText= {uniCodeObj !==null ? "Intent Registration": "Intent Unique Code"}>
+    <Box component='div' sx={{ maxWidth: uniCodeObj !== null ? 1200 : 480, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: { xs: 3, sm: 5 } }}>
+    <FormWrapper wrapperWidth="100%" headingText={uniCodeObj !==null ? "Intent Registration": "Intent Unique Code"}>
                 
 
 
@@ -479,7 +479,7 @@ const IntentRegistration = () => {
 
                         <Grid container sx={{mt: 1, mb: 1}}>
                                 <Grid item >
-                                    <Typography variant='h6'>{uniCodeObj !==null ? "Unique Code": "Unique Code *"}</Typography>
+                                    <Typography variant='h6'>Unique Code{uniCodeObj === null && <span className="req-asterisk"> *</span>}</Typography>
                                 </Grid>
                             </Grid>
 
@@ -508,7 +508,7 @@ const IntentRegistration = () => {
                                 </Grid>
                                 {uniCodeObj === null && (
                                 <Grid item sx={{justifyContent: 'center', alignItems: 'center', display: 'flex'}} >
-                                    <Button disabled={uniCodeObj !== null} type="button" onClick={getUniqueCodeDetails} color="success"  variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF", marginTop: '2%' }}>
+                                    <Button disabled={uniCodeObj !== null} type="button" onClick={getUniqueCodeDetails} fullWidth  variant="contained" sx={{ mt: 1 }}>
                                         Validate
                                     </Button>
                                 </Grid>
@@ -925,12 +925,12 @@ const IntentRegistration = () => {
                     </Grid>
                                     <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                            <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                                 Submit
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                                 Reset
                                             </Button>
                                         </Grid>

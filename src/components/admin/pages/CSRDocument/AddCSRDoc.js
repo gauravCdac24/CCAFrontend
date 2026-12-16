@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Grid, Button, TextField, Typography, InputLabel, Select, MenuItem, FormHelperText, FormControl,Tooltip } from '@mui/material';
+import { Box, Grid, Button, TextField, Typography, InputLabel, Select, MenuItem, FormHelperText, FormControl, Tooltip } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import Captcha from '../../../global/util/Captcha';
 import validatePattern from '../../../global/util/ValidatePattern';
@@ -15,6 +15,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
 import dayjs from 'dayjs';
 import CSRDocService from '../../../../service/AdminService/CSRDocService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -190,21 +191,15 @@ const AddCSRDoc = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="Add CSR">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"cityName"}>
-                                <Typography variant='body1'>Version*</Typography>
+                                <Typography variant='body1'>Version<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="version"
@@ -227,7 +222,7 @@ const AddCSRDoc = () => {
                         <Grid item xs={12} sm>
                         
                                     <InputLabel shrink={false} htmlFor={"publishDate"}>
-                                        <Typography variant='body1'>Publish Date*</Typography>
+                                        <Typography variant='body1'>Publish Date<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                                         <DatePicker
@@ -247,10 +242,10 @@ const AddCSRDoc = () => {
                           
                                 <Grid item  xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"pdffile"}>
-                                        <Typography variant='body1'>Upload File*</Typography>
+                                        <Typography variant='body1'>Upload File<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -299,12 +294,12 @@ const AddCSRDoc = () => {
 
                     <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item>
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item>
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

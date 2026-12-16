@@ -1,3 +1,4 @@
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
 import { Box, Grid, TextField, FormControl, InputLabel, FormHelperText, Button, Select, Tooltip, MenuItem, Typography, IconButton, FormControlLabel, Radio, RadioGroup, Autocomplete } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -2191,7 +2192,7 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
     
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCitie(filteredCities);
             // Reset city when state changes
             updatedPartner.city = '';
@@ -2507,8 +2508,8 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
     
                         if (currentCountryId && currentStateId) {
                             // Filter states and cities based on current country and state
-                            const filteredStates = states.filter(state => state.countryId.countryId === parseInt(currentCountryId) && state.status === 'Active');
-                            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(currentStateId));
+                            const filteredStates = states.filter(state => state.countryId.countryId === parseInt(currentCountryId) && responseData.addressDTOs.some(address => isActiveOrSelected(state, 'stateId', address?.state)));
+                            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(currentStateId) && responseData.addressDTOs.some(address => isActiveOrSelected(city, 'cityId', address?.city)));
     
                             setFilteredState(filteredStates);
                             setFilteredCitie(filteredCities);
@@ -2623,7 +2624,7 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
     
 
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
 
             {communicationAddressFormValues.partnerDetails.map((reacord, index) => (
                 <React.Fragment key={index}>
@@ -3357,7 +3358,7 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
         </Typography>
     </InputLabel>
 
-    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
         <Grid item>
             <Button
                 component="label"
@@ -3427,7 +3428,7 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
                 <Typography variant='body1'>Upload IdCard Document(Only PDF and Max allowed size 5 MB)</Typography>
             </InputLabel>
 
-            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                 <Grid item>
                     <Button
                         component="label"
@@ -3494,7 +3495,7 @@ const Partner = ({ handleNext, handleFormDataChange, handleBack }) => {
                 <Typography variant='body1'>Upload PAN Card Document(Only PDF and Max allowed size 5 MB)</Typography>
             </InputLabel>
 
-            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                 <Grid item>
                     <Button
                         component="label"

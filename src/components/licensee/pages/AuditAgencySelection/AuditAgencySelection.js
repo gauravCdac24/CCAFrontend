@@ -335,7 +335,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
         <>
             <LoaderProgress open={isLoading || (isRenewalFlow && !annexureReady && !annexureError)} />
             <FormWrapper headingText="Select Audit Agency Name">
-            <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleSubmit}>
+            <Box component="form" noValidate onSubmit={handleSubmit}>
             <Grid container spacing={2} direction="column" sx={{ 
         display: 'flex', 
         flexDirection: 'column', 
@@ -344,7 +344,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
     }}>
             <Grid item xs={12}  >
     <InputLabel htmlFor="auditAgencyName" >
-        <Typography variant="body1">Audit Agency Name*</Typography>
+        <Typography variant="body1">Audit Agency Name<span className="req-asterisk">*</span></Typography>
     </InputLabel>
     <FormControl variant="outlined" size="small" fullWidth>
         <Select
@@ -400,7 +400,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
       </Grid>
     </Grid>
 
-    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+    <Grid container spacing={2}>
       <Grid item xs={6}>
         <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
       </Grid>
@@ -413,7 +413,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
       </Grid>
     </Grid>
 
-    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+    <Grid container spacing={2}>
       <Grid item xs={6}>
         <Typography variant="body2"><strong>Email ID:</strong></Typography>
       </Grid>

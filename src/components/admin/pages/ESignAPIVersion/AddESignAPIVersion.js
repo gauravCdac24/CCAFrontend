@@ -1,3 +1,4 @@
+import { activeOptions } from '../../../global/util/activeOptions';
 import React, {useEffect, useState} from 'react';
 import { Box, Grid, Button, Typography, InputLabel, FormHelperText, Tooltip, TextField, MenuItem, Select, FormControl } from '@mui/material';
 import Captcha from '../../../global/util/Captcha';
@@ -273,13 +274,13 @@ const AddEsignAPIVersion = () => {
             <LoaderProgress open={isLoading} />
            
             <FormWrapper headingText="Add eSign API Version">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2}>
 
 
-                            <Grid item xs>
+                            <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"apiVersion"}>
-                                    <Typography variant='body1'>API Version Name*</Typography>
+                                    <Typography variant='body1'>API Version Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="apiVersion"
@@ -299,10 +300,10 @@ const AddEsignAPIVersion = () => {
                                 />
                             </Grid>
 
-                            <Grid item xs>
+                            <Grid item xs={12} sm>
 
                                 <InputLabel shrink={false} htmlFor={"esignApiSpecId"}>
-                                    <Typography variant='body1' sx={{color: "#000000"}}>eSign API Specification*</Typography>
+                                    <Typography variant='body1' sx={{color: 'formcolor.text'}}>eSign API Specification*</Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
@@ -324,7 +325,7 @@ const AddEsignAPIVersion = () => {
 
 
                                             {
-                                                specificationList.map((item, index)=>(
+                                                activeOptions(specificationList, 'esignApiSpecId', apiVerForm.esignApiSpecId).map((item, index)=>(
 
                                                     <MenuItem key={index} value={item.esignApiSpecId}>{item.apiSpecification}</MenuItem>
 
@@ -340,9 +341,9 @@ const AddEsignAPIVersion = () => {
 
                         <Grid container spacing={2} sx={{mt: 0.1}}>
 
-                        <Grid item xs>
+                        <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"releaseDate"}>
-                                <Typography variant='body1' >Release Date*</Typography>
+                                <Typography variant='body1' >Release Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                 <DatePicker
@@ -370,7 +371,7 @@ const AddEsignAPIVersion = () => {
                         </Grid>
 
 
-                        <Grid item xs>
+                        <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"espReadinessBy"}>
                                 <Typography variant='body1' >ESP Readiness By</Typography>
                             </InputLabel>
@@ -434,10 +435,10 @@ const AddEsignAPIVersion = () => {
 
                         <Grid item xs>
                             <InputLabel shrink={false} htmlFor={"verfile"} sx={{mb:1}}>
-                                <Typography variant='body1'>Upload eSign API Specifications*</Typography>
+                                <Typography variant='body1'>Upload eSign API Specifications<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"
@@ -492,12 +493,12 @@ const AddEsignAPIVersion = () => {
 
                     <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

@@ -120,7 +120,7 @@ const CheckboxTreeView = ({ data = MUI_X_PRODUCTS, preSelectedParentId = '1', on
   const secondTreeData = data.filter(item => item.id === '2');
 
   return (
-    <Box sx={{ minHeight: 200, minWidth: 350 }}>
+    <Box sx={{ minHeight: 200, minWidth: 'min(350px, 100%)' }}>
 
      <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>
       Please select the service:

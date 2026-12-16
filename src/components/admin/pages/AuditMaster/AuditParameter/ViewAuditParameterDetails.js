@@ -4,7 +4,7 @@ const ViewAuditParameterDetails = ({auditParameterObj}) =>{
 
     return(
         <>
-        <Box sx={{width: '565px'}}>
+        <Box sx={{width: '565px', maxWidth: '100%'}}>
 
             <Grid container spacing={2}>
                 <Grid item sm={6}>

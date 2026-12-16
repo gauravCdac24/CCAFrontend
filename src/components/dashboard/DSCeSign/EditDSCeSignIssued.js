@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Grid2 from '@mui/material/Grid2';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import { useEffect, useState } from 'react';
 import Captcha from '../../global/util/Captcha';
@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import StateService from '../../../service/AdminService/StateService';
 import CountryService from '../../../service/AdminService/CountryService';
 import { decrypt } from '../../global/util/EncryptDecrypt';
+import PageActions from '../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -344,33 +345,21 @@ const EditDSCeSignIssued = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid2 container spacing={2} direction={'column'}>
-
-                        <Grid2  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid2>
-                    </Grid2>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 {!isLoading && (<FormWrapper headingText="Update DSC & eSign Issued">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                     <Box sx={{display: "flex", justifyContent: "center", alignItems: "center", mt: 2}}>
                         <Grid2 container spacing={2}>
                         <Grid2 size={{ xs: 12, sm: 6 }} >
                             <InputLabel shrink={false} htmlFor="month">
-                                <Typography variant='body1'>Month*</Typography>
+                                <Typography variant='body1'>Month<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', minWidth: "150px", mt: 1 }}>
                                 <Select
@@ -400,7 +389,7 @@ const EditDSCeSignIssued = () => {
 
                         <Grid2 size={{ xs: 12, sm: 6 }} >
                             <InputLabel shrink={false} htmlFor="year">
-                                <Typography variant='body1'>Year*</Typography>
+                                <Typography variant='body1'>Year<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', minWidth: "150px", mt: 1 }}>
                                 <Select
@@ -447,7 +436,7 @@ const EditDSCeSignIssued = () => {
                                 </Grid2>
                                 <Grid2 size={{ xs: 12, sm: 6 }} >
                                     <InputLabel shrink={false} htmlFor="stateId">
-                                        <Typography variant='body1'>State/Province*</Typography>
+                                        <Typography variant='body1'>State/Province<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', mt: 1 }}>
                                         <Select
@@ -484,7 +473,7 @@ const EditDSCeSignIssued = () => {
 
                                 <Grid2 size={{ xs: 12, sm: 2 }}>
                                     <InputLabel shrink={false} htmlFor={"dscIssued"}>
-                                        <Typography variant='body1'>DSC Issued*</Typography>
+                                        <Typography variant='body1'>DSC Issued<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="dscIssued"
@@ -509,7 +498,7 @@ const EditDSCeSignIssued = () => {
 
                                 <Grid2 size={{ xs: 12, sm: 2 }}>
                                     <InputLabel shrink={false} htmlFor={"eSignIssued"}>
-                                        <Typography variant='body1'>eSign Issued*</Typography>
+                                        <Typography variant='body1'>eSign Issued<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="eSignIssued"
@@ -555,7 +544,7 @@ const EditDSCeSignIssued = () => {
 
                         <Grid2 container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid2   >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid2>

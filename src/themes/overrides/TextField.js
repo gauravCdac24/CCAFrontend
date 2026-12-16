@@ -15,6 +15,7 @@ const TextField = (theme) =>{
               '& .MuiOutlinedInput-root': {
                   paddingLeft: 0,
                   backgroundColor: theme.palette.formcolor.textfield,
+                  borderRadius: '5px',
                 },
                 
             }

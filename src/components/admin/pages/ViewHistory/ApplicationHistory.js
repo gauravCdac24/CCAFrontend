@@ -10,9 +10,15 @@ import ClientService from "../../../../service/NewLicenseService/ClientService";
 import LicenseIssuanceService from "../../../../service/LicenseIssuanceService/LicenseIssuanceService";
 import {
   getNextStepLabel,
+  getStatusLabel,
   isLicenseIssuedStatus,
+  isWorkflowStatus,
 } from "../../../global/util/applicationStatusFlow";
 import ApplicationHistoryPopup from "./ApplicationHistoryPopup";
+
+/** The API sends text such as "No firm name found" in place of a missing name. */
+const realName = (name) =>
+  name && !/^No (firm |organization )?name found$/i.test(name.trim()) ? name.trim() : "";
 
 /** Normalize varied API row shapes into one tracking row. */
 const normalizeRow = (item = {}) => {
@@ -32,12 +38,13 @@ const normalizeRow = (item = {}) => {
     .toString()
     .trim();
 
+  // `status` comes last: on review rows it is the record's own Active / Inactive flag,
+  // not the stage of the application.
   const currentStatus =
+    intentApp?.applicationStatus ||
     item.applicationCurrentStatus ||
     item.applicationStatus ||
-    item.status ||
-    intentApp?.applicationStatus ||
-    "-";
+    (isWorkflowStatus(item.status) ? item.status : "");
 
   const appliedDateRaw =
     item.applicationInitiatedOn ||
@@ -61,7 +68,7 @@ const normalizeRow = (item = {}) => {
 
   return {
     userName,
-    applicantName: item.applicantName || intentApp?.applicantName || userName || "-",
+    applicantName: realName(item.applicantName) || userName,
     currentStatus,
     appliedDateRaw,
     _sortDate: sortDate,
@@ -80,7 +87,7 @@ const ApplicationHistory = () => {
         <ApplicationHistoryPopup
           userName={row.userName}
           applicantName={row.applicantName}
-          currentStatus={row.currentStatus}
+          currentStatus={row.applicationStatus}
         />
       ),
       enableHeaderCloseBtn: true,
@@ -171,6 +178,7 @@ const ApplicationHistory = () => {
           byUsername.set(entry.userName, {
             ...existing,
             ...entry,
+            currentStatus: entry.currentStatus || existing.currentStatus,
             applicantName:
               entry.applicantName && entry.applicantName !== entry.userName
                 ? entry.applicantName
@@ -213,7 +221,8 @@ const ApplicationHistory = () => {
           id: index + 1,
           userName: item.userName,
           applicantName: item.applicantName || "-",
-          currentStatus: item.currentStatus || "-",
+          applicationStatus: item.currentStatus,
+          currentStatus: getStatusLabel(item.currentStatus),
           nextStep: getNextStepLabel(item.currentStatus),
           appliedDate: dateFormatter(item.appliedDateRaw) || "-",
           intentAppId: item.intentAppId,

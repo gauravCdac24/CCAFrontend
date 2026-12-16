@@ -1,8 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import {Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import DashboardService from '../../../service/DashboardService/DashboardService';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../global/util/DateFormatter';
@@ -14,6 +10,7 @@ import { useSelector } from 'react-redux';
 import { timeStampToDate } from '../../global/util/TimestampConverter';
 import CountryService from '../../../service/AdminService/CountryService';
 import StateService from '../../../service/AdminService/StateService';
+import ActionButton from '../../global/common/ActionButton';
 
 const ViewASP = () => {
     const [aspList, setASPList] = useState([]);
@@ -147,12 +144,16 @@ const ViewASP = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewASP(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editASP(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewASP(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editASP(params.id)}
+                        />
                         
                     </>
                 ),

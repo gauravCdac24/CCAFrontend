@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Link, Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Link, Switch } from '@mui/material';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
@@ -12,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import ESignAPIVersionMasterService from '../../../../service/AdminService/ESignAPIVersionMasterService';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewESignAPIVersion = () => {
     const [esignAPIVersionList, setESignAPIVersionList] = useState([]);
@@ -175,12 +173,16 @@ const ViewESignAPIVersion = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewESignAPIVersion(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editESignAPIVersion(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewESignAPIVersion(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editESignAPIVersion(params.id)}
+                        />
                         
                     </>
                 ),

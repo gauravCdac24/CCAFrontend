@@ -155,7 +155,7 @@ console.log(allUndertakingList)
   };
 
   return (
-    <Box component="form" noValidate sx={{ mt: 2, p: 2 }} >
+    <Box component="form" noValidate >
       <Grid container spacing={2}>
         <Grid item xs={12} sx={{ mt: 2, mb: 1 }}>
           <Typography variant="h7"><b>Undertakings</b></Typography>

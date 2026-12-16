@@ -1,10 +1,7 @@
-import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { Typography} from '@mui/material';
-import { InputLabel } from '@mui/material';
 import { useState } from 'react';
 import Captcha from '../../../../global/util/Captcha';
 import validatePattern from '../../../../global/util/ValidatePattern';
@@ -13,6 +10,8 @@ import LoaderProgress from '../../../../global/common/LoaderProgress';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
+import RequiredLabel from '../../../../global/util/RequiredLabel';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 //Errors
 const errorMsg = {
@@ -166,34 +165,19 @@ const AddCountry = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
+                <PageActions>
+                    <Button variant="contained" onClick={handleBack}>Back</Button>
+                </PageActions>
 
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
-
-            
                 <FormWrapper headingText="Add Country">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                             <Grid item xs={12} sm>
-                                <InputLabel shrink={false} htmlFor={"countryName"}>
-                                    <Typography variant='body1'>Country Name*</Typography>
-                                </InputLabel>
+                                <RequiredLabel htmlFor="countryName">Country Name</RequiredLabel>
                                 <TextField
                                     id="countryName"
                                     margin="dense"
@@ -213,9 +197,7 @@ const AddCountry = () => {
                             </Grid>
 
                             <Grid item xs={12} sm>
-                                <InputLabel shrink={false} htmlFor={"phoneCode"}>
-                                    <Typography variant='body1'>Phone Code*</Typography>
-                                </InputLabel>
+                                <RequiredLabel htmlFor="phoneCode">Phone Code</RequiredLabel>
                                 <TextField
                                     id="phoneCode"
                                     margin="dense"
@@ -243,18 +225,10 @@ const AddCountry = () => {
                                 captchaError={!!formErrors.captcha}
                                 captchaErrorMsg={formErrors.captcha}/> 
 
-                        <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
-                                    <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
-                                            Submit
-                                        </Button>
-                                    </Grid>
-                                    <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
-                                            Reset
-                                        </Button>
-                                    </Grid>
-                        </Grid>                          
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1.5, mt: 3 }}>
+                            <Button type="submit" variant="contained" sx={{ minWidth: 110 }}>Submit</Button>
+                            <Button type="button" variant="outlined" onClick={handleReset} sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>Reset</Button>
+                        </Box>
 
                         </Box>
 

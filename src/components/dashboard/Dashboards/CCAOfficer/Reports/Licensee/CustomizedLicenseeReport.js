@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 
 const errorMsg = {
@@ -159,18 +160,9 @@ const CustomizedLicenseeReport = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
 
 
             <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', m: 2}}>
@@ -180,7 +172,7 @@ const CustomizedLicenseeReport = () => {
             <Grid  size={{ xs: 12, sm: 12, md: 'grow' }}>
 
                         <InputLabel shrink={false} htmlFor={"fromDate"}>
-                                <Typography variant='body1' >From Date*</Typography>
+                                <Typography variant='body1' >From Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                 <DatePicker
@@ -211,7 +203,7 @@ const CustomizedLicenseeReport = () => {
 
                         
                             <InputLabel shrink={false} htmlFor={"toDate"}>
-                                <Typography variant='body1' >To Date*</Typography>
+                                <Typography variant='body1' >To Date<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} sx={{zIndex: 10015}}> 
                                 <DatePicker
@@ -243,7 +235,7 @@ const CustomizedLicenseeReport = () => {
                                 
 
                             <Button variant="contained"  onClick={downloadCustomizedLicensingReport}>
-                                <Typography variant="h6">Download Report</Typography>
+                                Download Report
                             </Button>
       
                         </Grid>

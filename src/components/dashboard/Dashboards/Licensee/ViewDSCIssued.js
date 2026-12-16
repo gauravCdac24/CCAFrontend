@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Button, Grid, Tooltip, Typography } from '@mui/material';
+import { Button, Tooltip } from '@mui/material';
 import DashboardService from '../../../../service/DashboardService/DashboardService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -8,6 +8,7 @@ import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import CountryService from '../../../../service/AdminService/CountryService';
 import StateService from '../../../../service/AdminService/StateService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewDSCIssued = () => {
     const [dsceSignIssued, setDSCeSignIssued] = useState([]);
@@ -100,16 +101,9 @@ const ViewDSCIssued = () => {
 
     return (
         <>
-        <Grid container spacing={2} direction={'column'}>
-
-            <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                
-                <Button variant="contained"  onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-
-            </Grid>
+        <PageActions><Button variant="contained"  onClick={handleBack}>
+                    Back
+                </Button></PageActions>
             <CustomTable customTitle = "DSC Issued List" columns={columns} rows={dsceSignIssued} hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>
     );

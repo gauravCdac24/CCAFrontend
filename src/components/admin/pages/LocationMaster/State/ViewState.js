@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
-import { GridActionsCellItem,DataGrid  } from '@mui/x-data-grid';
+import { DataGrid  } from '@mui/x-data-grid';
 import { Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import StateService from '../../../../../service/AdminService/StateService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -11,6 +9,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import EditState from './EditState';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import { useNavigate } from 'react-router-dom';
+import ActionButton from '../../../../global/common/ActionButton';
 
 const ViewState = () => {
     const [allStateList, setAllStateList] = useState([]);
@@ -99,13 +98,13 @@ const navigate=useNavigate();
             field: 'action', headerName: 'Action', resizable: false, flex: 1, minWidth: 150, sortable: false,
             renderCell: (params) => (
                 <>
-                    <GridActionsCellItem
-                        icon={<VisibilityIcon color="success" />}
+                    <ActionButton
                         label="View"
+                        color="success"
                     />
-                    <GridActionsCellItem
-                        icon={<EditIcon color="info" />}
+                    <ActionButton
                         label="Edit"
+                        color="info"
                         onClick={() => editState(params.id)}
                     />
                    

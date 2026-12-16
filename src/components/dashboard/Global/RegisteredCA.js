@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import DashboardService from "../../../service/DashboardService/DashboardService";
 import CustomTable from "../../global/util/CustomTable";
 import { timeStampToDate } from "../../global/util/TimestampConverter";
-import { Box, Button, Grid2, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import PageActions from '../../../layout/MainLayout/PageActions';
 
 const RegisteredCA = () => {
 
@@ -57,17 +58,9 @@ const RegisteredCA = () => {
     return (
         <>
 
-                <Box component="div">
-
-                <Grid2 container spacing={2} direction={'column'}>
-
-                    <Grid2  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid2>
-                </Grid2>
-            </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
 
             <CustomTable customTitle = "Licensed CA" columns={columns} rows={registeredCAList}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>

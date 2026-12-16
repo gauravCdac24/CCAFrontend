@@ -1,7 +1,4 @@
 import { useEffect, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../common/MessageBox/AlertService';
 import dateFormatter from './DateFormatter';
 import CustomTable from './CustomTable';
@@ -10,6 +7,7 @@ import { useSelector } from 'react-redux';
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
 import { encrypt } from './EncryptDecrypt';
+import ActionButton from '../common/ActionButton';
 
 const ACTION_CONFIG = {
     SELECT_AGENCY: { label: 'Select', title: 'Select Audit Agency', color: 'success' },
@@ -18,7 +16,7 @@ const ACTION_CONFIG = {
     FILL_NC: { label: 'Fill NC', title: 'Conduct Audit / Fill NC Details', color: 'error' },
     SUBMIT_REPORT: { label: 'Submit Report', title: 'Submit Audit Report', color: 'success' },
     VERIFY_NC: { label: 'Review NC', title: 'Review NC Report filled by Licensee', color: 'error' },
-    ESIGN_REPORT: { label: 'eSign', title: 'eSign audit report', color: 'primary' },
+    ESIGN_REPORT: { label: 'eSign', title: 'eSign acceptance letter', color: 'primary' },
     APPROVE_SCOPE: { label: 'Approve', title: 'Approve Audit Scope', color: 'primary' },
     REVIEW: { label: 'Review', title: 'Review Annual Audit', color: 'primary' },
     VIEW: { label: 'View', title: 'View', color: 'action' },
@@ -165,13 +163,11 @@ const AnnualAuditScheduleListTable = ({
                 }
 
                 return (
-                    <Tooltip title={resolved.title}>
-                        <GridActionsCellItem
-                            icon={<VisibilityIcon color={resolved.color} />}
-                            label={resolved.label}
-                            onClick={() => handleAction(params.row)}
-                        />
-                    </Tooltip>
+                    <ActionButton
+                        label={resolved.title}
+                        color={resolved.color}
+                        onClick={() => handleAction(params.row)}
+                    />
                 );
             },
         },

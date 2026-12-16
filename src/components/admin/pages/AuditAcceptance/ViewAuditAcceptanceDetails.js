@@ -1,6 +1,6 @@
-import { Grid, Box, Typography, IconButton, Tooltip } from "@mui/material";
-import DownloadIcon from '@mui/icons-material/Download';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { Grid, Box, Typography } from "@mui/material";
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewAuditAcceptanceDetails = ({ documentObj, downloadFile, onDelete }) => {
     if (!documentObj) {
@@ -12,24 +12,24 @@ const ViewAuditAcceptanceDetails = ({ documentObj, downloadFile, onDelete }) => 
     }
 
     return (
-        <Box sx={{ width: '500px' }}>
+        <Box sx={{ width: '500px', maxWidth: '100%' }}>
             <Grid container spacing={2}>
                 <Grid item sm={6}>
                     <Typography variant="h6">File Name:</Typography>
                 </Grid>
                 <Grid item sm={6}>
                     <Typography variant="h6">{documentObj.fileName}</Typography>
-                    <Tooltip title="Download Audit Acceptance">
-                        <IconButton onClick={downloadFile} color="primary">
-                            <DownloadIcon />
-                        </IconButton>
-                    </Tooltip>
+                    <ActionButton
+                        label="Download Audit Acceptance"
+                        color="primary"
+                        onClick={downloadFile}
+                    />
                     {onDelete && (
-                        <Tooltip title="Delete Audit Acceptance">
-                            <IconButton onClick={onDelete} color="error">
-                                <DeleteIcon />
-                            </IconButton>
-                        </Tooltip>
+                        <ActionButton
+                            label="Delete Audit Acceptance"
+                            color="error"
+                            onClick={onDelete}
+                        />
                     )}
                 </Grid>
             </Grid>

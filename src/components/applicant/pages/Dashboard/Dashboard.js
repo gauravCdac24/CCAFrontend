@@ -1,7 +1,6 @@
 // import { useState, useEffect} from "react";
 // import AnimatedNumbers from "react-animated-numbers";
-// import Chart from "react-apexcharts";
-// import { MultiSelect } from "react-multi-select-component";
+// // import { MultiSelect } from "react-multi-select-component";
 // import Box from '@mui/material/Box';
 
 // //Mui Icons
@@ -555,7 +554,6 @@
 // export default Dashboard;
 
 import { useState, useEffect} from "react";
-import Chart from "react-apexcharts";
 import { MultiSelect } from "react-multi-select-component";
 import Box from '@mui/material/Box';
 
@@ -563,9 +561,13 @@ import Box from '@mui/material/Box';
 import VerifiedUserIcon from '@mui/icons-material/Person';
 import CAIcon from '@mui/icons-material/School';
 import DSCIssuedIcon from '@mui/icons-material/CollectionsBookmark';
-import { Grid } from "@mui/material";
 import Grid2 from '@mui/material/Grid2';
 import DashboardInfoCard from "../../../dashboard/Util/DashboardInfoCard";
+import ChartCard from '../../../dashboard/Util/ChartCard';
+import CustomAreaChart from '../../../dashboard/Util/CustomAreaChart';
+import CustomBarChart from '../../../dashboard/Util/CustomBarChart';
+import CustomPieChart from '../../../dashboard/Util/CustomPieChart';
+import { FilterBar, FilterField, chartGrid } from '../../../dashboard/Util/IssuanceDashboard';
 
 const Dashboard = () =>{
 
@@ -660,370 +662,52 @@ const Dashboard = () =>{
       //return () => clearInterval(intervalId);
 
     }, []);
-    
-    
 
-    
+    const labels = ['ASP', 'DSC Issued', 'eSign Issued'];
+    const totals = [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued];
+    const totalColors = ['#16804B', '#7C3AED', '#2563EB'];
 
+    return (
+        <Box component="div" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
 
-    const infoChart ={
-        series: [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued],
-        options: {
-          chart: {
-            width: 380,
-            type: 'donut',
-            toolbar: {
-              show: false
-            }
-          },
-          dataLabels: {
-            enabled: true
-          },
-          fill: {
-            type: 'gradient',
-          },
-          
-          plotOptions: {
-            pie: {
-              startAngle: -90,
-              endAngle: 270
-            }
-          },
-          labels: ['ASP', 'DSC Issued', 'eSign Issued'],
-          responsive: [{
-            breakpoint: 480,
-            options: {
-              chart: {
-                width: 200
-              },
-              legend: {
-                position: 'bottom'
-              }
-            }
-          }]
-        },
-    }
+            <Grid2 container spacing={2}>
+                <DashboardInfoCard bgColor="statcard.color3" icon={DSCIssuedIcon} label="DSC Issued" value={infoList.totalDSCIssued} />
+                <DashboardInfoCard bgColor="statcard.color4" icon={VerifiedUserIcon} label="eSign Issued" value={infoList.totalEsignIssued} />
+                <DashboardInfoCard bgColor="statcard.color1" icon={CAIcon} label="Total ASP" value={infoList.totalASP} />
+            </Grid2>
 
-    const infoChartBar ={
-        series: [{
-            data: [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued],
-          }],
-          options: {
-            chart: {
-              height: 350,
-              type: 'bar',
-              events: {
-                click: function(chart, w, e) {
-                  // console.log(chart, w, e)
-                }
-              },
-              toolbar: {
-                show: false
-              }
-            },
-            
-            plotOptions: {
-              bar: {
-                columnWidth: '45%',
-                distributed: true,
-              }
-            },
-            fill: {
-                type: 'gradient',
-              },
-              
-            dataLabels: {
-              enabled: false
-            },
-            legend: {
-              show: false
-            },
-            xaxis: {
-              categories: ['ASP', 'DSC Issued', 'eSign Issued'],
-              labels: {
-                style: {
-                    
-                  fontSize: '12px'
-                }
-              }
-            }
-          },
-    }
-
-
-    
-
-    const dscEsignIssuedChart = {
-        series: dscEsignIssued.data,
-          options: {
-            chart: {
-              type: 'bar',
-              height: 400,
-              stacked: true,
-              
-              toolbar: {
-                show: false
-              },
-              zoom: {
-                enabled: true
-              }
-            },
-            
-            responsive: [{
-              breakpoint: 480,
-              options: {
-                legend: {
-                  position: 'bottom',
-                  offsetX: -10,
-                  offsetY: 0
-                }
-              }
-            }],
-            plotOptions: {
-              bar: {
-                horizontal: false,
-                
-                
-              },
-            },
-            xaxis: {
-              type: 'text',
-              categories: dscEsignIssued.months,
-              
-            },
-            legend: {
-              position: 'right',
-              offsetY: 40
-            },
-            fill: {
-              opacity: 1,
-              type: 'gradient',
-            }
-          },
-    }
-
-
-    const dscEsignIssuedLineChart = {
-        series: [{
-            name: "Total DSC Issued",
-            data: dscEsignIssued.data[0].data
-        }],
-        options: {
-          chart: {
-            height: 350,
-            type: 'line',
-            zoom: {
-              enabled: false
-            },
-            toolbar: {
-              show: false
-            }
-          },
-          dataLabels: {
-            enabled: true
-          },
-          stroke: {
-            curve: 'smooth'
-          },
-          title: {
-            text: 'DSC Issued',
-            align: 'left'
-          },
-          grid: {
-            row: {
-              colors: ['#f3f3f3', 'transparent'], 
-              opacity: 0.5
-            },
-          },
-          fill: {
-            opacity: 1,
-            type: 'gradient',
-          },
-          xaxis: {
-            categories: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-          }
-        },
-    }
-
-
-
-    return(
-        <>
-        
-
-            {/* Dashboard */}
-            
-            <Box component="div" sx={{m: 1, color: 'infobox.text'}}>
-
-
-                {/* Info Box */}
-
-
-                        <Grid2 container spacing={1} sx={{ alignItems: 'stretch' }}>
-                            <DashboardInfoCard
-                              bgColor="infobox.color1"
-                              icon={DSCIssuedIcon}
-                              label="DSC Issued"
-                              value={infoList.totalDSCIssued}
-                            />
-                            <DashboardInfoCard
-                              bgColor="infobox.color2"
-                              icon={VerifiedUserIcon}
-                              label="eSign Issued"
-                              value={infoList.totalEsignIssued}
-                            />
-                            <DashboardInfoCard
-                              bgColor="infobox.color3"
-                              icon={CAIcon}
-                              label="Total ASP"
-                              value={infoList.totalASP}
-                            />
-						</Grid2>
-
-
-                {/* Info Box End */}
-
-                {/* Charts */}
-
-
-                <Grid container>
-
-
-               
-
-                 <Grid item xs sx={{boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', m: 1, borderRadius: '4px'}}>
-                    <Box>
-                        <Box></Box>
-                        <Box>
-                            <Chart options={infoChartBar.options} series={infoChartBar.series} type="bar" height={400} />
-                        </Box>
-                    </Box>
-                 </Grid>
-
-                <Grid item xs sx={{boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', m: 1, borderRadius: '4px'}}> 
-                    <Box>
-                        <Box></Box>
-                        <Box>
-                            <Chart options={infoChart.options} series={infoChart.series} type="donut" height={400} />
-                        </Box>
-                    </Box>
-                 </Grid>
-
-                 
-
-                </Grid>
-
-
-                {
-                  /*  
-
-                  Filter Code
-
-                  */
-                }
-
-                <Grid container sx={{boxShadow: 'rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset',
-                    backgroundColor: 'primary.main',
-                    borderRadius: '10px',
-                    mt: 2,
-                    mb: 2
-                }}>
-
-                <Grid item xs sx={{m:1}}>
-                    <Box sx={{color: '#FFFFFF'}}>
-                        Select Year:
-                    </Box>
-
-                    <Box>
-                        
-                        <MultiSelect
-                        options={yearList}
-                        value={selectedYear}
-                        onChange={setSelectedYear}
-                        labelledBy={"Select Year"}
-                        isCreatable={false}
-                        />
-                    </Box>
-                  </Grid>
-
-                  
-
-                <Grid item xs sx={{m:1}}>
-
-                  <Box sx={{color: '#FFFFFF'}}>
-                    Select Month:
-                  </Box>
-
-                
-                  <Box>
-                  
-                    <MultiSelect
-                      options={monthList}
-                      value={selectedMonth}
-                      onChange={setSelectedMonth}
-                      labelledBy={"Select Month"}
-                      isCreatable={false}
-                    />
-                  </Box>
-                </Grid>
-
-                <Grid item xs sx={{m:1}}>
-
-                  <Box sx={{color: '#FFFFFF'}}>
-                    Select State:
-                  </Box>
-
-                
-                  <Box>
-                  
-                    <MultiSelect
-                      options={stateList}
-                      value={selectedState}
-                      onChange={setSelectedState}
-                      labelledBy={"Select State"}
-                      isCreatable={false}
-                    />
-                  </Box>
-                </Grid>
-
-                </Grid>
-
-
-                <Grid container >
-
-                 <Grid item xs sx={{m: 1, boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', borderRadius: '4px'}}>
-                    <Box >
-                        <Box sx={{fontWeight: '600', m: 1}}>Year: {dscEsignIssued.year}</Box>
-                        <Box>
-                            <Chart options={dscEsignIssuedChart.options} series={dscEsignIssuedChart.series} type="bar" height={400} />
-                        </Box>
-                    </Box>
-                 </Grid>
-
-                 <Grid item xs sx={{m: 1, boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', borderRadius: '4px'}}>
-                    <Box>
-                        <Box></Box>
-                        <Box>
-                            <Chart options={dscEsignIssuedLineChart.options} series={dscEsignIssuedLineChart.series} type="line" height={400} />
-                        </Box>
-                    </Box>
-                 </Grid>
-
-
-                </Grid>
-
-                
-
-
-                {/* Charts End */}
-
+            <Box sx={chartGrid}>
+                <ChartCard title="Issuance Summary">
+                    <CustomBarChart id="applicantbar" series={[{ name: 'Count', data: totals }]} categories={labels} colors={totalColors} filltype="solid" distributed={true} height={320} />
+                </ChartCard>
+                <ChartCard title="Share of Totals">
+                    <CustomPieChart id="applicantpie" series={totals} categories={labels} colors={totalColors} legend={true} height={320} />
+                </ChartCard>
             </Box>
 
-            {/* Dashboard End */}
-        
-        </>
-    )
+            <FilterBar count={3}>
+                <FilterField label="Select Year">
+                    <MultiSelect options={yearList} value={selectedYear} onChange={setSelectedYear} labelledBy="Select Year" isCreatable={false} />
+                </FilterField>
+                <FilterField label="Select Month">
+                    <MultiSelect options={monthList} value={selectedMonth} onChange={setSelectedMonth} labelledBy="Select Month" isCreatable={false} />
+                </FilterField>
+                <FilterField label="Select State">
+                    <MultiSelect options={stateList} value={selectedState} onChange={setSelectedState} labelledBy="Select State" isCreatable={false} />
+                </FilterField>
+            </FilterBar>
+
+            <Box sx={chartGrid}>
+                <ChartCard title={`DSC and eSign Issued by Month (${dscEsignIssued.year})`}>
+                    <CustomBarChart id="applicantmonth" series={dscEsignIssued.data} categories={dscEsignIssued.months} colors={['#7C3AED', '#2563EB']} filltype="solid" stacked={true} legend={true} rotationDegree={-45} />
+                </ChartCard>
+                <ChartCard title="DSC Issued">
+                    <CustomAreaChart id="applicantdsc" series={[{ name: 'Total DSC Issued', data: dscEsignIssued.data[0].data }]} categories={dscEsignIssued.months} colors={['#7C3AED']} />
+                </ChartCard>
+            </Box>
+        </Box>
+    );
 
 }
 
-export default Dashboard;
+export default Dashboard;

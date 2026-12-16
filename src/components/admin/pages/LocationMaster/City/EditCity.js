@@ -10,6 +10,7 @@ import FormWrapper from '../../../../global/util/FormWrapper';
 import StateService from '../../../../../service/AdminService/StateService';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 //Errors
 const errorMsg = {
     CityName: {
@@ -161,21 +162,15 @@ const EditCity = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="Add City">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"cityName"}>
-                                <Typography variant='body1'>City Name*</Typography>
+                                <Typography variant='body1'>City Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="cityName"
@@ -197,7 +192,7 @@ const EditCity = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor="stateId">
-                                <Typography variant='body1'>State Name*</Typography>
+                                <Typography variant='body1'>State Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -234,12 +229,12 @@ const EditCity = () => {
 
                     <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item>
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item>
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

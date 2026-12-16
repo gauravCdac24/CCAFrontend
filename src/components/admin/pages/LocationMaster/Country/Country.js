@@ -1,7 +1,8 @@
 import ViewCountry from "./ViewCountry";
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import AddIcon from '@mui/icons-material/Add';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 const Country = () => {
 
@@ -17,15 +18,10 @@ const Country = () => {
         
             <Box component="div">
 
-                <Grid container spacing={2} direction={'column'}>
+                <PageActions>
+                    <Button variant="contained" startIcon={<AddIcon />} onClick={addCountry}>Add Country</Button>
+                </PageActions>
 
-                    <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  startIcon={<AddIcon />} onClick={addCountry}>
-                            <Typography variant="h6">Add Country</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-                
                 <ViewCountry />
 
 

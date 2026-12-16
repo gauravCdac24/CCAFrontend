@@ -1,47 +1,36 @@
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import Footer from "../../components/global/common/Footer";
-import Accessibility from "../../components/global/common/Accessibility";
+import { Outlet } from "react-router-dom";
 import { Box } from "@mui/material";
-import { useSelector } from 'react-redux';
+import Footer from "../../components/global/common/Footer";
 import Cheader from "../../components/global/common/Cheader";
-import { useEffect } from "react";
 
-const MinimalLayout = () =>{
+const MinimalLayout = () => {
 
-    const footerHeight = useSelector((state)=>state.footerSize.fheight);
-    const homePage = useSelector((state)=>state.jwtAuthentication.homePath);
-
-    const navigate = useNavigate();
-    const location = useLocation();
-
-    // useEffect(()=>{
-    //     //if(homePage !== '' && (location.pathname==='/' || location.pathname==='/login' || location.pathname==='/forgotpwd' || location.pathname==='/intentregistration')){
-    //         if(homePage !== ''){
-    //         navigate(`${homePage}`, { replace: true, state: { from: location } });
-    //     }
-    // }, []);
-
-    return(
-        <>
-        <Box sx={{ display: 'flex', flexDirection: 'column', 
-            backgroundImage: 'url("/images/background.jpg")',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            backgroundSize: 'cover',
-            minHeight: `calc(100vh - ${footerHeight}px)`
-        }}>
-                <Cheader />
-                <Accessibility />
-                <Outlet/>
-        </Box>
+    return (
+        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+            <Cheader />
+            <Box
+                component="main"
+                id="main-content"
+                tabIndex={-1}
+                sx={{
+                    position: 'relative',
+                    '&:has(> * > .page-table)': { display: 'flex', flexDirection: 'column' },
+                    '& > *:has(> .page-table)': { flex: '1 0 auto', width: '100%' },
+                    flex: '1 0 auto',
+                    minWidth: 0,
+                    outline: 'none',
+                    color: 'bodycolor.text',
+                    backgroundColor: 'bodycolor.main',
+                    backgroundImage: (theme) => theme.palette.bodycolor.text === '#FFFFFF'
+                        ? 'none'
+                        : 'linear-gradient(120deg, #F3F9FC, #E4F2FA, #C5E3F4)',
+                }}
+            >
+                <Outlet />
+            </Box>
             <Footer />
-        </>
+        </Box>
     );
-    
-
 };
 
 export default MinimalLayout;
-
-
-

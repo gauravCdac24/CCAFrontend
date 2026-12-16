@@ -665,7 +665,7 @@ const isFieldEnabled = (fieldName) => {
     
    
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
             {/* Credit Card Details */}
 
             <Grid container>
@@ -691,7 +691,7 @@ const isFieldEnabled = (fieldName) => {
                         <Typography variant='body1'>Upload CPS Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                         <Grid item >
                             <Button
                                 component="label"
@@ -755,7 +755,7 @@ const isFieldEnabled = (fieldName) => {
             <Grid item xs={12} sm={8}>
 
                 {/* Upload and Download Section */}
-                <Grid container alignItems="center" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1, p: 1 }}>
+                <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
                     {/* Upload Button */}
                     <Grid item>
                         <Button
@@ -865,7 +865,7 @@ const isFieldEnabled = (fieldName) => {
                     </Typography>
                 </InputLabel>
 
-                <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+                <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                     <Grid item>
                         <Button
                             component="label"

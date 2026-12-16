@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import DashboardService from "../../../../../../service/DashboardService/DashboardService";
 import Grid  from "@mui/material/Grid2";
-import { Box, Button, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import CustomTable from "../../../../../global/util/CustomTable";
 import LoaderProgress from "../../../../../global/common/LoaderProgress";
 import { timeStampToDate } from "../../../../../global/util/TimestampConverter";
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 const AnnualAuditSubmittedOnTime = () => {
 
@@ -86,21 +87,12 @@ const AnnualAuditSubmittedOnTime = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditSubmittedOnTime}>
-                            <Typography variant="h6">Download Report</Typography>
+            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditSubmittedOnTime}>
+                            Download Report
                         </Button>
                         <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-
-                </Grid>
-            </Box>
+                            Back
+                        </Button></PageActions>
 
         <CustomTable customTitle = "Report on Annual Audits Submitted on Time" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
 

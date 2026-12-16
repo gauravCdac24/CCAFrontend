@@ -520,7 +520,7 @@ const handleDownload = async (appDocId, documentTitle, event) => {
     <Typography variant="h4" sx={{  overflow: 'hidden', textOverflow: 'ellipsis' }}>
         For Company/Firm/Body of Individuals/Association of Persons/Local Authority
     </Typography>
-    <Box sx={{ borderBottom: '2px solid #000', width: '93%', marginTop: '1px' }} />
+    <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '93%', marginTop: '1px' }} />
 </Box>
 
 <Box display="flex" alignItems="center">

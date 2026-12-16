@@ -1,3 +1,4 @@
+import { isActiveOrSelected } from '../../../../global/util/activeOptions';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
@@ -24,6 +25,7 @@ import Captcha from '../../../global/util/Captcha';
 import dayjs from 'dayjs';
 
 import { decrypt, toLocationId } from '../../../global/util/EncryptDecrypt';
+import PageActions from '../../../../../layout/MainLayout/PageActions';
 
 
 const errorMsg = {
@@ -256,7 +258,7 @@ const handleInputChange = (e) => {
 
     // Handle state change
     if (name === "state") {
-        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
         setFilteredCities(filteredCities);
         updatedValues.city = '';
     }
@@ -277,11 +279,11 @@ useEffect(() => {
                 const cityId = toLocationId(response.data.city);
 
                 // Filter states based on the country
-                const filteredStates = states.filter(st => st.countryId.countryId === countryId && st.status === 'Active');
+                const filteredStates = states.filter(st => st.countryId.countryId === countryId && isActiveOrSelected(st, 'stateId', stateId));
                 setFilteredStates(filteredStates);
 
                 // Filter cities based on the state
-                const filteredCities = cities.filter(ct => ct.stateId.stateId === stateId);
+                const filteredCities = cities.filter(ct => ct.stateId.stateId === stateId && isActiveOrSelected(ct, 'cityId', cityId));
                 setFilteredCities(filteredCities);
 
                 // Set form values
@@ -659,22 +661,16 @@ useEffect(() => {
     return (
         <>
              <LoaderProgress open={isLoading} />
-          <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
     <FormWrapper headingText="Update Audit Agency Registration Form">
                
                     {/* <Paper elevation={1} sx={{ pl: 2, pr: 2, pb: 1, m: 2, borderRadius: "10px", minWidth: {xs: '90%', sm: '450px'} }}> */}
 
 
 
-                        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                        <Box component="form" noValidate onSubmit={handleFormSubmit}>
 
                             <Grid container sx={{mt: 1, mb: 1}}>
                                 <Grid item >
@@ -686,7 +682,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"auditAgencyName"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Audit Agency Name*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Audit Agency Name*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="auditAgencyName"
@@ -709,7 +705,7 @@ useEffect(() => {
 
                                 {/* <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"emailId"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Email Id*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Email Id*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="emailId"
@@ -741,7 +737,7 @@ useEffect(() => {
 
     <Grid item xs={12} sm={3}>
       <InputLabel shrink={false} htmlFor={`contactType-${index}`}>
-        <Typography variant='body1' sx={{ color: "#000000" }}>Contact Type*</Typography>
+        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Contact Type*</Typography>
       </InputLabel>
       <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
         <Select
@@ -778,7 +774,7 @@ useEffect(() => {
 
     <Grid item xs={12} sm={4}>
       <InputLabel shrink={false} htmlFor={`areaCode-${index}`}>
-        <Typography variant='body1' sx={{ color: "#000000" }}>Area Code*</Typography>
+        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Area Code*</Typography>
       </InputLabel>
       <TextField
         id={`areaCode-${index}`}
@@ -809,7 +805,7 @@ useEffect(() => {
 
     <Grid item xs={12} sm={4}>
       <InputLabel shrink={false} htmlFor={`mobile-${index}`}>
-        <Typography variant='body1' sx={{ color: "#000000" }}>Mobile Number /Telephone Number*</Typography>
+        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Mobile Number /Telephone Number*</Typography>
       </InputLabel>
       <TextField
         id={`mobile-${index}`}
@@ -871,7 +867,7 @@ useEffect(() => {
         <React.Fragment key={index}>
             <Grid item xs={12} sm={3.5}>
                 <InputLabel shrink={false} htmlFor={`email-${index}`}>
-                    <Typography variant='body1' sx={{ color: "#000000" }}>Email*</Typography>
+                    <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Email*</Typography>
                 </InputLabel>
                 <TextField
                     id={`email-${index}`}
@@ -920,7 +916,7 @@ useEffect(() => {
 <Grid container spacing={2} sx={{ mt: 0.1 }}>
             <Grid item xs={12} sm>
                 <InputLabel shrink={false} htmlFor={"effectiveFrom"}>
-                    <Typography variant='body1' sx={{ color: "#000000" }}>Effective From*</Typography>
+                    <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Effective From*</Typography>
                 </InputLabel>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
@@ -943,7 +939,7 @@ useEffect(() => {
             </Grid>
             <Grid item xs={12} sm>
                 <InputLabel shrink={false} htmlFor={"effectiveTo"}>
-                    <Typography variant='body1' sx={{ color: "#000000" }}>Effective To*</Typography>
+                    <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Effective To*</Typography>
                 </InputLabel>
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
@@ -977,7 +973,7 @@ useEffect(() => {
 
                             <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"blockNo"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Flat/Door/Block No*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Flat/Door/Block No*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="blockNo"
@@ -999,7 +995,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"village"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Name of Premises/Building/Village*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Name of Premises/Building/Village*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="village"
@@ -1026,7 +1022,7 @@ useEffect(() => {
 
                             <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"postOffice"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Road/Street/Lane/Post Office*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Road/Street/Lane/Post Office*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="postOffice"
@@ -1048,7 +1044,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"subDivision"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Area/Locality/Taluka/Sub-Division*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Area/Locality/Taluka/Sub-Division*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="subDivision"
@@ -1074,7 +1070,7 @@ useEffect(() => {
                             <Grid container spacing={2} sx={{ mt: 0.1 }}>
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="country">
-                                <Typography variant='body1' sx={{ color: "#000000" }}>Country*</Typography>
+                                <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Country*</Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1101,7 +1097,7 @@ useEffect(() => {
                         </Grid>
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="state">
-                                <Typography variant='body1' sx={{ color: "#000000" }}>State/Province*</Typography>
+                                <Typography variant='body1' sx={{ color: 'formcolor.text' }}>State/Province*</Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1130,7 +1126,7 @@ useEffect(() => {
                    
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="city">
-                                <Typography variant='body1' sx={{ color: "#000000" }}>District*</Typography>
+                                <Typography variant='body1' sx={{ color: 'formcolor.text' }}>District*</Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1161,7 +1157,7 @@ useEffect(() => {
                                 
                                 <Grid item xs={12} sm={3} >
                                     <InputLabel shrink={false} htmlFor={"pin"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Pin*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Pin*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="pin"
@@ -1202,7 +1198,7 @@ useEffect(() => {
                                 <Grid item xs={12} sm={2.4}>
 
                                     <InputLabel shrink={false} htmlFor={"salutation"}>
-                                        <Typography variant='body1' sx={{color: "#000000"}}>Salutation*</Typography>
+                                        <Typography variant='body1' sx={{color: 'formcolor.text'}}>Salutation*</Typography>
                                     </InputLabel>
 
                                     <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
@@ -1244,7 +1240,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"firstName"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>First Name*</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>First Name*</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="firstName"
@@ -1267,7 +1263,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"middleName"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Middle Name</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Middle Name</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="middleName"
@@ -1291,7 +1287,7 @@ useEffect(() => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"lastName"}>
-                                        <Typography variant='body1' sx={{ color: "#000000" }}>Last Name</Typography>
+                                        <Typography variant='body1' sx={{ color: 'formcolor.text' }}>Last Name</Typography>
                                     </InputLabel>
                                     <TextField
                                         id="lastName"
@@ -1362,12 +1358,12 @@ useEffect(() => {
                     </Grid>
                                     <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                            <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                                 Submit
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                                 Reset
                                             </Button>
                                         </Grid>

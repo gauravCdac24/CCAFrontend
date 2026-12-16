@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Box, Grid, Switch, Tooltip } from '@mui/material';
+import { Box, Grid, Switch } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
 import CustomTable from '../../../../global/util/CustomTable';
@@ -12,6 +9,7 @@ import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import { useNavigate } from 'react-router-dom';
 import ViewUndertakingDetails from './ViewUndertakingDetails';
 import Undertaking from '../../../../../service/AdminService/Undertaking';
+import ActionButton from '../../../../global/common/ActionButton';
 const ViewUndertaking = () => {
     const [allSubServiceList, setAllSubServiceList] = useState([]);
     const [isLoading, setLoading] = useState(false);
@@ -97,18 +95,16 @@ const ViewUndertaking = () => {
                 field: 'action', headerName: 'Action', resizable: false, flex: 1, minWidth: 150, sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem
-                                icon={<VisibilityIcon color="success" />}
-                                label="View"
-                                onClick={() => viewUndertakings(params.row.id)} // Use params.row.id
-                            />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewUndertakings(params.row.id)}
+                        />
                        { params.row.status === 'Active' && (
-          <GridActionsCellItem
-            icon={<EditIcon color="info" />}
-            label="Edit"
-            onClick={() => editUndertaking(params.row.id)}
+          <ActionButton
+              label="Edit"
+              color="info"
+              onClick={() => editUndertaking(params.row.id)}
           />
         )
     }

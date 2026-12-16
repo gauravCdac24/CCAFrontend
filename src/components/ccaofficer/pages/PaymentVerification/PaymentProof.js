@@ -218,7 +218,7 @@ console.log(requiredDoc)
     <>
       <LoaderProgress open={isLoading} />
       <FormWrapper headingText={canVerifyPayment ? "Payment Proof Verification Details" : "Payment Proof Details (View Only)"}>
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleApprove}>
+        <Box component="form" noValidate onSubmit={handleApprove}>
           <Grid container spacing={2} sx={{ maxWidth: 600, margin: "auto", p: 3 }}>
             {/* File Upload */}
 
@@ -226,7 +226,7 @@ console.log(requiredDoc)
 
 {/* UserName */}
 <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>UserName*:</b>
     </Typography>
     <Typography variant="body1">
@@ -236,7 +236,7 @@ console.log(requiredDoc)
 
   {/* Amount */}
   <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>Amount*:</b>
     </Typography>
     <Typography variant="body1">
@@ -246,7 +246,7 @@ console.log(requiredDoc)
 
   {/* Transaction Type (from bank_draft) */}
   <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>Transaction Type*:</b>
     </Typography>
     <Typography variant="body1">
@@ -256,7 +256,7 @@ console.log(requiredDoc)
 
   {/* DD/Cheque No/UTR No (from bank_draft.draft_no) */}
   <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>DD/Cheque No/UTR No*:</b>
     </Typography>
     <Typography variant="body1">
@@ -266,7 +266,7 @@ console.log(requiredDoc)
 
   {/* Transaction ID */}
   <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>Transaction Id*:</b>
     </Typography>
     <Typography variant="body1">
@@ -275,7 +275,7 @@ console.log(requiredDoc)
   </Box>
    {/* Date of Payment */}
    <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 200 }}>
+    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
       <b>Date Of Payment*:</b>
     </Typography>
     <Typography variant="body1">
@@ -293,9 +293,9 @@ console.log(requiredDoc)
             {canVerifyPayment && (
             <Grid item xs={12}>
               <InputLabel shrink={false} htmlFor="netWorthDoc">
-                <Typography variant="body1">Upload Payment Verification Document (Only PDF, Max 5MB)*</Typography>
+                <Typography variant="body1">Upload Payment Verification Document (Only PDF, Max 5MB)<span className="req-asterisk">*</span></Typography>
               </InputLabel>
-              <Grid container direction="row" sx={{ border: "1px solid #cfcfcf", borderRadius: "5px" }}>
+              <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: "5px" }}>
                 <Grid item>
                   <Button component="label" variant="contained" startIcon={<CloudUploadIcon />}>
                     Upload file
@@ -346,7 +346,7 @@ console.log(requiredDoc)
                 type="button"
                 fullWidth
                 variant="contained"
-                sx={{ maxWidth: '120px' }}
+                sx={{ minWidth: 110 }}
                 onClick={handleApprove}
               >
                 Approve
@@ -355,10 +355,10 @@ console.log(requiredDoc)
             <Grid item>
               <Button
                 type="button"
-                color="reset"
+                color="inherit"
                 fullWidth
-                variant="contained"
-                sx={{ maxWidth: '120px',color:'white' }}
+                variant="outlined"
+                sx={{ minWidth: 110,color:'white' }}
                 onClick={handleReject}
               >
                 Reject

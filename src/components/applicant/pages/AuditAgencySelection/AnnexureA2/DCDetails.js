@@ -1,18 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  Box,
-  Typography,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
-  TableContainer,
-  TextField,
-  IconButton,
-  Button,
-  Collapse,
-} from '@mui/material';
+import { Box, Typography, Table, TableHead, TableRow, TableCell, TableBody, TableContainer, TextField, IconButton, Button, Collapse } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureService';
@@ -249,7 +236,7 @@ const DCDetails = () => {
                       rows={4}
                       error={!!errors[row.locationDetailsId]?.location}
                       helperText={errors[row.locationDetailsId]?.location}
-                      sx={{ width: '230px' }}
+                      sx={{ width: '230px', maxWidth: '100%' }}
                     />
                   </TableCell>
                   <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>

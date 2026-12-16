@@ -1,61 +1,21 @@
-import Tracker from "./Tracker";
-import {useLocation, useParams} from 'react-router-dom';
-import {Fragment, useEffect, useState} from "react";
-import { Grid, Typography } from "@mui/material";
-import PrivateTrackerService from "../../../service/AdditionalService/PrivateTrackerService";
+import { Box } from '@mui/material';
+import { createPortal } from 'react-dom';
+import Tracker from './Tracker';
 
-const SubHeader = () =>{
-
-    const location = useLocation();
-    const [tracker, setTracker] = useState([]);
-    const {id} = useParams();
-    
-
-
-    const getTracker = () =>{
-
-        let lpath = location.pathname;
-        if(id)
-            lpath = lpath.replace("/"+encodeURIComponent(id),'')
-
-       
-
-        PrivateTrackerService.getTracker(lpath)
-        .then((response)=>{
-            setTracker(response.data);
-        })
-        .catch((err)=>{
-            setTracker([]);
-        })
-
-    }
-
-    useEffect(()=>{
-        getTracker();
-    }, [location.pathname])
-    
-
-    for (const item of tracker) {
-        const isExactMatch = location.pathname === item.path;
-        const isPatternMatch = id && location.pathname === (item.path + "/" + encodeURIComponent(id));
-        
-       
-        if (isExactMatch || isPatternMatch) {
-            return (
-                <Grid key={item.id} container justifyContent="flex-end">
-                    {/* <Grid item>
-                        <Typography variant="h6">{item.heading}</Typography>
-                    </Grid> */}
-                    <Grid item>
-                        <Tracker trackerpath={item.trackerPaths} />
-                    </Grid>
-                </Grid>
-            );
-        }
-    }
-
-    return null;
-
-}
+/**
+ * Breadcrumb on the left, the page's action buttons on the right.
+ * Shown beside the table's search box when the page offers that space as `tableSlot`.
+ */
+const SubHeader = ({ tracker, actionsRef, tableSlot }) => {
+    const header = (
+        <Box data-page-header sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, ...(tableSlot ? { flex: '1 1 auto', minWidth: 0 } : { mb: 2 }) }}>
+            <Box component="nav" aria-label="Breadcrumb" sx={{ minWidth: 0, overflowWrap: 'anywhere', color: 'tracker.text' }}>
+                {tracker && <Tracker trackerpath={tracker.trackerPaths || []} />}
+            </Box>
+            <Box ref={actionsRef} sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, ml: 'auto', '&:empty': { display: 'none' } }} />
+        </Box>
+    );
+    return tableSlot ? createPortal(header, tableSlot) : header;
+};
 
 export default SubHeader;

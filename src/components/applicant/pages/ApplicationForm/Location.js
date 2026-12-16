@@ -1,33 +1,6 @@
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from "react";
-import {
-  Box,
-  Grid,
-  TextField,
-  FormControl,
-  InputLabel,
-  Select,
-  Button,
-  MenuItem,
-  Typography,
-  IconButton,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
-  FormHelperText,
-  Tooltip,
-  TableContainer,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Dialog,
-  Checkbox,
-  styled,
-} from "@mui/material";
+import { Box, Grid, TextField, FormControl, InputLabel, Select, Button, MenuItem, Typography, FormControlLabel, Radio, RadioGroup, FormHelperText, Tooltip, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, DialogTitle, DialogContent, DialogActions, Dialog, Checkbox, styled } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import StateService from "../../../../service/AdminService/StateService";
@@ -35,12 +8,11 @@ import CountryService from "../../../../service/AdminService/CountryService";
 import CityService from "../../../../service/AdminService/CityService";
 import validatePattern from "../../../global/util/ValidatePattern";
 import { getStepSuccessAlert, getStepErrorAlert } from "../../../global/util/applicationFormSteps";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import { useSelector } from "react-redux";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import ActionButton from '../../../global/common/ActionButton';
 const VisuallyHiddenInput = styled("input")({
   position: "absolute",
   width: "1px",
@@ -307,12 +279,12 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
         // Filter states and cities based on official and residential countries/states
         if (official.country && official.state) {
           const filteredState = states.filter(
-            (state) => state.countryId.countryId === parseInt(official.country) && state.status === 'Active',
+            (state) => state.countryId.countryId === parseInt(official.country) && isActiveOrSelected(state, 'stateId', official.state),
           );
           setFilteredState(filteredState);
 
           const filteredCities = cities.filter(
-            (city) => city.stateId.stateId === parseInt(official.state),
+            (city) => city.stateId.stateId === parseInt(official.state) && isActiveOrSelected(city, 'cityId', official.city),
           );
           setFilteredCitie(filteredCities);
         }
@@ -320,12 +292,12 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
         if (residential.country && residential.state) {
           const filteredStates = states.filter(
             (state) =>
-              state.countryId.countryId === parseInt(residential.country) && state.status === 'Active',
+              state.countryId.countryId === parseInt(residential.country) && isActiveOrSelected(state, 'stateId', residential.state),
           );
           setFilteredStates(filteredStates);
 
           const filteredCities = cities.filter(
-            (city) => city.stateId.stateId === parseInt(residential.state),
+            (city) => city.stateId.stateId === parseInt(residential.state) && isActiveOrSelected(city, 'cityId', residential.city),
           );
           setFilteredCities(filteredCities);
         }
@@ -547,7 +519,7 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
     // Handle state change
     if (name === "state") {
       const filteredCities = cities.filter(
-        (city) => city.stateId.stateId === parseInt(value),
+        (city) => city.stateId.stateId === parseInt(value) && city.status === 'Active',
       );
       setFilteredCitie(filteredCities);
       // Clear city selection if state changes
@@ -803,12 +775,12 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
     const [localFormValues, setLocalFormValues] = React.useState(formValues);
     const [localFilteredStates, setLocalFilteredStates] = React.useState(() => {
       return allStates.filter(
-        (state) => state.countryId.countryId === parseInt(formValues.country) && state.status === 'Active',
+        (state) => state.countryId.countryId === parseInt(formValues.country) && isActiveOrSelected(state, 'stateId', formValues.state),
       );
     });
     const [localFilteredCities, setLocalFilteredCities] = React.useState(() => {
       return allCities.filter(
-        (city) => city.stateId.stateId === parseInt(formValues.state),
+        (city) => city.stateId.stateId === parseInt(formValues.state) && isActiveOrSelected(city, 'cityId', formValues.city),
       );
     });
 
@@ -832,7 +804,7 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
 
       if (name === "state") {
         const newCities = allCities.filter(
-          (city) => city.stateId.stateId === parseInt(value),
+          (city) => city.stateId.stateId === parseInt(value) && city.status === 'Active',
         );
         setLocalFilteredCities(newCities);
         updatedValues.city = "";
@@ -1370,7 +1342,6 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
     <Box
       component="form"
       noValidate
-      sx={{ mt: 2, p: 2 }}
       onSubmit={handleFormSubmit}
     >
       <Grid container spacing={2} sx={{ mt: 0.1 }}>
@@ -1774,7 +1745,7 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
               <Grid
                 container
                 direction="row"
-                sx={{ border: "1px solid #cfcfcf", borderRadius: "5px", mt: 1 }}
+                sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: "5px", mt: 1 }}
               >
                 <Grid item>
                   <Button
@@ -1977,12 +1948,16 @@ const [communicationAddress, setCommunicationAddress] = useState(["residential",
                     {location.pin}
                   </TableCell>
                   <TableCell sx={{ border: 0.5, borderColor: "grey.500" }}>
-                    <IconButton onClick={() => handleEditClick(index)}>
-                      <EditIcon color="info" />
-                    </IconButton>
-                    <IconButton onClick={() => handleDeleteAddress(index)}>
-                      <DeleteIcon color="info" />
-                    </IconButton>
+                    <ActionButton
+                        label="Edit"
+                        color="info"
+                        onClick={() => handleEditClick(index)}
+                    />
+                    <ActionButton
+                        label="Delete"
+                        color="error"
+                        onClick={() => handleDeleteAddress(index)}
+                    />
                   </TableCell>
                 </TableRow>
               ),

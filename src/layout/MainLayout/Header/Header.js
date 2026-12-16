@@ -1,16 +1,19 @@
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
+import { Box, IconButton, Typography } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Avatar, Box, Grid, Tooltip, Typography } from '@mui/material';
 import Profile from './Profile';
 import Notification from './Notification';
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
 
-const Header = ({ open, handleDrawerOpen, handleDrawerClose }) =>{
+const toggleStyle = {
+    flexShrink: 0,
+    color: 'inherit',
+    borderRadius: '5px',
+    backgroundColor: 'rgba(128, 170, 215, 0.25)',
+    '&:hover, &:focus-visible': { backgroundColor: 'rgba(128, 170, 215, 0.4)' },
+};
 
-    const colorMode = useSelector((state) => state.colorMode);
+const Header = ({ title, sidebarOpen, toggleDesktop, openMobile }) => {
+
     const [notificationList, setNotificationList] = useState([]);
     const [unread, setUnread] = useState(0);
 
@@ -19,95 +22,45 @@ const Header = ({ open, handleDrawerOpen, handleDrawerClose }) =>{
         profileAnchor: null
     });
 
+    const menuProps = { anchorElUser, setAnchorElUser, notificationList, setNotificationList, unread, setUnread };
 
-    
     return (
-        <AppBar
-            position="fixed"
-            elevation={0}
-            
+        <Box
             sx={{
-                zIndex: { 
-                    xs: 1000, 
-                    sm: 10001 
-                  },
-                width: '100%',
-                transition: (theme) =>
-                    theme.transitions.create(['width', 'margin'], {
-                        easing: theme.transitions.easing.sharp,
-                        duration: theme.transitions.duration.leavingScreen,
-                    }),
-                    backgroundColor: 'appbar.main',
-                    color: 'appbar.text',
-                    height: '64px'
+                position: 'sticky',
+                top: 0,
+                zIndex: (theme) => theme.zIndex.appBar,
+                display: 'flex',
+                alignItems: 'center',
+                gap: { xs: 1, sm: 1.75 },
+                minHeight: 60,
+                flexShrink: 0,
+                px: { xs: 1.5, sm: 2, lg: 2.5 },
+                backgroundColor: 'appbar.main',
+                color: 'appbar.text',
             }}
         >
-            <Toolbar>
-                <IconButton  
-                    aria-label="open drawer"
-                    onClick={open ? handleDrawerClose : handleDrawerOpen}
-                    edge="start"
-                    sx={{ marginRight: 5, color: colorMode.themeColorMode===colorMode.appbarColor?"#FFFFFF":"primary.main"}}
-                >
-                    <MenuIcon />
-                </IconButton>
+            <IconButton aria-label="Open menu" onClick={openMobile} sx={{ ...toggleStyle, display: { xs: 'inline-flex', md: 'none' } }}>
+                <MenuIcon />
+            </IconButton>
+            <IconButton
+                aria-label={sidebarOpen ? 'Hide menu' : 'Show menu'}
+                aria-expanded={sidebarOpen}
+                onClick={toggleDesktop}
+                sx={{ ...toggleStyle, display: { xs: 'none', md: 'inline-flex' } }}
+            >
+                <MenuIcon />
+            </IconButton>
 
-                {/*---------------*/}
+            <Typography component="h1" variant="h6" sx={{ flex: '1 1 0', minWidth: 0, lineHeight: 1.3, overflowWrap: 'anywhere' }}>
+                {title}
+            </Typography>
 
-            <Grid container >
-
-            <Grid item  md sm xs  sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', width: "100%"}} >
-                <>
-            <Box sx={{ m:1, display: {xs: 'block', sm: 'block', md: 'none'} }}>
-                    <Tooltip title="Licensing of Certifying Authorities and Dashboard for DSCs">
-                        <Avatar alt="CCA Logo" src="/images/ccalogo.png" sx={{ ml: 1 }} />
-                    </Tooltip>
-                </Box>
-
-                <Box sx={{ m:1, display: 'flex', justifyContent: 'center', alignItems: 'center', display: {xs: 'none', sm: 'none', md: 'block'} }}>
-                    <Grid container sx={{width: 'auto'}}>
-                        <Grid item>
-                            <Avatar alt="CCA Logo" src="/images/ccalogo.png" sx={{ml: 1}}/>
-                        </Grid>
-                        <Grid>
-                            <Typography variant='h6' sx={{m: 1}}>Licensing of Certifying Authorities and Dashboard for DSCs</Typography>
-                        </Grid>
-                    </Grid>
-
-                    
-                </Box>
-                </>
-            </Grid>
-
-            <Grid item  sx={{mt:1.4}}>
-
-            <Box component="div" sx={{display: 'flex',
-                                               flexDirection: 'row',
-                                               justifyContent: 'right' ,
-                                               alignItems: 'right',
-                                               width: '100%',
-                                               
-                                               
-                     }}>
-
-                    <Box sx={{display: 'flex', gap: '12px'}}>
-                        <Box sx={{flex: 'auto'}}>
-                            <Notification anchorElUser={anchorElUser} setAnchorElUser={setAnchorElUser} notificationList={notificationList} setNotificationList={setNotificationList} unread={unread} setUnread={setUnread} />
-                        </Box>                         
-                        <Box sx={{flex: 'auto'}}>
-                            <Profile anchorElUser={anchorElUser} setAnchorElUser={setAnchorElUser} notificationList={notificationList} unread={unread} />
-                        </Box>
-                        
-                    </Box>
-
-                    </Box>
-
-            </Grid>
-
-        </Grid>
-
-            </Toolbar>
-        </AppBar>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1.5 }, flexShrink: 0 }}>
+                <Notification {...menuProps} />
+                <Profile {...menuProps} />
+            </Box>
+        </Box>
     );
 }
 

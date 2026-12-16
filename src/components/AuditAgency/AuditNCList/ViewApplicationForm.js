@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GridActionsCellItem } from "@mui/x-data-grid";
-import { Box, Grid, Switch, Tooltip, Typography } from "@mui/material";
+import { Box, Grid, Switch, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import showAlert from "../../global/common/MessageBox/AlertService";
@@ -18,8 +17,8 @@ import ApplicationReviewCommittee from "../../../service/RenewLicenseService/App
 import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import ApplicationReview from "../../../service/RenewLicenseService/ApplicationReview";
 
-import FileUploadIcon from "@mui/icons-material/FileUpload";
 import AuditService from "../../../service/AuditService/AuditService";
+import ActionButton from '../../global/common/ActionButton';
 
 const ViewNewApplicationForm = () => {
   const [isLoading, setLoading] = useState(false);
@@ -360,10 +359,10 @@ const ViewNewApplicationForm = () => {
         const actionButtons = [];
         if (isApproveFromCca(params.row.applicationCurrentStatus)) {
           actionButtons.push(
-            <Tooltip title="Fill NC Details" key="fill-nc-details">
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
+            <ActionButton
+                key="fill-nc-details"
                 label="Fill NC Details"
+                color="error"
                 onClick={() =>
                   openApplicantAction(
                     params.row.applicantUserName,
@@ -371,18 +370,17 @@ const ViewNewApplicationForm = () => {
                     "NC Details"
                   )
                 }
-              />
-            </Tooltip>
+            />
           );
         }
         if (
           params.row.applicationCurrentStatus === "NC Action taken By Applicant"
         ) {
           actionButtons.push(
-            <Tooltip title="Submit Audit Report" key="Submit Audit Report">
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
-                label="Guideline"
+            <ActionButton
+                key="Submit Audit Report"
+                label="Submit Audit Report"
+                color="error"
                 onClick={() =>
                   openApplicantAction(
                     params.row.applicantUserName,
@@ -390,13 +388,12 @@ const ViewNewApplicationForm = () => {
                     "NC Closure Report"
                   )
                 }
-              />
-            </Tooltip>
+            />
           );
         }
 
         return (
-          <Box sx={{ display: "flex", gap: "10px", mt: 1 }}>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
             {actionButtons}
           </Box>
         );

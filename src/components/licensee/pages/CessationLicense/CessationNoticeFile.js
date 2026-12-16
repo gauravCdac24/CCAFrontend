@@ -193,16 +193,16 @@ const CessationNoticeFile = forwardRef(({applicantUsername, refreshList}, ref) =
             <LoaderProgress open={isLoading} />
            
             <FormWrapper headingText="Upload Notice File">
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
                     <Grid container spacing={2} direction="column">
 
 
                         <Grid item  xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"file"} sx={{mb:1}}>
-                                <Typography variant='body1'>Upload Undertaking File*</Typography>
+                                <Typography variant='body1'>Upload Undertaking File<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
 
-                                    <Grid container direction="row" sx={{border: '1px solid #cfcfcf', borderRadius: '5px'}}>
+                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
                                         <Grid item >
                                             <Button
                                             component="label"

@@ -23,6 +23,7 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import Captcha from '../../../global/util/Captcha';
 import dayjs from 'dayjs';
 import validatePattern from '../../../global/util/ValidatePattern';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 
 const errorMsg = {
@@ -288,7 +289,7 @@ const AuditAgencyForm = () => {
 
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCities(filteredCities);
             updatedValues.city = '';
         }
@@ -670,22 +671,16 @@ const AuditAgencyForm = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-                <Grid container spacing={2} direction={'column'}>
-                    <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                        <Button variant="contained" onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained" onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
             <FormWrapper headingText="Empanelled Audit Agency Registration Form">
 
 
 
 
 
-                <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate onSubmit={handleFormSubmit}>
 
                     <Grid container sx={{ mt: 1, mb: 1 }}>
                         <Grid item >
@@ -697,7 +692,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"auditAgencyName"}>
-                                <Typography variant='body1'>Audit Agency Name*</Typography>
+                                <Typography variant='body1'>Audit Agency Name<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="auditAgencyName"
@@ -726,7 +721,7 @@ const AuditAgencyForm = () => {
 
                             <Grid item xs={12} sm={3}>
                                 <InputLabel shrink={false} htmlFor={`contactType-${index}`}>
-                                    <Typography variant='body1' >Contact Type*</Typography>
+                                    <Typography variant='body1' >Contact Type<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                     <Select
@@ -831,7 +826,7 @@ const AuditAgencyForm = () => {
                             <React.Fragment key={index}>
                                 <Grid item xs={12} sm={3.5} sx={{mt:2}}>
                                     <InputLabel shrink={false} htmlFor={`email-${index}`}>
-                                        <Typography variant='body1' >{auditAgencyRegFormValues.emailId.length>1?`${index+1}. `:''} Email*</Typography>
+                                        <Typography variant='body1' >{auditAgencyRegFormValues.emailId.length>1?`${index+1}. `:''} Email<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id={`email-${index}`}
@@ -878,7 +873,7 @@ const AuditAgencyForm = () => {
                     <Grid container spacing={2} sx={{ mt: 0.1 }}>
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"effectiveFrom"}>
-                                <Typography variant='body1' >Effective From*</Typography>
+                                <Typography variant='body1' >Effective From<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs} > 
                                 <DatePicker
@@ -902,7 +897,7 @@ const AuditAgencyForm = () => {
                         </Grid>
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"effectiveTo"}>
-                                <Typography variant='body1' >Effective To*</Typography>
+                                <Typography variant='body1' >Effective To<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <LocalizationProvider dateAdapter={AdapterDayjs}>
                                 <DatePicker
@@ -937,7 +932,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"blockNo"}>
-                                <Typography variant='body1' >Flat/Door/Block No*</Typography>
+                                <Typography variant='body1' >Flat/Door/Block No<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="blockNo"
@@ -959,7 +954,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"village"}>
-                                <Typography variant='body1' >Name of Premises/Building/Village*</Typography>
+                                <Typography variant='body1' >Name of Premises/Building/Village<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="village"
@@ -986,7 +981,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"postOffice"}>
-                                <Typography variant='body1' >Road/Street/Lane/Post Office*</Typography>
+                                <Typography variant='body1' >Road/Street/Lane/Post Office<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="postOffice"
@@ -1008,7 +1003,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm>
                             <InputLabel shrink={false} htmlFor={"subDivision"}>
-                                <Typography variant='body1' >Area/Locality/Taluka/Sub-Division*</Typography>
+                                <Typography variant='body1' >Area/Locality/Taluka/Sub-Division<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="subDivision"
@@ -1034,7 +1029,7 @@ const AuditAgencyForm = () => {
                     <Grid container spacing={2} sx={{ mt: 0.1 }}>
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="country">
-                                <Typography variant='body1' >Country*</Typography>
+                                <Typography variant='body1' >Country<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1061,7 +1056,7 @@ const AuditAgencyForm = () => {
                         </Grid>
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="state">
-                                <Typography variant='body1' >State/Province*</Typography>
+                                <Typography variant='body1' >State/Province<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1090,7 +1085,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="city">
-                                <Typography variant='body1' >District*</Typography>
+                                <Typography variant='body1' >District<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -1121,7 +1116,7 @@ const AuditAgencyForm = () => {
 
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor={"pin"}>
-                                <Typography variant='body1' >Pin*</Typography>
+                                <Typography variant='body1' >Pin<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <TextField
                                 id="pin"
@@ -1162,7 +1157,7 @@ const AuditAgencyForm = () => {
                             <Grid item xs={12} sm={2.4}>
 
                                 <InputLabel shrink={false} htmlFor={"salutation"}>
-                                    <Typography variant='body1' >Salutation*</Typography>
+                                    <Typography variant='body1' >Salutation<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
 
                                 <FormControl variant="outlined" size="small" sx={{ width: '100%', mt: 1 }}>
@@ -1204,7 +1199,7 @@ const AuditAgencyForm = () => {
 
                             <Grid item xs={12} sm>
                                 <InputLabel shrink={false} htmlFor={"firstName"}>
-                                    <Typography variant='body1' >First Name*</Typography>
+                                    <Typography variant='body1' >First Name<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
                                 <TextField
                                     id="firstName"
@@ -1322,12 +1317,12 @@ const AuditAgencyForm = () => {
                     </Grid>
                     <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

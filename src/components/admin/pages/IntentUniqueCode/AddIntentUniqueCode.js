@@ -1,8 +1,9 @@
+import { activeOptions } from '../../../global/util/activeOptions';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import {FormControl, FormHelperText, MenuItem, Select, Typography} from '@mui/material';
+import { FormControl, FormHelperText, MenuItem, Select, Typography } from '@mui/material';
 import { InputLabel } from '@mui/material';
 import {useEffect, useState } from 'react';
 import Captcha from '../../../global/util/Captcha';
@@ -13,6 +14,7 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 
 //Errors
@@ -213,33 +215,21 @@ const AddIntentUniqueCode = () => {
 
             <LoaderProgress open={isLoading} />
 
-                <Box component="div">
-
-                    <Grid container spacing={2} direction={'column'}>
-
-                        <Grid item sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                            <Button variant="contained"  onClick={handleBack}>
-                                <Typography variant="h6">Back</Typography>
-                            </Button>
-                        </Grid>
-                    </Grid>
-
-                    
-
-
-                </Box>
+                <PageActions><Button variant="contained"  onClick={handleBack}>
+                                Back
+                            </Button></PageActions>
 
             
                 <FormWrapper headingText="Generate Intent Code">
 
 
-                    <Box component="form" noValidate sx={{ mt: 2, p: 2}} onSubmit={handleFormSubmit} >
+                    <Box component="form" noValidate onSubmit={handleFormSubmit} >
 
                         <Grid container  spacing={2} direction="column">
 
                         <Grid item xs={12} sm={3} >
                             <InputLabel shrink={false} htmlFor="applicationType">
-                                <Typography variant='body1'>Application Type*</Typography>
+                                <Typography variant='body1'>Application Type<span className="req-asterisk">*</span></Typography>
                             </InputLabel>
                             <FormControl variant="outlined" fullWidth size="small" sx={{ width: '100%', mt: 1 }}>
                                 <Select
@@ -255,7 +245,7 @@ const AddIntentUniqueCode = () => {
                                     <MenuItem value="">
                                         Select Application Type
                                     </MenuItem>
-                                    {appTypeList.map((item, index) => (
+                                    {activeOptions(appTypeList, 'appType', formValues.applicationType).map((item, index) => (
                                         <MenuItem key={index} value={item.appType}>
                                             {item.appType}
                                         </MenuItem>
@@ -268,7 +258,7 @@ const AddIntentUniqueCode = () => {
 
                         {formValues.applicationType && formValues.applicationType !== "Individual" && (<Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"organizationName"}>
-                                        <Typography variant='body1'>Organization Name*</Typography>
+                                        <Typography variant='body1'>Organization Name<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="organizationName"
@@ -291,7 +281,7 @@ const AddIntentUniqueCode = () => {
 
                         <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"emailId"}>
-                                        <Typography variant='body1'>Email Id*</Typography>
+                                        <Typography variant='body1'>Email Id<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="emailId"
@@ -313,7 +303,7 @@ const AddIntentUniqueCode = () => {
 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"mobileNo"}>
-                                        <Typography variant='body1'>Mobile Number*</Typography>
+                                        <Typography variant='body1'>Mobile Number<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="mobileNo"
@@ -339,7 +329,7 @@ const AddIntentUniqueCode = () => {
 
 
                         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                            <Box sx={{width: '220px'}}>
+                            <Box sx={{width: '220px', maxWidth: '100%'}}>
                                 <Captcha setCaptcha={setCaptchaText} 
                                         setCaptchaInput={setCaptchaInput}
                                         captchaInput={captchaInput}
@@ -350,12 +340,12 @@ const AddIntentUniqueCode = () => {
 
                         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                     <Grid item  >
-                                        <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '120px' }}>
+                                        <Button type="submit" fullWidth variant="contained" sx={{minWidth: 110 }}>
                                             Submit
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{maxWidth: '120px', color: "#FFFFFF" }}>
+                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                             Reset
                                         </Button>
                                     </Grid>

@@ -16,6 +16,7 @@ import CustomTabPanel from '../../../global/util/CustomTabPanel';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
     
@@ -479,24 +480,17 @@ const handleBack = () => {
 }
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
     
       <Tabs
           value={tabValue}
           onChange={handleTabChange}
           aria-label= "tabs"
-          variant="fullWidth"
         >
 
             <Tab 
@@ -514,11 +508,11 @@ const handleBack = () => {
 
 
     <CustomTabPanel value={tabValue} index={0}>
-      <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={submitForReview}>
+      <Box component="form" noValidate onSubmit={submitForReview}>
 
 
       <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >1. Purpose</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -573,7 +567,7 @@ const handleBack = () => {
             <TableContainer>
                 <Table sx={{ border:  0.5, borderColor: 'grey.500' }}>
                   <TableHead>
-                      <TableRow sx={{backgroundColor:"tablecolor.main"}}>
+                      <TableRow sx={{backgroundColor:"tablecolor.main", color: 'tablecolor.text' }}>
                         <TableCell sx={{ border:  0.5, borderColor: 'grey.500', fontWeight: 'bold', padding: 1, width: '60px', color: "tablecolor.text" }}>Sl. No.</TableCell>
                         <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold', padding: 1, width: '500px', color: "tablecolor.text" }}>eKYC Mode</TableCell>
                         <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold', padding: 1, color: "tablecolor.text" }}>eKYC Approval</TableCell>
@@ -595,7 +589,7 @@ const handleBack = () => {
           </Grid>
 
       <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >3. Cover Letter</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -620,7 +614,7 @@ const handleBack = () => {
       </Grid>
 
       <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >4. eSign API Version</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -669,7 +663,7 @@ const handleBack = () => {
           </Grid>
 
           <Grid container sx={{mt : 2}}>
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="h6" fontWeight="bold" >5. Audit Report</Typography>
           </Grid>
           <Grid item xs={4}>
@@ -694,7 +688,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="h6" fontWeight="bold" >6. CPS Document</Typography>
           </Grid>
           <Grid item xs={4}>
@@ -731,7 +725,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs>
+          <Grid item xs={12} sm>
             <TextField
                 multiline
                 rows={3}
@@ -768,7 +762,7 @@ const handleBack = () => {
               </Grid>
 
               <Grid container sx={{mt : 2}}>
-                <Grid item xs>
+                <Grid item xs={12} sm>
                   <TextField
                       multiline
                       rows={3}
@@ -867,11 +861,11 @@ const handleBack = () => {
                     
         </Box>
 
-        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
         
 
         <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >1. Purpose</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -941,7 +935,7 @@ const handleBack = () => {
           </Grid>
 
       <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >2. Cover Letter</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -963,7 +957,7 @@ const handleBack = () => {
       </Grid>
 
       <Grid container sx={{mt : 2}}>
-        <Grid item xs={6}>
+        <Grid item xs={12} sm={6}>
           <Typography variant="h6" fontWeight="bold" >3. eSign API Version</Typography>
         </Grid>
         <Grid item xs={4}>
@@ -1009,7 +1003,7 @@ const handleBack = () => {
           </Grid>
 
           <Grid container sx={{mt : 2}}>
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="h6" fontWeight="bold" >4. Audit Report</Typography>
           </Grid>
           <Grid item xs={4}>
@@ -1030,7 +1024,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs={6}>
+          <Grid item xs={12} sm={6}>
             <Typography variant="h6" fontWeight="bold" >5. CPS Document</Typography>
           </Grid>
           <Grid item xs={4}>
@@ -1062,7 +1056,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs>
+          <Grid item xs={12} sm>
           <TextField
               multiline
               rows={3}
@@ -1091,7 +1085,7 @@ const handleBack = () => {
         </Grid>
 
         <Grid container sx={{mt : 2}}>
-          <Grid item xs>
+          <Grid item xs={12} sm>
           <TextField
               multiline
               rows={3}

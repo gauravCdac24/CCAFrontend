@@ -64,12 +64,14 @@ const getAuditAgencyList = () =>{
     return API.get(ADMIN_SERVICE+ALL_USER);
 }
 
-const changeAuditAgencyStatus = (id) =>{
+// Pass status ("Active"/"Inactive") to only switch it; leave it out to verify the agency
+const changeAuditAgencyStatus = (id, status) =>{
 	const username = store.getState().jwtAuthentication.username;
 	return API.get(ADMIN_SERVICE+CHANGE_AUDIT_AGENCY_STATUS,{
 		params:{
 			id:encrypt(id),
-			qid:encrypt(username)
+			qid:encrypt(username),
+			status
 		}
 	})
 }

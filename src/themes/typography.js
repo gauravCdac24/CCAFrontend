@@ -122,13 +122,13 @@ const Typography = (fontFamily, increment) => {
           fontSize: `${14 + increment}px`,
         },
         '@media (max-width: 900px)':{
-          fontSize: `${12 + increment}px`,
+          fontSize: `${14 + increment}px`,
         },
         '@media (max-width: 600px)':{
-          fontSize: `${11 + increment}px`,
+          fontSize: `${14 + increment}px`,
         },
         '@media (max-width: 320px)':{
-          fontSize: `${10 + increment}px`,
+          fontSize: `${13 + increment}px`,
         }
       },
       body2: {

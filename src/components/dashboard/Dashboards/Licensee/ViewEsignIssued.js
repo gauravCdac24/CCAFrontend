@@ -7,7 +7,8 @@ import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import CountryService from '../../../../service/AdminService/CountryService';
 import StateService from '../../../../service/AdminService/StateService';
-import { Button, Grid, Typography } from '@mui/material';
+import { Button } from '@mui/material';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewEsignIssued = () => {
     const [dsceSignIssued, setDSCeSignIssued] = useState([]);
@@ -97,16 +98,9 @@ const ViewEsignIssued = () => {
 
     return (
         <>
-         <Grid container spacing={2} direction={'column'}>
-
-            <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                
-                <Button variant="contained"  onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-
-            </Grid>
+         <PageActions><Button variant="contained"  onClick={handleBack}>
+                    Back
+                </Button></PageActions>
 
             <CustomTable customTitle = "eSign Issued List" columns={columns} rows={dsceSignIssued} hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>

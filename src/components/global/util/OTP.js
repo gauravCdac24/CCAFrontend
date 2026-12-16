@@ -7,7 +7,7 @@ import RoleMasterService from "../../../service/AdminService/RoleMasterService";
 import { useDispatch } from "react-redux";
 import {setCredentials, clearCredentials} from "../../../store/Auth/Reducer";
 import {Navigate, Routes, useLocation, useNavigate} from 'react-router-dom';
-import {Dialog, DialogTitle, DialogContent} from '@mui/material';
+import { Dialog, DialogTitle, DialogContent } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import {decrypt} from "./EncryptDecrypt" ;
@@ -209,7 +209,7 @@ return(
                 shrink={false}
                 htmlFor={"otp"}
             >
-                <Typography variant='body1' >Enter OTP*</Typography>
+                <Typography variant='body1' >Enter OTP<span className="req-asterisk">*</span></Typography>
             </InputLabel>
                         <TextField
                             margin="dense"

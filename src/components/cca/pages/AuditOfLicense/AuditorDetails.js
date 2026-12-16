@@ -3,19 +3,7 @@ import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {
-    FormControl, FormHelperText, Typography, InputLabel, Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Paper,
-    Select,
-    MenuItem,
-    Tooltip,
-    IconButton,
-} from '@mui/material';
+import { FormControl, FormHelperText, Typography, InputLabel, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Select, MenuItem, Tooltip, IconButton } from '@mui/material';
 import react, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import Captcha from '../../../global/util/Captcha';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -695,7 +683,7 @@ const AuditorDetails = (() => {
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
                                 <>
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item sm>
                                             <Typography variant="body2"><strong>Name:</strong></Typography>
                                         </Grid>
@@ -704,7 +692,7 @@ const AuditorDetails = (() => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
                                         </Grid>
@@ -719,7 +707,7 @@ const AuditorDetails = (() => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Email ID:</strong></Typography>
                                         </Grid>
@@ -768,7 +756,7 @@ const AuditorDetails = (() => {
                                                         {row.certificateName && (
                                                             <a
                                                                 onClick={() => downloadfile(row.auditorDescriptionId, row.certificateName)}
-                                                                style={{ textDecoration: 'none', color: 'blue' }} // Optional styling
+                                                                className="app-link" style={{ textDecoration: 'none' }} // Optional styling
                                                             >
                                                                 <span>{row.certificateName}</span>
                                                             </a>
@@ -826,7 +814,7 @@ const AuditorDetails = (() => {
                         <strong>3. Undertaking File:</strong>{' '}
                         <a
                             onClick={() => downloadfiles(fileName)}
-                            style={{ textDecoration: 'none', color: 'blue' }} // Optional styling
+                            className="app-link" style={{ textDecoration: 'none' }} // Optional styling
                         >
                             <span>{fileName}</span>
                         </a>
@@ -861,7 +849,7 @@ const AuditorDetails = (() => {
                             <Button
                                 type="submit"
                                 variant="contained"
-                                sx={{ maxWidth: '120px', height: '40px' }}
+                                sx={{ minWidth: 110, height: '40px' }}
                                 onClick={handleApprovedSubmit}
                                 aria-label="Approve the request"
                             >
@@ -873,7 +861,7 @@ const AuditorDetails = (() => {
                                 type="button"
                                 variant="contained"
                                 color="error"
-                                sx={{ maxWidth: '120px', height: '40px', color: '#FFFFFF' }}
+                                sx={{ minWidth: 110, height: '40px', color: '#FFFFFF' }}
                                 onClick={handleRejectedSubmit}
                                 aria-label="Reject the request"
                             >

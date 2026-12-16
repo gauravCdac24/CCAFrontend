@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Switch, Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Switch } from '@mui/material';
 import EKYCModeService from '../../../../service/AdminService/EKYCModeService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
@@ -11,6 +8,7 @@ import ViewEKYCModeDetails from './ViewEKYCModeDetails';
 import { useNavigate } from 'react-router-dom';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewEKYCMode = () => {
     const [ekycModeList, setEKYCModeList] = useState([]);
@@ -134,12 +132,16 @@ const ViewEKYCMode = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewEKYCMode(params.id)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editEKYCMode(params.id)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewEKYCMode(params.id)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editEKYCMode(params.id)}
+                        />
                         
                     </>
                 ),

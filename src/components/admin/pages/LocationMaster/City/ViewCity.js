@@ -1,12 +1,7 @@
 import {useEffect, useState} from 'react';
 
-import {
-        GridActionsCellItem, 
-    } from '@mui/x-data-grid';
-    import {Box, Grid, Switch, Tooltip} from '@mui/material';
+    import {Box, Grid, Switch} from '@mui/material';
 import  DeleteIcon  from '@mui/icons-material/Delete';
-import  EditIcon  from '@mui/icons-material/Edit';
-import  VisibilityIcon  from '@mui/icons-material/Visibility';
 import CityService from '../../../../../service/AdminService/CityService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../../global/util/DateFormatter';
@@ -14,6 +9,7 @@ import CustomTable from '../../../../global/util/CustomTable';
 import ViewCityDetails from './ViewCityDetails'
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import { useNavigate } from 'react-router-dom';
+import ActionButton from '../../../../global/common/ActionButton';
 const ViewCity = () => {
 
     const [allCityList, setAllCityList] = useState([]);
@@ -162,17 +158,17 @@ const ViewCity = () => {
             
             renderCell: (params)=>(
                 <>
-                    <Tooltip title="View">
-                        <GridActionsCellItem
-                        icon={<VisibilityIcon color="success" />}
+                    <ActionButton
                         label="View"
+                        color="success"
                         onClick={()=>viewCity(params.id)}
-                        />
-                    </Tooltip>
+                    />
     
-                    <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editCity(params.id)} />
-                        </Tooltip>
+                    <ActionButton
+                        label="Edit"
+                        color="info"
+                        onClick={() => editCity(params.id)}
+                    />
     
                    
                 </>

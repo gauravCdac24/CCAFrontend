@@ -2,20 +2,7 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import DeleteIcon from '@mui/icons-material/Delete';
-import {
-    FormControl, FormHelperText, Typography, InputLabel, Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Paper,
-    Select,
-    MenuItem,
-    Tooltip,
-    IconButton,
-} from '@mui/material';
+import { FormControl, FormHelperText, Typography, InputLabel, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Select, MenuItem, Tooltip } from '@mui/material';
 import react, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import Captcha from '../../global/util/Captcha';
 import LoaderProgress from '../../global/common/LoaderProgress';
@@ -32,6 +19,7 @@ import styled from '@emotion/styled';
 import API from '../../../api/ApplicationAPI';
 import { decrypt } from '../../global/util/EncryptDecrypt';
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
+import ActionButton from '../../global/common/ActionButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -401,7 +389,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
                                 <>
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item sm>
                                             <Typography variant="body2"><strong>Name:</strong></Typography>
                                         </Grid>
@@ -410,7 +398,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
                                         </Grid>
@@ -425,7 +413,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                         </Grid>
                                     </Grid>
 
-                                    <Grid container spacing={2} sx={{ ml: 0.5 }}>
+                                    <Grid container spacing={2}>
                                         <Grid item xs>
                                             <Typography variant="body2"><strong>Email ID:</strong></Typography>
                                         </Grid>
@@ -530,9 +518,11 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                         />
                                                     </TableCell>
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
-                                                        <IconButton color="error" onClick={() => handleDeleteRow(index)}>
-                                                            <DeleteIcon />
-                                                        </IconButton>
+                                                        <ActionButton
+                                                            label="Delete"
+                                                            color="error"
+                                                            onClick={() => handleDeleteRow(index)}
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ))}
@@ -630,9 +620,11 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                         />
                                                     </TableCell>
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
-                                                        <IconButton color="error" onClick={() => handleDeleteAuditScopeRow(index)}>
-                                                            <DeleteIcon />
-                                                        </IconButton>
+                                                        <ActionButton
+                                                            label="Delete"
+                                                            color="error"
+                                                            onClick={() => handleDeleteAuditScopeRow(index)}
+                                                        />
                                                     </TableCell>
                                                 </TableRow>
                                             ))}
@@ -651,7 +643,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                             <Typography variant="body1"><strong>3. Upload Undertaking: (Only PDF and Max allowed size 5 MB)</strong></Typography>
                         </Grid>
                         <Grid item sm={11}>
-                            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+                            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                                 <Grid item >
                                     <Button
                                         component="label"
@@ -714,12 +706,12 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
 
                     <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '120px' }}>
+                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}>
                                 Submit
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button" onClick={handleReset} color="reset" fullWidth variant="contained" sx={{ maxWidth: '120px', color: "#FFFFFF" }}>
+                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
                                 Reset
                             </Button>
                         </Grid>

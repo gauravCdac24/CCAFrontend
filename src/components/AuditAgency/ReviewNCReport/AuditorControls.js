@@ -1,25 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Box,
-  Typography,
-  IconButton,
-  Collapse,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Button,
-  FormControlLabel,
-  Radio,
-  Grid,
-  TextField,
-  Tooltip,
-  InputLabel,
-  Link,
-  Dialog, DialogContent
-} from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Link, Dialog, DialogContent } from "@mui/material";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -588,7 +568,7 @@ const handleAcceptSubmit = (e) => {
                     <Grid item>
                       <Typography
                         variant="body1"
-                        style={{ marginLeft: '10px', cursor: 'pointer', color: 'blue', textDecoration: 'underline' }}
+                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
                         onClick={() => downloadDigitallySignedDocument(item.shortcomingReport)}
                       >
                         {item.shortcomingReport}
@@ -628,10 +608,10 @@ const handleAcceptSubmit = (e) => {
 
           <Grid item xs={12} sm>
             <InputLabel shrink={false} htmlFor={"netWorthDoc"}>
-              <Typography variant='body1'>Attached Any Document (Only PDF and Max allowed size 5 MB)*</Typography>
+              <Typography variant='body1'>Attached Any Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
             </InputLabel>
 
-            <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px' }}>
+            <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
               <Grid item >
                 <Button
                   component="label"

@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import ClientService from '../../../../service/NewLicenseService/ClientService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import CustomTable from '../../../global/util/CustomTable';
 import IssueLicense from '../../../cca/pages/IssueLicense/IssueLicense';
 import { hasLicenseAction, isAdminLicenseDetailsStatus } from '../../../global/util/licenseAcquisitionWorkflow';
+import ActionButton from '../../../global/common/ActionButton';
 
 const formatApplicationStatus = (status) => {
     if (!status) {
@@ -103,13 +101,11 @@ const FillLicenseDetails = () => {
                 minWidth: 120,
                 sortable: false,
                 renderCell: (params) => (
-                    <Tooltip title="Fill License Details">
-                        <GridActionsCellItem
-                            icon={<VisibilityIcon color="success" />}
-                            label="View"
-                            onClick={() => openFillLicenseDetails(params.row)}
-                        />
-                    </Tooltip>
+                    <ActionButton
+                        label="Fill License Details"
+                        color="success"
+                        onClick={() => openFillLicenseDetails(params.row)}
+                    />
                 ),
             },
         ],

@@ -3,7 +3,7 @@ import FileSaver from "file-saver";
 import * as XLSX from "xlsx";
 import GetAppIcon from "@mui/icons-material/GetApp";
 import { useState } from "react";
-import { MenuItem, Menu, IconButton, Box, Tooltip } from '@mui/material';
+import { MenuItem, Menu, Button, Tooltip } from '@mui/material';
 
 const CustomToolbarExport = ({columns, rows, hideColumnsForExport, customTitle}) =>{
 
@@ -134,19 +134,15 @@ const CustomToolbarExport = ({columns, rows, hideColumnsForExport, customTitle})
     return(
         <>
             <Tooltip title="Export">
-              <IconButton
-                  aria-label="more"
-                  aria-controls="long-menu"
+              <Button
+                  size="small"
+                  aria-label="Export"
                   aria-haspopup="true"
+                  startIcon={<GetAppIcon />}
                   onClick={handleMenuOpen}
-                  sx={{'&:hover': {
-                      borderRadius: '6px'
-                  },
-                  color: "tablecolor.toolbar"
-                }}
               >
-                  <GetAppIcon sx={{fontSize: '16px'}} /> <Box sx={{ml:1, fontSize: '13px'}}>Export</Box>
-              </IconButton>
+                  Export
+              </Button>
             </Tooltip>
             <Menu
                 anchorEl={anchorEl}

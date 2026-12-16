@@ -5,6 +5,7 @@ import { Box, Button, FormControl, InputLabel, MenuItem, Select, Typography } fr
 import { useNavigate } from "react-router-dom";
 import CustomTable from "../../../../../global/util/CustomTable";
 import LoaderProgress from "../../../../../global/common/LoaderProgress";
+import PageActions from '../../../../../../layout/MainLayout/PageActions';
 
 const YearlyReport = () => {
 
@@ -105,17 +106,9 @@ const YearlyReport = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <Box component="div">
-
-                <Grid container spacing={2} direction={'column'}>
-
-                    <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                        <Button variant="contained"  onClick={handleBack}>
-                            <Typography variant="h6">Back</Typography>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Box>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
+                            Back
+                        </Button></PageActions>
 
         <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', m: 2}}>
             <Grid container spacing={2}>
@@ -123,10 +116,10 @@ const YearlyReport = () => {
                 <Grid  size={{ xs: 12, sm: 12, md: 'grow' }}>
 
                         <InputLabel shrink={false} htmlFor={"year"}>
-                            <Typography variant='body1' sx={{color: "#000000"}}>Year</Typography>
+                            <Typography variant='body1' sx={{color: 'formcolor.text'}}>Year</Typography>
                         </InputLabel>
 
-                        <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px' }}>
+                        <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '200px', maxWidth: '100%' }}>
 
                             
                             <Select
@@ -161,7 +154,7 @@ const YearlyReport = () => {
                                 
 
                             <Button variant="contained"  onClick={downloadYearlyDSCEsignDataReport}>
-                                <Typography variant="h6">Download Report</Typography>
+                                Download Report
                             </Button>
       
                         </Grid>

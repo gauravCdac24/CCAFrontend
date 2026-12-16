@@ -1,175 +1,73 @@
-/** Ordered license-acquisition statuses used for progress / next-step labels. */
+/** Stages of getting a license, in order. */
 export const APPLICATION_STATUS_FLOW = [
-  "Application Submitted",
-  "PaymentProof Recieved",
+  "Application Form",
+  "Fee Payment",
   "Payment Verification",
   "Application Scrutiny",
-  "Reviewed By CCA",
-  "Audit By Audit Agency",
-  "Document Audit Review",
-  "LICENSE_ISSUED",
+  "CCA Review",
+  "Audit",
+  "In-Principle Approval",
+  "License Issuance",
 ];
 
 /**
- * Map a live application status string to an index in APPLICATION_STATUS_FLOW.
+ * Every status the license service stores, in workflow order:
+ * [stored status, what to show, index in APPLICATION_STATUS_FLOW, what happens next]
  */
-export const getActiveStepIndex = (currentStatus) => {
-  if (!currentStatus) return 0;
+const STATUSES = [
+  ["pending", "Application Form Pending", 0, "Applicant to Submit Application"],
+  ["Submitted", "Application Submitted", 1, "Fee Payment by Applicant"],
+  ["Application Submitted", "Application Submitted", 1, "Fee Payment by Applicant"],
+  ["Fee Payment", "Fee Payment", 1, "Upload of Payment Proof by Applicant"],
+  ["PaymentProof Recieved", "Payment Proof Received", 2, "Payment Verification by CCA Officer"],
+  ["underReview", "Under Review", 3, "Application Scrutiny by Review Committee"],
+  ["Edit_Upon_Review", "Edited Upon Review", 3, "Application Scrutiny by Review Committee"],
+  ["Approved From Review", "Approved by Review Committee", 4, "Review by CCA"],
+  ["Recommended Reject For Review", "Recommended for Rejection by Review Committee", 4, "Review by CCA"],
+  ["Send To Rejection", "Sent for Rejection", 4, "Decision on Rejection by CCA"],
+  ["RECOMANDED_FOR_AUDIT", "Recommended for Audit", 5, "Audit Agency Selection by Applicant"],
+  ["Agency Selection", "Audit Agency Selected", 5, "Undertaking Submission by Audit Agency"],
+  ["Recomanded For Audit Agency", "Audit Agency Undertaking Submitted", 5, "Approval of Audit Agency by CCA"],
+  ["Approve From CCA", "Audit Agency Approved by CCA", 5, "Audit by Audit Agency"],
+  ["NC Issued By Auditor", "NC Issued by Auditor", 5, "Action on NC by Applicant"],
+  ["NC Action taken By Applicant", "NC Action Taken by Applicant", 5, "NC Verification and Report eSign by Audit Agency"],
+  ["Pending Audit Acceptance", "Pending Audit Acceptance", 5, "Acceptance of Audit Report by Applicant"],
+  ["Review Audit Report", "Review of Audit Report", 5, "Audit Report Review by Audit Agency"],
+  ["Review NC Report", "Review of NC Report", 5, "NC Report Review by Review Committee"],
+  ["RECOMMENDED_IN_PRINCIPLE_APPROVAL", "Recommended for In-Principle Approval", 6, "In-Principle Approval by CCA"],
+  ["IN_PRINCIPLE_APPROVAL_GRANTED", "In-Principle Approval Granted", 6, "Upload of Bank Guarantee, Agreement & CSR by Applicant"],
+  ["DOCUMENT_SUBMITTED_FOR_LICENSE", "Documents Submitted for License", 7, "Bank Guarantee Verification by CCA Officer"],
+  ["BANK_GUARANTEE_PROOF_UPLOADED", "Bank Guarantee Proof Uploaded", 7, "License Details Entry by Admin"],
+  ["LICENSE_DETAILS_SENT_TO_ADMIN", "License Details Sent Back to Admin", 7, "License Details Correction by Admin"],
+  ["LICENSE_DETAILS_PENDING_CCA_REVIEW", "License Details Pending CCA Review", 7, "License Issuance by CCA"],
+  ["LICENSE_ISSUED", "License Issued", 7, "Completed"],
+  ["Application Rejected", "Application Rejected", 4, "None (Application Closed)"],
+  ["Rejected", "Application Rejected", 4, "None (Application Closed)"],
+];
 
-  const status = String(currentStatus)
-    .toLowerCase()
-    .trim()
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ");
+/** The services store the same status with different spacing, underscores and case. */
+const toKey = (status) =>
+  String(status || "")
+    .replace(/%20/g, " ")
+    .replace(/[\s_-]+/g, "")
+    .toLowerCase();
 
-  if (
-    status.includes("license issued") ||
-    status.includes("licence issued") ||
-    status === "license_issued"
-  ) {
-    return 7;
-  }
+const STATUS_BY_KEY = new Map(
+  STATUSES.map(([status, label, stage, nextStep]) => [toKey(status), { label, stage, nextStep }])
+);
 
-  if (
-    status.includes("license details pending") ||
-    status.includes("license details sent to admin") ||
-    status.includes("bank guarantee proof uploaded")
-  ) {
-    return 6;
-  }
+const findStatus = (status) => STATUS_BY_KEY.get(toKey(status));
 
-  if (
-    status.includes("in principle") ||
-    status.includes("principle approval") ||
-    status.includes("recommended in principle approval") ||
-    status.includes("in principle approval granted") ||
-    status.includes("document submitted for license")
-  ) {
-    return 7;
-  }
+/** False for anything that is not a workflow status, such as a record's own Active / Inactive flag. */
+export const isWorkflowStatus = (status) => Boolean(findStatus(status));
 
-  if (status.includes("review nc report")) {
-    return 6;
-  }
+/** Index in APPLICATION_STATUS_FLOW of the stage a status belongs to. */
+export const getActiveStepIndex = (status) => findStatus(status)?.stage ?? 0;
 
-  if (
-    status.includes("recomanded for audit") ||
-    status.includes("recommended for audit") ||
-    status.includes("agency selection") ||
-    status.includes("approve from cca") ||
-    status.includes("nc issued by auditor") ||
-    status.includes("nc action taken by applicant") ||
-    status.includes("pending audit acceptance")
-  ) {
-    return 5;
-  }
+/** Readable name of a status; one that is not listed is shown as it is stored. */
+export const getStatusLabel = (status) => findStatus(status)?.label || status || "-";
 
-  if (
-    status.includes("approved from review") ||
-    status.includes("reviewed by cca") ||
-    status.includes("reviewed by committee")
-  ) {
-    return 4;
-  }
+/** What has to happen after a status. */
+export const getNextStepLabel = (status) => findStatus(status)?.nextStep || "-";
 
-  if (
-    status.includes("edit upon review") ||
-    status.includes("application scrutiny") ||
-    status.includes("under review") ||
-    status.includes("send to rejection")
-  ) {
-    return 3;
-  }
-
-  if (
-    status.includes("payment verification") ||
-    (status.includes("scrutiny") && !status.includes("application scrutiny")) ||
-    status === "payment"
-  ) {
-    return 2;
-  }
-
-  if (
-    status.includes("paymentproof") ||
-    status.includes("payment proof") ||
-    status.includes("paymentproof recieved") ||
-    status.includes("paymentproof received")
-  ) {
-    return 1;
-  }
-
-  if (
-    status.includes("application submitted") ||
-    status === "submitted" ||
-    status.includes("application pending") ||
-    status === "pending"
-  ) {
-    return 0;
-  }
-
-  return 0;
-};
-
-/** Next status label after the current one, or a terminal message. */
-export const getNextStepLabel = (currentStatus) => {
-  const normalized = String(currentStatus || "")
-    .toLowerCase()
-    .trim()
-    .replace(/[_-]+/g, " ");
-
-  if (
-    normalized.includes("license issued") ||
-    normalized.includes("licence issued")
-  ) {
-    return "License Issued (Completed)";
-  }
-
-  // After In-principle grant, applicant must upload BG / Agreement / CSR
-  if (
-    normalized.includes("in principle approval granted") ||
-    (normalized.includes("in principle") &&
-      !normalized.includes("recommended"))
-  ) {
-    return "Upload Bank Guarantee, Agreement & CSR";
-  }
-
-  if (normalized.includes("recommended in principle")) {
-    return "In Principle Approval Granted";
-  }
-
-  if (normalized.includes("document submitted for license")) {
-    return "Bank Guarantee Proof Uploaded / License Issue";
-  }
-
-  if (normalized.includes("bank guarantee proof uploaded")) {
-    return "Fill License Details";
-  }
-
-  if (normalized.includes("license details pending cca")) {
-    return "CCA Review of License Details";
-  }
-
-  if (normalized.includes("license details sent to admin")) {
-    return "Admin to Revise License Details";
-  }
-
-  const index = getActiveStepIndex(currentStatus);
-
-  if (index >= APPLICATION_STATUS_FLOW.length - 1) {
-    return "License Issued (Completed)";
-  }
-
-  return APPLICATION_STATUS_FLOW[index + 1] || "-";
-};
-
-export const isLicenseIssuedStatus = (status) => {
-  const normalized = String(status || "")
-    .toLowerCase()
-    .trim()
-    .replace(/[_-]+/g, " ");
-  return (
-    normalized.includes("license issued") ||
-    normalized.includes("licence issued") ||
-    normalized === "license_issued"
-  );
-};
+export const isLicenseIssuedStatus = (status) => toKey(status) === "licenseissued";

@@ -1,36 +1,11 @@
+import PageActions from '../../../../layout/MainLayout/PageActions';
 import React, {
   forwardRef,
   useEffect,
   useImperativeHandle,
   useState,
 } from "react";
-import {
-  Typography,
-  Button,
-  Box,
-  Grid,
-  RadioGroup,
-  Radio,
-  FormControlLabel,
-  TableCell,
-  Table,
-  TableBody,
-  TableContainer,
-  TableHead,
-  TableRow,
-  IconButton,
-  Checkbox,
-  TextField,
-  Link,
-  TextareaAutosize,
-  Divider,
-  FormHelperText,
-  Collapse,
-  Tabs,
-  Tab,
-  AppBar,
-  InputLabel,
-} from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
 import CityService from "../../../../service/AdminService/CityService";
@@ -710,24 +685,14 @@ const GovernmentViewData = (props) => {
   };
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
       <Box component="div">
         <Grid container spacing={2} direction={"column"}>
-          <Grid
-            item
-            sx={{
-              display: "flex",
-              justifyContent: "right",
-              alignItems: "right",
-              mr: 2,
-            }}
-          >
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
+          <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
         </Grid>
       </Box>
 
@@ -735,7 +700,6 @@ const GovernmentViewData = (props) => {
         value={tabValue}
         onChange={handleTabChange}
         aria-label="tabs"
-        variant="fullWidth"
       >
         <Tab label="Review Application" {...allyProps(0)} />
 
@@ -743,7 +707,7 @@ const GovernmentViewData = (props) => {
       </Tabs>
 
       <CustomTabPanel value={tabValue} index={0}>
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+        <Box component="form" noValidate autoComplete>
           <Box sx={{ width: "100%", padding: 2 }}>
             {/* Title Section */}
             <Typography variant="h4" sx={{ display: "inline-block" }}>
@@ -1598,17 +1562,12 @@ const GovernmentViewData = (props) => {
             <Grid item>
               <Button
                 type="button"
-                variant="contained"
-                sx={{
-                  maxWidth: "120px",
-                  height: "40px",
-                  color: "#FFFFFF",
-                  backgroundColor: "black",
-                }}
+                variant="outlined" color="error"
+                sx={{ minWidth: 110 }}
                 aria-label="Reset"
                 onClick={handleApprovedSubmit}
               >
-                {2 <= basicDetailesValues?.reviewApplications.length
+                {2 <= basicDetailesValues?.reviewApplications?.length
                   ? "Recommand for Rejection"
                   : "Rejected"}
               </Button>
@@ -1620,7 +1579,7 @@ const GovernmentViewData = (props) => {
       <CustomTabPanel value={tabValue} index={1}>
         {basicDetailesValues?.reviewApplications &&
         Array.isArray(basicDetailesValues?.reviewApplications) &&
-        basicDetailesValues?.reviewApplications.length > 0 ? (
+        basicDetailesValues?.reviewApplications?.length > 0 ? (
           <>
             {basicDetailesValues?.reviewApplications.map((element, index) => (
               <Box sx={{ mb: 1, pb: 2, color: "primary.text" }} key={index}>
@@ -1666,7 +1625,7 @@ const GovernmentViewData = (props) => {
                   sx={{
                     pl: 1,
                     pr: 1,
-                    backgroundColor: "primary.light",
+                    backgroundColor: "formcolor.main",
                     color: "bodycolor.text",
                   }}
                 >

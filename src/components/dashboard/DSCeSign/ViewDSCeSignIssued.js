@@ -1,8 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
-import { Tooltip } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import DashboardService from '../../../service/DashboardService/DashboardService';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import CustomTable from '../../global/util/CustomTable';
@@ -10,6 +6,7 @@ import ViewDSCeSignIssuedDetails from './ViewDSCeSignIssuedDetails';
 import { useNavigate } from 'react-router-dom';
 import { decrypt, encrypt } from '../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
+import ActionButton from '../../global/common/ActionButton';
 
 const ViewDSCeSignIssued = () => {
     const [dsceSignIssued, setDSCeSignIssued] = useState([]);
@@ -97,12 +94,16 @@ const ViewDSCeSignIssued = () => {
                 sortable: false,
                 renderCell: (params) => (
                     <>
-                        <Tooltip title="View">
-                            <GridActionsCellItem icon={<VisibilityIcon color="success" />} label="View" onClick={() => viewDSCeSignIssued(params.row.month, params.row.year)} />
-                        </Tooltip>
-                        <Tooltip title="Edit">
-                            <GridActionsCellItem icon={<EditIcon color="info" />} label="Edit" onClick={() => editDSCeSignIssued(params.row.month, params.row.year)} />
-                        </Tooltip>
+                        <ActionButton
+                            label="View"
+                            color="success"
+                            onClick={() => viewDSCeSignIssued(params.row.month, params.row.year)}
+                        />
+                        <ActionButton
+                            label="Edit"
+                            color="info"
+                            onClick={() => editDSCeSignIssued(params.row.month, params.row.year)}
+                        />
                         
                     </>
                 ),

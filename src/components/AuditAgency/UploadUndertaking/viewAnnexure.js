@@ -422,7 +422,7 @@ const ViewAnnexure = () => {
     <>
       <LoaderProgress open={isLoading} />
       <FormWrapper headingText="View Annexure A2 Data">
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleSubmit}>
+        <Box component="form" noValidate onSubmit={handleSubmit}>
           {annexureReady ? <AnnexureA2Main /> : null}
 
           <Box

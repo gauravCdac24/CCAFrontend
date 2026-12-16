@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GridActionsCellItem } from "@mui/x-data-grid";
-import { Box, Grid, Switch, Tooltip, Typography } from "@mui/material";
+import { Box, Grid, Switch, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import dateFormatter from "../../../global/util/DateFormatter";
 import CustomTable from "../../../global/util/CustomTable";
@@ -22,7 +20,8 @@ import FreshGovernmentViewData from "../../../applicant/pages/ApplicationForm/Go
 import MinimumAttempt from "../../../../service/AdminService/MinimumAttempt";
 import ApplicationReview from "../../../../service/RenewLicenseService/ApplicationReview";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import FileUploadIcon from "@mui/icons-material/FileUpload";
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const isRenewalApplication = (status) =>
   String(status || "").toUpperCase().includes("RENEWAL");
@@ -503,17 +502,14 @@ const ViewNewApplicationForm = () => {
         const actionButtons = [];
         if (params.row.applicationCurrentStatus !== "pending") {
           actionButtons.push(
-            <Tooltip
-              title={
+            <ActionButton
+                key="view-application"
+                label={
                 isRenewalApplication(params.row.applicationCurrentStatus)
                   ? "View the Renewal Application"
                   : "View the Application"
               }
-              key="view-application"
-            >
-              <GridActionsCellItem
-                icon={<VisibilityIcon color="success" />}
-                label="View"
+                color="success"
                 onClick={() =>
                   viewApplicationForms(
                     params.row.applicationType,
@@ -521,8 +517,7 @@ const ViewNewApplicationForm = () => {
                     params.row.applicationCurrentStatus
                   )
                 }
-              />
-            </Tooltip>
+            />
           );
         }
 
@@ -530,33 +525,28 @@ const ViewNewApplicationForm = () => {
           params.row.applicationCurrentStatus === "Recomanded For Audit Agency"
         ) {
           actionButtons.push(
-            <Tooltip
-              title="Review undertaking & approve audit agency appointment"
-              key="upload-undertaking"
-            >
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
-                label="Upload"
+            <ActionButton
+                key="upload-undertaking"
+                label="Review undertaking & approve audit agency appointment"
+                color="error"
                 onClick={() => auditorDetails(params.row.applicantUserName)}
-              />
-            </Tooltip>
+            />
           );
         }
 
         if (params.row.applicationCurrentStatus === "Send To Rejection") {
           actionButtons.push(
-            <Tooltip title="Send To Rejection" key="Send To Rejection">
-              <GridActionsCellItem
-                icon={<FileUploadIcon color="error" />}
-                label="Guideline"
+            <ActionButton
+                key="Send To Rejection"
+                label="Send To Rejection"
+                color="error"
                 onClick={() => sendToRejection(params.row.applicantUserName)}
-              />
-            </Tooltip>
+            />
           );
         }
 
         return (
-          <Box sx={{ display: "flex", gap: "10px", mt: 1 }}>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
             {actionButtons}
           </Box>
         );

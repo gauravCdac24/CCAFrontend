@@ -8,8 +8,9 @@ import { useSelector } from 'react-redux';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
 import CountryService from '../../../../service/AdminService/CountryService';
 
-import { Button, Grid, Typography } from '@mui/material';
+import { Button } from '@mui/material';
 import StateService from '../../../../service/AdminService/StateService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewASP = () => {
     const [aspList, setASPList] = useState([]);
@@ -100,16 +101,9 @@ const ViewASP = () => {
     return (
         <>
 
-            <Grid container spacing={2} direction={'column'}>
-
-            <Grid  sx={{display: 'flex', justifyContent:'right', alignItems:'right', mr: 2}}>
-                
-                <Button variant="contained"  onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-
-            </Grid>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
+                    Back
+                </Button></PageActions>
             <CustomTable customTitle = "Application Service Provider List" columns={columns} rows={aspList} hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>
     );

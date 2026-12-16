@@ -128,7 +128,7 @@ const ESPApplicationStepFinal = ({handleBack}) => {
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 3, ml: 1 }}>
         <Button
-          sx={{ mr: 1, backgroundColor: "#000", color: "#FFFFFF" }}
+          sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
           onClick={handleBack}
           variant="contained"
         >

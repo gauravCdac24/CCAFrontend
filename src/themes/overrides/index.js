@@ -11,6 +11,10 @@ import MuiDivider from './MuiDivider';
 import MuiStepLabel from './MuiStepLabel';
 import MuiAutocomplete from './MuiAutocomplete';
 import MuiMenu from './MuiMenu';
+import MuiButton from './MuiButton';
+import MuiGrid from './MuiGrid';
+import MuiTabs from './MuiTabs';
+import MuiTableCell from './MuiTableCell';
 
 const ComponentsOverrides = (theme) => {
     return merge(
@@ -22,7 +26,11 @@ const ComponentsOverrides = (theme) => {
         MuiDivider(theme),
         MuiStepLabel(theme),
         MuiAutocomplete(theme),
-        MuiMenu(theme)
+        MuiMenu(theme),
+        MuiButton(theme),
+        MuiTableCell(theme),
+        MuiGrid(theme),
+        MuiTabs(theme)
     );
 }
 

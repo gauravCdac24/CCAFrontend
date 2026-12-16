@@ -1,5 +1,5 @@
 import React, {useEffect, useImperativeHandle, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button, Grid2 } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const errorMsg = {
     
@@ -628,18 +629,12 @@ const handleDownloadClick = async(id) => {
     <Box p={3}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-            <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                <Button variant="contained" onClick={handleBack}>
-                    <Typography variant="h6">Back</Typography>
-                </Button>
-            </Grid>
-        </Grid>
-    </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+                    Back
+                </Button></PageActions>
   
     {
-     getAllActiveDataForCCAOfficer && Array.isArray(getAllActiveDataForCCAOfficer) && getAllActiveDataForCCAOfficer.length > 0 ? (<>
+     getAllActiveDataForCCAOfficer && Array.isArray(getAllActiveDataForCCAOfficer) && getAllActiveDataForCCAOfficer?.length > 0 ? (<>
     {
       getAllActiveDataForCCAOfficer.map((element, index)=>(
       
@@ -678,7 +673,7 @@ const handleDownloadClick = async(id) => {
                     
         </Box>
 
-        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text'}}>
+        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
         
         <Grid container spacing={2}>
   {Object.keys(checklist).map((key) => {
@@ -773,7 +768,7 @@ const handleDownloadClick = async(id) => {
   </Grid>
 
   <Grid container sx={{ mt: 2 }}>
-    <Grid item xs>
+    <Grid item xs={12} sm>
       <TextField
         multiline
         rows={3}

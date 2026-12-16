@@ -1,9 +1,5 @@
 import { useState, useEffect } from 'react';
-import { GridActionsCellItem } from '@mui/x-data-grid';
 import { Box, Tooltip, Switch } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import DeleteIcon from '@mui/icons-material/Delete';
 import dateFormatter from '../../../global/util/DateFormatter';
 import ViewAuditAcceptanceDetails from './ViewAuditAcceptanceDetails';
 import showAlert from '../../../global/common/MessageBox/AlertService';
@@ -12,6 +8,7 @@ import { encrypt } from '../../../global/util/EncryptDecrypt';
 import AuditAcceptanceService from '../../../../service/AdminService/AuditAcceptanceService';
 import CustomTable from '../../../global/util/CustomTable';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewAuditAcceptance = () => {
     const label = { inputProps: { 'aria-label': 'Switch' } };
@@ -165,7 +162,7 @@ const ViewAuditAcceptance = () => {
             renderCell: (params) => (
                 <Tooltip title="Click here to download">
                     <Box component="span"
-                        sx={{ cursor: 'pointer', color: 'blue', textDecoration: 'underline' }}
+                        sx={{ cursor: 'pointer', color: 'tracker.link', textDecoration: 'underline' }}
                         onClick={() => handleDownload(params.row.auditAcceptanceId, params.row.fileName)}
                     >
                         {params.value}
@@ -191,27 +188,21 @@ const ViewAuditAcceptance = () => {
             field: 'action', headerName: 'Action', resizable: false, flex: 1, minWidth: 120, sortable: false,
             renderCell: (params) => (
                 <>
-                    <Tooltip title="View">
-                        <GridActionsCellItem
-                            icon={<VisibilityIcon color="success" />}
-                            label="View"
-                            onClick={() => viewDocument(params.id)}
-                        />
-                    </Tooltip>
-                    <Tooltip title="Edit">
-                        <GridActionsCellItem
-                            icon={<EditIcon color="info" />}
-                            label="Edit"
-                            onClick={() => editDocument(params.id)}
-                        />
-                    </Tooltip>
-                    <Tooltip title="Delete">
-                        <GridActionsCellItem
-                            icon={<DeleteIcon color="error" />}
-                            label="Delete"
-                            onClick={() => confirmDelete(params.row.auditAcceptanceId)}
-                        />
-                    </Tooltip>
+                    <ActionButton
+                        label="View"
+                        color="success"
+                        onClick={() => viewDocument(params.id)}
+                    />
+                    <ActionButton
+                        label="Edit"
+                        color="info"
+                        onClick={() => editDocument(params.id)}
+                    />
+                    <ActionButton
+                        label="Delete"
+                        color="error"
+                        onClick={() => confirmDelete(params.row.auditAcceptanceId)}
+                    />
                 </>
             ),
         },

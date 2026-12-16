@@ -1,6 +1,7 @@
 
+import { isActiveOrSelected } from '../../../global/util/activeOptions';
 import React, { useState, useEffect } from 'react';
-import { Box, Grid, TextField, FormControl, InputLabel, Select, Button, MenuItem, Typography, IconButton, FormControlLabel, Radio, RadioGroup, FormHelperText, Tooltip, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, DialogTitle, DialogContent, DialogActions ,Dialog, Checkbox, styled} from '@mui/material';
+import { Box, Grid, TextField, FormControl, InputLabel, Select, Button, MenuItem, Typography, FormControlLabel, Radio, RadioGroup, FormHelperText, Tooltip, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, DialogTitle, DialogContent, DialogActions, Dialog, Checkbox, styled } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import StateService from '../../../../service/AdminService/StateService';
@@ -8,12 +9,11 @@ import CountryService from '../../../../service/AdminService/CountryService';
 import CityService from '../../../../service/AdminService/CityService';
 import validatePattern from '../../../global/util/ValidatePattern';
 import { getStepSuccessAlert, getStepErrorAlert } from '../../../global/util/applicationFormSteps';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import { useSelector } from 'react-redux';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import ActionButton from '../../../global/common/ActionButton';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -245,24 +245,24 @@ const [fileName1, setFileName1] = useState('');
                 // Filter states and cities based on official and residential countries/states
                 if (official.country && official.state) {
                     const filteredState = states.filter(
-                        (state) => state.countryId.countryId === parseInt(official.country) && state.status === 'Active'
+                        (state) => state.countryId.countryId === parseInt(official.country) && isActiveOrSelected(state, 'stateId', official.state)
                     );
                     setFilteredState(filteredState);
     
                     const filteredCities = cities.filter(
-                        (city) => city.stateId.stateId === parseInt(official.state)
+                        (city) => city.stateId.stateId === parseInt(official.state) && isActiveOrSelected(city, 'cityId', official.city)
                     );
                     setFilteredCitie(filteredCities);
                 }
     
                 if (residential.country && residential.state) {
                     const filteredStates = states.filter(
-                        (state) => state.countryId.countryId === parseInt(residential.country) && state.status === 'Active'
+                        (state) => state.countryId.countryId === parseInt(residential.country) && isActiveOrSelected(state, 'stateId', residential.state)
                     );
                     setFilteredStates(filteredStates);
     
                     const filteredCities = cities.filter(
-                        (city) => city.stateId.stateId === parseInt(residential.state)
+                        (city) => city.stateId.stateId === parseInt(residential.state) && isActiveOrSelected(city, 'cityId', residential.city)
                     );
                     setFilteredCities(filteredCities);
                 }
@@ -441,7 +441,7 @@ const [fileName1, setFileName1] = useState('');
     
         // Handle state change
         if (name === "state") {
-            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value));
+            const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(value) && city.status === 'Active');
             setFilteredCitie(filteredCities);
             // Clear city selection if state changes
             setCommunicationAddressFormValues(prevValues => ({
@@ -830,8 +830,8 @@ const [fileName1, setFileName1] = useState('');
         
        
         const fvalues = { ...communicationAddressFormValues.LocationDetails[index] };
-        const filteredStates = states.filter(state => state.countryId.countryId === parseInt(editFormValues.country) && state.status === 'Active'); 
-        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(editFormValues.state));
+        const filteredStates = states.filter(state => state.countryId.countryId === parseInt(editFormValues.country) && isActiveOrSelected(state, 'stateId', fvalues.state)); 
+        const filteredCities = cities.filter(city => city.stateId.stateId === parseInt(editFormValues.state) && isActiveOrSelected(city, 'cityId', fvalues.city));
         
         
            
@@ -1059,7 +1059,7 @@ const [selectedLocationFullName, setSelectedLocationFullName] = useState('');
     };
     
     return (
-        <Box component="form" noValidate sx={{ mt: 2, p: 2 }} onSubmit={handleFormSubmit}>
+        <Box component="form" noValidate onSubmit={handleFormSubmit}>
         {/* Location Type Field */}
         <Grid container spacing={2} sx={{ mt: 0.1 }}>
             <Grid item xs={12} sm={3}>
@@ -1406,7 +1406,7 @@ const [selectedLocationFullName, setSelectedLocationFullName] = useState('');
       </Typography>
     </InputLabel>
 
-    <Grid container direction="row" sx={{ border: '1px solid #cfcfcf', borderRadius: '5px', mt: 1 }}>
+    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
       <Grid item>
         <Button
           component="label"
@@ -1500,12 +1500,16 @@ const [selectedLocationFullName, setSelectedLocationFullName] = useState('');
           <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>{getCityNameById(parseInt(location.city))}</TableCell>
           <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>{location.pin}</TableCell>
           <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>
-            <IconButton onClick={() => handleEditClick(index)}>
-              <EditIcon color="info" />
-            </IconButton>
-            <IconButton onClick={() => handleDeleteAddress(index)}>
-              <DeleteIcon color="info" />
-            </IconButton>
+            <ActionButton
+                label="Edit"
+                color="info"
+                onClick={() => handleEditClick(index)}
+            />
+            <ActionButton
+                label="Delete"
+                color="error"
+                onClick={() => handleDeleteAddress(index)}
+            />
           </TableCell>
         </TableRow>
       ))}

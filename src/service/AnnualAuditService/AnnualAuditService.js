@@ -290,9 +290,42 @@ const applicationRejected = (obj) =>{
 const submitLicenseeAuditForm = (obj) =>{
 	return API.post(AUDIT_SERVICE+ADD_AUNNUAL_AUDIT,obj)
 }
-const downloadAuditorReport = (applicantUserName) =>{
+const getAcceptanceLetterStatus = (userName) => {
+	return API.get(AUDIT_SERVICE + "/acceptance-letter-status", { params: { userName } });
+};
+
+const uploadAcceptanceLetter = (userName, file) => {
+	const formData = new FormData();
+	formData.append("userName", userName);
+	formData.append("file", file);
+	return API.post(AUDIT_SERVICE + "/upload-acceptance-letter", formData, {
+		headers: { "Content-Type": "multipart/form-data" },
+	});
+};
+
+const downloadUploadedAcceptanceLetter = (userName) => {
+	return API.get(AUDIT_SERVICE + "/download-uploaded-acceptance-letter", {
+		params: { userName },
+		responseType: "blob",
+		...sconfig,
+	});
+};
+
+/** The licensee's eSigned acceptance letter, for the Review Committee. */
+const getAcceptanceLetterBlob = async (userName) => {
+	const statusRes = await getAcceptanceLetterStatus(userName);
+	const signedDocId = statusRes?.data?.signedDocId;
+	if (!signedDocId) {
+		throw new Error("No eSigned acceptance letter found.");
+	}
+	const EsignService = (await import("../EsignService/EsignService")).default;
+	const signedBlob = await EsignService.viewDigitallySignedDocument(signedDocId);
+	return new Blob([signedBlob], { type: "application/pdf" });
+};
+
+const downloadAuditorReport = (applicantUserName, thisScheduleOnly = false) =>{
 	return API.get(AUDIT_SERVICE+DOWNLOAD_AUDITOR_REPORT,{
-		params: { applicantUserName },
+		params: { applicantUserName, thisScheduleOnly },
 		responseType: 'blob', 
 		...sconfig
 	})
@@ -429,6 +462,10 @@ export default{
 				applicationRejected,
 				submitLicenseeAuditForm,
 				downloadAuditorReport,
+				getAcceptanceLetterStatus,
+				uploadAcceptanceLetter,
+				downloadUploadedAcceptanceLetter,
+				getAcceptanceLetterBlob,
 				getAnnualAuditStartDateByUsername,
 				getAnnualAuditSchedulesForAgencySelection,
 				getAnnualAuditScheduleList,

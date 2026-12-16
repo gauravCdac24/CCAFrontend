@@ -1,6 +1,6 @@
-import { Grid, Box, Typography, IconButton, Tooltip } from "@mui/material";
-import DownloadIcon from '@mui/icons-material/Download';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { Grid, Box, Typography } from "@mui/material";
+
+import ActionButton from '../../../global/common/ActionButton';
 
 const ViewCSRDocDetails = ({ intentObj, downloadCSRDocFile, onDelete }) => {
 
@@ -13,7 +13,7 @@ const ViewCSRDocDetails = ({ intentObj, downloadCSRDocFile, onDelete }) => {
     }
 
     return (
-        <Box sx={{ width: '500px' }}>
+        <Box sx={{ width: '500px', maxWidth: '100%' }}>
             <Grid container spacing={2}>
                 <Grid item sm={6}>
                     <Typography variant="h6">File Name:</Typography>
@@ -22,17 +22,17 @@ const ViewCSRDocDetails = ({ intentObj, downloadCSRDocFile, onDelete }) => {
                     <Typography variant="h6">
                         {intentObj.fileName}
                     </Typography>
-                    <Tooltip title="Download CSR Document">
-                        <IconButton onClick={downloadCSRDocFile} color="primary">
-                            <DownloadIcon />
-                        </IconButton>
-                    </Tooltip>
+                    <ActionButton
+                        label="Download CSR Document"
+                        color="primary"
+                        onClick={downloadCSRDocFile}
+                    />
                     {onDelete && (
-                        <Tooltip title="Delete CSR Document">
-                            <IconButton onClick={onDelete} color="error">
-                                <DeleteIcon />
-                            </IconButton>
-                        </Tooltip>
+                        <ActionButton
+                            label="Delete CSR Document"
+                            color="error"
+                            onClick={onDelete}
+                        />
                     )}
                 </Grid>
             </Grid>

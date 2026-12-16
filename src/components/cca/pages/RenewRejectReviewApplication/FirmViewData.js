@@ -17,6 +17,7 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import dateFormatter from '../../../global/util/DateFormatter';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const FirmViewData = () => {
   const { id } = useParams();
@@ -859,7 +860,7 @@ const FirmViewData = () => {
 
   const handleSubmit = () => {
 
-    if (2 <= basicDetailesValues?.reviewApplications.length) {
+    if (2 <= basicDetailesValues?.reviewApplications?.length) {
       checkedRows.isreject = true;
     }
     ApplicationReview.addFirmApplicationReview(checkedRows)
@@ -925,18 +926,12 @@ const FirmViewData = () => {
 
 
   return (
-    <Box p={3}>
+    <Box sx={{ p: { xs: 0, sm: 1 } }}>
       <LoaderProgress open={isLoading} />
 
-      <Box component="div">
-        <Grid container spacing={2} direction={'column'}>
-          <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-            <Button variant="contained" onClick={handleBack}>
-              <Typography variant="h6">Back</Typography>
-            </Button>
-          </Grid>
-        </Grid>
-      </Box>
+      <PageActions><Button variant="contained" onClick={handleBack}>
+              Back
+            </Button></PageActions>
 
 
 
@@ -944,7 +939,6 @@ const FirmViewData = () => {
         value={tabValue}
         onChange={handleTabChange}
         aria-label="tabs"
-        variant="fullWidth"
       >
 
         <Tab
@@ -968,14 +962,14 @@ const FirmViewData = () => {
               renewalReviews
                 .filter(element => element.status === "Active")
                 .map((element, index) => (
-                  <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+                  <Box component="form" noValidate autoComplete>
                     <Box sx={{ width: '100%' }}>
 
 
                       <Typography variant="h4" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         For Company/Firm/Body of Individuals/Association of Persons/Local Authority
                       </Typography>
-                      <Box sx={{ borderBottom: '2px solid #000', width: '93%', marginTop: '1px' }} />
+                      <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '93%', marginTop: '1px' }} />
                     </Box>
 
                     <Box display="flex" alignItems="center">
@@ -2133,7 +2127,7 @@ const FirmViewData = () => {
                         <Button
                           type="submit"
                           variant="contained"
-                          sx={{ maxWidth: '120px', height: '40px' }}
+                          sx={{ minWidth: 110, height: '40px' }}
                           //onClick={R}
                           aria-label="Submit"
                           onClick={handleRejectedSubmit}
@@ -2144,12 +2138,12 @@ const FirmViewData = () => {
                       {/* <Grid item>
               <Button
                 type="button"
-                variant="contained"
-                sx={{ maxWidth: '120px', height: '40px', color: '#FFFFFF', backgroundColor: 'black' }}
+                variant="outlined" color="error"
+                sx={{ minWidth: 110 }}
                 aria-label="Reset"
                onClick={handleApprovedSubmit}
               >
-               {2<=  basicDetailesValues?.reviewApplications.length? 'Recommand for Rejection' : 'Rejected'}
+               {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommand for Rejection' : 'Rejected'}
               </Button>
             </Grid> */}
                     </Grid>
@@ -2209,15 +2203,15 @@ const FirmViewData = () => {
 
                     </Box>
 
-                    <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'primary.light', color: 'bodycolor.text' }}>
-                      <Box component="form" noValidate sx={{ mt: 2, p: 2 }} autoComplete>
+                    <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text' }}>
+                      <Box component="form" noValidate autoComplete>
                         <Box sx={{ width: '100%' }}>
 
 
                           <Typography variant="h4" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             For Company/Firm/Body of Individuals/Association of Persons/Local Authority
                           </Typography>
-                          <Box sx={{ borderBottom: '2px solid #000', width: '93%', marginTop: '1px' }} />
+                          <Box sx={{ borderBottom: 2, borderColor: 'tablecolor.border', width: '93%', marginTop: '1px' }} />
                         </Box>
 
                         <Box display="flex" alignItems="center">

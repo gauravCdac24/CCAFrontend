@@ -1,7 +1,8 @@
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Button, Grid, Typography } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import ViewAuditAcceptance from './ViewAuditAcceptance';
+import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const AuditAcceptance = () => {
     const navigate = useNavigate();
@@ -12,13 +13,9 @@ const AuditAcceptance = () => {
 
     return (
         <Box component="div">
-            <Grid container spacing={2} direction={'column'}>
-                <Grid item sx={{ display: 'flex', justifyContent: 'right', alignItems: 'right', mr: 2 }}>
-                    <Button variant="contained" startIcon={<AddIcon />} onClick={addDocument}>
-                        <Typography variant="h6">Add Audit Acceptance</Typography>
-                    </Button>
-                </Grid>
-            </Grid>
+            <PageActions><Button variant="contained" startIcon={<AddIcon />} onClick={addDocument}>
+                        Add Audit Acceptance
+                    </Button></PageActions>
             <ViewAuditAcceptance />
         </Box>
     );
