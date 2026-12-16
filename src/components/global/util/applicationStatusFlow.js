@@ -11,6 +11,17 @@ export const APPLICATION_STATUS_FLOW = [
 ];
 
 /**
+ * A new application's two edit statuses differ only in spelling: the review committee's send-back
+ * is stored as "Edit Upon Review", the applicant's resubmission as "Edit_Upon_Review".
+ */
+const RESUBMITTED_STATUS = "Edit_Upon_Review";
+const RESUBMITTED_LABEL = "Resubmitted – Under Review";
+
+/** The status as stored, except that a resubmitted new application gets a readable name. */
+export const getApplicationStatusText = (status) =>
+  status === RESUBMITTED_STATUS ? RESUBMITTED_LABEL : status;
+
+/**
  * Every status the license service stores, in workflow order:
  * [stored status, what to show, index in APPLICATION_STATUS_FLOW, what happens next]
  */
@@ -21,7 +32,7 @@ const STATUSES = [
   ["Fee Payment", "Fee Payment", 1, "Upload of Payment Proof by Applicant"],
   ["PaymentProof Recieved", "Payment Proof Received", 2, "Payment Verification by CCA Officer"],
   ["underReview", "Under Review", 3, "Application Scrutiny by Review Committee"],
-  ["Edit_Upon_Review", "Edited Upon Review", 3, "Application Scrutiny by Review Committee"],
+  ["Edit Upon Review", "Edit Upon Review", 3, "Corrections by Applicant"],
   ["Approved From Review", "Approved by Review Committee", 4, "Review by CCA"],
   ["Recommended Reject For Review", "Recommended for Rejection by Review Committee", 4, "Review by CCA"],
   ["Send To Rejection", "Sent for Rejection", 4, "Decision on Rejection by CCA"],
@@ -56,7 +67,10 @@ const STATUS_BY_KEY = new Map(
   STATUSES.map(([status, label, stage, nextStep]) => [toKey(status), { label, stage, nextStep }])
 );
 
-const findStatus = (status) => STATUS_BY_KEY.get(toKey(status));
+const RESUBMITTED = { label: RESUBMITTED_LABEL, stage: 3, nextStep: "Application Scrutiny by Review Committee" };
+
+const findStatus = (status) =>
+  status === RESUBMITTED_STATUS ? RESUBMITTED : STATUS_BY_KEY.get(toKey(status));
 
 /** False for anything that is not a workflow status, such as a record's own Active / Inactive flag. */
 export const isWorkflowStatus = (status) => Boolean(findStatus(status));

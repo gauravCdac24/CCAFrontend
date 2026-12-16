@@ -15,6 +15,7 @@ import Check from "@mui/icons-material/Check";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
+import { getApplicationStatusText } from "../../../global/util/applicationStatusFlow";
 
 const statusFlow = [
   "Application Submitted",
@@ -268,7 +269,7 @@ export default function SingleUserTracker() {
           </Typography>
 
           <Chip
-            label={userData.status || "Application Submitted"}
+            label={getApplicationStatusText(userData.status) || "Application Submitted"}
             color={statusColor[userData.status] || "info"}
             variant="outlined"
             size="small"
@@ -292,7 +293,7 @@ export default function SingleUserTracker() {
                 <Step key={label} completed={isCompleted}>
                   <StepLabel StepIconComponent={ColorlibStepIcon}>
                     <Typography variant="subtitle2" align="center">
-                      {label}
+                      {label === "LICENSE_ISSUED" ? "License Issued" : label}
                     </Typography>
 
                     {date && (

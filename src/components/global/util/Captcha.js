@@ -135,7 +135,7 @@ const Captcha = ({setCaptcha, setCaptchaInput, captchaInput, captchaError, captc
     };
 
     return (
-        <Box component='div' sx={{mt: 2}}>
+        <Box component='div' className="form-captcha" sx={{mt: 2}}>
 
                 <RequiredLabel htmlFor="captcha">Enter Captcha</RequiredLabel>
 

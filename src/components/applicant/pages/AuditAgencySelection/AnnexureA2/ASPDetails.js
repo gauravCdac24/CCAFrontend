@@ -16,6 +16,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureService';
+import UploadHint from '../../../../global/util/UploadHint';
 
 const createDefaultAspRows = (aspDetailsId = null) => [
   {
@@ -163,6 +164,7 @@ const ASPDetails = () => {
                 </TableCell>
                 <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>
                   Details
+                  <UploadHint type=".xls or .xlsx" />
                 </TableCell>
               </TableRow>
             </TableHead>

@@ -1,9 +1,14 @@
 import { Box, Typography } from '@mui/material';
+import { Check } from '@mui/icons-material';
 
 const phaseId = (index) => `phase-${index + 1}`;
 
-/** Steps grouped into phases: a phase bar that links to each phase, then a vertical timeline. */
-const PhasedTimeline = ({ phases }) => {
+/**
+ * Steps grouped into phases: a phase bar that links to each phase, then a vertical timeline.
+ * With `currentStep` (1-based) earlier steps are ticked and that step is highlighted; a number past the
+ * last step means everything is done. Without it no progress is shown.
+ */
+const PhasedTimeline = ({ phases, currentStep }) => {
     const firstSteps = phases.map((_, index) => 1 + phases.slice(0, index).reduce((total, phase) => total + phase.steps.length, 0));
     const lastStep = phases.reduce((total, phase) => total + phase.steps.length, 0);
     const range = (index) => `Steps ${firstSteps[index]}–${firstSteps[index] + phases[index].steps.length - 1}`;
@@ -37,7 +42,7 @@ const PhasedTimeline = ({ phases }) => {
                                 }}
                             >
                                 <Box aria-hidden sx={{ display: 'grid', placeContent: 'center', width: 48, height: 48, mb: 1, borderRadius: '50%', fontSize: '20px', fontWeight: 700, backgroundColor: 'primary.main', color: 'primary.text' }}>
-                                    {index + 1}
+                                    {currentStep >= firstSteps[index] + phases[index].steps.length ? <Check /> : index + 1}
                                 </Box>
                                 <Box className="phase-name" sx={{ fontWeight: 700, color: 'tracker.link' }}>{name}</Box>
                                 <Box sx={{ fontSize: '13px' }}>{range(index)}</Box>
@@ -67,11 +72,16 @@ const PhasedTimeline = ({ phases }) => {
                     <Box component="ol" start={firstSteps[index]} sx={{ listStyle: 'none', m: 0, p: 0 }}>
                         {steps.map(([Icon, title, text, actor], stepIndex) => {
                             const number = firstSteps[index] + stepIndex;
+                            const done = number < currentStep;
+                            const current = number === currentStep;
                             const final = number === lastStep;
+                            const filled = currentStep ? done || current : final;
+                            const emphasised = currentStep ? current : final;
                             return (
                                 <Box
                                     component="li"
                                     key={title}
+                                    aria-current={current ? 'step' : undefined}
                                     sx={{
                                         position: 'relative', display: 'flex', gap: 2, pb: 2.5, breakInside: 'avoid',
                                         '&:last-of-type': { pb: 0 },
@@ -83,22 +93,23 @@ const PhasedTimeline = ({ phases }) => {
                                     <Box
                                         sx={{
                                             flexShrink: 0, display: 'grid', placeContent: 'center', width: 40, height: 40, borderRadius: '50%', fontWeight: 700,
-                                            border: 2, borderColor: 'primary.main',
-                                            backgroundColor: final ? 'primary.main' : 'formcolor.main',
-                                            color: final ? 'primary.text' : 'tracker.link',
+                                            border: 2, borderColor: done ? 'success.main' : 'primary.main',
+                                            backgroundColor: done ? 'success.main' : filled ? 'primary.main' : 'formcolor.main',
+                                            color: done ? '#FFFFFF' : filled ? 'primary.text' : 'tracker.link',
                                         }}
                                     >
-                                        {number}
+                                        {done ? <Check fontSize="small" titleAccess={`Step ${number} completed`} /> : number}
                                     </Box>
                                     <Box
                                         sx={{
-                                            flex: 1, minWidth: 0, px: 2, py: 1.5, border: final ? 2 : 1, borderRadius: '10px', backgroundColor: 'bodycolor.main',
-                                            borderColor: final ? 'primary.main' : 'tablecolor.border',
+                                            flex: 1, minWidth: 0, px: 2, py: 1.5, border: emphasised ? 2 : 1, borderRadius: '10px', backgroundColor: 'bodycolor.main',
+                                            borderColor: emphasised ? 'primary.main' : 'tablecolor.border',
                                         }}
                                     >
                                         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 1, rowGap: 0.5, mb: 0.5 }}>
                                             <Icon aria-hidden fontSize="small" sx={{ color: 'tracker.link' }} />
                                             <Typography component="h3" variant="subtitle1" sx={{ flex: '1 1 160px', fontWeight: 700 }}>{title}</Typography>
+                                            {current && <Box sx={{ px: 1.25, py: 0.25, borderRadius: '20px', fontSize: '12px', fontWeight: 700, backgroundColor: 'warning.main', color: '#000000' }}>Current step</Box>}
                                             <Box
                                                 sx={{
                                                     px: 1.25, py: 0.25, border: 1, borderColor: 'primary.main', borderRadius: '20px', fontSize: '12px', fontWeight: 600,

@@ -318,6 +318,7 @@ const EditCPSDoc = () => {
                                     )}
                                 </Grid>
                         
+                        </Grid>
                         <Captcha setCaptcha={setCaptchaText}
                         setCaptchaInput={setCaptchaInput}
                         captchaInput={captchaInput}
@@ -339,7 +340,6 @@ const EditCPSDoc = () => {
 
 
                        
-                    </Grid>
                 </Box>
             </FormWrapper>
         </>

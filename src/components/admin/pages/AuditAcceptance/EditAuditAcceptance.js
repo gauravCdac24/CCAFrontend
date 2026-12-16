@@ -305,6 +305,7 @@ const EditAuditAcceptance = () => {
                                 <FormHelperText error>{formErrors.file}</FormHelperText>
                             )}
                         </Grid>
+                        </Grid>
                         <Captcha
                             setCaptcha={setCaptchaText}
                             setCaptchaInput={setCaptchaInput}
@@ -324,7 +325,6 @@ const EditAuditAcceptance = () => {
                                 </Button>
                             </Grid>
                         </Grid>
-                    </Grid>
                 </Box>
             </FormWrapper>
         </>

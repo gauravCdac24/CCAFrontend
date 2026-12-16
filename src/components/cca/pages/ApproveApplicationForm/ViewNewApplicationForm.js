@@ -681,8 +681,8 @@ const ViewNewApplicationForm = () => {
         ) {
           actionButtons.push(
             <ActionButton
-                key="view-renewal"
-                label="View the Renewal Application"
+                key="view-application"
+                label="View the Application"
                 color="success"
                 onClick={() =>
                   viewApplicationForms(

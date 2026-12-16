@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
 import { Box, Grid, Typography, TextField, FormControl, InputLabel, MenuItem, Select, FormHelperText, FormControlLabel, Checkbox, RadioGroup, Radio, Button, ListItemText, OutlinedInput, ListSubheader } from '@mui/material';
 import { LocalizationProvider, DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -43,7 +43,15 @@ const errorMessages = {
 
 
 
-const AdditionalDetails = ({ handleNext, handleBack }) => {
+/**
+ * Bank details and CCA services, stored together in one record.
+ * `section="services"` is the services step of the individual application. `section="bank"` is the bank
+ * part embedded in another step's form, which calls `validate()` and `save()` through the ref.
+ * Either way the other part is sent back as it was loaded.
+ */
+const AdditionalDetails = forwardRef(({ handleNext, handleBack, section }, ref) => {
+  const showBank = section !== 'services';
+  const showServices = section !== 'bank';
 
   const userName = useSelector((state)=>state.jwtAuthentication.username);
   const appTypeMasterId= useSelector((state)=>state.licenseApplication.applicationType);
@@ -393,16 +401,9 @@ const isFieldEnabled = (fieldName) => {
   };
   console.log(basicDetailsFormValues)
   
-       const handleFormSubmit = (e) => {
-        e.preventDefault();
+    const stepKey = showBank ? 'additionalDetails' : 'ccaServices';
 
-        console.log(basicDetailsFormValues)
-        const errors = validateForm();
-        console.log(errors)
-        if (Object.keys(errors).length === 0) {
-            setFormErrors({});
-            setLoading(true);
-            
+    const saveDetails = () => {
             const requestMethod = (basicDetailsFormValues.bankDetails.bankDetailsId || basicDetailsFormValues.bankDraft.bankDraftId) ? ApplicationForm.updateNewApplicationForm4 : ApplicationForm.addNewApplicationForm4;
 
             const serviceLabels = selectedServiceLabels(selectedServiceIds, MUI_X_PRODUCTS);
@@ -412,7 +413,33 @@ const isFieldEnabled = (fieldName) => {
               services: serviceLabels.join(", "),
             };
 
-            requestMethod(payload)
+            return requestMethod(payload);
+    };
+
+    useImperativeHandle(ref, () => ({
+        validate: () => Object.keys(validateForm()).length === 0,
+        save: saveDetails,
+    }));
+
+       const handleFormSubmit = (e) => {
+        e.preventDefault();
+
+        // Never overwrite the bank details with blanks when they have not been loaded
+        if (!showBank && !basicDetailsFormValues.bankDetails.bankName) {
+            showAlert({
+                messageTitle: 'CCA Services',
+                messageContent: 'Your bank details are not loaded yet. Please try again in a moment, or go back and save the Additional Details step.',
+                confirmText: 'Ok',
+            });
+            return;
+        }
+
+        const errors = showBank ? validateForm() : {};
+        if (Object.keys(errors).length === 0) {
+            setFormErrors({});
+            setLoading(true);
+
+            saveDetails()
                     .then((response) => {
 
                         
@@ -420,7 +447,7 @@ const isFieldEnabled = (fieldName) => {
 
                         const { messageTitle, messageContent } = getStepSuccessAlert(
                             appTypeMasterId,
-                            'additionalDetails',
+                            stepKey,
                             !!(basicDetailsFormValues.bankDetails.bankDetailsId || basicDetailsFormValues.bankDraft.bankDraftId),
                         );
                         showAlert({
@@ -432,7 +459,7 @@ const isFieldEnabled = (fieldName) => {
                     })
                     
                     .catch((err) => {
-                        const errorAlert = getStepErrorAlert(appTypeMasterId, 'additionalDetails', err);
+                        const errorAlert = getStepErrorAlert(appTypeMasterId, stepKey, err);
                         showAlert({
                             messageTitle: errorAlert.messageTitle,
                             messageContent: errorAlert.messageContent,
@@ -461,8 +488,10 @@ const isFieldEnabled = (fieldName) => {
  }
 
   return (
-    <Box component="form" noValidate onSubmit={handleFormSubmit}>
+    <Box {...(section === 'bank' ? { sx: { mt: 6 } } : { component: 'form', noValidate: true, onSubmit: handleFormSubmit })}>
       <Grid container spacing={2}>
+        {showBank && (
+        <>
         <Grid container spacing={2}>
           <Grid container>
             <Grid item>
@@ -647,7 +676,7 @@ const isFieldEnabled = (fieldName) => {
                 value={basicDetailsFormValues.bankDraft.bankName || ''}
                 onChange={handleChange}
                 disabled={!isFieldEnabled("bankDraft.bankName")}
-                error={Boolean(formErrors.bankDraft?.bankName)}
+                error={Boolean(formErrors.bankDraftBankName)}
               >
                 <MenuItem disabled value="">
                   Bank Name
@@ -656,7 +685,7 @@ const isFieldEnabled = (fieldName) => {
                   <MenuItem key={index} value={item}>{item}</MenuItem>
                 ))}
               </Select>
-              {formErrors.bankDraft?.bankName && <FormHelperText error>{formErrors.bankDraft?.bankName}</FormHelperText>}
+              {formErrors.bankDraftBankName && <FormHelperText error>{formErrors.bankDraftBankName}</FormHelperText>}
             </FormControl>
             </Grid>
 
@@ -711,8 +740,8 @@ const isFieldEnabled = (fieldName) => {
                   onKeyDown={(e) => validatePattern(e, /^[0-9]+$/)}
                   value={basicDetailsFormValues.bankDraft.amount || ''}
                   onChange={handleChange}
-                  error={Boolean(formErrors.bankDraft?.amount)}
-                  helperText={formErrors.bankDraft?.amount}
+                  error={Boolean(formErrors.amount)}
+                  helperText={formErrors.amount}
                   size='small'  inputProps={{ maxLength: 6 }} />
               </Grid>
 
@@ -749,10 +778,20 @@ const isFieldEnabled = (fieldName) => {
 )}
 
 
-<CheckboxTreeView selectedIds={selectedServiceIds} onSelectionChange={handleServiceSelection} />
+        </>
+        )}
+
+{showServices && (
+  <Grid item xs={12}>
+    {!showBank && <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>Please select the service:</Typography>}
+    <CheckboxTreeView selectedIds={selectedServiceIds} onSelectionChange={handleServiceSelection} />
+  </Grid>
+)}
 
       </Grid>
 
+      {section !== 'bank' && (
+      <>
       <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
             <Button
                                         onClick={handleBacks}
@@ -780,8 +819,10 @@ const isFieldEnabled = (fieldName) => {
        
     </InputLabel>
 </Grid>
+      </>
+      )}
     </Box>
   );
-};
+});
 
 export default AdditionalDetails;

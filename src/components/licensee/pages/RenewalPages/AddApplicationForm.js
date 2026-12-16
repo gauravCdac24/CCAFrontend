@@ -114,8 +114,8 @@ const AddApplicationForm = () => {
                 return [
                     'Personal Details',
                     'Contact Details',
-                    'Financial Details',
                     'Additional Details',
+                    'CCA Services',
                     'Location of Facility',
                     'CPS & Additional Document',
                     'Confirmation & Declaration',
@@ -183,8 +183,8 @@ const AddApplicationForm = () => {
         switch (step) {
             case 0: return <PersonalDetailsForm handleNext={handleNext} handleFormDataChange={handleFormDataChange} />;
             case 1: return <AddressDetailsForm handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
-            case 2: return <FinancialDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
-            case 3: return <AdditionalDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
+            case 2: return <FinancialDetails includeBankDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
+            case 3: return <AdditionalDetails section="services" handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
             case 4: return <Location handleNext={handleNext} handleBack={handleBack} />;
             case 5: return <CPSDocumentDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
             case 6: return <Declarization

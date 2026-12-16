@@ -4,6 +4,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureService';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
+import UploadHint from '../../../../global/util/UploadHint';
 
 const DCDetails = () => {
   const [dcData, setDcData] = useState([
@@ -213,11 +214,11 @@ const DCDetails = () => {
                 <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>S. No.</TableCell>
                 <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Description</TableCell>
                 <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Location</TableCell>
-                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of CA Administrators</TableCell>
-                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of System Administrators</TableCell>
-                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of CA Operators</TableCell>
-                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of Verification Officers</TableCell>
-                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Total CA Manpower</TableCell>
+                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of CA Administrators<UploadHint type=".xlsx" /></TableCell>
+                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of System Administrators<UploadHint type=".xlsx" /></TableCell>
+                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of CA Operators<UploadHint type=".xlsx" /></TableCell>
+                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>No of Verification Officers<UploadHint type=".xlsx" /></TableCell>
+                <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Total CA Manpower<UploadHint type=".xlsx" /></TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

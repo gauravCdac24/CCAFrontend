@@ -28,7 +28,7 @@ export const buildFullName = ({
 export const isSalutationOnly = (name) =>
   /^(Mr\.|Mrs\.|Ms\.|Dr\.|Prof\.)\s*$/i.test(trimPart(name));
 
-const extractNameFromApplication = (data) => {
+export const extractNameFromApplication = (data) => {
   if (!data) {
     return null;
   }

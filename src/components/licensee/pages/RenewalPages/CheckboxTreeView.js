@@ -110,10 +110,6 @@ const CheckboxTreeView = ({ data = MUI_X_PRODUCTS, preSelectedParentId = '1', on
     });
   }, [selectedIds]);
 
-  useEffect(() => {
-    if (onSelectionChange) onSelectionChange(selectedItems);
-  }, [selectedItems, onSelectionChange]);
-
   const firstTreeData = data.filter(item => item.id === '1');
   const secondTreeData = data.filter(item => item.id === '2');
 

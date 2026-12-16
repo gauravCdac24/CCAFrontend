@@ -7,6 +7,9 @@ const FORM_STEP_NUMBERS = {
     partner: { 2: 3, 3: 3 },
     authorizedRepresentative: { 2: 4, 3: 4 },
     organizationalDetails: { 4: 1 },
+    // New individual application: bank details are on step 3, services have their own step
+    individualAdditionalDetails: { 1: 3 },
+    ccaServices: { 1: 4 },
     additionalDetails: { 1: 4, 2: 5, 3: 5, 4: 3 },
     location: { 1: 5, 2: 6, 3: 6, 4: 4 },
     cpsDocument: { 1: 6, 2: 7, 3: 7, 4: 5 },
@@ -35,6 +38,8 @@ const FORM_STEP_NAMES = {
     partner: 'Details Of Partners',
     authorizedRepresentative: 'Authorized Representative Details',
     organizationalDetails: 'Organization Details',
+    individualAdditionalDetails: 'Additional Details',
+    ccaServices: 'CCA Services',
     additionalDetails: 'Additional Details',
     location: 'Location of Facility',
     cpsDocument: 'CPS & Additional Document',

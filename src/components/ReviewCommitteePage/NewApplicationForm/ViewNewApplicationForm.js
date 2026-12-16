@@ -12,6 +12,7 @@ import IntentService from '../../../service/AdminService/IntentService';
 import { setApplicationDetails } from '../../../store/LicenseApplication/Reducer';
 import ApplicationReviewCommittee from '../../../service/NewLicenseService/ApplicationReviewCommittee';
 import { hasLicenseAction, normalizeApplicationStatus } from '../../global/util/licenseAcquisitionWorkflow';
+import { getApplicationStatusText } from '../../global/util/applicationStatusFlow';
 import IndividualViewData from './IndividualViewData';
 import FirmViewData from './FirmViewData';
 import GovernmentViewData from './GovernmentViewData';
@@ -394,7 +395,7 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
         { field: 'applicantUserName', headerName: 'Applicant User Name', resizable: true,width: 150  },
         // { field: 'acknowledgementNo', headerName: 'Acknowledgement Number', resizable: false },
         { field: 'applicationTypeName', headerName: 'Application Type Name', resizable: true },
-        { field: 'applicationCurrentStatus', headerName: 'Application Current Status', resizable: true, width: 150 },
+        { field: 'applicationCurrentStatus', headerName: 'Application Current Status', resizable: true, width: 200, renderCell: (params) => getApplicationStatusText(params.value) },
         // { field: 'updated', headerName: 'Updated', resizable: false, width: 150 },
         {
             field: 'action',

@@ -12,6 +12,7 @@ import ValidatePattern from '../../../../global/util/ValidatePattern';
 import trustedPersonsTable from '../../../../global/util/trustedPersonsTable';
 import { encrypt } from '../../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
+import UploadHint from '../../../../global/util/UploadHint';
 
 const headCell = (minWidth) => ({
   border: 0.5,
@@ -281,6 +282,17 @@ const TrustedPersonsList = () => {
       return;
     }
 
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      showAlert({
+        messageTitle: 'Validation Error',
+        messageContent: 'File size must not exceed 5 MB.',
+        confirmText: 'OK',
+        enableHeaderCloseBtn: true,
+        disableOutsideKeyDown: true,
+      });
+      return;
+    }
+
     const formData = new FormData();
     formData.append('file', selectedFile);
     formData.append('userName', encrypt(userName));
@@ -421,6 +433,8 @@ const TrustedPersonsList = () => {
                   Choose File
                 </Button>
               </label>
+
+              <Typography variant="body2" component="div"><UploadHint type=".xls or .xlsx" /></Typography>
 
               {/* Selected file name */}
               {selectedFile && (

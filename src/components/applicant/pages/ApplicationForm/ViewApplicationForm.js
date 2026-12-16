@@ -28,6 +28,7 @@ import CallComponent from '../../../global/common/CallComponent/CallComponent';
 import EsignService from '../../../../service/EsignService/EsignService';
 import OfflinePaymentPage from './OfflinePaymentPage';
 import { canSelectAuditAgency, hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
+import { getApplicationStatusText } from '../../../global/util/applicationStatusFlow';
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 import AuditService from '../../../../service/AuditService/AuditService';
 import AuditAcceptanceService from '../../../../service/AdminService/AuditAcceptanceService';
@@ -898,7 +899,8 @@ const createIndivReport = async (userName) => {
                 headerName: 'Status',
                 resizable: false,
                 flex: 1.2,
-                minWidth: 180,
+                minWidth: 200,
+                renderCell: (params) => getApplicationStatusText(params.value),
             },
             {
                 field: 'action',

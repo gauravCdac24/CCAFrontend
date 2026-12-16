@@ -296,6 +296,7 @@ const EditBankGuaranteeTemplate = () => {
                                 <FormHelperText error>{formErrors.file}</FormHelperText>
                             )}
                         </Grid>
+                        </Grid>
                         <Captcha setCaptcha={setCaptchaText}
                             setCaptchaInput={setCaptchaInput}
                             captchaInput={captchaInput}
@@ -313,7 +314,6 @@ const EditBankGuaranteeTemplate = () => {
                                 </Button>
                             </Grid>
                         </Grid>
-                    </Grid>
                 </Box>
             </FormWrapper>
         </>

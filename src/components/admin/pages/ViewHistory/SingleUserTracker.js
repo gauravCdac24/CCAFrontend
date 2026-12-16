@@ -205,7 +205,7 @@ const SingleUserTracker = ({ username }) => {
                       color: isCompleted ? "success" : "inherit",
                     }}
                   >
-                    <Typography variant="subtitle2">{label}</Typography>
+                    <Typography variant="subtitle2">{label === "LICENSE_ISSUED" ? "License Issued" : label}</Typography>
                     {date && (
                       <Box>
                         <Typography variant="caption" display="block">

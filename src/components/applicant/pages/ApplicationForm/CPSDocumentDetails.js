@@ -756,11 +756,25 @@ const specificDocs = documents
                             </InputLabel>
                         </Grid>
                         <Grid item xs={12} sm={7}>
-                            <InputLabel shrink={false} htmlFor={`pdffile-${index}`}>
-                                <Typography variant='body1'>
-                                    Upload {item.documentName} Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span>
-                                </Typography>
-                            </InputLabel>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                                <InputLabel shrink={false} htmlFor={`pdffile-${index}`}>
+                                    <Typography variant='body1'>
+                                        Upload {item.documentName} Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span>
+                                    </Typography>
+                                </InputLabel>
+                                {basicDetailsFormValues?.additionalsFile[index]?.appDocId && (
+                                    <Link
+                                        href="#"
+                                        variant="body2"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            handleDownloadClick(basicDetailsFormValues?.additionalsFile[index]?.appDocId, `${item.documentName}`);
+                                        }}
+                                    >
+                                        Download
+                                    </Link>
+                                )}
+                            </Box>
 
                             {/* Upload and Download Section */}
                             <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
@@ -797,19 +811,6 @@ const specificDocs = documents
                                     )}
                                 </Grid>
                             </Grid>
-
-                            {/* Download Link - below upload box, right aligned */}
-                            {basicDetailsFormValues?.additionalsFile[index]?.appDocId && (
-                                <Box sx={{ mt: 1, display: 'flex', justifyContent: 'flex-end' }}>
-                                    <Link
-                                        href="#"
-                                        variant="body2"
-                                        onClick={() => handleDownloadClick(basicDetailsFormValues?.additionalsFile[index]?.appDocId, `${item}Document`)}
-                                    >
-                                        Download
-                                    </Link>
-                                </Box>
-                            )}
 
                             {/* Error Message */}
                             {fileErrors[index] && (

@@ -1,713 +1,108 @@
-// import { useState, useEffect} from "react";
-// import AnimatedNumbers from "react-animated-numbers";
-// // import { MultiSelect } from "react-multi-select-component";
-// import Box from '@mui/material/Box';
-
-// //Mui Icons
-// import VerifiedUserIcon from '@mui/icons-material/Person';
-// import CAIcon from '@mui/icons-material/School';
-// import DSCIssuedIcon from '@mui/icons-material/CollectionsBookmark';
-// import { Grid, IconButton } from "@mui/material";
-
-// const Dashboard = () =>{
-
-   
-//     const [selectedYear, setSelectedYear] = useState([]);
-//     const [selectedMonth, setSelectedMonth] = useState([]);
-//     const [selectedState, setSelectedState] = useState([]);
-
-//     const [yearList, setYearList] = useState([]);
-//     const [monthList, setMonthList] = useState([]);
-//     const [stateList, setStateList] = useState([
-//         {label: 'Delhi', value: '1'},
-//         {label: 'Bihar', value: '1'},
-//         {label: 'Rajasthan', value: '1'},
-//     ]);
-
-//     const [infoList, setInfoList] = useState({
-//       totalASP: 20,
-//       totalDSCIssued: 97,
-//       totalEsignIssued: 185,
-//   });
-
-//   const [dscEsignIssued, setDscEsignIssued] = useState({
-//     year: ['2024'],
-//     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-//     data:
-//     [
-//     {
-//         name: 'DSC Issued',
-//         data: [20, 5, 10, 0, 30, 0, 17, 0, 15, 0, 0, 0]
-//     },
-//     {
-//         name: 'eSign Issued',
-//         data: [3, 2, 10, 60, 0, 0, 40, 0, 70, 0, 0, 0]
-//     },
-    
-// ]})
-    
-//     function getYearList(){
-      
-//       const uyearlist = [];
-
-//         for (let i = 2024; i <= new Date().getFullYear(); i++) {
-//           uyearlist.push({label: i, value: i});
-//         }
-
-//         setYearList(uyearlist);
-//         setSelectedYear(uyearlist);
-      
-//     }
-
-//     function getMonthList(){
-//       setMonthList([
-//         {label: 'January', value: '1'},
-//         {label: 'February', value: '2'},
-//         {label: 'March', value: '3'},
-//         {label: 'April', value: '4'},
-//         {label: 'May', value: '5'},
-//         {label: 'June', value: '6'},
-//         {label: 'July', value: '7'},
-//         {label: 'August', value: '8'},
-//         {label: 'September', value: '9'},
-//         {label: 'October', value: '10'},
-//         {label: 'November', value: '11'},
-//         {label: 'December', value: '12'},
-//       ])
-
-//       setSelectedMonth([
-//         {label: 'January', value: '1'},
-//         {label: 'February', value: '2'},
-//         {label: 'March', value: '3'},
-//         {label: 'April', value: '4'},
-//         {label: 'May', value: '5'},
-//         {label: 'June', value: '6'},
-//         {label: 'July', value: '7'},
-//         {label: 'August', value: '8'},
-//         {label: 'September', value: '9'},
-//         {label: 'October', value: '10'},
-//         {label: 'November', value: '11'},
-//         {label: 'December', value: '12'},
-//       ]);
-      
-//     }
-
-
-//     useEffect(() => {
-//       getYearList();
-//       getMonthList();
-//     //   const intervalId = setInterval(() => {
-//     //   }, 5000);
-    
-//       //return () => clearInterval(intervalId);
-
-//     }, []);
-    
-    
-
-    
-
-
-//     const infoChart ={
-//         series: [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued],
-//         options: {
-//           chart: {
-//             width: 380,
-//             type: 'donut',
-//             toolbar: {
-//               show: false
-//             }
-//           },
-//           dataLabels: {
-//             enabled: true
-//           },
-//           fill: {
-//             type: 'gradient',
-//           },
-          
-//           plotOptions: {
-//             pie: {
-//               startAngle: -90,
-//               endAngle: 270
-//             }
-//           },
-//           labels: ['ASP', 'DSC Issued', 'eSign Issued'],
-//           responsive: [{
-//             breakpoint: 480,
-//             options: {
-//               chart: {
-//                 width: 200
-//               },
-//               legend: {
-//                 position: 'bottom'
-//               }
-//             }
-//           }]
-//         },
-//     }
-
-//     const infoChartBar ={
-//         series: [{
-//             data: [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued],
-//           }],
-//           options: {
-//             chart: {
-//               height: 350,
-//               type: 'bar',
-//               events: {
-//                 click: function(chart, w, e) {
-//                   // console.log(chart, w, e)
-//                 }
-//               },
-//               toolbar: {
-//                 show: false
-//               }
-//             },
-            
-//             plotOptions: {
-//               bar: {
-//                 columnWidth: '45%',
-//                 distributed: true,
-//               }
-//             },
-//             fill: {
-//                 type: 'gradient',
-//               },
-              
-//             dataLabels: {
-//               enabled: false
-//             },
-//             legend: {
-//               show: false
-//             },
-//             xaxis: {
-//               categories: ['ASP', 'DSC Issued', 'eSign Issued'],
-//               labels: {
-//                 style: {
-                    
-//                   fontSize: '12px'
-//                 }
-//               }
-//             }
-//           },
-//     }
-
-
-    
-
-//     const dscEsignIssuedChart = {
-//         series: dscEsignIssued.data,
-//           options: {
-//             chart: {
-//               type: 'bar',
-//               height: 400,
-//               stacked: true,
-              
-//               toolbar: {
-//                 show: false
-//               },
-//               zoom: {
-//                 enabled: true
-//               }
-//             },
-            
-//             responsive: [{
-//               breakpoint: 480,
-//               options: {
-//                 legend: {
-//                   position: 'bottom',
-//                   offsetX: -10,
-//                   offsetY: 0
-//                 }
-//               }
-//             }],
-//             plotOptions: {
-//               bar: {
-//                 horizontal: false,
-                
-                
-//               },
-//             },
-//             xaxis: {
-//               type: 'text',
-//               categories: dscEsignIssued.months,
-              
-//             },
-//             legend: {
-//               position: 'right',
-//               offsetY: 40
-//             },
-//             fill: {
-//               opacity: 1,
-//               type: 'gradient',
-//             }
-//           },
-//     }
-
-
-//     const dscEsignIssuedLineChart = {
-//         series: [{
-//             name: "Total DSC Issued",
-//             data: dscEsignIssued.data[0].data
-//         }],
-//         options: {
-//           chart: {
-//             height: 350,
-//             type: 'line',
-//             zoom: {
-//               enabled: false
-//             },
-//             toolbar: {
-//               show: false
-//             }
-//           },
-//           dataLabels: {
-//             enabled: true
-//           },
-//           stroke: {
-//             curve: 'smooth'
-//           },
-//           title: {
-//             text: 'DSC Issued',
-//             align: 'left'
-//           },
-//           grid: {
-//             row: {
-//               colors: ['#f3f3f3', 'transparent'], 
-//               opacity: 0.5
-//             },
-//           },
-//           fill: {
-//             opacity: 1,
-//             type: 'gradient',
-//           },
-//           xaxis: {
-//             categories: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-//           }
-//         },
-//     }
-
-
-
-//     return(
-//         <>
-        
-
-//             {/* Dashboard */}
-            
-//             <Box component="div" sx={{m: 1, color: 'infobox.text'}}>
-
-
-//                 {/* Info Box */}
-
-
-//                         <Grid container>
-// 							<Grid item  xs sx={{backgroundColor: 'infobox.color1', 
-//                                       borderRadius: '4px',
-//                                       boxShadow: '0 5px 20px rgba(0, 0, 0, 0.1)',
-//                                       p:1,
-//                                       m:1,
-//                                       height: '100px'
-//                                       }}>
-// 								<Grid container>
-// 									<Grid item >
-//                                             <IconButton aria-label="icon">
-//                                                 <DSCIssuedIcon sx={{fontSize: '40px'}} color="primary"/>
-//                                             </IconButton>
-//                                     </Grid>
-//                                         <Grid item xs>
-//                                             <Grid container direction="column">
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>DSC Issued</Grid>
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-//                                                 <AnimatedNumbers
-//                                                         includeComma
-//                                                         transitions={(index) => ({
-//                                                         type: "spring",
-//                                                         duration: index + 5,
-//                                                         })}
-//                                                         animateToNumber={infoList.totalDSCIssued}
-                                                        
-//                                                     />
-//                                                 </Grid>
-//                                             </Grid>
-//                                         </Grid>
-// 									</Grid>
-// 							</Grid>
-						
-
-
-                        
-// 							<Grid item  xs sx={{backgroundColor: 'infobox.color2', 
-//                                       borderRadius: '4px',
-//                                       boxShadow: '0 5px 20px rgba(0, 0, 0, 0.1)',
-//                                       p:1,
-//                                       m:1,
-//                                       height: '100px'
-//                                       }}>
-// 								<Grid container>
-// 									<Grid item>
-//                                             <IconButton aria-label="icon">
-//                                                 <VerifiedUserIcon sx={{fontSize: '40px'}} color="primary"/>
-//                                             </IconButton>
-//                                     </Grid>
-//                                         <Grid item xs>
-//                                             <Grid container direction="column">
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>eSign Issued</Grid>
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-//                                                 <AnimatedNumbers
-//                                                         includeComma
-//                                                         transitions={(index) => ({
-//                                                         type: "spring",
-//                                                         duration: index + 5,
-//                                                         })}
-//                                                         animateToNumber={infoList.totalEsignIssued}
-                                                        
-//                                                     />
-//                                                 </Grid>
-//                                             </Grid>
-//                                         </Grid>
-// 									</Grid>
-// 							</Grid>
-						
-// 							<Grid item  xs sx={{backgroundColor: 'infobox.color3', 
-//                                       borderRadius: '4px',
-//                                       boxShadow: '0 5px 20px rgba(0, 0, 0, 0.1)',
-//                                       p:1,
-//                                       m:1,
-//                                       height: '100px'
-//                                       }}>
-// 								<Grid container>
-// 									<Grid item>
-//                                             <IconButton aria-label="icon">
-//                                                 <CAIcon sx={{fontSize: '40px'}} color="primary"/>
-//                                             </IconButton>
-//                                     </Grid>
-//                                         <Grid item xs>
-//                                             <Grid container direction="column">
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>Total ASP</Grid>
-//                                                 <Grid item sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-//                                                 <AnimatedNumbers
-//                                                         includeComma
-//                                                         transitions={(index) => ({
-//                                                         type: "spring",
-//                                                         duration: index + 5,
-//                                                         })}
-//                                                         animateToNumber={infoList.totalASP}
-                                                        
-//                                                     />
-//                                                 </Grid>
-//                                             </Grid>
-//                                         </Grid>
-// 									</Grid>
-// 							</Grid>
-						
-							
-						
-// 						</Grid>
-
-
-//                 {/* Info Box End */}
-
-//                 {/* Charts */}
-
-
-//                 <Grid container>
-
-
-               
-
-//                  <Grid item xs sx={{boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', m: 1, borderRadius: '4px'}}>
-//                     <Box>
-//                         <Box></Box>
-//                         <Box>
-//                             <Chart options={infoChartBar.options} series={infoChartBar.series} type="bar" height={400} />
-//                         </Box>
-//                     </Box>
-//                  </Grid>
-
-//                 <Grid item xs sx={{boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', m: 1, borderRadius: '4px'}}> 
-//                     <Box>
-//                         <Box></Box>
-//                         <Box>
-//                             <Chart options={infoChart.options} series={infoChart.series} type="donut" height={400} />
-//                         </Box>
-//                     </Box>
-//                  </Grid>
-
-                 
-
-//                 </Grid>
-
-
-//                 {
-//                   /*  
-
-//                   Filter Code
-
-//                   */
-//                 }
-
-//                 <Grid container sx={{boxShadow: 'rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset',
-//                     backgroundColor: 'primary.main',
-//                     borderRadius: '10px',
-//                     mt: 2,
-//                     mb: 2
-//                 }}>
-
-//                 <Grid item xs sx={{m:1}}>
-//                     <Box sx={{color: '#FFFFFF'}}>
-//                         Select Year:
-//                     </Box>
-
-//                     <Box>
-                        
-//                         <MultiSelect
-//                         options={yearList}
-//                         value={selectedYear}
-//                         onChange={setSelectedYear}
-//                         labelledBy={"Select Year"}
-//                         isCreatable={false}
-//                         />
-//                     </Box>
-//                   </Grid>
-
-                  
-
-//                 <Grid item xs sx={{m:1}}>
-
-//                   <Box sx={{color: '#FFFFFF'}}>
-//                     Select Month:
-//                   </Box>
-
-                
-//                   <Box>
-                  
-//                     <MultiSelect
-//                       options={monthList}
-//                       value={selectedMonth}
-//                       onChange={setSelectedMonth}
-//                       labelledBy={"Select Month"}
-//                       isCreatable={false}
-//                     />
-//                   </Box>
-//                 </Grid>
-
-//                 <Grid item xs sx={{m:1}}>
-
-//                   <Box sx={{color: '#FFFFFF'}}>
-//                     Select State:
-//                   </Box>
-
-                
-//                   <Box>
-                  
-//                     <MultiSelect
-//                       options={stateList}
-//                       value={selectedState}
-//                       onChange={setSelectedState}
-//                       labelledBy={"Select State"}
-//                       isCreatable={false}
-//                     />
-//                   </Box>
-//                 </Grid>
-
-//                 </Grid>
-
-
-//                 <Grid container >
-
-//                  <Grid item xs sx={{m: 1, boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', borderRadius: '4px'}}>
-//                     <Box >
-//                         <Box sx={{fontWeight: '600', m: 1}}>Year: {dscEsignIssued.year}</Box>
-//                         <Box>
-//                             <Chart options={dscEsignIssuedChart.options} series={dscEsignIssuedChart.series} type="bar" height={400} />
-//                         </Box>
-//                     </Box>
-//                  </Grid>
-
-//                  <Grid item xs sx={{m: 1, boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px', borderRadius: '4px'}}>
-//                     <Box>
-//                         <Box></Box>
-//                         <Box>
-//                             <Chart options={dscEsignIssuedLineChart.options} series={dscEsignIssuedLineChart.series} type="line" height={400} />
-//                         </Box>
-//                     </Box>
-//                  </Grid>
-
-
-//                 </Grid>
-
-                
-
-
-//                 {/* Charts End */}
-
-//             </Box>
-
-//             {/* Dashboard End */}
-        
-//         </>
-//     )
-
-// }
-
-// export default Dashboard;
-
-import { useState, useEffect} from "react";
-import { MultiSelect } from "react-multi-select-component";
-import Box from '@mui/material/Box';
-
-//Mui Icons
-import VerifiedUserIcon from '@mui/icons-material/Person';
-import CAIcon from '@mui/icons-material/School';
-import DSCIssuedIcon from '@mui/icons-material/CollectionsBookmark';
-import Grid2 from '@mui/material/Grid2';
-import DashboardInfoCard from "../../../dashboard/Util/DashboardInfoCard";
-import ChartCard from '../../../dashboard/Util/ChartCard';
-import CustomAreaChart from '../../../dashboard/Util/CustomAreaChart';
-import CustomBarChart from '../../../dashboard/Util/CustomBarChart';
-import CustomPieChart from '../../../dashboard/Util/CustomPieChart';
-import { FilterBar, FilterField, chartGrid } from '../../../dashboard/Util/IssuanceDashboard';
-
-const Dashboard = () =>{
-
-   
-    const [selectedYear, setSelectedYear] = useState([]);
-    const [selectedMonth, setSelectedMonth] = useState([]);
-    const [selectedState, setSelectedState] = useState([]);
-
-    const [yearList, setYearList] = useState([]);
-    const [monthList, setMonthList] = useState([]);
-    const [stateList, setStateList] = useState([
-        {label: 'Delhi', value: '1'},
-        {label: 'Bihar', value: '1'},
-        {label: 'Rajasthan', value: '1'},
-    ]);
-
-    const [infoList, setInfoList] = useState({
-      totalASP: 20,
-      totalDSCIssued: 97,
-      totalEsignIssued: 185,
-  });
-
-  const [dscEsignIssued, setDscEsignIssued] = useState({
-    year: ['2024'],
-    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    data:
-    [
-    {
-        name: 'DSC Issued',
-        data: [20, 5, 10, 0, 30, 0, 17, 0, 15, 0, 0, 0]
-    },
-    {
-        name: 'eSign Issued',
-        data: [3, 2, 10, 60, 0, 0, 40, 0, 70, 0, 0, 0]
-    },
-    
-]})
-    
-    function getYearList(){
-      
-      const uyearlist = [];
-
-        for (let i = 2024; i <= new Date().getFullYear(); i++) {
-          uyearlist.push({label: i, value: i});
-        }
-
-        setYearList(uyearlist);
-        setSelectedYear(uyearlist);
-      
-    }
-
-    function getMonthList(){
-      setMonthList([
-        {label: 'January', value: '1'},
-        {label: 'February', value: '2'},
-        {label: 'March', value: '3'},
-        {label: 'April', value: '4'},
-        {label: 'May', value: '5'},
-        {label: 'June', value: '6'},
-        {label: 'July', value: '7'},
-        {label: 'August', value: '8'},
-        {label: 'September', value: '9'},
-        {label: 'October', value: '10'},
-        {label: 'November', value: '11'},
-        {label: 'December', value: '12'},
-      ])
-
-      setSelectedMonth([
-        {label: 'January', value: '1'},
-        {label: 'February', value: '2'},
-        {label: 'March', value: '3'},
-        {label: 'April', value: '4'},
-        {label: 'May', value: '5'},
-        {label: 'June', value: '6'},
-        {label: 'July', value: '7'},
-        {label: 'August', value: '8'},
-        {label: 'September', value: '9'},
-        {label: 'October', value: '10'},
-        {label: 'November', value: '11'},
-        {label: 'December', value: '12'},
-      ]);
-      
-    }
-
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { Alert, Box, Button, Typography } from '@mui/material';
+import LicenseeDashboard from '../../../dashboard/Dashboards/Licensee/LicenseeDashboard';
+import PhasedTimeline from '../../../global/pages/guides/PhasedTimeline';
+import { becomingCAGuide } from '../../../global/pages/guides/guides';
+import { extractNameFromApplication } from '../../../../layout/MainLayout/Header/profileNameUtils';
+import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
+import AuthService from '../../../../service/AuthService/AuthService';
+import IntentService from '../../../../service/AdminService/IntentService';
+import DocumentChecklist from './DocumentChecklist';
+import { ALL_DONE, FIRST_STEP, categoryForAppType, stepForStatus, welcomeName } from './applicationJourney';
+
+const Section = ({ title, children }) => (
+    <Box component="section" sx={{ mt: 2, p: { xs: 2, sm: 2.5 }, border: 1, borderColor: 'tablecolor.border', borderRadius: '8px', backgroundColor: 'formcolor.main', color: 'formcolor.text' }}>
+        <Typography component="h2" variant="h6" sx={{ mb: 2, fontWeight: 700 }}>{title}</Typography>
+        {children}
+    </Box>
+);
+
+/** Shown until the license is issued: the steps to become a CA and the documents they need. */
+const ApplicantJourney = () => {
+    const navigate = useNavigate();
+    const { username, name, rolePath } = useSelector((state) => state.jwtAuthentication);
+    // Records that may hold the applicant's or company's name
+    const [login, setLogin] = useState();
+    const [intent, setIntent] = useState();
+    const [application, setApplication] = useState();
+    // status: undefined while loading, '' when no application has been started
+    const [status, setStatus] = useState();
+    const [failed, setFailed] = useState(false);
 
     useEffect(() => {
-      getYearList();
-      getMonthList();
-    //   const intervalId = setInterval(() => {
-    //   }, 5000);
-    
-      //return () => clearInterval(intervalId);
+        if (!username) return undefined;
+        let active = true;
 
-    }, []);
+        AuthService.getUserLoginByUsername(username)
+            .then(({ data }) => active && setLogin(data))
+            .catch(() => {}); // the name then comes from the other records
 
-    const labels = ['ASP', 'DSC Issued', 'eSign Issued'];
-    const totals = [infoList.totalASP, infoList.totalDSCIssued, infoList.totalEsignIssued];
-    const totalColors = ['#16804B', '#7C3AED', '#2563EB'];
+        IntentService.getIntentByUserName(username)
+            .then(({ data }) => active && setIntent(data))
+            .catch(() => {}); // the checklist then lets the applicant pick a category
+
+        ApplicationForm.getApplicationDetailsFormByUsername(username)
+            .then(({ data }) => {
+                if (!active) return;
+                setApplication(extractNameFromApplication(data));
+                setStatus(data?.intentApp?.applicationStatus || '');
+            })
+            .catch((err) => {
+                if (!active) return;
+                if (err.response?.status === 404) setStatus('');
+                else setFailed(true);
+            });
+
+        return () => { active = false; };
+    }, [username]);
+
+    const category = categoryForAppType(intent?.appTypeMasterId?.appTypeMasterId);
+    const displayName = welcomeName({ category, username, people: [intent, application, login], fallbackName: name });
+    const currentStep = status === '' ? FIRST_STEP : stepForStatus(status);
+    const licensed = currentStep === ALL_DONE;
 
     return (
-        <Box component="div" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-
-            <Grid2 container spacing={2}>
-                <DashboardInfoCard bgColor="statcard.color3" icon={DSCIssuedIcon} label="DSC Issued" value={infoList.totalDSCIssued} />
-                <DashboardInfoCard bgColor="statcard.color4" icon={VerifiedUserIcon} label="eSign Issued" value={infoList.totalEsignIssued} />
-                <DashboardInfoCard bgColor="statcard.color1" icon={CAIcon} label="Total ASP" value={infoList.totalASP} />
-            </Grid2>
-
-            <Box sx={chartGrid}>
-                <ChartCard title="Issuance Summary">
-                    <CustomBarChart id="applicantbar" series={[{ name: 'Count', data: totals }]} categories={labels} colors={totalColors} filltype="solid" distributed={true} height={320} />
-                </ChartCard>
-                <ChartCard title="Share of Totals">
-                    <CustomPieChart id="applicantpie" series={totals} categories={labels} colors={totalColors} legend={true} height={320} />
-                </ChartCard>
+        <>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, p: { xs: 2, sm: 3 }, borderRadius: '8px', backgroundColor: 'primary.main', color: 'primary.text' }}>
+                <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+                    <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>{displayName ? `Welcome ${displayName}` : 'Welcome'}</Typography>
+                    <Typography variant="body1" sx={{ mt: 0.5, color: 'inherit' }}>
+                        {licensed
+                            ? 'Your CA License has been issued. Log out and log in again to open your Licensee dashboard.'
+                            : 'Follow the steps below and keep the listed documents ready to become a Certifying Authority (CA).'}
+                    </Typography>
+                    {status && <Box sx={{ mt: 1, fontWeight: 600 }}>Application status: {status.replace(/_/g, ' ')}</Box>}
+                </Box>
+                {!licensed && (
+                    <Button
+                        variant="contained"
+                        onClick={() => navigate(`${rolePath}/applicationform`)}
+                        sx={{ backgroundColor: '#FFFFFF', color: '#0B2F63', '&:hover': { backgroundColor: '#E5EDF7' } }}
+                    >
+                        {status ? 'View Application' : 'Go to Application Form'}
+                    </Button>
+                )}
             </Box>
 
-            <FilterBar count={3}>
-                <FilterField label="Select Year">
-                    <MultiSelect options={yearList} value={selectedYear} onChange={setSelectedYear} labelledBy="Select Year" isCreatable={false} />
-                </FilterField>
-                <FilterField label="Select Month">
-                    <MultiSelect options={monthList} value={selectedMonth} onChange={setSelectedMonth} labelledBy="Select Month" isCreatable={false} />
-                </FilterField>
-                <FilterField label="Select State">
-                    <MultiSelect options={stateList} value={selectedState} onChange={setSelectedState} labelledBy="Select State" isCreatable={false} />
-                </FilterField>
-            </FilterBar>
+            {failed && <Alert severity="warning" sx={{ mt: 2 }}>Your application status could not be loaded, so progress is not marked on the steps.</Alert>}
 
-            <Box sx={chartGrid}>
-                <ChartCard title={`DSC and eSign Issued by Month (${dscEsignIssued.year})`}>
-                    <CustomBarChart id="applicantmonth" series={dscEsignIssued.data} categories={dscEsignIssued.months} colors={['#7C3AED', '#2563EB']} filltype="solid" stacked={true} legend={true} rotationDegree={-45} />
-                </ChartCard>
-                <ChartCard title="DSC Issued">
-                    <CustomAreaChart id="applicantdsc" series={[{ name: 'Total DSC Issued', data: dscEsignIssued.data[0].data }]} categories={dscEsignIssued.months} colors={['#7C3AED']} />
-                </ChartCard>
-            </Box>
-        </Box>
+            <Section title="Document checklist">
+                <DocumentChecklist username={username} category={category} />
+            </Section>
+
+            <Section title="Steps to become a CA">
+                <PhasedTimeline phases={becomingCAGuide.phases} currentStep={currentStep} />
+                <Typography variant="body2" sx={{ mt: 3 }}><strong>Note:</strong> {becomingCAGuide.note}</Typography>
+            </Section>
+        </>
     );
+};
 
-}
+const Dashboard = () => {
+    const currentRole = useSelector((state) => state.jwtAuthentication.currentRole);
+    return /licensee/i.test(currentRole || '') ? <LicenseeDashboard /> : <ApplicantJourney />;
+};
 
 export default Dashboard;

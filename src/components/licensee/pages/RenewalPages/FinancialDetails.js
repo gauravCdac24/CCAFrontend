@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Grid, TextField, Typography, MenuItem, FormControl, InputLabel, Select, Box, Button, Tooltip, FormHelperText, Link } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -13,6 +13,7 @@ import SubServiceMaster from '../../../../service/AdminService/SubServiceMaster'
 import ValidatePattern from '../../../global/util/ValidatePattern';
 import ApplicationReview from '../../../../service/NewLicenseService/ApplicationReview';
 
+import AdditionalDetails from './AdditionalDetails';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -57,7 +58,10 @@ const errorMessages = {
 
 
 
-const FinancialDetails = ({handleNext,handleBack}) => {
+// includeBankDetails: individual application, where the bank details are part of this step
+const FinancialDetails = ({handleNext,handleBack, includeBankDetails = false}) => {
+    const bankDetailsRef = useRef(null);
+    const stepKey = includeBankDetails ? 'individualAdditionalDetails' : 'financialDetails';
     const [passportExpiryDate, setPassportExpiryDate] = React.useState(null);
     const CardType = ["Visa", "MasterCard", "Amex"]
     const [basicDetailsFormValues, setBasicDetailsFormValues] = useState({
@@ -153,7 +157,7 @@ const isFieldEnabled = (fieldName) => {
     return isEnabled;
   };      
 
-    useEffect(() => {
+    const loadDetails = () => {
         if (userName) {
             setLoading(true);
             ApplicationForm.getApplicationForm3ByUsername(userName)
@@ -219,6 +223,10 @@ const isFieldEnabled = (fieldName) => {
                     setLoading(false);
                 });
         }
+    };
+
+    useEffect(() => {
+        loadDetails();
     }, [userName]);
     
     // Optional: Log basicDetailsFormValues whenever it changes
@@ -539,7 +547,9 @@ const handleFileChange4 = (e) => {
        
         const validationErrors = validateForm(basicDetailsFormValues);
         console.log(validationErrors)
-        if (Object.keys(validationErrors).length === 0) {
+        // Run both checks so that every error shows at once
+        const bankDetailsValid = !includeBankDetails || bankDetailsRef.current.validate();
+        if (Object.keys(validationErrors).length === 0 && bankDetailsValid) {
             const formData = new FormData();
 
     // Append simple form fields (non-nested)
@@ -601,12 +611,17 @@ const handleFileChange4 = (e) => {
             const requestMethod = (basicDetailsFormValues.indivAdditionalDetailsId) 
             ? ApplicationForm.updateNewApplicationForm3 
             : ApplicationForm.addNewApplicationForm3;  
+            let detailsSaved = false;
             requestMethod(formData)
+                            .then((response) => {
+                                detailsSaved = true;
+                                return includeBankDetails ? bankDetailsRef.current.save() : response;
+                            })
                             .then((response) => {
         
                                  const { messageTitle, messageContent } = getStepSuccessAlert(
                                     appTypeMasterId,
-                                    'financialDetails',
+                                    stepKey,
                                     !!basicDetailsFormValues.indivAdditionalDetailsId,
                                  );
                                  showAlert({
@@ -618,7 +633,9 @@ const handleFileChange4 = (e) => {
                              })
                             
                              .catch((err) => {
-                                const errorAlert = getStepErrorAlert(appTypeMasterId, 'financialDetails', err);
+                                const errorAlert = getStepErrorAlert(appTypeMasterId, stepKey, err);
+                                // Only the bank details failed: pick up the saved record so that a retry updates it
+                                if (detailsSaved) loadDetails();
                                  showAlert({
                                      messageTitle: errorAlert.messageTitle,
                                      messageContent: errorAlert.messageContent,
@@ -828,9 +845,23 @@ const handleFileChange4 = (e) => {
     </Grid>
 
     <Grid item xs={12} sm>
-        <InputLabel shrink={false} htmlFor={"pdffile"}>
-            <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB)</Typography>
-        </InputLabel>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+            <InputLabel shrink={false} htmlFor={"pdffile"}>
+                <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB)</Typography>
+            </InputLabel>
+            {basicDetailsFormValues?.passportDetails?.appDocId && (
+                <Link
+                    href="#"
+                    variant="body2"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        handleDownloadClick(basicDetailsFormValues?.passportDetails?.appDocId,"passportDocument");
+                    }}
+                >
+                    Download
+                </Link>
+            )}
+        </Box>
 
         <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
             <Grid item >
@@ -876,13 +907,6 @@ const handleFileChange4 = (e) => {
         )}
     </Grid>
 
-    {basicDetailsFormValues?.passportDetails?.appDocId && (
-        <Grid item xs="auto" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Link href="#" variant="outlined"
-                  onClick={() => handleDownloadClick(basicDetailsFormValues?.passportDetails?.appDocId,"passportDocument")}
-                >Download</Link>
-        </Grid>
-    )}
 </Grid>
 
             <Grid container spacing={2}>
@@ -908,9 +932,23 @@ const handleFileChange4 = (e) => {
                     />
                 </Grid>
                 <Grid item xs={12} sm>
-                    <InputLabel shrink={false} htmlFor={"pdffile"}>
-                        <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB)</Typography>
-                    </InputLabel>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                        <InputLabel shrink={false} htmlFor={"pdffile"}>
+                            <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB)</Typography>
+                        </InputLabel>
+                        {basicDetailsFormValues?.CardDetails?.appDocId && (
+                            <Link
+                                href="#"
+                                variant="body2"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleDownloadClick(basicDetailsFormValues?.CardDetails?.appDocId,"voterDocument");
+                                }}
+                            >
+                                Download
+                            </Link>
+                        )}
+                    </Box>
 
                     <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
@@ -954,13 +992,6 @@ const handleFileChange4 = (e) => {
                                         <FormHelperText error>{formErrors.file2}</FormHelperText>
                                     )}
                 </Grid>
-                {basicDetailsFormValues?.CardDetails?.appDocId && (
-        <Grid item xs="auto" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Link href="#" variant="outlined"
-                  onClick={() => handleDownloadClick(basicDetailsFormValues?.CardDetails?.appDocId,"voterDocument")}
-                >Download</Link>
-        </Grid>
-    )}
             </Grid>
             <Grid container spacing={2}>
                 <Grid item xs={12} sm>
@@ -984,9 +1015,23 @@ const handleFileChange4 = (e) => {
                     />
                 </Grid>
                 <Grid item xs={12} sm>
-                    <InputLabel shrink={false} htmlFor={"pdffile"}>
-                        <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB)</Typography>
-                    </InputLabel>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                        <InputLabel shrink={false} htmlFor={"pdffile"}>
+                            <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB)</Typography>
+                        </InputLabel>
+                        {basicDetailsFormValues?.PanCardDetails?.appDocId && (
+                            <Link
+                                href="#"
+                                variant="body2"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleDownloadClick(basicDetailsFormValues?.PanCardDetails?.appDocId,"panDocument");
+                                }}
+                            >
+                                Download
+                            </Link>
+                        )}
+                    </Box>
 
                     <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
                         <Grid item >
@@ -1029,13 +1074,6 @@ const handleFileChange4 = (e) => {
                                     )}
                 </Grid>
 
-                {basicDetailsFormValues?.PanCardDetails?.appDocId && (
-        <Grid item xs="auto" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Link href="#" variant="outlined"
-                 onClick={() => handleDownloadClick(basicDetailsFormValues?.PanCardDetails?.appDocId,"panDocument")}
-                >Download</Link>
-        </Grid>
-    )}
 
             </Grid>
             <Grid container>
@@ -1160,9 +1198,23 @@ const handleFileChange4 = (e) => {
                     />
                 </Grid>
                 <Grid item xs={12} sm>
-                    <InputLabel shrink={false} htmlFor={"pdffile"}>
-                        <Typography variant='body1'>Upload Document<span className="req-asterisk">*</span>(Only PDF and Max allowed size 5 MB)</Typography>
-                    </InputLabel>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                        <InputLabel shrink={false} htmlFor={"pdffile"}>
+                            <Typography variant='body1'>Upload Document<span className="req-asterisk">*</span>(Only PDF and Max allowed size 5 MB)</Typography>
+                        </InputLabel>
+                        {basicDetailsFormValues?.ProfessionalDetails?.appDocId && (
+                            <Link
+                                href="#"
+                                variant="body2"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleDownloadClick(basicDetailsFormValues?.ProfessionalDetails?.appDocId,"capitalDocument");
+                                }}
+                            >
+                                Download
+                            </Link>
+                        )}
+                    </Box>
 
                     <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                         <Grid item >
@@ -1204,20 +1256,10 @@ const handleFileChange4 = (e) => {
                                     )}
 
                 </Grid>
-                {basicDetailsFormValues?.ProfessionalDetails?.appDocId && (
-                        <Grid item xs="auto" sx={{ display: 'flex', alignItems: 'center' }}>
-                            <Link
-                                href="#"
-                                variant="outlined"
-                                onClick={() => handleDownloadClick(basicDetailsFormValues?.ProfessionalDetails?.appDocId,"capitalDocument")}
-                            >
-                                Download
-                            </Link>
-                        </Grid>
-                    )}
 
 
             </Grid>
+            {includeBankDetails && <AdditionalDetails ref={bankDetailsRef} section="bank" />}
             <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
             <Button
                                         onClick={handleBacks}

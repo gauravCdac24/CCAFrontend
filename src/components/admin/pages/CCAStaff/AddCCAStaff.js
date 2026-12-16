@@ -248,7 +248,7 @@ const AddCCAStaff = () => {
                                                 Boolean(formErrors.salutation)
                                              }
                                              sx={{
-                                                width: { xs: '100%', sm: '162px' }, 
+                                                width: '100%',
                                             }}
 
                                             >

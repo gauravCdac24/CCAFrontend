@@ -180,7 +180,7 @@ const ViewRoleDetails = () => {
                             Back
                         </Button></PageActions>
             <FormWrapper headingText="View Assign Role" >
-                <Box component="form" noValidate sx={{width: {md: '630px'}, mt: 2}} onSubmit={handleFormSubmit}>
+                <Box component="form" noValidate sx={{ mt: 2 }} onSubmit={handleFormSubmit}>
 
                 <Grid container spacing={2} sx={{ml: 1}}>
                 <Grid item sm={6} >

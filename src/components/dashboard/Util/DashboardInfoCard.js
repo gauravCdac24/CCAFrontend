@@ -36,10 +36,10 @@ const DashboardInfoCard = ({
         }}
       >
         <Box sx={{ minWidth: 0 }}>
-          <Box sx={{ fontSize: '14px', lineHeight: 1.3, overflowWrap: 'anywhere' }}>{label}</Box>
+          <Box sx={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{label}</Box>
           <Box sx={{ mt: 0.75, fontSize: '24px', fontWeight: 700, lineHeight: 1.2, overflowWrap: 'anywhere' }}>{value ?? 0}</Box>
           {since && (
-            <Box sx={{ mt: 0.5, fontSize: '11px', lineHeight: 1.3 }}>
+            <Box sx={{ mt: 0.5, fontSize: '11px', fontWeight: 700, lineHeight: 1.3 }}>
               Period: {since.format('MM-YYYY')} to {currentMonth}
             </Box>
           )}

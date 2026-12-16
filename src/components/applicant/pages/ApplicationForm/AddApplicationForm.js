@@ -28,6 +28,8 @@ import IndividualChecklistPage from './IndividualChecklistPage';
 import FirmChecklistPage from './FirmChecklistPage';
 import GovernmentChecklistPage from './GovernmentChecklistPage';
 import ProgressStepper from '../../../global/util/ProgressStepper';
+import showAlert from '../../../global/common/MessageBox/AlertService';
+import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
 
 const STEP_TIME_LIMIT_SECONDS = 600; // 10 minutes per step
 
@@ -111,14 +113,43 @@ const AddApplicationForm = () => {
         }
     }, [userName]); // Include userName in the dependency array
 
+    // A submitted application can only be edited again once the review committee sends it back
+    useEffect(() => {
+        if (!userName) {
+            return undefined;
+        }
+        let ignore = false;
+        ApplicationForm.getApplicationDetailsFormByUsername(userName)
+            .then((response) => {
+                const { intentApp, workflow } = response.data || {};
+                if (ignore || !intentApp || hasLicenseAction(workflow?.allowedActions || [], 'EDIT_FORM')) {
+                    return;
+                }
+                navigate('/applicant/applicationform', { replace: true });
+                showAlert({
+                    messageTitle: 'Application Form',
+                    messageContent: 'This application has already been submitted and cannot be edited now.',
+                    confirmText: 'Ok',
+                });
+            })
+            .catch((err) => {
+                // 404 means the application has not been started; the server checks again on submit
+                console.error('Unable to check whether the application can be edited:', err);
+            });
+        return () => {
+            ignore = true;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [userName]);
+
     const getStepsByAppType = (appTypeMasterId) => {
         switch (appTypeMasterId) {
             case 1:
                 return [
                     'Personal Details',
                     'Address Details',
-                    'Contact Details',
                     'Additional Details',
+                    'CCA Services',
                     'Location of Facility',
                     'CPS & Additional Document',
                     'Application Checklist',
@@ -189,8 +220,8 @@ const AddApplicationForm = () => {
         switch (step) {
             case 0: return <PersonalDetailsForm handleNext={handleNext} handleFormDataChange={handleFormDataChange} />;
             case 1: return <AddressDetailsForm handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
-            case 2: return <FinancialDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
-            case 3: return <AdditionalDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
+            case 2: return <FinancialDetails includeBankDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
+            case 3: return <AdditionalDetails section="services" handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
             case 4: return <Location handleNext={handleNext} handleBack={handleBack} />;
             case 5: return <CPSDocumentDetails handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;
             case 6: return <IndividualChecklistPage handleNext={handleNext} handleBack={handleBack} handleFormDataChange={handleFormDataChange} />;

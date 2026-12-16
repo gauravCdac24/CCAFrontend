@@ -43,7 +43,7 @@ const MessageBox = ({open,
             container={container}
             fullWidth = {fullWidth}
             maxWidth = {maxWidth}
-            sx={{zIndex: 10011, '& .MuiDialog-paper': { m: { xs: 1.5, sm: 4 }, width: fullWidth ? { xs: 'calc(100% - 24px)', sm: 'calc(100% - 64px)' } : undefined, maxWidth: { xs: 'calc(100% - 24px) !important' , sm: undefined }, borderRadius: '8px' }}}
+            sx={{zIndex: 10011, '& .MuiDialog-paper': { m: { xs: 1.5, sm: 4 }, width: fullWidth ? { xs: 'calc(100% - 24px)', sm: 'calc(100% - 64px)' } : undefined, borderRadius: '8px', '@media (max-width: 599.95px)': { maxWidth: 'calc(100% - 24px) !important' } }}}
     >
 
       {showHeader && (

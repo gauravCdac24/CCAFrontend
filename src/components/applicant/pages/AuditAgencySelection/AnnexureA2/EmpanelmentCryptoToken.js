@@ -21,6 +21,7 @@ import RemoveIcon from '@mui/icons-material/Remove';
 import showAlert from '../../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../../service/AnnexureA2Service/AnnexureService';
 import stringToDateFormat from '../../../../global/util/DateUtil';
+import UploadHint from '../../../../global/util/UploadHint';
 
 const EmpanelmentCryptoToken = () => {
   const [cryptoData, setCryptoData] = useState([
@@ -220,7 +221,7 @@ const EmpanelmentCryptoToken = () => {
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Details of OEM </TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Make in India Percentage</TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>FIPs Certification up to</TableCell>
-              <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Details of Security Audit Details of Crypto token</TableCell>
+              <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Details of Security Audit Details of Crypto token<UploadHint type="PDF" /></TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500', fontWeight: 'bold' }}>Actions</TableCell>
             </TableRow>
           </TableHead>

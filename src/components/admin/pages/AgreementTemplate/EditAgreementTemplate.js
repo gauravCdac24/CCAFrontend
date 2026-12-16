@@ -296,6 +296,7 @@ const EditAgreementTemplate = () => {
                                 <FormHelperText error>{formErrors.file}</FormHelperText>
                             )}
                         </Grid>
+                        </Grid>
                         <Captcha setCaptcha={setCaptchaText}
                             setCaptchaInput={setCaptchaInput}
                             captchaInput={captchaInput}
@@ -313,7 +314,6 @@ const EditAgreementTemplate = () => {
                                 </Button>
                             </Grid>
                         </Grid>
-                    </Grid>
                 </Box>
             </FormWrapper>
         </>

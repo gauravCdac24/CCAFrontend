@@ -2,13 +2,14 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { FormControl, FormHelperText, MenuItem, Select, Typography, InputLabel } from '@mui/material';
+import { Typography } from '@mui/material';
 import react,{ forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import Captcha from '../../../global/util/Captcha';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
+import AuditAgencyPicker from '../../../global/util/AuditAgencyPicker';
 import AuditAgency from '../../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../../service/AuditService/AuditService';
@@ -62,8 +63,8 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
             ...prev,
             [name]: normalizedValue,
             name: selectedAgency?.auditAgencyName || '',
-            mobileNo: selectedAgency?.mobileNo || '',
-            emailId: selectedAgency?.emailId || '',
+            mobileNo: selectedAgency?.phoneRecord || [],
+            emailId: selectedAgency?.emailId || [],
         }));
     };
     
@@ -283,97 +284,12 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
             <LoaderProgress open={isLoading} />
             <FormWrapper headingText="Select Audit Agency Name">
             <Box component="form" noValidate onSubmit={handleSubmit}>
-            <Grid container spacing={2} direction="column" sx={{ 
-        display: 'flex', 
-        flexDirection: 'column', 
-        alignItems: 'center', 
-        justifyContent: 'center' 
-    }}>
-            <Grid item xs={12}  >
-    <InputLabel htmlFor="auditAgencyName" >
-        <Typography variant="body1">Audit Agency Name<span className="req-asterisk">*</span></Typography>
-    </InputLabel>
-    <FormControl variant="outlined" size="small" fullWidth>
-        <Select
-            id="auditAgencyName"
-            value={audiAgencyFormValues.auditAgencyId}
-            onChange={(e) => {
-                handleInputChange(e);
-                const selectedAgency = allAuditAgencyList.find(
-                    (agency) => String(agency.auditAgencyId) === String(e.target.value)
-                );
-                setAudiAgencyFormValues((prev) => ({
-                    ...prev,
-                    name: selectedAgency?.auditAgencyName || '',
-                    mobileNo: selectedAgency?.phoneRecord || [],
-                    emailId: selectedAgency?.emailId || [],
-                }));
-            }}
-            displayEmpty
-            name="auditAgencyId"
-            error={!!formErrors.auditAgencyId}
-        >
-            <MenuItem disabled value="">
-                Select Audit Agency Name
-            </MenuItem>
-            {allAuditAgencyList.length > 0 ? (
-                allAuditAgencyList.map((agency) => (
-                    <MenuItem key={agency.auditAgencyId} value={String(agency.auditAgencyId)}>
-                        {agency.auditAgencyName}
-                    </MenuItem>
-                ))
-            ) : (
-                <MenuItem disabled>No audit agencies available</MenuItem>
-            )}
-        </Select>
-        <FormHelperText error>{formErrors.auditAgencyId}</FormHelperText>
-    </FormControl>
-</Grid>
-
-
-{/* Render additional rows based on the selected agency */}
-{audiAgencyFormValues.auditAgencyId && (
-  <>
-    <Grid container spacing={2} sx={{ mt: 1, ml: 0.5 }}>
-      <Grid item xs={6}>
-        <Typography variant="body2"><strong>Name:</strong></Typography>
-      </Grid>
-      <Grid item xs={6}>
-        <Typography variant="body2">
-          {audiAgencyFormValues.name || 'N/A'}
-        </Typography>
-      </Grid>
-    </Grid>
-
-    <Grid container spacing={2}>
-      <Grid item xs={6}>
-        <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-      </Grid>
-      <Grid item xs={6}>
-        <Typography variant="body2">
-          {audiAgencyFormValues.mobileNo?.length > 0
-            ? audiAgencyFormValues.mobileNo[0]?.mobile || 'N/A'
-            : 'N/A'}
-        </Typography>
-      </Grid>
-    </Grid>
-
-    <Grid container spacing={2}>
-      <Grid item xs={6}>
-        <Typography variant="body2"><strong>Email ID:</strong></Typography>
-      </Grid>
-      <Grid item xs={6}>
-        <Typography variant="body2">
-          {audiAgencyFormValues.emailId?.length > 0
-            ? audiAgencyFormValues.emailId[0]?.email || 'N/A'
-            : 'N/A'}
-        </Typography>
-      </Grid>
-    </Grid>
-  </>
-)}
-</Grid>
-
+            <AuditAgencyPicker
+                agencies={allAuditAgencyList}
+                values={audiAgencyFormValues}
+                onChange={handleInputChange}
+                error={formErrors.auditAgencyId}
+            />
 
 <Box mb={2}> {/* This adds margin bottom */}
   <AuditControls selectedAuditAgencyId={audiAgencyFormValues.auditAgencyId} />

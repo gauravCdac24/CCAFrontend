@@ -469,15 +469,15 @@ const IntentRegistration = () => {
         <> 
           <LoaderProgress open={isLoading} />
           
-    <Box component='div' sx={{ maxWidth: uniCodeObj !== null ? 1200 : 480, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: { xs: 3, sm: 5 } }}>
+    <Box component='div' sx={{ maxWidth: uniCodeObj !== null ? 'none' : 480, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: uniCodeObj !== null ? 2 : { xs: 3, sm: 5 } }}>
     <FormWrapper wrapperWidth="100%" headingText={uniCodeObj !==null ? "Intent Registration": "Intent Unique Code"}>
                 
 
 
-                        <Box component="form" noValidate sx={{ mt: 2, p: 1 }} onSubmit={handleFormSubmit}>
+                        <Box component="form" noValidate sx={{ px: 1, pb: 1 }} onSubmit={handleFormSubmit}>
 
 
-                        <Grid container sx={{mt: 1, mb: 1}}>
+                        <Grid container sx={{ mb: 1 }}>
                                 <Grid item >
                                     <Typography variant='h6'>Unique Code{uniCodeObj === null && <span className="req-asterisk"> *</span>}</Typography>
                                 </Grid>
@@ -511,6 +511,11 @@ const IntentRegistration = () => {
                                     <Button disabled={uniCodeObj !== null} type="button" onClick={getUniqueCodeDetails} fullWidth  variant="contained" sx={{ mt: 1 }}>
                                         Validate
                                     </Button>
+                                </Grid>
+                                )}
+                                {uniCodeObj === null && (
+                                <Grid item>
+                                    <Typography variant="body2"><strong>Note:</strong> If the unique code fails to validate, please contact CCA.</Typography>
                                 </Grid>
                                 )}
 
@@ -913,7 +918,7 @@ const IntentRegistration = () => {
                                 </Grid>
                             </Grid>
                             <Grid container justifyContent="center" sx={{ mt: 2 }}>
-                        <Grid item xs={12} sm={4}>
+                        <Grid item xs={12} sm={4} sx={{ maxWidth: { sm: 320 } }}>
                             <Captcha 
                                 setCaptcha={setCaptchaText}
                                 setCaptchaInput={setCaptchaInput}
