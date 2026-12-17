@@ -12,6 +12,7 @@ import LoaderProgress from "../../global/common/LoaderProgress";
 import FormWrapper from "../../global/util/FormWrapper";
 import useAnnualAuditRoute from "../../global/util/useAnnualAuditRoute";
 import AnnualAuditService from "../../../service/AnnualAuditService/AnnualAuditService";
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled("input")({
   position: "absolute",
@@ -619,8 +620,7 @@ const ActionTakenByApplicant = () => {
                                           <TableCell sx={{ border: 0.5 }}>
                                             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
                                               <Button
-                                                variant="contained"
-                                                color="primary"
+                                                variant="contained" sx={{ ...approveButton }}
                                                 disabled={ncReviewRejected}
                                                 onClick={(e) =>
                                                   handleApproveData(
@@ -634,8 +634,7 @@ const ActionTakenByApplicant = () => {
                                                 Approve
                                               </Button>
                                               <Button
-                                                variant="contained"
-                                                color="secondary"
+                                                variant="contained" sx={{ ...rejectButton }}
                                                 disabled={ncReviewRejected}
                                                 onClick={(e) =>
                                                   handleRejectData(
@@ -675,11 +674,11 @@ const ActionTakenByApplicant = () => {
             <Grid item>
               <Button
                 type="button"
-                color="inherit"
-                variant="outlined"
+
+                variant="contained"
                 disabled={ncReviewRejected}
                 onClick={handleReset}
-                sx={{ maxWidth: "120px", color: 'formcolor.text', borderColor: 'tablecolor.border' }}
+                sx={{ ...rejectButton, maxWidth: "120px" }}
               >
                 Reset
               </Button>

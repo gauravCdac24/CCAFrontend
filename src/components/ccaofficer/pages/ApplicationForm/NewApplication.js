@@ -11,10 +11,26 @@ import BankGuranteeProof, { findGrantApprovalValue } from '../BankGuaranteeProof
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
 import ActionButton from '../../../global/common/ActionButton';
+import downloadIssuanceDocuments from '../../../global/util/downloadIssuanceDocuments';
+
+// Remembers downloaded applications for this browser tab, so a refresh keeps the submit button.
+const DOWNLOADED_KEY = 'ccaOfficeDownloadedIssuanceDocuments';
+
+const readDownloadedIds = () => {
+    try {
+        const ids = JSON.parse(sessionStorage.getItem(DOWNLOADED_KEY));
+        return Array.isArray(ids) ? ids : [];
+    } catch (err) {
+        return [];
+    }
+};
 
 const NewApplication = () => {
     const [allApplicationList, setAllApplicationList] = useState([]);
     const [allApplicationType, setAllApplicationType] = useState([]);
+
+    const [downloadedIds, setDownloadedIds] = useState(readDownloadedIds);
+    const [downloadingId, setDownloadingId] = useState(null);
 
     const ref = useRef();
 
@@ -48,6 +64,24 @@ const NewApplication = () => {
 
 
 
+
+    const downloadDocuments = async (username, intentAppId) => {
+        setDownloadingId(intentAppId);
+        try {
+            await downloadIssuanceDocuments(username, intentAppId);
+            const ids = [...new Set([...readDownloadedIds(), intentAppId])];
+            sessionStorage.setItem(DOWNLOADED_KEY, JSON.stringify(ids));
+            setDownloadedIds(ids);
+        } catch (err) {
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: err.isMissingDocument ? err.message : 'Error downloading the documents. Please try again later.',
+                confirmText: 'OK',
+            });
+        } finally {
+            setDownloadingId(null);
+        }
+    }
 
     const handleSubmitDocuments = () =>{
         ref.current.handleFormSubmit()
@@ -108,7 +142,7 @@ const NewApplication = () => {
                 showAlert({
                     messageTitle: 'View Application',
                     messageContent: component,
-                    buttonOneText: hasLicenseAction(allowedActions, 'VERIFY_BANK_GUARANTEE') ? 'Submit Bank Gurantee Proof' : 'Ok',
+                    buttonOneText: hasLicenseAction(allowedActions, 'VERIFY_BANK_GUARANTEE') ? 'Submit Bank Guarantee Proof' : 'Ok',
                     onButtonOneClick: hasLicenseAction(allowedActions, 'VERIFY_BANK_GUARANTEE') ? () => submitBankGuranteeProof(intentAppId, username) : undefined,
                     enableHeaderCloseBtn: true,
                     disableOutsideKeyDown: true,
@@ -139,18 +173,32 @@ const NewApplication = () => {
                 headerName: 'Action',
                 resizable: false,
                 flex: 1,
-                minWidth: 150,
+                minWidth: 220,
                 sortable: false,
-                renderCell: (params) => (
-                    <>
+                renderCell: (params) => {
+                    const { applicantUserName, applicationType, applicationCurrentStatus, intentAppId, allowedActions } = params.row;
+                    const needsProof = hasLicenseAction(allowedActions, 'VERIFY_BANK_GUARANTEE');
+
+                    if (needsProof && !downloadedIds.includes(intentAppId)) {
+                        const isDownloading = downloadingId === intentAppId;
+                        return (
+                            <ActionButton
+                                label={isDownloading ? 'Downloading...' : 'Download Bank Guarantee, CSR, Agreement, Cross Certification Arrangement'}
+                                color="info"
+                                disabled={downloadingId !== null}
+                                onClick={() => downloadDocuments(applicantUserName, intentAppId)}
+                            />
+                        );
+                    }
+
+                    return (
                         <ActionButton
-                            label="View"
+                            label={needsProof ? 'Submit Bank Guarantee Proof' : 'View'}
                             color="success"
-                            onClick={() => viewApplication(params.row.applicantUserName, params.row.applicationType, params.row.applicationCurrentStatus, params.row.intentAppId, params.row.allowedActions)}
+                            onClick={() => viewApplication(applicantUserName, applicationType, applicationCurrentStatus, intentAppId, allowedActions)}
                         />
-                        
-                    </>
-                ),
+                    );
+                },
             },
         ]
         

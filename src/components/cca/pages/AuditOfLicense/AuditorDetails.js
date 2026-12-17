@@ -10,6 +10,8 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../../global/util/AuditAgencyDetails';
+import findApplicantAuditAgency from '../../../global/util/findApplicantAuditAgency';
 import AuditAgency from '../../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../../service/AuditService/AuditService';
@@ -22,6 +24,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -304,63 +307,36 @@ const AuditorDetails = (() => {
         setAudiAgencyFormValues(updatedRows);
     };
 
-    // Fetch all audit agencies
-    const getAllAuditAgency = () => {
+    // Show the agency that this applicant selected for the audit
+    const getApplicantAuditAgency = () => {
         setLoading(true);
-        AuditAgency.getAllAuditAgencyList()
-            .then((response) => {
-                console.log('Audit Agencies:', response.data); // Debugging API response
-                setAllAuditAgencyList(response.data); // Handle null/undefined data gracefully
+        Promise.all([AuditAgency.getAllAuditAgencyList(), AuditService.getAllAuditSelectionList()])
+            .then(([agencyResponse, selectionResponse]) => {
+                const agencyList = agencyResponse.data || [];
+                const selectionList = selectionResponse.data || [];
+                setAllAuditAgencyList(agencyList);
+                setAllAuditAgencySelectionList(selectionList);
+
+                const selectedAgency = findApplicantAuditAgency(agencyList, selectionList, ApplicantUserName);
+                setAudiAgencyFormValues((prev) => ({
+                    ...prev,
+                    name: selectedAgency?.auditAgencyName || 'N/A',
+                    mobileNo: selectedAgency?.phoneRecord || [],
+                    emailId: selectedAgency?.emailId || [],
+                    auditors: selectedAgency?.auditors || [],
+                }));
             })
             .catch(() => {
                 showAlert({
                     messageTitle: 'Error',
-                    messageContent: 'Failed to fetch audit agencies.',
+                    messageContent: 'Failed to fetch audit agency details.',
                 });
             })
             .finally(() => setLoading(false));
     };
 
-    const getAllAuditAgencySelection = () => {
-        setLoading(true);
-        AuditService.getAllAuditSelectionList()
-          .then((response) => {
-      
-            const auditAgencySelectionList = response.data || [];
-            setAllAuditAgencySelectionList(auditAgencySelectionList);
-      
-            if (!allAuditAgencyList || allAuditAgencyList.length === 0) {
-              console.error('allAuditAgencyList is not populated');
-              return;
-            }
-      
-            const selectedAgency = allAuditAgencyList.find((agency) =>
-              auditAgencySelectionList.find(
-                (item) => item?.auditAgencyId === agency?.auditAgencyId
-              )
-            );
-      
-            setAudiAgencyFormValues((prev) => {
-              const updatedFormValues = { ...prev };
-              updatedFormValues.name = selectedAgency?.auditAgencyName || 'N/A';
-              updatedFormValues.mobileNo = selectedAgency?.phoneRecord || [];
-              updatedFormValues.emailId = selectedAgency?.emailId || [];
-              updatedFormValues.auditors = selectedAgency?.auditors || [];
-              return updatedFormValues;
-            });
-          })
-          .catch(() => {
-            showAlert({
-              messageTitle: 'Error',
-              messageContent: 'Failed to fetch audit agencies.',
-            });
-          })
-          .finally(() => setLoading(false));
-      };
-      
       useEffect(() => {
-        getAllAuditAgency();
-        getAllAuditAgencySelection();
+        getApplicantAuditAgency();
         getAllAuuditorByUserName();
       }, []);
 
@@ -511,7 +487,7 @@ const AuditorDetails = (() => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Approve the Application? You cannot Upload changed Details again. Please verify before the Click the Approved Button.',
+            messageContent: 'Are you sure you want to approve the application? Please verify the details before approving.',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -526,7 +502,7 @@ const AuditorDetails = (() => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Rejected the Application? You cannot  changed Details again. Please verify before the Click the Rejected Button.',
+            messageContent: 'Are you sure you want to reject the application?',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -572,10 +548,10 @@ const AuditorDetails = (() => {
 
 
         AuditService.approvedAuditForm(formData)
-            .then((response) =>
+            .then(() =>
                 showAlert({
                     messageTitle: 'Success',
-                    messageContent: response.data,
+                    messageContent: 'CCA Reviewed Undertaking and Auditor Details Successfully.',
                     confirmText: 'Ok',
                     onConfirm: () => window.location.href = '/cca/auditorlicense',
                 })
@@ -682,46 +658,12 @@ const AuditorDetails = (() => {
                         <Grid item xs={12}>
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ') // Join multiple numbers with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ') // Join multiple emails with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
 
                         </Grid>
@@ -849,7 +791,7 @@ const AuditorDetails = (() => {
                             <Button
                                 type="submit"
                                 variant="contained"
-                                sx={{ minWidth: 110, height: '40px' }}
+                                sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                                 onClick={handleApprovedSubmit}
                                 aria-label="Approve the request"
                             >
@@ -860,8 +802,8 @@ const AuditorDetails = (() => {
                             <Button
                                 type="button"
                                 variant="contained"
-                                color="error"
-                                sx={{ minWidth: 110, height: '40px', color: '#FFFFFF' }}
+
+                                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                                 onClick={handleRejectedSubmit}
                                 aria-label="Reject the request"
                             >

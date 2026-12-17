@@ -69,6 +69,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
     const [agencyAlreadySelected, setAgencyAlreadySelected] = useState(false);
     const [annexureReady, setAnnexureReady] = useState(!isRenewalFlow);
     const [annexureError, setAnnexureError] = useState('');
+    const [controlsSaved, setControlsSaved] = useState(false);
     const readOnly = location.state?.readOnly === true;
 
     // Reset form values
@@ -239,6 +240,15 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
 
 
     const handleSubmit = () => {
+
+        if (isRenewalFlow && !controlsSaved) {
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: 'Your audit controls are not saved. Please select the audit controls and click "Next" under the list before submitting.',
+                confirmText: 'Ok',
+            });
+            return;
+        }
        
        // const errors = validateForm();
        const errors = 0;
@@ -298,13 +308,10 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
                     : '/licensee/renewallicense';
 
                 submitRequest
-                    .then((response) =>
+                    .then(() =>
                         showAlert({
                             messageTitle: 'Success',
-                            messageContent:
-                                typeof response.data === 'string' && response.data.trim()
-                                    ? response.data
-                                    : response.data?.message || 'Audit agency selected successfully.',
+                            messageContent: 'Audit Agency Selection and Details of CA (Annexure A2) Filled Successfully.',
                             confirmText: 'Ok',
                             onConfirm: () => { window.location.href = successRedirect; },
                         })
@@ -349,6 +356,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
   <AuditControls
     useAnnualAuditService={isAnnualAuditFlow}
     auditScheduleId={auditScheduleId}
+    onSavedChange={setControlsSaved}
   />
 </Box>
 {annexureError ? (

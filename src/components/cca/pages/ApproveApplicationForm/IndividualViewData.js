@@ -21,6 +21,7 @@ import LoaderProgress from "../../../global/common/LoaderProgress";
 import dateFormatter from "../../../global/util/DateFormatter";
 import { useParams } from "react-router-dom";
 import { decrypt } from "../../../global/util/EncryptDecrypt";
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
   issue: {
@@ -3145,7 +3146,7 @@ const ViewCessationApplication = (props) => {
           <Button
             type="submit"
             variant="contained"
-            sx={{ minWidth: "160px", height: "40px", whiteSpace: "nowrap" }}
+            sx={{ ...approveButton, minWidth: "160px", height: "40px", whiteSpace: "nowrap" }}
             aria-label="Submit"
             onClick={handleRejectedSubmit}
           >
@@ -3155,8 +3156,8 @@ const ViewCessationApplication = (props) => {
         <Grid item>
           <Button
             type="button"
-            variant="outlined" color="error"
-            sx={{ minWidth: 110 }}
+            variant="contained"
+            sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
             aria-label="Reject"
             onClick={handleApprovedSubmit}
           >

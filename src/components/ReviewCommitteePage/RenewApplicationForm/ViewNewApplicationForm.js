@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Grid, Switch, Tooltip, Typography } from '@mui/material';
+import { Box, Grid, Switch, Typography } from '@mui/material';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../global/util/DateFormatter';
 import CustomTable from '../../global/util/CustomTable';
@@ -15,9 +15,6 @@ import { hasLicenseAction, normalizeApplicationStatus } from '../../global/util/
 import IndividualViewData from './IndividualViewData';
 import FirmViewData from './FirmViewData';
 import GovernmentViewData from './GovernmentViewData';
-import MinimumAttempt from '../../../service/AdminService/MinimumAttempt';
-import ApplicationReview from '../../../service/NewLicenseService/ApplicationReview';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import PaymentIcon from "@mui/icons-material/Payment";
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import ActionButton from '../../global/common/ActionButton';
@@ -226,98 +223,8 @@ const renderStepContent = (id,applicantUserName, onconfirm) => {
         }
    
 };
-const [allMinimumAttemptList, setAllMinimumAttemptsList] = useState([]);
-
-const getAllMinimumAttempt= () => {
-    setLoading(true);
-    MinimumAttempt.getAllActiveMinimumAttemptList()
-        .then((response) => {
-            console.log("Fetched Minimum Attempts list:", response.data);
-            setAllMinimumAttemptsList(() => {
-                return response.data.map((obj, index) => {
-                    obj['id'] = index + 1;
-                    obj['created'] = dateFormatter(obj.created);
-                    obj['updated'] = dateFormatter(obj.updated);
-                    return obj;
-                });
-            });
-        })
-        .catch((err) => {
-            console.error("Error fetching Minimum Attempts list:", err);
-        })
-        .finally(() => {
-            setLoading(false);
-        });
-};
-
-const [allApplicationReviewList, setAllApplicationReviewList] = useState([]);
-const [applicationCounts, setApplicationCounts] = useState({});
-const [applicationReview, setApplicationReview] = useState({});
-
-const getAllApplicationReview = () => {
-    setLoading(true);
-    ApplicationReview.getAllApplicationReviewList()
-        .then((response) => {
-            console.log("Fetched review application list:", response.data);
-
-            // Check if the response data is valid and not empty
-            if (response.data && response.data.length > 0) {
-                setAllApplicationReviewList(response.data);
-            } else {
-                setAllApplicationReviewList([]); // Set empty list if no data is found
-                console.warn("No review application data found");
-            }
-        })
-        .catch((err) => {
-            console.error("Error fetching review application list:", err);
-            setAllApplicationReviewList([]); // Clear the list in case of an error
-        })
-        .finally(() => {
-            setLoading(false);
-        });
-};
-
-useEffect(() => {
-    // Check if allApplicationReviewList is valid and contains data
-    if (Array.isArray(allApplicationReviewList) && allApplicationReviewList.length > 0) {
-        const counts = {};
-        allApplicationReviewList.forEach((app) => {
-            const intentId = app.intentAppId.intentAppId; // Adjust according to your data structure
-            if (counts[intentId]) {
-                counts[intentId]++;
-            } else {
-                counts[intentId] = 1;
-            }
-        });
-        setApplicationCounts(counts);
-    } else {
-        // Handle case where allApplicationReviewList is empty or not available
-        setApplicationCounts({}); // Clear the counts if there's no data
-        console.warn("No application review data found or list is empty");
-    }
-}, [allApplicationReviewList]);
-
-useEffect(() => {
-    if (allMinimumAttemptList.length > 0) {
-        const counts = {};
-        allMinimumAttemptList.forEach((app) => {
-            const reviewId = app.applicationReview; // Adjust according to your data structure
-            setApplicationReview(reviewId);
-        });
-      
-    }
-}, [allMinimumAttemptList]);
-
-console.log("hvgshgfvgfji=======>",JSON.stringify(applicationReview))
-
-console.log("allApplicationReviewList=======>",JSON.stringify(allApplicationReviewList))
-
-console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
-
     useEffect(() => {
         renderStepContent()
-        getAllMinimumAttempt()
-        getAllApplicationReview()
     }, []);
 
     const handleEditApplicationForm = () => {
@@ -415,21 +322,6 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
                     handleDownload(params.row.applicationType, params.row.applicantUserName);
 
                 if (hasLicenseAction(actions, 'REVIEW_APPLICATION') || isUnderReview || isEditUponReview) {
-                    const intentId = params.row.intentAppId;
-                    const currentCount = applicationCounts[intentId] || 0;
-                    const isCountMatching = applicationReview >= currentCount;
-                    const isIntentIdExists = Object.keys(applicationCounts).includes(String(intentId));
-
-                    if (!isEditUponReview && isCountMatching && isIntentIdExists) {
-                        return (
-                            <Tooltip title="Approval for Rejection by CCA">
-                                <span>
-                                    <CheckCircleIcon color="primary" />
-                                </span>
-                            </Tooltip>
-                        );
-                    }
-
                     return (
                         <ActionButton
                             label="Review"

@@ -48,10 +48,6 @@ const errorMsg = {
         blank: 'Fax is required',
         format: 'Fax must be a valid number',
     },
-    telephoneNo: {
-        blank: 'Telephone No is required',
-        format: 'Telephone No must be a valid number',
-    },
     mobile: {
         blank: 'Mobile No is required',
         format: 'Mobile No must be a valid 10-digit number',
@@ -89,10 +85,6 @@ const errorMsg = {
     fax1: {
         blank: 'Fax is required',
         format: 'Fax must be a valid number',
-    },
-    telephoneNo1: {
-        blank: 'Telephone No is required',
-        format: 'Telephone No must be a valid number',
     },
 };
 
@@ -470,11 +462,6 @@ const isFieldEnabled = (fieldName) => {
             errors.pin = errorMsg.pin.format;
         }
     
-        // Validate telephoneNo
-        if (!residential.telephoneNo) {
-            errors.telephoneNo = errorMsg.telephoneNo.blank;
-        }
-    
         // Validate mobile
         if (!residential.mobile) {
             errors.mobile = errorMsg.mobile.blank;
@@ -531,11 +518,6 @@ const isFieldEnabled = (fieldName) => {
             errors.pin1 = errorMsg.pin.blank;
         }
     
-        // Validate telephoneNo
-        if (!official.telephoneNo) {
-            errors.telephoneNo1 = errorMsg.telephoneNo.blank;
-        }
-
         // Address For Communication is mandatory
         if (!communicationAddressFormValues.communicationAddress) {
             errors.communicationAddress = 'Please select Address For Communication';
@@ -826,12 +808,11 @@ const isFieldEnabled = (fieldName) => {
             <Grid container spacing={2}>
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor="telephoneNo">
-                        <Typography variant='body1'>Telephone No<span className="req-asterisk">*</span></Typography>
+                        <Typography variant='body1'>Telephone No</Typography>
                     </InputLabel>
                     <TextField
                         id="residentialtelephoneNo"
                         margin="dense"
-                        required
                         fullWidth
                         onKeyDown={(e) => ValidatePattern(e, /^[0-9]+$/)}
                         placeholder='Telephone No'
@@ -1088,6 +1069,7 @@ const isFieldEnabled = (fieldName) => {
                         id="officialpin"
                         margin="dense"
                         required
+                        fullWidth
                         placeholder='Pin'
                         name="officialpin"
                         variant='outlined'
@@ -1101,51 +1083,48 @@ const isFieldEnabled = (fieldName) => {
                         disabled={!isFieldEnabled("officialPin")}
                     />
                 </Grid>
-                <Grid container spacing={2}>
-                    <Grid item xs={12} sm sx={{ml:2}}>
-                        <InputLabel shrink={false} htmlFor="telephoneNo">
-                            <Typography variant='body1'>Telephone No<span className="req-asterisk">*</span></Typography>
-                        </InputLabel>
-                        <TextField
-                            id="officialtelephoneNo"
-                            margin="dense"
-                            required
-                            fullWidth
-                            placeholder='Telephone No'
-                            name="officialtelephoneNo"
-                            variant='outlined'
-                            onChange={handleInputChange}
-                            onKeyDown={(e) => ValidatePattern(e, /^[0-9]+$/)}
-                            value={communicationAddressFormValues.official.telephoneNo}
-                            error={!!(formErrors.telephoneNo1 && formErrors.telephoneNo1)}
-                            helperText={formErrors?.telephoneNo1}
-                            size="small"
-                            inputProps={{ maxLength: 12 }}
-                            disabled={!isFieldEnabled("officialTelephoneNo")}
-                        />
-                    </Grid>
-                    <Grid item xs={12} sm>
-                        <InputLabel shrink={false} htmlFor="fax">
-                            <Typography variant='body1'>Fax</Typography>
-                        </InputLabel>
-                        <TextField
-                            id="officialfax"
-                            margin="dense"
-                            required
-                            fullWidth
-                            placeholder='Fax'
-                            onKeyDown={(e) => ValidatePattern(e, /^[0-9]+$/)}
-                            name="officialfax"
-                            variant='outlined'
-                            onChange={handleInputChange}
-                            value={communicationAddressFormValues.official.fax}
-                            error={!!(formErrors.fax1 && formErrors.fax1)}
-                            helperText={formErrors?.fax1}
-                            size="small"
-                            inputProps={{ maxLength: 12 }}
-                            disabled={!isFieldEnabled("officialFax")}
-                        />
-                    </Grid>
+                <Grid item xs={12} sm={6}>
+                    <InputLabel shrink={false} htmlFor="telephoneNo">
+                        <Typography variant='body1'>Telephone No</Typography>
+                    </InputLabel>
+                    <TextField
+                        id="officialtelephoneNo"
+                        margin="dense"
+                        fullWidth
+                        placeholder='Telephone No'
+                        name="officialtelephoneNo"
+                        variant='outlined'
+                        onChange={handleInputChange}
+                        onKeyDown={(e) => ValidatePattern(e, /^[0-9]+$/)}
+                        value={communicationAddressFormValues.official.telephoneNo}
+                        error={!!(formErrors.telephoneNo1 && formErrors.telephoneNo1)}
+                        helperText={formErrors?.telephoneNo1}
+                        size="small"
+                        inputProps={{ maxLength: 12 }}
+                        disabled={!isFieldEnabled("officialTelephoneNo")}
+                    />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                    <InputLabel shrink={false} htmlFor="fax">
+                        <Typography variant='body1'>Fax</Typography>
+                    </InputLabel>
+                    <TextField
+                        id="officialfax"
+                        margin="dense"
+                        required
+                        fullWidth
+                        placeholder='Fax'
+                        onKeyDown={(e) => ValidatePattern(e, /^[0-9]+$/)}
+                        name="officialfax"
+                        variant='outlined'
+                        onChange={handleInputChange}
+                        value={communicationAddressFormValues.official.fax}
+                        error={!!(formErrors.fax1 && formErrors.fax1)}
+                        helperText={formErrors?.fax1}
+                        size="small"
+                        inputProps={{ maxLength: 12 }}
+                        disabled={!isFieldEnabled("officialFax")}
+                    />
                 </Grid>
                 <Grid item xs={12}>
                     <Box display="flex" alignItems="center">

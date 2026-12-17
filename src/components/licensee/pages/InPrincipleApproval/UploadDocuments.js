@@ -582,11 +582,13 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
 
                     </Grid> 
 
-                    <Captcha setCaptcha={setCaptchaText}
-                        setCaptchaInput={setCaptchaInput}
-                        captchaInput={captchaInput}
-                        captchaError={!!formErrors.captcha}
-                        captchaErrorMsg={formErrors.captcha} />
+                    <Box sx={{ width: '100%', maxWidth: 320, mx: 'auto' }}>
+                        <Captcha setCaptcha={setCaptchaText}
+                            setCaptchaInput={setCaptchaInput}
+                            captchaInput={captchaInput}
+                            captchaError={!!formErrors.captcha}
+                            captchaErrorMsg={formErrors.captcha} />
+                    </Box>
 
                     
                 </Box>

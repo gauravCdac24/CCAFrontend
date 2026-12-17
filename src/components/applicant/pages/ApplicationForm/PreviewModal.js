@@ -435,7 +435,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Salutation:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.salutation1}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.salutation1}</Typography>
   </Grid> */}
 
 <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -443,7 +443,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Last Name/Surname:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.lastName1}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.lastName1}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -451,7 +451,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">First Name:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.firstName1}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.firstName1}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -459,7 +459,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Middle Name:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.middleName1}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.middleName1}</Typography>
   </Grid>
 </Grid>
 
@@ -472,7 +472,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Last Name/Surname:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.lastName2}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.lastName2}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -480,7 +480,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">First Name:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.firstName2}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.firstName2}</Typography>
   </Grid>
 </Grid>
 <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -488,7 +488,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Middle Name:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues.application.middleName2}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues.application.middleName2}</Typography>
   </Grid>
 </Grid>
 
@@ -502,7 +502,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Flat/Door/Block No:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.blockNo}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.blockNo}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -510,7 +510,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Name Of Premises/Building/Village:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.village}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.village}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -518,7 +518,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Road/Street/Lane/Post Office:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.postOffice}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.postOffice}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -526,7 +526,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Area/Locality/Taluka/Subdivision:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.subDivision}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.subDivision}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -550,7 +550,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Pin:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.pin}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.pin}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -558,7 +558,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Telephone No:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.telephoneNo}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.telephoneNo}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -566,7 +566,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Fax:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.fax}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.fax}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -574,7 +574,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Mobile Phone No:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.residentialAddress.mobile}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.residentialAddress.mobile}</Typography>
   </Grid>
   </Grid>
   
@@ -595,7 +595,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Flat/Door/Block No:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.blockNo}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.blockNo}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -603,7 +603,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Name Of Premises/Building/Village:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.village}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.village}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -611,7 +611,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Road/Street/Lane/Post Office:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.postOffice}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.postOffice}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -619,7 +619,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Area/Locality/Taluka/Subdivision:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.subDivision}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.subDivision}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -643,7 +643,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Pin:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.pin}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.pin}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -651,7 +651,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     <Typography variant="body1">Telephone No:</Typography>
   </Grid>
   <Grid item sm={6}>
-    <Typography variant="body1">{`${basicDetailsFormValues2.officialAddress.telephoneNo}`}</Typography>
+    <Typography variant="body1">{basicDetailsFormValues2.officialAddress.telephoneNo}</Typography>
   </Grid>
   </Grid>
   <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -722,7 +722,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues.application.fsalutation}`}
+        {basicDetailsFormValues.application.fsalutation}
       </Typography>
     </Grid>
 </Grid> */}
@@ -733,7 +733,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues.application.flastName}`}
+        {basicDetailsFormValues.application.flastName}
       </Typography>
     </Grid>
     </Grid>
@@ -744,7 +744,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues.application.ffirstName}`}
+        {basicDetailsFormValues.application.ffirstName}
       </Typography>
     </Grid>
     </Grid>
@@ -755,7 +755,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues.application.fmiddleName}`}
+        {basicDetailsFormValues.application.fmiddleName}
       </Typography>
     </Grid>
   </Grid>
@@ -833,7 +833,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     {/* Nationality */}
     <Grid item sm={6}>
       <Typography variant="body1" sx={{ display: 'inline', marginLeft: '8px' }}>
-        {`${basicDetailsFormValues.application.nationality}`}
+        {basicDetailsFormValues.application.nationality}
       </Typography>
     </Grid>
   </Grid>
@@ -857,7 +857,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
       </Grid>
       <Grid item sm={6}>
       <Typography variant="body1">
-       {`${basicDetailsFormValues3.indivAdditionalDetails.creditCardType}`}
+       {basicDetailsFormValues3.indivAdditionalDetails.creditCardType}
       </Typography>
       </Grid>
     </Grid>
@@ -871,7 +871,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues3.indivAdditionalDetails.creditCardNo}`}
+        {basicDetailsFormValues3.indivAdditionalDetails.creditCardNo}
       </Typography>
     </Grid>
 </Grid>
@@ -884,7 +884,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues3.indivAdditionalDetails.creditCardIssuedBy}`}
+        {basicDetailsFormValues3.indivAdditionalDetails.creditCardIssuedBy}
       </Typography>
     </Grid>
   </Grid>
@@ -1077,7 +1077,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-         {`${basicDetailsFormValues3.indivAdditionalDetails.ispName}`}
+         {basicDetailsFormValues3.indivAdditionalDetails.ispName}
       </Typography>
     </Grid>
     </Grid>
@@ -1090,7 +1090,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-      {`${basicDetailsFormValues3.indivAdditionalDetails.ispWebsite}`}
+      {basicDetailsFormValues3.indivAdditionalDetails.ispWebsite}
       </Typography>
     </Grid>
     </Grid>
@@ -1103,7 +1103,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues3.indivAdditionalDetails.ispUsername}`}
+        {basicDetailsFormValues3.indivAdditionalDetails.ispUsername}
       </Typography>
     </Grid>
   </Grid>
@@ -1124,7 +1124,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-        {`${basicDetailsFormValues3.indivAdditionalDetails.personalWebPage}`}
+        {basicDetailsFormValues3.indivAdditionalDetails.personalWebPage}
       </Typography>
     </Grid>
   </Grid>
@@ -1143,7 +1143,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     </Grid>
     <Grid item sm={6}>
       <Typography variant="body1">
-         {`${basicDetailsFormValues3.indivAdditionalDetails.indivCapital}`}
+         {basicDetailsFormValues3.indivAdditionalDetails.indivCapital}
       </Typography>
     </Grid>
     </Grid>

@@ -14,6 +14,7 @@ import AnnualAuditService from "../../../service/AnnualAuditService/AnnualAuditS
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
 import { useSelector } from "react-redux";
+import { rejectButton } from '../../global/common/decisionButtonStyles';
 
 
 
@@ -546,7 +547,7 @@ disabled
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button"  color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                            <Button type="button" fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                 Reset
                             </Button>
                         </Grid>

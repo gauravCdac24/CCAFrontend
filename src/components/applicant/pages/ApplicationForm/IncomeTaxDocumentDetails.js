@@ -548,17 +548,12 @@ if (!basicDetailsFormValues.file3) {
     return (
         <Box component="form" noValidate onSubmit={handleFormSubmit}>
             <Grid container>
-                <Grid item sx={{ mt: 1, mb: 1 }}>
-                    {/* <Typography variant='h7'><b>Financial Details</b></Typography> */}
-                </Grid>
-            </Grid>
-            <Grid container>
                 <Grid item sx={{ mt: 2, mb: 1 }}>
                     {/*<br/><Typography variant='h7'> <b>Income Tax PAN No.</b><span className="req-asterisk">*</span></Typography>*/}
                     <Typography variant='h7'><b>Financial Details</b></Typography>
                 </Grid>
             </Grid>
-            <Grid container spacing={2} alignItems="flex-end">
+            <Grid container spacing={2} alignItems="flex-start">
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"incomTaxPanNo"} sx={{ minHeight: 40, display: 'flex', alignItems: 'flex-end' }}>
                         <Typography variant='body1'>Income Tax PAN No.<span className="req-asterisk">*</span></Typography>
@@ -636,7 +631,7 @@ if (!basicDetailsFormValues.file3) {
                 </Grid>
             </Grid>
 
-            <Grid container spacing={2} alignItems="flex-end">
+            <Grid container spacing={2} alignItems="flex-start">
                 <Grid item xs={12} sm={6}>
                     <InputLabel shrink={false} htmlFor={"turnOver"}>
                         <Typography variant='body1'>Turnover in the last Financial Year<span className="req-asterisk">*</span> Rs.</Typography>
@@ -669,7 +664,7 @@ if (!basicDetailsFormValues.file3) {
                     {/* <Typography variant='h7'> <b>Net Worth</b></Typography> */}
                 </Grid>
             </Grid>
-            <Grid container spacing={2} alignItems="flex-end">
+            <Grid container spacing={2} alignItems="flex-start">
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"netWorth"} sx={{ minHeight: 40, display: 'flex', alignItems: 'flex-end' }}>
                         <Typography variant='body1'>Net Worth<span className="req-asterisk">*</span> Rs.</Typography>
@@ -748,7 +743,7 @@ if (!basicDetailsFormValues.file3) {
                     {/* <Typography variant='h7'> <b>Paid up Capital</b></Typography> */}
                 </Grid>
             </Grid>
-            <Grid container spacing={2} alignItems="flex-end">
+            <Grid container spacing={2} alignItems="flex-start">
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"paidUpCapital"} sx={{ minHeight: 40, display: 'flex', alignItems: 'flex-end' }}>
                         <Typography variant='body1'>Paid up Capital<span className="req-asterisk">*</span> Rs.</Typography>
@@ -826,7 +821,7 @@ if (!basicDetailsFormValues.file3) {
                     <Typography variant='h7'> <b>Insurance Details<span className="req-asterisk"></span></b></Typography>
                 </Grid>
             </Grid>
-            <Grid container spacing={2} alignItems="flex-end">
+            <Grid container spacing={2} alignItems="flex-start">
                 <Grid item xs={12} sm={6}>
                     <InputLabel shrink={false} htmlFor={"policyNo"}>
                         <Typography variant='body1' >Insurance Policy No.<span className="req-asterisk">*</span></Typography>

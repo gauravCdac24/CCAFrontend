@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from "react";
-import { TextField, Button, Grid, Typography, InputLabel, Tooltip, Box } from "@mui/material";
+import { Alert, AlertTitle, TextField, Button, Grid, Typography, InputLabel, Tooltip, Box } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -23,6 +23,16 @@ const PaymentProof = forwardRef(({ intentAppId, refreshApplication }, ref) => {
   const [fileInputKey, setFileInputKey] = useState(Date.now()); // Reset input on invalid file
   const [isLoading, setLoading] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+
+  const [rejection, setRejection] = useState(null);
+
+  // Tell the applicant why an earlier proof was rejected
+  useEffect(() => {
+    if (!intentAppId) return;
+    ApplicationForm.getPaymentRejection(intentAppId)
+      .then((response) => setRejection(response.data?.reason ? response.data : null))
+      .catch(() => setRejection(null));
+  }, [intentAppId]);
 
   useImperativeHandle(ref, () => ({
     handleReset,
@@ -162,6 +172,17 @@ console.log(requiredDoc)
       <FormWrapper headingText="Fill Payment Proof Details">
         <Box component="form" noValidate onSubmit={handleFormSubmit}>
           <Grid container spacing={2} sx={{ maxWidth: 600, margin: "auto", p: 3 }}>
+            {rejection && (
+              <Grid item xs={12}>
+                <Alert severity="error" sx={{ overflowWrap: 'anywhere' }}>
+                  <AlertTitle>Your previous payment proof was rejected</AlertTitle>
+                  <b>Reason:</b> {rejection.reason}
+                  <br />
+                  Please correct it and upload the payment proof again.
+                </Alert>
+              </Grid>
+            )}
+
             {/* File Upload */}
             <Grid item xs={12}>
               <InputLabel shrink={false} htmlFor="netWorthDoc">

@@ -9,6 +9,7 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../../global/util/AuditAgencyDetails';
 import AuditAgency from '../../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../../service/AuditService/AuditService';
@@ -278,38 +279,13 @@ const AuditAgencySelection = forwardRef(({userName,licenseId}, ref) => {
 
 {/* Render additional rows based on the selected agency */}
 {audiAgencyFormValues.auditAgencyName && (
-    <>
-        <Grid container spacing={2} sx={{ml:0.5}}>
-            <Grid item sm>
-                <Typography variant="body2"><strong>Name:</strong></Typography>
-            </Grid>
-            <Grid item sm>
-                <Typography variant="body2">{audiAgencyFormValues.name || 'N/A'}</Typography>
-            </Grid>
-        </Grid>
-
-        <Grid container spacing={2} sx={{ml:0.5}}>
-            <Grid item xs>
-                <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-            </Grid>
-            <Grid item sm>
-                <Typography variant="body2">
-                    {audiAgencyFormValues.mobileNo?.length > 0 ? audiAgencyFormValues.mobileNo[0].mobile : 'N/A'}
-                </Typography>
-            </Grid>
-        </Grid>
-
-        <Grid container spacing={2} sx={{ml:0.5}}>
-            <Grid item xs>
-                <Typography variant="body2"><strong>Email ID:</strong></Typography>
-            </Grid>
-            <Grid item sm>
-                <Typography variant="body2">
-                    {audiAgencyFormValues.emailId?.length > 0 ? audiAgencyFormValues.emailId[0].email : 'N/A'}
-                </Typography>
-            </Grid>
-        </Grid>
-    </>
+    <Grid item xs={12}>
+        <AuditAgencyDetails
+            name={audiAgencyFormValues.name}
+            mobileNo={audiAgencyFormValues.mobileNo}
+            emailId={audiAgencyFormValues.emailId}
+        />
+    </Grid>
 )}
 
 

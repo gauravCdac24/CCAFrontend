@@ -42,6 +42,11 @@ const showAlert = ({ closeParent = false,
                      }) => {
 
 
+    // Always give the user a way to dismiss the alert when the caller passes no buttons
+    if (!confirmText && !closeText && !buttonOneText && !buttonTwoText) {
+        confirmText = 'Ok';
+    }
+
     const div = document.createElement('div');
     alertRoot.appendChild(div);
 

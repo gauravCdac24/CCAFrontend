@@ -23,6 +23,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import PageActions from '../../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../../global/common/decisionButtonStyles';
 //Errors
 const errorMsg = {
     controlDesc: {
@@ -607,7 +608,7 @@ const handleFormSubmit = (e) => {
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                                        <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                             Reset
                                         </Button>
                                     </Grid>

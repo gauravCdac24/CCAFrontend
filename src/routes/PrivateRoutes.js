@@ -143,7 +143,6 @@ const EditIntentUniqueCode = lazy(()=>import('../components/admin/pages/IntentUn
 const ApplicationForm = lazy(()=>import('../components/applicant/pages/ApplicationForm/ApplicationForm'))
 const AddApplicationForm = lazy(()=>import('../components/applicant/pages/ApplicationForm/AddApplicationForm'))
 const NCAuditorControl = lazy(()=>import('../components/applicant/pages/ApplicationForm/AuditorControls'))
-const ApplicationAuditorControl = lazy(()=>import('../components/applicant/pages/ApplicationForm/ApplicationAuditControls'))
 
 //Applicant Dashboard
 const ApplicantDashboard = lazy(()=>import('../components/applicant/pages/Dashboard/Dashboard'))
@@ -398,7 +397,6 @@ const GovernmentRejectedRenewReviewDataCCA = lazy(()=>import('../components/cca/
 const FirmRejectedRenewReviewDataCCA = lazy(()=>import('../components/cca/pages/RenewRejectReviewApplication/FirmViewData'));
 const RenewAuditAgencySelection = lazy(()=>import('../components/licensee/pages/AuditAgencySelection/AuditAgencySelection'));
 const RenewNCAuditorControl = lazy(()=>import('../components/licensee/pages/RenewalPages/AuditorControls'))
-const RenewApplicationAuditorControl = lazy(()=>import('../components/licensee/pages/RenewalPages/ApplicationAuditControls'))
 
 const PrivateRoutes = () => {
 
@@ -949,13 +947,6 @@ const PrivateRoutesConfig = {
             )
         },
 
-        {
-            path: 'applicationform/applicationauditordetails/:id',
-            element:(
-                <PrivateRoute component={ApplicationAuditorControl} />
-            )
-        },
-
 //Undertaking
         {
             path: 'undertaking',
@@ -1182,13 +1173,6 @@ const PrivateRoutesConfig = {
                 <PrivateRoute component={RenewNCAuditorControl} />
             )
         },
-        {
-            path: 'renewallicense/applicationauditordetails/:id',
-            element:(
-                <PrivateRoute component={RenewApplicationAuditorControl} />
-            )
-        },
-
         {
             path: 'renewapplication',
             element:(

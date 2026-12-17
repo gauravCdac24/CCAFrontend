@@ -18,6 +18,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     
@@ -805,7 +806,7 @@ const handleDownloadClick = async(id) => {
           <Button
             type="submit"
             variant="contained"
-            sx={{ maxWidth: "120px", height: "40px" }}
+            sx={{ ...approveButton, maxWidth: "120px", height: "40px" }}
             aria-label="Submit"
             onClick={handleReject}
           >

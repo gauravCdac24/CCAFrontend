@@ -10,6 +10,7 @@ import LoaderProgress from '../../global/common/LoaderProgress';
 import showAlert from '../../global/common/MessageBox/AlertService';
 import { useParams } from 'react-router-dom';
 import FormWrapper from '../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../global/util/AuditAgencyDetails';
 import AuditAgency from '../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../service/AuditService/AuditService';
@@ -18,6 +19,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import styled from '@emotion/styled';
 import { decrypt } from '../../global/util/EncryptDecrypt';
 import ActionButton from '../../global/common/ActionButton';
+import { rejectButton } from '../../global/common/decisionButtonStyles';
 
 const EMPTY_AUDITOR_ROW = { auditorName: '', certificateType: '', file: null, date: '' };
 const FALLBACK_CERTIFICATE_TYPES = ['ISO ', 'CISA'];
@@ -473,9 +475,12 @@ const AuditorDetails = (() => {
             });
         } catch (error) {
             console.error('Error fetching audit agency selection:', error);
+            const noSelection = error?.response?.status === 404;
             showAlert({
-                messageTitle: 'Error',
-                messageContent: 'Failed to fetch audit agencies.',
+                messageTitle: noSelection ? 'Information' : 'Error',
+                messageContent: noSelection
+                    ? 'No audit has been assigned to your agency yet.'
+                    : 'Failed to fetch the audits assigned to your agency.',
             });
         } finally {
             setLoading(false);
@@ -653,10 +658,10 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         setLoading(true); // Show loading spinner if applicable
     
         AuditService.submitAuditForm(formData)
-            .then((response) =>
+            .then(() =>
                 showAlert({
                     messageTitle: 'Success',
-                    messageContent: response.data,
+                    messageContent: 'Undertaking and Auditor Details Filled Successfully.',
                     confirmText: 'Ok',
                     onConfirm: () => window.location.href = '/auditagency/uploadundertaking',
                 })
@@ -680,50 +685,14 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                 <Box component="form" noValidate onSubmit={handleSubmit}>
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12}>
-                            {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ') // Join multiple numbers with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ') // Join multiple emails with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
-
                         </Grid>
                         <Grid item sm={6}>
                             <Typography variant="body1"><strong>1. Add Auditor Details:</strong></Typography>
@@ -996,7 +965,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                            <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                 Reset
                             </Button>
                         </Grid>

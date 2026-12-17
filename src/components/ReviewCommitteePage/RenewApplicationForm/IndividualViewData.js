@@ -13,6 +13,7 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from '../../global/common/LoaderProgress';
 import dateFormatter from '../../global/util/DateFormatter';
+import { isRenewalReviewRemark, useLicenseIssueDate } from '../../global/util/renewalReviewRemarks';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../global/util/EncryptDecrypt';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -22,6 +23,8 @@ import dayjs from 'dayjs';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -56,6 +59,7 @@ const ViewCessationApplication = ()=> {
 
   const {id} = useParams();
    const userName = decrypt(id);
+  const licenseIssueDate = useLicenseIssueDate(userName);
   console.log(userName);
   const routeRootPath = useSelector((state) => state.jwtAuthentication.rolePath);
 
@@ -201,7 +205,10 @@ const handleFileChange1 = (e) => {
   
     console.log("Updated basicDetailesValues:", basicDetailesValues); 
   
-  console.log(basicDetailesValues?.reviewApplications)
+  // The renewal uses the same application as the fresh licence, so its older reviews come along too
+  const renewalReviews = (basicDetailesValues?.reviewApplications || []).filter((review) =>
+    isRenewalReviewRemark(review, licenseIssueDate)
+  );
 
 
   const [raj, setRaj] = useState([]);
@@ -778,7 +785,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
       //console.log(response.data)
         showAlert({
             messageTitle: 'Success',
-            messageContent: response.data,
+            messageContent: REVIEW_SUCCESS_MESSAGE,
             confirmText: 'Ok',
             onConfirm: () => window.location.href = '/applicationreviewcommittee/renewapplication',
         });
@@ -817,7 +824,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     
     const formData=new FormData();
     checkedRows.isApproved = false;
-    if(2<=  basicDetailesValues?.reviewApplications?.length){
+    if(2 <= renewalReviews.length){
       checkedRows.isRejected = true;
     }
 
@@ -833,7 +840,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
     .then((response) => {
         showAlert({
             messageTitle: 'Success',
-            messageContent: response.data,
+            messageContent: REVIEW_SUCCESS_MESSAGE,
             confirmText: 'Ok',
             onConfirm: () => window.location.href = '/applicationreviewcommittee/renewapplication',
         });
@@ -2475,7 +2482,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ minWidth: 110, height: '40px' }}
+                sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleRejectedSubmit}
@@ -2487,14 +2494,13 @@ const handleDownloads = async (appDocId, documentTitle) => {
             <Grid item>
               <Button
                 type="button"
-                variant="outlined" color="primary"
-                sx={{ minWidth: 110 }}
-                aria-label="Reset"
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                 onClick={handleApprovedSubmit}
               >
-                {2 <= basicDetailesValues?.reviewApplications?.length
-                  ? 'Recommand for Rejection'
-                  : 'Review the Application'}
+                {2 <= renewalReviews.length
+                  ? 'Recommend for Rejection'
+                  : 'Send Back to Applicant'}
               </Button>
             </Grid>
 
@@ -2509,9 +2515,9 @@ const handleDownloads = async (appDocId, documentTitle) => {
   <CustomTabPanel value={tabValue} index={1}>
 
   {
-     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications?.length > 0 ? (<>
+     renewalReviews.length > 0 ? (<>
     {
-      basicDetailesValues?.reviewApplications.map((element, index)=>(
+      renewalReviews.map((element, index)=>(
       
    
 
@@ -2535,7 +2541,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
 
               >
                 <Typography variant="h6" sx={{ flexGrow: 1 }}>
-                  Reviewed on {dateFormatter(Date.now())}
+                  Reviewed on {dateFormatter(element.created)}
                 </Typography>
                 <IconButton
 

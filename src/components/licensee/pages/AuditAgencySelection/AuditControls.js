@@ -14,9 +14,10 @@ import AuditService from "../../../../service/AuditService/AuditService";
 import AnnualAuditService from "../../../../service/AnnualAuditService/AnnualAuditService";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 
-const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) => {
+const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "", onSavedChange }) => {
   const userName = useSelector((state) => state.jwtAuthentication.username);
   const [checkedIds, setCheckedIds] = useState([]);
+  const [savedIds, setSavedIds] = useState([]);
   const [allExpanded, setAllExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -55,6 +56,46 @@ const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) 
         // Keep empty selection if nothing is saved yet for this schedule.
       });
   }, [useAnnualAuditService, userName, auditScheduleId]);
+
+  // Renewal: show the controls already saved for this licensee. Saving again replaces them.
+  useEffect(() => {
+    if (useAnnualAuditService || !userName) {
+      return undefined;
+    }
+    let cancelled = false;
+    AuditService.getAuditControls(userName)
+      .then((response) => {
+        if (cancelled) {
+          return;
+        }
+        const controls = Array.isArray(response?.data) ? response.data : [];
+        const ids = items
+          .map((item) => item.id)
+          .filter((id) => controls.some((control) => Number(control?.controlId) === id));
+        setSavedIds(ids);
+        // Do not discard boxes ticked while the request was running.
+        setCheckedIds((prev) =>
+          prev.length > 0 ? prev : ids.map((controlId) => ({ controlId, userName }))
+        );
+      })
+      .catch(() => {
+        // Keep the selection empty; the licensee can still tick and save controls.
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useAnnualAuditService, userName]);
+
+  // True only when the ticked controls are exactly the ones stored.
+  const selectionSaved =
+    checkedIds.length > 0 &&
+    checkedIds.length === savedIds.length &&
+    checkedIds.every((item) => savedIds.includes(item.controlId));
+
+  useEffect(() => {
+    onSavedChange?.(selectionSaved);
+  }, [selectionSaved, onSavedChange]);
 
   const toggleAll = () => setAllExpanded((prev) => !prev);
 
@@ -127,16 +168,14 @@ const AuditControls = ({ useAnnualAuditService = false, auditScheduleId = "" }) 
       : AuditService.addNewAuditControl(payload);
 
     saveRequest
-      .then((response) =>
+      .then(() => {
+        setSavedIds(payload.map((item) => item.controlId));
         showAlert({
           messageTitle: "Success",
-          messageContent: resolveAlertMessage(
-            response.data,
-            "Audit controls submitted successfully."
-          ),
+          messageContent: "Audit Controls Selected Successfully.",
           confirmText: "Ok",
-        })
-      )
+        });
+      })
       .catch((err) =>
         showAlert({
           messageTitle: "Error",

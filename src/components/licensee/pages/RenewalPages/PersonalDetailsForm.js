@@ -2698,7 +2698,7 @@ console.log(basicDetailsFormValues.intentAppId)
                     />
                 </Grid>
                 </Grid>
-                <Grid item xs={12} sm={6} sx={{ ml: -2 }}>
+                <Grid item xs={12} sm={6}>
       <InputLabel shrink={false} htmlFor={"nationality"}>
         <Typography variant='body1'>Nationality<span className="req-asterisk">*</span>(8)</Typography>
       </InputLabel>

@@ -16,6 +16,7 @@ import dateFormatter from '../../../global/util/DateFormatter';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
 
@@ -2334,7 +2335,7 @@ const downloads = async (momFile) => {
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ minWidth: '160px', height: '40px', whiteSpace: 'nowrap' }}
+                sx={{ ...approveButton, minWidth: '160px', height: '40px', whiteSpace: 'nowrap' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleApprovedSubmit}
@@ -2345,9 +2346,8 @@ const downloads = async (momFile) => {
             <Grid item>
               <Button
                 type="button"
-                variant="outlined" color="error"
-                sx={{ minWidth: 110 }}
-                aria-label="Reset"
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                onClick={handleRejectedSubmit}
               >
              Rejected The Applicant

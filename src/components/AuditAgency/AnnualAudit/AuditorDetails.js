@@ -15,7 +15,10 @@ import styled from '@emotion/styled';
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
 import useAnnualAuditRoute from '../../global/util/useAnnualAuditRoute';
 import FormWrapper from '../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../global/util/AuditAgencyDetails';
+import findApplicantAuditAgency from '../../global/util/findApplicantAuditAgency';
 import ActionButton from '../../global/common/ActionButton';
+import { rejectButton } from '../../global/common/decisionButtonStyles';
 
 const EMPTY_AUDITOR_ROW = { auditorName: '', certificateType: '', file: null, date: '' };
 const FALLBACK_CERTIFICATE_TYPES = ['ISO 27001', 'CISA'];
@@ -407,11 +410,7 @@ const AuditorDetails = (() => {
                 const selectionList = response.data || [];
                 setAllAuditAgencySelectionList(selectionList);
                 setAllAuditAgencyList((prevAgencyList) => {
-                    const selectedAgency = prevAgencyList.find((agency) =>
-                        selectionList.some(
-                            (item) => String(item.auditAgencyId) === String(agency.auditAgencyId)
-                        )
-                    );
+                    const selectedAgency = findApplicantAuditAgency(prevAgencyList, selectionList, ApplicantUserName);
                     setAudiAgencyFormValues((prev) => ({
                         ...prev,
                         auditAgencyName: selectedAgency?.auditAgencyName || prev.auditAgencyName || 'N/A',
@@ -426,7 +425,7 @@ const AuditorDetails = (() => {
             } catch (fallbackError) {
                 showAlert({
                     messageTitle: 'Error',
-                    messageContent: 'Failed to fetch audit agencies.',
+                    messageContent: 'Failed to fetch the audits assigned to your agency.',
                 });
             }
         } finally {
@@ -613,10 +612,10 @@ const AuditorDetails = (() => {
         setLoading(true);
 
         AnnualAuditService.submitAuditForm(formData)
-            .then((response) =>
+            .then(() =>
                 showAlert({
                     messageTitle: 'Success',
-                    messageContent: response.data,
+                    messageContent: 'Undertaking and Auditor Details Filled Successfully.',
                     confirmText: 'Ok',
                     onConfirm: () => {
                         // Table list route (not the detail route that requires :id)
@@ -642,46 +641,12 @@ const AuditorDetails = (() => {
                     <Grid container spacing={2} direction="column">
                         <Grid item xs={12}>
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ')
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ')
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
                         </Grid>
                         <Grid item sm={6}>
@@ -959,10 +924,10 @@ const AuditorDetails = (() => {
                             <Button
                                 type="button"
                                 onClick={handleReset}
-                                color="inherit"
+
                                 fullWidth
-                                variant="outlined"
-                                sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}
+                                variant="contained"
+                                sx={{ ...rejectButton, minWidth: 110 }}
                             >
                                 Reset
                             </Button>

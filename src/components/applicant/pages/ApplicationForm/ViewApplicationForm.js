@@ -553,24 +553,6 @@ const ViewApplicationForm = () => {
     };
 
 
-    const applicationAuditorControls = (userName) => {
-        
-       
-        if (userName) {
-            const encryptedId = encodeURIComponent(encrypt(userName));
-            navigate(`${rolePath}/applicationform/applicationauditordetails/${encryptedId}`);
-        } else {
-            showAlert({
-                messageTitle: ' NC Auditor Control',
-                messageContent: 'Error in NC Auditor Control, try after some time.',
-                confirmText: 'Ok',
-                enableHeaderCloseBtn: true,
-                disableOutsideKeyDown: true,
-            });
-        }
-    };
-
-
     const [generateDoc, setGenerateDoc] = useState({  
   file: null, 
   fid:'',

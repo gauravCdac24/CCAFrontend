@@ -419,7 +419,7 @@ console.log("applicationCounts=======>",JSON.stringify(applicationCounts))
                     return (
                         <ActionButton
                             label="Approve for audit"
-                            color="info"
+                            color="success"
                             onClick={openApproval}
                         />
                     );

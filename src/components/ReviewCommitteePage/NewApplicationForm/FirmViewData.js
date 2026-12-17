@@ -23,6 +23,8 @@ import dayjs from 'dayjs';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -846,7 +848,7 @@ console.log("dgghgf=-->",checkedRows)
         //console.log(response.data)
           showAlert({
               messageTitle: 'Success',
-              messageContent: response.data,
+              messageContent: REVIEW_SUCCESS_MESSAGE,
               confirmText: 'Ok',
               onConfirm: () => window.location.href = '/applicationreviewcommittee/newapplication',
           });
@@ -900,7 +902,7 @@ console.log("dgghgf=-->",checkedRows)
       .then((response) => {
           showAlert({
               messageTitle: 'Success',
-              messageContent: response.data,
+              messageContent: REVIEW_SUCCESS_MESSAGE,
               confirmText: 'Ok',
               onConfirm: () => window.location.href = '/applicationreviewcommittee/newapplication',
           });
@@ -2134,7 +2136,7 @@ console.log("dgghgf=-->",checkedRows)
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ minWidth: 110, height: '40px' }}
+                sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleRejectedSubmit}
@@ -2146,12 +2148,11 @@ console.log("dgghgf=-->",checkedRows)
             <Grid item>
               <Button
                 type="button"
-                variant="outlined" color="primary"
-                sx={{ minWidth: 110 }}
-                aria-label="Reset"
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                onClick={handleApprovedSubmit}
               >
-               {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommand for Rejection' : 'Review the Application'}
+               {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommend for Rejection' : 'Send Back to Applicant'}
               </Button>
             </Grid>
           </Grid>

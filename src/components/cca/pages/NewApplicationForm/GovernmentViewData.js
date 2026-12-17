@@ -17,6 +17,7 @@ import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import GovernmentAgencyForm from '../../../../service/NewLicenseService/GovernmentAgencyForm';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
 
@@ -1211,7 +1212,7 @@ const handleDownload = async (appDocId, documentTitle) => {
                        <Button
                          type="submit"
                          variant="contained"
-                         sx={{ minWidth: 110, height: '40px' }}
+                         sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                          //onClick={R}
                          aria-label="Submit"
                         onClick={handleRejectedSubmit}
@@ -1222,12 +1223,11 @@ const handleDownload = async (appDocId, documentTitle) => {
                      <Grid item>
                        <Button
                          type="button"
-                         variant="outlined" color="error"
-                         sx={{ minWidth: 110 }}
-                         aria-label="Reset"
+                         variant="contained"
+                         sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                         onClick={handleApprovedSubmit}
                        >
-                  {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommand for Rejection' : 'Rejected'}
+                  {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommend for Rejection' : 'Rejected'}
                        </Button>
                      </Grid>
                    </Grid>
@@ -1267,7 +1267,7 @@ const handleDownload = async (appDocId, documentTitle) => {
 
               >
                 <Typography variant="h6" sx={{ flexGrow: 1 }}>
-                  Reviewed on {dateFormatter(Date.now())}
+                  Reviewed on {dateFormatter(element.created)}
                 </Typography>
                 <IconButton
 

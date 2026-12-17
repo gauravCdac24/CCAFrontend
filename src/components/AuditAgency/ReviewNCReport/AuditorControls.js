@@ -14,6 +14,7 @@ import { styled } from '@mui/material/styles';
 import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import dateFormatter from "../../global/util/DateFormatter";
 import CloseIcon from "@mui/icons-material/Close";
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -657,12 +658,12 @@ const handleAcceptSubmit = (e) => {
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
             <Grid item  >
-              <Button type="submit" fullWidth variant="contained" sx={{ maxWidth: '150px' }} onClick={handleConfrimSubmits} >
-                Send Back
+              <Button type="submit" fullWidth variant="contained" sx={{ ...rejectButton, whiteSpace: 'nowrap' }} onClick={handleConfrimSubmits} >
+                Send Back to Applicant
               </Button>
             </Grid>
             <Grid item  >
-              <Button type="submit" fullWidth variant="contained" color="success" sx={{ maxWidth: '150px' }} onClick={handleAcceptSubmit} >
+              <Button type="submit" fullWidth variant="contained" sx={{ ...approveButton, maxWidth: '150px' }} onClick={handleAcceptSubmit} >
                 Accept NC
               </Button>
             </Grid>

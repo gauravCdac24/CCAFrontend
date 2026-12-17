@@ -42,6 +42,8 @@ import store from '../../store';
 	const CCA_APPROVED_DATA = "/cca-approved-data";
 	const APPROVED_DATA = "/approved-data";
 const VIEWS_FILE = "/views-file";
+const REJECT_PAYMENT_PROOF="/reject-payment-proof";
+const GET_PAYMENT_REJECTION="/get-payment-rejection";
 const GET_ALL_PAYMENT_PROOF_BY_INTENT_ID="/get-payment-verification-by-intent-id";
 const GET_ALL_APPLICATION_TIMELINE="/get-all-application-tumeline";
 const GET_LICENSE_ACQUISITION_WORKFLOW="/get-license-acquisition-workflow";
@@ -222,6 +224,15 @@ const GET_ESIGNED_DOCUMENT_ID="/get-esign-document-id";
 		})
 	}
 
+	const uploadDelayOfRenewalDocument = (userName, file) =>{
+		const form = new FormData();
+		form.append('userName', userName);
+		form.append('file', file);
+		return API.post(NERLICENSE_SERVICE+"/upload-delay-of-renewal-document", form, {
+			headers: { 'content-type': 'multipart/form-data' }
+		})
+	}
+
 	const getApplicationPackage = (userName, intentAppId) =>{
 		return API.get(NERLICENSE_SERVICE+"/get-application-package",{
 			params:{
@@ -347,6 +358,17 @@ const GET_ESIGNED_DOCUMENT_ID="/get-esign-document-id";
 		})
 	}
 
+	const rejectPaymentProof = (intentAppId, reason) => {
+		const formData = new FormData();
+		formData.append("id", encrypt(String(intentAppId)));
+		formData.append("reason", reason);
+		return API.post(NERLICENSE_SERVICE + REJECT_PAYMENT_PROOF, formData);
+	}
+
+	/** Reason and date of the rejection the applicant still has to act on; empty when there is none. */
+	const getPaymentRejection = (intentAppId) =>
+		API.get(NERLICENSE_SERVICE + GET_PAYMENT_REJECTION, { params: { id: encrypt(String(intentAppId)) } });
+
 	const getApplicantPaymentProofByIntentId =  (id) =>{
 		return API.get(NERLICENSE_SERVICE+GET_ALL_PAYMENT_PROOF_BY_INTENT_ID,{
 			params:{
@@ -422,6 +444,9 @@ export default{
 				addAllAprovedJson,
 				viewsFile,
 				getApplicantPaymentProofByIntentId,
+				rejectPaymentProof,
+				getPaymentRejection,
+				uploadDelayOfRenewalDocument,
 				getEsignedDocumentId,
 				getAllApplicationTimelineList,
 				getLicenseAcquisitionWorkflow,

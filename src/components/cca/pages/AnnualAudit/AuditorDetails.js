@@ -10,6 +10,8 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import useAnnualAuditRoute from '../../../global/util/useAnnualAuditRoute';
 import FormWrapper from '../../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../../global/util/AuditAgencyDetails';
+import findApplicantAuditAgency from '../../../global/util/findApplicantAuditAgency';
 import AuditAgency from '../../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../../service/AuditService/AuditService';
@@ -24,6 +26,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import AnnualAuditService from '../../../../service/AnnualAuditService/AnnualAuditService';
 import ActionButton from '../../../global/common/ActionButton';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -49,7 +52,7 @@ const errorMsg = {
 };
 
 const AuditorDetails = (() => {
-    const { userName: ApplicantUserName } = useAnnualAuditRoute();
+    const { userName: ApplicantUserName, auditScheduleId } = useAnnualAuditRoute();
     const location = useLocation();
     const routeReadOnly = location.state?.readOnly === true;
     const [isViewOnly, setIsViewOnly] = useState(routeReadOnly);
@@ -91,7 +94,6 @@ const AuditorDetails = (() => {
 
             // Update the form values
             const updatedValues = {
-                ...audiAgencyFormValues,
                 auditAgencyName: response.data.auditAgencyName ?? audiAgencyFormValues.auditAgencyName,
                 applicantUserName: response.data.applicantUserName ?? audiAgencyFormValues.applicantUserName,
                 intentAppId: response.data.intentAppId ?? audiAgencyFormValues.intentAppId,
@@ -119,7 +121,8 @@ const AuditorDetails = (() => {
                     : audiAgencyFormValues.auditScope,
             };
 
-            setAudiAgencyFormValues(updatedValues);
+            // Merge, so the agency details loaded by the other request are kept
+            setAudiAgencyFormValues((prev) => ({ ...prev, ...updatedValues }));
 
             // Explicitly set fileName and log auditor names
             setFileName(response.data.undertakingFileName || '');
@@ -362,16 +365,17 @@ const AuditorDetails = (() => {
     
     // Fetch audit selection list and update the form
     const fetchAuditSelectionList = (agencyList) => {
-        AnnualAuditService.getAllAuditSelectionList()
+        // An applicant has one selection per audit schedule, so prefer the one for this schedule
+        const request = auditScheduleId
+            ? AnnualAuditService.getAuditAgencySelectionBySchedule(auditScheduleId)
+            : AnnualAuditService.getAllAuditSelectionList();
+        request
             .then((response) => {
                 console.log('Audit Agencies Selection Response:', response.data);
-                const selectionList = response.data || [];
+                const selectionList = [].concat(response.data || []);
                 setAllAuditAgencySelectionList(selectionList);
     
-                // Match selected agency based on `auditAgencyId`
-                const selectedAgency = agencyList.find((agency) =>
-                    selectionList.some((item) => item.auditAgencyId === agency.auditAgencyId)
-                );
+                const selectedAgency = findApplicantAuditAgency(agencyList, selectionList, ApplicantUserName);
     
                 console.log('Selected Agency:', selectedAgency);
     
@@ -541,7 +545,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Approve the Application? You cannot Upload changed Details again. Please verify before the Click the Approved Button.',
+            messageContent: 'Are you sure you want to approve the application? Please verify the details before approving.',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -556,7 +560,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Rejected the Application? You cannot  changed Details again. Please verify before the Click the Rejected Button.',
+            messageContent: 'Are you sure you want to reject the application?',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -605,10 +609,10 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
        
     
 AnnualAuditService.approvedAuditForm(formData)
-            .then((response) =>
+            .then(() =>
                 showAlert({
                     messageTitle: 'Success',
-                    messageContent: response.data,
+                    messageContent: 'CCA Reviewed Undertaking and Auditor Details Successfully.',
                     confirmText: 'Ok',
                     onConfirm: () => window.location.href = '/cca/uploadannualundertakings',
                 })
@@ -717,46 +721,12 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                         <Grid item xs={12}>
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ') // Join multiple numbers with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ') // Join multiple emails with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
 
                         </Grid>
@@ -1051,7 +1021,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         <Button 
             type="submit" 
             variant="contained" 
-            sx={{ minWidth: 110, height: '40px' }} 
+            sx={{ ...approveButton, minWidth: 110, height: '40px' }} 
             onClick={handleApprovedSubmit} 
             aria-label="Approve the request"
         >
@@ -1062,8 +1032,8 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         <Button 
             type="button" 
             variant="contained" 
-            color="error" 
-            sx={{ minWidth: 110, height: '40px', color: '#FFFFFF' }} 
+ 
+            sx={{ ...rejectButton, minWidth: 110, height: '40px' }} 
             onClick={handleRejectedSubmit} 
             aria-label="Reject the request"
         >

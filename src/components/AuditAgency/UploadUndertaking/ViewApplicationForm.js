@@ -13,7 +13,6 @@ import { encrypt } from "../../global/util/EncryptDecrypt";
 import ApplicationType from "../../../service/AdminService/ApplicationType";
 import ApplicationReviewCommittee from "../../../service/RenewLicenseService/ApplicationReviewCommittee";
 import AuditService from "../../../service/AuditService/AuditService";
-import AnnexureService from "../../../service/AnnexureA2Service/AnnexureService";
 
 // Child Components
 import IndividualViewData from "./IndividualViewData";
@@ -128,46 +127,29 @@ const ViewNewApplicationForm = () => {
           })
       );
 
-      const formattedList = await Promise.all(
-        appArray.map(async (value, index) => {
-          let annexureEntry = annexureList.find(
-            (item) => item.userName === value.applicantUserName
-          );
+      const formattedList = appArray.map((value, index) => {
+        // The list only has active annexures: submitting the auditor remarks makes one inactive.
+        // Annual audit annexures have their own page.
+        const annexureRemarksPending = annexureList.some(
+          (item) => item.userName === value.applicantUserName && !item.auditScheduleId
+        );
 
-          if (
-            !annexureEntry &&
-            normalizeStatus(value.applicationCurrentStatus) ===
-              normalizeStatus(APP_STATUS.APPROVE_FROM_CCA)
-          ) {
-            try {
-              const annexureRes = await AnnexureService.getAnnexureMainByUsername(
-                value.applicantUserName
-              );
-              annexureEntry = annexureRes?.data;
-            } catch {
-              annexureEntry = null;
-            }
-          }
+        const typeObj = appTypes.find(
+          (item) => item.appTypeMasterId === parseInt(value.applicationType)
+        );
 
-          const typeObj = appTypes.find(
-            (item) => item.appTypeMasterId === parseInt(value.applicationType)
-          );
-
-          return {
-            ...value,
-            id: index + 1,
-            applicationInitiatedOn: dateFormatter(value.applicationInitiatedOn),
-            updated: dateFormatter(value.updated),
-            applicationTypeName: typeObj ? typeObj.appType : "NA",
-            auditorTracker: annexureEntry
-              ? annexureEntry.auditorTracker
-              : "NOT FOUND",
-            undertakingFilled: Boolean(
-              undertakingFilledByUser[value.applicantUserName]
-            ),
-          };
-        })
-      );
+        return {
+          ...value,
+          id: index + 1,
+          applicationInitiatedOn: dateFormatter(value.applicationInitiatedOn),
+          updated: dateFormatter(value.updated),
+          applicationTypeName: typeObj ? typeObj.appType : "NA",
+          annexureRemarksPending,
+          undertakingFilled: Boolean(
+            undertakingFilledByUser[value.applicantUserName]
+          ),
+        };
+      });
 
       setAllApplicationFormList(formattedList);
     } catch (error) {
@@ -246,7 +228,7 @@ const ViewNewApplicationForm = () => {
             applicationCurrentStatus,
             applicantUserName,
             applicationType,
-            auditorTracker,
+            annexureRemarksPending,
             undertakingFilled,
           } = params.row;
 
@@ -261,13 +243,10 @@ const ViewNewApplicationForm = () => {
                   onClick={() => viewApplicationForms(applicationType, applicantUserName)}
               />
 
-              {/* 2. Annexure View */}
-              {isAnnexureReviewStatus(applicationCurrentStatus) &&
-                (auditorTracker == null ||
-                  auditorTracker === "NOT FOUND" ||
-                  parseInt(auditorTracker, 10) < 18) && (
+              {/* 2. Annexure remarks, until they are submitted */}
+              {isAnnexureReviewStatus(applicationCurrentStatus) && annexureRemarksPending && (
                 <ActionButton
-                    label="View Annexure-A2"
+                    label="Fill Annexure Remarks"
                     color="success"
                     onClick={() => handleEncryptedNavigate(applicantUserName, "annexurea")}
                 />

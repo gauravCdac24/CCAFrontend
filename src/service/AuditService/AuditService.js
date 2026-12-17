@@ -37,6 +37,7 @@ const CHANGE_APPLICANT_TO_REVIEWE="/reviewer-remarks-by-applicant";
 const APPLICATION_REJECTED="/review-by-cca";
 const CCA_SEND_BACK_TO_APPLICANT="/cca-send-back-to-applicant";
 const APPLICATION_AUDIT_CONTROL="/save-audit-control";
+const GET_AUDIT_CONTROLS="/audit-controls";
 const GET_ALL_APPLICANT_BY_USERNAME="/get-All-Audit-Report-Criteria-Details";
    const VIEW_FILE="/downloadFile";
    const VIEW_FILES="/downloadFiles";
@@ -123,7 +124,11 @@ const getAllAuditSelectionList = () =>{
 }
 
 const getAllAuditSelectionByUsername = (username) =>{
-    return API.get(AUDIT_SERVICE+GET_ALL_DETAILS_BY_USERNAME+"/"+encrypt(username));
+    return API.get(AUDIT_SERVICE+GET_ALL_DETAILS_BY_USERNAME,{
+		params:{
+			userId:encrypt(username)
+		}
+	});
 }
 
 const getAuditorApplicationbyApplicatantUserName = (userName) =>{
@@ -278,6 +283,14 @@ const ccaSendBackToApplicant = (obj) => {
 
 const addNewAuditControl = (obj) =>{
 	return API.post(AUDIT_SERVICE+APPLICATION_AUDIT_CONTROL,obj)
+}
+
+const getAuditControls = (userName) =>{
+	return API.get(AUDIT_SERVICE+GET_AUDIT_CONTROLS,{
+		params:{
+			userName
+		}
+	})
 }
 
 const getByApplicantUserNames= (userName) =>{
@@ -569,6 +582,7 @@ export default{
 				applicationRejected,
 				ccaSendBackToApplicant,
 				addNewAuditControl,
+				getAuditControls,
 				getByApplicantUserNames,
 				changeTheStatusOfApplication,
 				getByApplicantActionTaken,

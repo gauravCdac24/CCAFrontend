@@ -22,6 +22,7 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import dateFormatter from "../../../global/util/DateFormatter";
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const FirmViewData = (props) => {
   const { id } = useParams();
@@ -2864,7 +2865,7 @@ const FirmViewData = (props) => {
                       <Button
                         type="submit"
                         variant="contained"
-                        sx={{ maxWidth: "120px", height: "40px" }}
+                        sx={{ ...approveButton, maxWidth: "120px", height: "40px" }}
                         //onClick={R}
                         aria-label="Submit"
                         onClick={handleRejectedSubmit}
@@ -2875,8 +2876,8 @@ const FirmViewData = (props) => {
                     <Grid item>
                       <Button
                         type="button"
-                        variant="outlined" color="error"
-                        sx={{ minWidth: 110 }}
+                        variant="contained"
+                        sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                         aria-label="Reject"
                         onClick={handleApprovedSubmit}
                       >

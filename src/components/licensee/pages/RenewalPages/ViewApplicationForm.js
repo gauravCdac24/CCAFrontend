@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Grid, Switch, Typography } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, Box, Button, Typography } from '@mui/material';
+import { CategoryOutlined, ChecklistOutlined, EventAvailableOutlined, UpdateOutlined } from '@mui/icons-material';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
-import CustomTable from '../../../global/util/CustomTable';
+import { getNextStepLabel, getStatusLabel } from '../../../global/util/applicationStatusFlow';
 import { useNavigate } from 'react-router-dom';
 import { encrypt,decrypt } from '../../../global/util/EncryptDecrypt';
 import RoleService from '../../../../service/AdminService/RoleService';
@@ -22,7 +22,6 @@ import IntentService from '../../../../service/AdminService/IntentService';
 import { setApplicationDetails } from '../../../../store/LicenseApplication/Reducer';
 import UploadDocuments from '../InPrincipleApproval/UploadDocuments';
 import AuditAgencySelection from '../AuditAgencySelection/AuditAgencySelection';
-import ChecklistIcon from '@mui/icons-material/Checklist';
 import Esign from '../../../global/pages/Esign';
 import CallComponent from '../../../global/common/CallComponent/CallComponent';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -34,7 +33,11 @@ import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/L
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 import OfflinePaymentPage from '../../../applicant/pages/ApplicationForm/OfflinePaymentPage';
 import RenewApplicationForm from '../../../../service/RenewLicenseService/ApplicationForm';
-import ActionButton from '../../../global/common/ActionButton';
+import RenewalGuide from './RenewalGuide';
+import { categoryForAppType } from '../../../applicant/pages/Dashboard/applicationJourney';
+import { cardSx, LicenseDetail, LicenseSummaryCard, StatusChip } from '../licenseCards';
+
+const WINDOW_SEVERITY = { NORMAL: 'info', LATE: 'warning', EXTENDED: 'warning', BLOCKED: 'error' };
 
 const calendarDay = (value) => {
     if (value == null || value === '') {
@@ -76,6 +79,7 @@ const isBeforeExtensionClose = (extensionUntil, now) => {
 const ViewApplicationForm = () => {
     const [allApplicationFormList, setAllApplicationFormList] = useState([]);
     const [isLoading, setLoading] = useState(false);
+    const [listState, setListState] = useState('loading');
     const [isAppTypeFound, setAppTypeFound] = useState(false);
     const label = { inputProps: { 'aria-label': 'Switch' } };
     const navigate = useNavigate();
@@ -186,8 +190,10 @@ const ViewApplicationForm = () => {
                    
                     setAllApplicationFormList([formattedIntentApp]); 
                 }
+                setListState('loaded');
             })
             .catch((err) => {
+                setListState('failed');
                // setAllApplicationFormList([]); 
             })
             .finally(() => {
@@ -268,7 +274,6 @@ const ViewApplicationForm = () => {
     });
     const [activeStep, setActiveStep] = useState(0);
  
-    const [steps, setSteps] = useState([]); // Store steps based on application type
 
     const dispatch = useDispatch();
     dispatch(setApplicationDetails({applicationType: applicationType.appTypeMasterId}))
@@ -400,120 +405,18 @@ const ViewApplicationForm = () => {
     };
 
 
-    const applicationAuditorControls = (userName) => {
-        
-       
-        if (userName) {
-            const encryptedId = encodeURIComponent(encrypt(userName));
-            navigate(`${rolePath}/renewallicense/applicationauditordetails/${encryptedId}`);
-        } else {
+    const handleDownload = async (intentAppId) => {
+        const services = { 1: ApplicationForm, 2: FirmApplicationForm, 3: FirmApplicationForm, 4: GovernmentAgencyForm };
+        try {
+            const response = await services[applicationType.appTypeMasterId].generatePdf(intentAppId);
+            saveDownloadedFile(response.data, response.headers?.['content-type'], 'ApplicationForm.pdf');
+        } catch (error) {
+            console.error('Error downloading application form:', error);
             showAlert({
-                messageTitle: ' NC Auditor Control',
-                messageContent: 'Error in NC Auditor Control, try after some time.',
+                messageTitle: 'Download Error',
+                messageContent: 'Failed to download the application form.',
                 confirmText: 'Ok',
-                enableHeaderCloseBtn: true,
-                disableOutsideKeyDown: true,
             });
-        }
-    };
-
-
-    const renderIndividualViewData = async(intentId) => {
-        try {
-            //alert(intentId)
-             const response = await ApplicationForm.generatePdf(intentId);
-             
-             // Create a blob from the response data
-             const blob = new Blob([response.data], { type: response.headers['content-type'] });
-             
-             // Create a link element
-             const link = document.createElement('a');
-             link.href = window.URL.createObjectURL(blob);
-             
-             // Extract the filename from the Content-Disposition header
-             const contentDisposition = response.headers['content-disposition'];
- 
-             console.log(JSON.stringify(contentDisposition))
- 
-         
-     
-             link.setAttribute('download', "filename");
-             document.body.appendChild(link);
-             link.click();
-             link.parentNode.removeChild(link);
-         } catch (error) {
-             console.error('Error downloading file:', error);
-         }
-    };
-    
-    const renderFirmViewData = async(intentId) => {
-        try {
-           // alert(intentId)
-             const response = await FirmApplicationForm.generatePdf(intentId);
-             
-             // Create a blob from the response data
-             const blob = new Blob([response.data], { type: response.headers['content-type'] });
-             
-             // Create a link element
-             const link = document.createElement('a');
-             link.href = window.URL.createObjectURL(blob);
-             
-             // Extract the filename from the Content-Disposition header
-             const contentDisposition = response.headers['content-disposition'];
- 
-             console.log(JSON.stringify(contentDisposition))
- 
-         
-     
-             link.setAttribute('download', "filename");
-             document.body.appendChild(link);
-             link.click();
-             link.parentNode.removeChild(link);
-         } catch (error) {
-             console.error('Error downloading file:', error);
-         }
-    };
-    
-    const renderGovernmentViewData = async(intentId) => {
-        try {
-           // alert(intentId)
-             const response = await GovernmentAgencyForm.generatePdf(intentId);
-             
-             // Create a blob from the response data
-             const blob = new Blob([response.data], { type: response.headers['content-type'] });
-             
-             // Create a link element
-             const link = document.createElement('a');
-             link.href = window.URL.createObjectURL(blob);
-             
-             // Extract the filename from the Content-Disposition header
-             const contentDisposition = response.headers['content-disposition'];
- 
-             console.log(JSON.stringify(contentDisposition))
- 
-         
-     
-             link.setAttribute('download', "filename");
-             document.body.appendChild(link);
-             link.click();
-             link.parentNode.removeChild(link);
-         } catch (error) {
-             console.error('Error downloading file:', error);
-         }
-    };
-    
-    const handleDownload = (intentAppId) => {
-        //alert(intentAppId)
-        switch (applicationType.appTypeMasterId) {
-            case 1:
-                return renderIndividualViewData(intentAppId);
-            case 2:
-            case 3:
-                return renderFirmViewData(intentAppId);
-            case 4:
-                return renderGovernmentViewData(intentAppId);
-            default:
-                return <Typography variant="h6">Unknown step</Typography>;
         }
     };
 
@@ -856,190 +759,96 @@ const ViewApplicationForm = () => {
    
     
 
-    const columns = useMemo(
-        () => [
-            { field: 'id', headerName: 'Sl. No.', resizable: false, width: 80 },
-            { field: 'applicationType', headerName: 'Application Type Name', resizable: false, width: 150 },
-            { field: 'created', headerName: 'Submitted', resizable: false, width: 150 },
-            { field: 'updated', headerName: 'Updated', resizable: false, width: 150 },
-            {
-                field: 'status',
-                headerName: 'Status',
-                resizable: false,
-                width: 100,
-            },
-            {
-                field: 'action',
-                headerName: 'Action',
-                resizable: false,
-                minWidth: 200,
-                sortable: false,
-                renderCell: (params) => {
-                    
-                    const actionButtons = [];
-                    //console.log('Row Status:', params.row.status);
-                    if ( params.row.status !== 'LICENSE_ISSUED' ) {
-                        actionButtons.push (
-                            <ActionButton
-                                label="View"
-                                color="success"
-                                onClick={() => viewApplicationForm(params.row)}
-                            />,
-                            isPendingAuditAcceptance(params.row.status) ? (
-                            <ActionButton
-                                label="Download Audit Report"
-                                color="info"
-                                onClick={() => handleDownloadAuditReport()}
-                            />
-                            ) : (
-                            <ActionButton
-                                label="Download Application Form"
-                                color="info"
-                                onClick={() => handleDownload(params.row.intentAppId)}
-                            />
-                            ),
-                            isPendingAuditAcceptance(params.row.status) && (
-                            <ActionButton
-                                label="Download Audit Acceptance Form"
-                                color="success"
-                                onClick={() => handleDownloadAuditAcceptanceForm()}
-                            />
-                            )
-                            
-                        );
-                    } 
-                    
-                    if (isPendingAuditAcceptance(params.row.status)) {
-                        const letterUploaded = acceptanceLetterStatus === 'UPLOADED';
-                        actionButtons.push(
-                            <ActionButton
-                                key="acceptance-upload"
-                                label={letterUploaded ? 'Replace Acceptance Letter' : 'Upload Acceptance Letter'}
-                                color="info"
-                                onClick={() => acceptanceFileInputRef.current?.click()}
-                            />
-                        );
-                        if (letterUploaded) {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="acceptance-esign"
-                                    label="eSign Acceptance Letter"
-                                    color="secondary"
-                                    onClick={() => startAcceptanceLetterEsign()}
-                                />
-                            );
-                        }
-                    }
+    /** What can be done with the application now: documents to open, and the licensee's next steps. */
+    const getActions = ({ status, intentAppId, allowedActions = [] }) => {
+        const documents = [];
+        const steps = [];
+        const isIssued = status === 'LICENSE_ISSUED';
+        const isPendingAcceptance = isPendingAuditAcceptance(status);
 
-                    const renewalOpen = isRenewalAvailable() && (
-                        params.row.status === 'LICENSE_ISSUED' || renewalWindow?.window === 'EXTENDED'
-                    );
-                    if (renewalOpen) {
-                        actionButtons.push (
-                            <ActionButton
-                                label="Renewal"
-                                color="info"
-                                onClick={() => handleEditApplicationForm()}
-                            />
-                        );
-                    } 
+        if (!isIssued) {
+            documents.push({ label: 'View Application', onClick: () => viewApplicationForm(application) });
+            if (isPendingAcceptance) {
+                documents.push(
+                    { label: 'Download Audit Report', onClick: handleDownloadAuditReport },
+                    { label: 'Download Audit Acceptance Form', onClick: handleDownloadAuditAcceptanceForm },
+                );
+            } else {
+                documents.push({ label: 'Download Application Form', onClick: () => handleDownload(intentAppId) });
+            }
+        }
 
-                    if (params.row.status === 'Edit Upon Review') {
-                        actionButtons.push (
-                            <ActionButton
-                                label="Edit"
-                                color="info"
-                                onClick={() => handleEditApplicationForm()}
-                            />
-                        );
-                    } 
+        if (isPendingAcceptance) {
+            const letterUploaded = acceptanceLetterStatus === 'UPLOADED';
+            steps.push({
+                label: letterUploaded ? 'Replace Acceptance Letter' : 'Upload Acceptance Letter',
+                onClick: () => acceptanceFileInputRef.current?.click(),
+            });
+            if (letterUploaded) {
+                steps.push({ label: 'eSign Acceptance Letter', onClick: startAcceptanceLetterEsign });
+            }
+        }
+        if (isRenewalAvailable() && (isIssued || renewalWindow?.window === 'EXTENDED')) {
+            steps.push({ label: 'Apply for Renewal', onClick: handleEditApplicationForm });
+        }
+        if (status === 'Edit Upon Review') {
+            steps.push({ label: 'Edit Application', onClick: handleEditApplicationForm });
+        }
+        if (status === 'Submitted') {
+            steps.push({ label: 'Make Payment', onClick: () => handlePaymentApplicationForm(intentAppId) });
+        }
+        if (status === 'Fee Payment') {
+            steps.push({ label: 'Upload Payment Proof', onClick: () => handlePaymentProofForm(intentAppId) });
+        }
+        // After CCA grants in-principle approval, the licensee submits
+        // Bank Guarantee, Agreement and CSR (SRS section 10).
+        if (status === 'IN_PRINCIPLE_APPROVAL_GRANTED' || allowedActions.includes('UPLOAD_LICENSE_DOCUMENTS')) {
+            steps.push({ label: 'Submit Bank Guarantee, Agreement & CSR', onClick: () => uploadRequiredDocuments(intentAppId) });
+        }
+        if (status === 'RECOMANDED_FOR_AUDIT') {
+            steps.push({ label: 'Select Audit Agency', onClick: () => selectAuditAgency(intentAppId) });
+        }
+        if (status === 'NC Issued By Auditor') {
+            steps.push({ label: 'Respond to NC', onClick: () => auditorControls(userName) });
+        }
+        return { documents, steps };
+    };
 
-                    if (params.row.status === 'Submitted') {
-                        actionButtons.push (
-                            <ActionButton
-                                label="Payment"
-                                color="info"
-                                onClick={() => handlePaymentApplicationForm(params.row.intentAppId)}
-                            />
-                        );
-                    } 
+    const application = allApplicationFormList[0];
+    const { documents, steps } = application ? getActions(application) : { documents: [], steps: [] };
+    const canRenew = steps.some((step) => step.label === 'Apply for Renewal');
+    const isIssued = application?.status === 'LICENSE_ISSUED';
+    let nextStep = getNextStepLabel(application?.status);
+    if (isIssued) {
+        nextStep = canRenew ? 'Apply for renewal of your license' : 'Renewal is not open';
+    }
 
-                    if (params.row.status === 'Fee Payment') {
-                        actionButtons.push (
-                            <ActionButton
-                                label="Payment Proof"
-                                color="info"
-                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
-                            />
-                        );
-                    } 
+    // The renewal window also covers an expired license, which the active license details do not.
+    const license = renewalWindow?.licenseId ? renewalWindow : licenseDetails;
+    const licenseStatus = licenseDetails.status || (renewalWindow?.daysLeft < 0 ? 'Expired' : '');
+    const showRenewalGuide = () => {
+        showAlert({
+            messageTitle: 'Renewal: Steps & Documents',
+            messageContent: (
+                <RenewalGuide
+                    username={userName}
+                    category={categoryForAppType(applicationType.appTypeMasterId)}
+                    status={application?.status}
+                    delayDocumentRequired={renewalWindow?.delayDocumentRequired}
+                />
+            ),
+            confirmText: 'Close',
+            enableHeaderCloseBtn: true,
+            fullWidth: true,
+            maxWidth: 'lg',
+        });
+    };
 
-
-                    // After CCA grants in-principle approval, the licensee submits
-                    // Bank Guarantee, Agreement and CSR (SRS section 10).
-                    const allowedActions = params.row.allowedActions || [];
-                    if (params.row.status === "IN_PRINCIPLE_APPROVAL_GRANTED"
-                        || allowedActions.includes("UPLOAD_LICENSE_DOCUMENTS")) {
-
-                        actionButtons.push (
-                            <ActionButton
-                                label="Submission of Bank Guarantee, Agreement & CSR"
-                                color="error"
-                                onClick={() => uploadRequiredDocuments(params.row.intentAppId)}
-                            />
-                        );
-
-                    }
-
-                    if(params.row.status === "RECOMANDED_FOR_AUDIT"){
-
-                        actionButtons.push (
-                            <ActionButton
-                                label="Select the Audit Agency"
-                                color="error"
-                                onClick={() => selectAuditAgency(params.row.intentAppId)}
-                            />
-                        );
-
-                    }
-
-                    if(params.row.status === "NC Issued By Auditor"){
-
-                        actionButtons.push (
-                            <ActionButton
-                                label="NC Issued By Auditor"
-                                color="error"
-                                onClick={() => auditorControls(userName)}
-                            />
-                        );
-
-                    }
-
-                    if(params.row.status === "Review NC Report"){
-
-                        actionButtons.push (
-                            <ActionButton
-                                label="Review NC Report"
-                                color="error"
-                                onClick={() => applicationAuditorControls(userName)}
-                            />
-                        );
-
-                    }
-
-
-                    return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>{actionButtons}</Box>;
-
-                },
-            },
-        ],
-        [allApplicationFormList, licenseDetails, renewalWindow, clock, acceptanceLetterStatus]
-    );
-    
+    const isReady = isAppTypeFound && listState !== 'loading';
 
     return (
         <>
-            <LoaderProgress open={isLetterBusy} />
+            <LoaderProgress open={isLetterBusy || isLoading || !isReady} />
             <input
                 ref={acceptanceFileInputRef}
                 type="file"
@@ -1047,7 +856,89 @@ const ViewApplicationForm = () => {
                 hidden
                 onChange={handleAcceptanceFileSelected}
             />
-            <CustomTable columns={columns} rows={allApplicationFormList} hideColumnsForExport={['Action']} pageSizeOptions={[10, 25, 50, 100]} hidePagination={true} hideToolbar={true}/>
+
+            <Box sx={{ width: '100%', maxWidth: 1040, mx: 'auto', mt: 2, mb: 3, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 3 }}>
+                <Button
+                    type="button"
+                    variant="contained"
+                    startIcon={<ChecklistOutlined />}
+                    onClick={showRenewalGuide}
+                    sx={{ justifySelf: 'start', textTransform: 'none' }}
+                >
+                    Steps &amp; Documents
+                </Button>
+
+                {license?.licenseId && (
+                    <LicenseSummaryCard
+                        title="Current License"
+                        status={licenseStatus}
+                        serialNo={license.serialNo}
+                        issueDate={license.issueDate}
+                        expiryDate={license.expiryDate}
+                    >
+                        {renewalWindow?.message && WINDOW_SEVERITY[renewalWindow.window] && (
+                            <Alert severity={WINDOW_SEVERITY[renewalWindow.window]} sx={{ mx: { xs: 2, sm: 3 }, mb: { xs: 2, sm: 3 } }}>
+                                {renewalWindow.message}
+                            </Alert>
+                        )}
+                    </LicenseSummaryCard>
+                )}
+
+                {isReady && application && (
+                    <Box component="section" aria-labelledby="applicationTitle" sx={cardSx}>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, px: { xs: 2, sm: 3 }, py: 2, borderBottom: 1, borderColor: 'tablecolor.border' }}>
+                            <Typography component="h2" variant="h6" id="applicationTitle">
+                                {isIssued ? 'License Application' : 'Renewal Application'}
+                            </Typography>
+                            <StatusChip status={application.status} label={getStatusLabel(application.status)} />
+                        </Box>
+
+                        <Box component="dl" sx={{ m: 0, p: { xs: 2, sm: 3 }, display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(3, minmax(0, 1fr))' } }}>
+                            <LicenseDetail icon={CategoryOutlined} label="Application Type">{application.applicationType}</LicenseDetail>
+                            <LicenseDetail icon={EventAvailableOutlined} label="Submitted On">{application.created || 'N/A'}</LicenseDetail>
+                            <LicenseDetail icon={UpdateOutlined} label="Last Updated">{application.updated || 'N/A'}</LicenseDetail>
+                        </Box>
+
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, px: { xs: 2, sm: 3 }, py: 2, backgroundColor: 'bodycolor.main', color: 'bodycolor.text' }}>
+                            <Box sx={{ flex: '1 1 240px', minWidth: 0 }}>
+                                <Typography variant="body2">Next Step</Typography>
+                                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{nextStep}</Typography>
+                            </Box>
+                            {steps.length > 0 && (
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                                    {steps.map(({ label, onClick }) => (
+                                        <Button key={label} type="button" variant="contained" onClick={onClick} sx={{ textTransform: 'none' }}>{label}</Button>
+                                    ))}
+                                </Box>
+                            )}
+                        </Box>
+
+                        {documents.length > 0 && (
+                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, px: { xs: 2, sm: 3 }, py: 2 }}>
+                                {documents.map(({ label, onClick }) => (
+                                    <Button
+                                        key={label}
+                                        type="button"
+                                        variant="outlined"
+                                        onClick={onClick}
+                                        sx={{ textTransform: 'none', color: 'tracker.link', borderColor: 'tracker.link', '&:hover': { color: 'tracker.link', borderColor: 'tracker.link', backgroundColor: 'bodycolor.main' } }}
+                                    >
+                                        {label}
+                                    </Button>
+                                ))}
+                            </Box>
+                        )}
+                    </Box>
+                )}
+
+                {isReady && !application && (
+                    <Box sx={{ ...cardSx, p: 4, textAlign: 'center' }}>
+                        <Typography role="status">
+                            {listState === 'failed' ? 'Unable to load your application. Please try again later.' : 'No application found.'}
+                        </Typography>
+                    </Box>
+                )}
+            </Box>
         </>
     );
 };

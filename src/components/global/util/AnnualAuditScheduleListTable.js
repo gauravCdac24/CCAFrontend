@@ -17,7 +17,7 @@ const ACTION_CONFIG = {
     SUBMIT_REPORT: { label: 'Submit Report', title: 'Submit Audit Report', color: 'success' },
     VERIFY_NC: { label: 'Review NC', title: 'Review NC Report filled by Licensee', color: 'error' },
     ESIGN_REPORT: { label: 'eSign', title: 'eSign acceptance letter', color: 'primary' },
-    APPROVE_SCOPE: { label: 'Approve', title: 'Approve Audit Scope', color: 'primary' },
+    APPROVE_SCOPE: { label: 'Approve', title: 'Approve Audit Scope', color: 'success' },
     REVIEW: { label: 'Review', title: 'Review Annual Audit', color: 'primary' },
     VIEW: { label: 'View', title: 'View', color: 'action' },
 };

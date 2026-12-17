@@ -25,7 +25,9 @@ export const useLicenseIssueDate = (username) => {
     LicenseIssuanceService.getLicenseDetailsByUserName(username)
       .then((res) => {
         if (active) {
-          setLicenseIssueDate(res.data?.issueDate || null);
+          // issueDate holds only the day, so reviews of the fresh application done earlier that day
+          // would count as renewal reviews. The record is created at the moment the licence is granted.
+          setLicenseIssueDate(res.data?.created || res.data?.issueDate || null);
         }
       })
       .catch(() => {

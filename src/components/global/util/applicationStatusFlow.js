@@ -30,6 +30,7 @@ const STATUSES = [
   ["Submitted", "Application Submitted", 1, "Fee Payment by Applicant"],
   ["Application Submitted", "Application Submitted", 1, "Fee Payment by Applicant"],
   ["Fee Payment", "Fee Payment", 1, "Upload of Payment Proof by Applicant"],
+  ["Payment Proof Rejected", "Payment Proof Rejected", 1, "Upload of Corrected Payment Proof by Applicant"],
   ["PaymentProof Recieved", "Payment Proof Received", 2, "Payment Verification by CCA Officer"],
   ["underReview", "Under Review", 3, "Application Scrutiny by Review Committee"],
   ["Edit Upon Review", "Edit Upon Review", 3, "Corrections by Applicant"],

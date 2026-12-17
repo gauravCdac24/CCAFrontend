@@ -2,6 +2,14 @@ import { Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Button, Typography, CircularProgress } from '@mui/material';
+import { approveButton, rejectButton } from '../decisionButtonStyles';
+
+// Popup buttons are given as text only, so their colour follows the text
+const decisionStyle = (text) => {
+  if (/^(approv|grant )/i.test(text)) return approveButton;
+  if (/^(reject|reset$|sen[dt] (back )?to admin)/i.test(text)) return rejectButton;
+  return null;
+};
 
 const MessageBox = ({open, 
                      container, 
@@ -109,8 +117,8 @@ const MessageBox = ({open,
     padding: 2               
   }}>
             <>
-            {buttonOneText !== ''?<Button variant="contained"  sx={{color: 'primary.text', minHeight: 34, backgroundColor: buttonOneColor===''?'primary.main':buttonOneColor}} onClick={handleButtonOne}>{buttonOneText}</Button>:''}
-            {buttonTwoText !== ''?<Button variant="outlined" color="inherit" onClick={handleButtonTwo} autoFocus sx={{color: 'formcolor.text', borderColor: 'tablecolor.border', minHeight: 34, backgroundColor: 'formcolor.main'}}>{buttonTwoText}</Button>: ''}
+            {buttonOneText !== ''?<Button variant="contained"  sx={{color: 'primary.text', minHeight: 34, backgroundColor: buttonOneColor===''?'primary.main':buttonOneColor, ...decisionStyle(buttonOneText)}} onClick={handleButtonOne}>{buttonOneText}</Button>:''}
+            {buttonTwoText !== ''?<Button variant={decisionStyle(buttonTwoText) ? 'contained' : 'outlined'} color="inherit" onClick={handleButtonTwo} autoFocus sx={{color: 'formcolor.text', borderColor: 'tablecolor.border', minHeight: 34, backgroundColor: 'formcolor.main', ...decisionStyle(buttonTwoText)}}>{buttonTwoText}</Button>: ''}
 
             {confirmText !== ''?<Button variant="contained" color="primary" sx={{color: 'primary.text', minHeight: 34}} onClick={handleConfirm}>{confirmText}</Button>:''}
             {closeText !== ''?<Button variant="outlined" color="inherit" onClick={handleClose} autoFocus sx={{color: 'formcolor.text', borderColor: 'tablecolor.border', height: '30px'}}>{closeText}</Button>: ''}

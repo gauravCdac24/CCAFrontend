@@ -14,6 +14,7 @@ import AuditService from "../../../service/AuditService/AuditService";
 import AnnexureA2Main from "../UploadUndertaking/AnnexureA2/AnnexureA2Main";
 import stringToDateFormat from "../../global/util/DateUtil";
 import AuditorsEsignDialog from "./AuditorsEsignDialog";
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 
 const formatScheduleDate = (dateStr) => {
   if (!dateStr) {
@@ -1406,8 +1407,7 @@ const AuditorControls = () => {
                                             <TableCell sx={{ border: 0.5 }}>
                                               <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
                                                 <Button
-                                                  variant="contained"
-                                                  color="primary"
+                                                  variant="contained" sx={{ ...approveButton }}
                                                   disabled={ncReviewRejected || alreadyApproved}
                                                   onClick={(e) => handleApproveData(e, fullControlId)}
                                                 >
@@ -1415,8 +1415,7 @@ const AuditorControls = () => {
                                                 </Button>
 
                                                 <Button
-                                                  variant="contained"
-                                                  color="secondary"
+                                                  variant="contained" sx={{ ...rejectButton }}
                                                   disabled={ncReviewRejected || alreadyApproved}
                                                   onClick={(e) => handleRejectData(e, fullControlId)}
                                                 >

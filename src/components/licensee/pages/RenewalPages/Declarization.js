@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Grid, FormControlLabel, Checkbox, Typography, Button } from '@mui/material';
+import { Alert, Box, Grid, FormControlLabel, Checkbox, Typography, Button } from '@mui/material';
 import PreviewModal from './PreviewModal';
 import showAlert from '../../../global/common/MessageBox/AlertService';
+import DelayOfRenewalUpload, { useDelayDocument } from './DelayOfRenewalUpload';
 import Undertaking from '../../../../service/AdminService/Undertaking';
 import { useSelector } from 'react-redux';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import { useNavigate } from 'react-router-dom';
+import ApplicationPreviewLayout from '../../../global/util/ApplicationPreviewLayout';
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 
 const Declarization = ({ handlePreview, handleNext, handleBack, data }) => {
   const [checkedState, setCheckedState] = useState({});
   const [allUndertakingList, setAllUndertakingList] = useState([]); // Initialize as an array
   const [isLoading, setLoading] = useState(false);
+  const delayDocument = useDelayDocument();
   const [allSubServiceList, setAllSubServiceList] = useState([]);
   const userName = useSelector((state)=>state.jwtAuthentication.username);
   const homePath = useSelector((state)=>state.jwtAuthentication.homePath);
@@ -92,7 +95,7 @@ console.log(allUndertakingList)
             if (response) {
                 showAlert({
                     messageTitle: 'Success',
-                    messageContent: 'Application Form  successful Submitted',
+                    messageContent: 'Application Form Submitted Successfully.',
                     confirmText: 'OK',
                     onConfirm: () => { navigate(homePath || "/licensee/licenseedashboard", { replace: true }); },
                     enableHeaderCloseBtn: true,
@@ -144,13 +147,14 @@ const Yes = () => {
       messageTitle: 'Preview Application Data',
       messageContent: (
         <>
-          <PreviewModal checkedState={checkedState} data={data} />
+          <ApplicationPreviewLayout><PreviewModal checkedState={checkedState} data={data} /></ApplicationPreviewLayout>
         </>
       ),
       confirmText: 'Ok',
       enableHeaderCloseBtn: true,
       disableOutsideKeyDown: true,
-      maxWidth: 'md',
+      maxWidth: 'lg',
+      removeDialogPadding: true,
       fullWidth: true,
       headerButtonText: 'Print PDF',
       onHeaderButtonClick: async ({ contentElement }) => {
@@ -175,8 +179,9 @@ const Yes = () => {
 
   return (
     <Box component="form" noValidate onSubmit={handleFormSubmit}>
-      <Grid container spacing={2}>
-        <Grid item xs={12} sx={{ mt: 2, mb: 1 }}>
+      <DelayOfRenewalUpload delayDocument={delayDocument} />
+      <Grid container spacing={1.5} className="form-check-list">
+        <Grid item xs={12}>
           <Typography variant="h7"><b>Undertakings</b></Typography>
         </Grid>
 
@@ -192,14 +197,19 @@ const Yes = () => {
                     onChange={(event) => handleCheckboxChange(event, filteredItem.undertakingId)}  // Pass undertakingId to handleCheckboxChange
                   />
                 }
-                label={`${index + 1}. ${filteredItem.undertakingsTitle}`}  // Dynamically use the title
+                label={filteredItem.undertakingsTitle}  // Dynamically use the title
               />
             </Grid>
           ))
         }
       </Grid>
 
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 3, ml: 1 }}>
+      <Alert severity="info" sx={{ mt: 2, borderRadius: '10px', typography: 'body1' }}>
+        <b>Note:</b> <br /> 1. Application will proceed once the payment will be verified by CCA. <br />
+        2. Online Submitted application must be submitted physical to CCA office.
+      </Alert>
+
+      <Box className="form-footer" sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Button
           onClick={handleBacks}
           sx={{ mr: 1 }}
@@ -220,7 +230,7 @@ const Yes = () => {
           type="submit"
           variant="contained"
           color="primary"
-          disabled={!allCheckboxesChecked()}  // Enable submit only if all checkboxes are checked
+          disabled={!allCheckboxesChecked() || delayDocument.isMissing}  // Enable submit only if all checkboxes are checked
         >
           Submit Application
         </Button>

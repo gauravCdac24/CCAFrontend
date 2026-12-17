@@ -22,6 +22,7 @@ import dateFormatter from "../../../global/util/DateFormatter";
 import { useParams } from "react-router-dom";
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import GovernmentAgencyForm from "../../../../service/NewLicenseService/GovernmentAgencyForm";
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
   issue: {
@@ -1551,7 +1552,7 @@ const GovernmentViewData = (props) => {
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ maxWidth: "120px", height: "40px" }}
+                sx={{ ...approveButton, maxWidth: "120px", height: "40px" }}
                 //onClick={R}
                 aria-label="Submit"
                 onClick={handleRejectedSubmit}
@@ -1562,13 +1563,12 @@ const GovernmentViewData = (props) => {
             <Grid item>
               <Button
                 type="button"
-                variant="outlined" color="error"
-                sx={{ minWidth: 110 }}
-                aria-label="Reset"
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                 onClick={handleApprovedSubmit}
               >
                 {2 <= basicDetailesValues?.reviewApplications?.length
-                  ? "Recommand for Rejection"
+                  ? "Recommend for Rejection"
                   : "Rejected"}
               </Button>
             </Grid>

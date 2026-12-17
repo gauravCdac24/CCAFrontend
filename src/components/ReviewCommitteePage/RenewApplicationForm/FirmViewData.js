@@ -16,6 +16,7 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from '../../global/common/LoaderProgress';
 import dateFormatter from '../../global/util/DateFormatter';
+import { isRenewalReviewRemark, useLicenseIssueDate } from '../../global/util/renewalReviewRemarks';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -24,6 +25,8 @@ import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import PageActions from '../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -38,6 +41,7 @@ const VisuallyHiddenInput = styled('input')({
 const FirmViewData = () => {
   const {id} = useParams();
    const userName = decrypt(id);
+  const licenseIssueDate = useLicenseIssueDate(userName);
   console.log(userName);
   const routeRootPath = useSelector((state) => state.jwtAuthentication.rolePath);
 
@@ -201,7 +205,10 @@ console.log("licenseDetails=--->",decrypt(licenseDetails))
   
     console.log("Updated basicDetailesValues:", basicDetailesValues); 
   
-  console.log(basicDetailesValues?.reviewApplications)
+  // The renewal uses the same application as the fresh licence, so its older reviews come along too
+  const renewalReviews = (basicDetailesValues?.reviewApplications || []).filter((review) =>
+    isRenewalReviewRemark(review, licenseIssueDate)
+  );
 
 
   const [raj, setRaj] = useState([]);
@@ -873,7 +880,7 @@ console.log("dgghgf=-->",checkedRows)
         //console.log(response.data)
           showAlert({
               messageTitle: 'Success',
-              messageContent: response.data,
+              messageContent: REVIEW_SUCCESS_MESSAGE,
               confirmText: 'Ok',
               onConfirm: () => window.location.href = '/applicationreviewcommittee/renewapplication',
           });
@@ -912,7 +919,7 @@ console.log("dgghgf=-->",checkedRows)
       
       const formData=new FormData();
       checkedRows.isApproved = false;
-      if(2<=  basicDetailesValues?.reviewApplications?.length){
+      if(2 <= renewalReviews.length){
         checkedRows.isRejected = true;
       }
   
@@ -927,7 +934,7 @@ console.log("dgghgf=-->",checkedRows)
       .then((response) => {
           showAlert({
               messageTitle: 'Success',
-              messageContent: response.data,
+              messageContent: REVIEW_SUCCESS_MESSAGE,
               confirmText: 'Ok',
               onConfirm: () => window.location.href = '/applicationreviewcommittee/renewapplication',
           });
@@ -1010,8 +1017,7 @@ console.log("dgghgf=-->",checkedRows)
     
 
     const getButtonText = () => {
-      const applications = basicDetailesValues?.reviewApplications || [];
-      return applications.length >= 2 ? 'Recommand for Rejection' : 'Review the Application';
+      return renewalReviews.length >= 2 ? 'Recommend for Rejection' : 'Send Back to Applicant';
     };
 
 
@@ -2171,7 +2177,7 @@ console.log("dgghgf=-->",checkedRows)
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ minWidth: 110, height: '40px' }}
+                sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleRejectedSubmit}
@@ -2183,9 +2189,8 @@ console.log("dgghgf=-->",checkedRows)
             <Grid item>
   <Button
     type="button"
-    variant="outlined" color="primary"
-    sx={{ minWidth: 110 }}
-    aria-label="Reset"
+    variant="contained"
+    sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
     onClick={handleApprovedSubmit}
   >
    {getButtonText()}
@@ -2200,9 +2205,9 @@ console.log("dgghgf=-->",checkedRows)
   <CustomTabPanel value={tabValue} index={1}>
 
   {
-     basicDetailesValues?.reviewApplications && Array.isArray(basicDetailesValues?.reviewApplications) && basicDetailesValues?.reviewApplications?.length > 0 ? (<>
+     renewalReviews.length > 0 ? (<>
     {
-      basicDetailesValues?.reviewApplications.map((element, index)=>(
+      renewalReviews.map((element, index)=>(
       
    
 

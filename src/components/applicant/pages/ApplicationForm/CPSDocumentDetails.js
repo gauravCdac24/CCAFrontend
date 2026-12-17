@@ -672,7 +672,7 @@ const specificDocs = documents
 
             <Grid container spacing={2} sx={{ mt: 1 }}>
                 <Grid item xs={12} sm={3}>
-                    <Typography variant='h7' sx={{ mt: 5 }}>
+                    <Typography variant='body1' sx={{ mt: { sm: 5 } }}>
                         <b>CPS Document<span className="req-asterisk">*</span></b>
                     </Typography>
                 </Grid>
@@ -750,7 +750,7 @@ const specificDocs = documents
                     <Grid container item xs={12} spacing={2} key={index}>
                         <Grid item xs={12} sm={3}>
                             <InputLabel shrink={false} htmlFor={`pdffile-${index}`}>
-                                <Typography variant='body1' sx={{ mt: 5 }}>
+                                <Typography variant='body1' sx={{ mt: { sm: 5 } }}>
                                     {index + 1}. {item.documentName} Document
                                 </Typography>
                             </InputLabel>
@@ -855,7 +855,7 @@ const specificDocs = documents
                     <>
                         {basicDetailsFormValues.additionalFile.map((record, index) => (
                             <React.Fragment key={index}>
-                                <Grid container spacing={2} sx={{ ml: 1 }}>
+                                <Grid container spacing={2}>
                                     <Grid item xs={12} sm={5}>
                                         <InputLabel shrink={false} htmlFor={`documentTitleName-${index}`}>
                                             <Typography variant='body1'>
@@ -922,7 +922,7 @@ const specificDocs = documents
                                             </Typography>
                                         )}
                                     </Grid>
-                                    <Grid item xs={2} sm={0.5} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', ml: 15 }}>
+                                    <Grid item xs={2} sm={0.5} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', ml: { sm: 2 } }}>
                                         {basicDetailsFormValues.additionalFile.length > 1 && index === basicDetailsFormValues.additionalFile.length - 1 && basicDetailsFormValues.additionalFile.length < MAX_FILES ? (
                                             <>
                                                 <IconButton sx={{ width: '20px', height: '20px', mt: { sm: 2 } }} onClick={handleAddssField}>

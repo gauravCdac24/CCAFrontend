@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import SubServiceMaster from '../../../../service/AdminService/SubServiceMaster';
 import ValidatePattern from '../../../global/util/ValidatePattern';
 import ApplicationReview from '../../../../service/NewLicenseService/ApplicationReview';
+import { REVIEW_TO_APPLICANT_FIELD_MAP } from '../../../global/util/reviewEditableFields';
 
 import AdditionalDetails from './AdditionalDetails';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -26,8 +27,44 @@ const VisuallyHiddenInput = styled('input')({
     border: '0',
 });
 
+const ID_CARD_OPTIONS = [
+    { value: 'passport', label: 'Passport Details' },
+    { value: 'voter', label: "Voter's Identity Details" },
+    { value: 'pan', label: 'Income Tax PAN Details' },
+];
+
+const emptyPassportDetails = {
+    passportName: 'Passport',
+    appDocId: '',
+    passportNo: '',
+    passportIssuingAuthority: '',
+    passportExpiryDate: null,
+    file1: '',
+};
+
+const emptyVoterDetails = {
+    voterCardName: 'VoterCard',
+    appDocId: '',
+    voterIdNo: '',
+    file2: '',
+};
+
+const emptyPanDetails = {
+    panCardName: 'PanCard',
+    appDocId: '',
+    incomeTaxPanNo: '',
+    file3: '',
+};
+
+const hasIdDocument = (file, appDocId) => {
+    if (appDocId) return true;
+    if (!file) return false;
+    if (typeof file === 'string') return file.trim() !== '';
+    return true;
+};
+
 const errorMessages = {
-    atLeastOne: "At least one field must be filled in either Votar Card Details, Pan Card Details and Passport Details.",
+    idCardType: 'Please select ID Card details.',
     creditcardtype: 'Credit Card Type is required.',
     creditCardNo: {
         required: 'Credit Card Number is required.',
@@ -92,6 +129,7 @@ const FinancialDetails = ({handleNext,handleBack, includeBankDetails = false}) =
             file4: '',
  
        },
+        idCardType: '',
         creditcardtype: '',
         creditCardNo: '',
         issuedBy: '',
@@ -145,7 +183,7 @@ const isFieldEnabled = (fieldName) => {
     }
   
     // Find matching field by name
-    const field = applicationReviewData.find((f) => f.fieldName === fieldName);
+    const field = applicationReviewData.find((f) => f.fieldName === fieldName || REVIEW_TO_APPLICANT_FIELD_MAP[f.fieldName] === fieldName);
   
     // Log the field status
     console.log(`Field found for ${fieldName}:`, field);
@@ -166,33 +204,61 @@ const isFieldEnabled = (fieldName) => {
                     const { indivAdditionalDetails, applicationDocument } = response.data;
     
                     // Extract document files based on titles
-                    const passportDoc = applicationDocument.find(doc => doc.documentTitle === 'passportDocument') || {};
-                    const voterDoc = applicationDocument.find(doc => doc.documentTitle === 'idCardDocument') || {};
-                    const panDoc = applicationDocument.find(doc => doc.documentTitle === 'panCardDocument') || {};
-                    const capitalDoc = applicationDocument.find(doc => doc.documentTitle === 'capitalDocument') || {};
+                    const findDocByTitle = (titles) => {
+                        const titleSet = (Array.isArray(titles) ? titles : [titles]).map((t) => String(t).toLowerCase());
+                        return applicationDocument.find((doc) =>
+                            titleSet.includes(String(doc?.documentTitle || '').toLowerCase())
+                        ) || {};
+                    };
+                    const passportDoc = findDocByTitle('passportDocument');
+                    const voterDoc = findDocByTitle(['idCardDocument', 'IdCardDocument', 'voterDocument']);
+                    const panDoc = findDocByTitle(['panCardDocument', 'panDocument']);
+                    const capitalDoc = findDocByTitle('capitalDocument');
+                    // Prefer saved field values over leftover documents from a previous ID type
+                    const hasPassportData = Boolean(
+                        indivAdditionalDetails.passportNo
+                        || indivAdditionalDetails.passportIssuingAuthority
+                        || indivAdditionalDetails.passportExpiryDate
+                    );
+                    const hasVoterData = Boolean(indivAdditionalDetails.voterId);
+                    const hasPanData = Boolean(indivAdditionalDetails.pan);
+                    const idCardType = hasPassportData
+                        ? 'passport'
+                        : hasVoterData
+                            ? 'voter'
+                            : hasPanData
+                                ? 'pan'
+                                : (passportDoc.appDocId || passportDoc.fileName)
+                                    ? 'passport'
+                                    : (voterDoc.appDocId || voterDoc.fileName)
+                                        ? 'voter'
+                                        : (panDoc.appDocId || panDoc.fileName)
+                                            ? 'pan'
+                                            : '';
     
                     // Set the form values
                     setBasicDetailsFormValues({
-                        passportDetails: {
+                        idCardType,
+                        passportDetails: idCardType === 'passport' ? {
                             passportName: 'Passport',
                             passportNo: indivAdditionalDetails.passportNo || '',
                             passportIssuingAuthority: indivAdditionalDetails.passportIssuingAuthority || '',
                             passportExpiryDate: indivAdditionalDetails.passportExpiryDate || null,
-                            file1: passportDoc.fileName || '', // Set file name for passport
-                            appDocId:passportDoc.appDocId || '',
-                        },
-                        CardDetails: {
+                            file1: passportDoc.fileName || '',
+                            appDocId: passportDoc.appDocId || '',
+                        } : { ...emptyPassportDetails },
+                        CardDetails: idCardType === 'voter' ? {
                             voterCardName: 'VoterCard',
                             voterIdNo: indivAdditionalDetails.voterId || '',
                             file2: voterDoc.fileName || '',
-                            appDocId:voterDoc.appDocId || '',
-                        },
-                        PanCardDetails: {
+                            appDocId: voterDoc.appDocId || '',
+                        } : { ...emptyVoterDetails },
+                        PanCardDetails: idCardType === 'pan' ? {
                             panCardName: 'PanCard',
                             incomeTaxPanNo: indivAdditionalDetails.pan || '',
                             file3: panDoc.fileName || '',
-                            appDocId:panDoc.appDocId || '',
-                        },
+                            appDocId: panDoc.appDocId || '',
+                        } : { ...emptyPanDetails },
                         ProfessionalDetails: {
                             capitalName: 'Capital',
                             capital: indivAdditionalDetails.indivCapital || '',
@@ -209,10 +275,10 @@ const isFieldEnabled = (fieldName) => {
                         indivAdditionalDetailsId:indivAdditionalDetails.indivAdditionalDetailsId || '',
                     });
     
-                    // Set the file name display for passport document
-                    setFileName1(passportDoc.fileName || '');
-                    setFileName2(voterDoc.fileName || '');
-                    setFileName3(panDoc.fileName || '');
+                    // Show only the selected ID card document name
+                    setFileName1(idCardType === 'passport' ? (passportDoc.fileName || '') : '');
+                    setFileName2(idCardType === 'voter' ? (voterDoc.fileName || '') : '');
+                    setFileName3(idCardType === 'pan' ? (panDoc.fileName || '') : '');
                     setFileName4(capitalDoc.fileName || '');
                 })
                 .catch((err) => {
@@ -283,6 +349,45 @@ const handleChange = (e) => {
                 };
         }
     });
+};
+
+const handleIdCardTypeChange = (event) => {
+    const { value } = event.target;
+
+    setBasicDetailsFormValues((prevState) => ({
+        ...prevState,
+        idCardType: value,
+        passportDetails: value === 'passport' ? prevState.passportDetails : { ...emptyPassportDetails },
+        CardDetails: value === 'voter' ? prevState.CardDetails : { ...emptyVoterDetails },
+        PanCardDetails: value === 'pan' ? prevState.PanCardDetails : { ...emptyPanDetails },
+    }));
+
+    if (value !== 'passport') {
+        setFileName1('');
+        setFileInputKey1(Date.now());
+    }
+    if (value !== 'voter') {
+        setFileName2('');
+        setFileInputKey2(Date.now() + 1);
+    }
+    if (value !== 'pan') {
+        setFileName3('');
+        setFileInputKey3(Date.now() + 2);
+    }
+
+    setFormErrors((prevErrors) => ({
+        ...prevErrors,
+        idCardType: '',
+        general: '',
+        passportNo: '',
+        passportIssuingAuthority: '',
+        passportExpiryDate: '',
+        file1: '',
+        voterIdNo: '',
+        file2: '',
+        incomeTaxPanNo: '',
+        file3: '',
+    }));
 };
 
 // Handle Date changes
@@ -492,39 +597,40 @@ const handleFileChange4 = (e) => {
     const validateForm = (basicDetailsFormValues) => {
         const errors = {};
 
-        const cardDetails = basicDetailsFormValues.CardDetails;
-    const panCardDetails = basicDetailsFormValues.PanCardDetails;
-    const professionalDetails = basicDetailsFormValues.ProfessionalDetails;
+        if (!basicDetailsFormValues.idCardType) {
+            errors.idCardType = errorMessages.idCardType;
+        } else if (basicDetailsFormValues.idCardType === 'passport') {
+            const passportDetails = basicDetailsFormValues.passportDetails;
+            if (!passportDetails.passportNo) errors.passportNo = errorMessages.passportNo;
+            if (!passportDetails.passportIssuingAuthority) errors.passportIssuingAuthority = errorMessages.passportIssuingAuthority;
+            if (!passportDetails.passportExpiryDate || !dayjs(passportDetails.passportExpiryDate).isValid()) {
+                errors.passportExpiryDate = errorMessages.passportExpiryDate.required;
+            } else if (!dayjs(passportDetails.passportExpiryDate).isAfter(dayjs(), 'day')) {
+                errors.passportExpiryDate = errorMessages.passportExpiryDate.past;
+            }
+            if (!hasIdDocument(passportDetails.file1, passportDetails.appDocId)) errors.file1 = errorMessages.file1;
+        } else if (basicDetailsFormValues.idCardType === 'voter') {
+            const cardDetails = basicDetailsFormValues.CardDetails;
+            if (!cardDetails.voterIdNo) errors.voterIdNo = errorMessages.voterIdNo;
+            if (!hasIdDocument(cardDetails.file2, cardDetails.appDocId)) errors.file2 = errorMessages.file2;
+        } else if (basicDetailsFormValues.idCardType === 'pan') {
+            const panCardDetails = basicDetailsFormValues.PanCardDetails;
+            if (!panCardDetails.incomeTaxPanNo) errors.incomeTaxPanNo = errorMessages.incomeTaxPanNo;
+            if (!hasIdDocument(panCardDetails.file3, panCardDetails.appDocId)) errors.file3 = errorMessages.file3;
+        }
 
-    const isCardDetailsEmpty = !cardDetails.appDocId && !cardDetails.voterIdNo && !cardDetails.file2;
-    const isPanCardDetailsEmpty = !panCardDetails.appDocId && !panCardDetails.incomeTaxPanNo && !panCardDetails.file3;
-    const isProfessionalDetailsEmpty = !professionalDetails.appDocId && !professionalDetails.capital && !professionalDetails.file4;
-
-    if (isCardDetailsEmpty && isPanCardDetailsEmpty && isProfessionalDetailsEmpty) {
-        errors.general = errorMessages.atLeastOne; // General error if all are empty
-    }
-        
-      
         if (!basicDetailsFormValues.ispName) errors.ispName = errorMessages.ispName;
       
           if (!/^https?:\/\/[^\s]+$/.test(basicDetailsFormValues.webPageURL)) {
             errors.webPageURL = errorMessages.webPageURL.format;
         }
 
-        const passportExpiry = basicDetailsFormValues.passportDetails?.passportExpiryDate;
-        if (passportExpiry) {
-            if (!dayjs(passportExpiry).isValid()) {
-                errors.passportExpiryDate = errorMessages.passportExpiryDate.required;
-            } else if (!dayjs(passportExpiry).isAfter(dayjs(), 'day')) {
-                errors.passportExpiryDate = errorMessages.passportExpiryDate.past;
-            }
-        }
-        
         // Validate Professional Details
         if (!basicDetailsFormValues.ProfessionalDetails.capital) errors.capital = errorMessages.capital;
     
-        //
-        if (!basicDetailsFormValues.ProfessionalDetails.file4) errors.file4 = errorMessages.file4;
+        if (!hasIdDocument(basicDetailsFormValues.ProfessionalDetails.file4, basicDetailsFormValues.ProfessionalDetails.appDocId)) {
+            errors.file4 = errorMessages.file4;
+        }
     
         return errors;
     };
@@ -563,47 +669,61 @@ const handleFileChange4 = (e) => {
     formData.append('useName', userName);
     formData.append('indivAdditionalDetailsId', basicDetailsFormValues.indivAdditionalDetailsId);
 
+    const selectedIdCard = basicDetailsFormValues.idCardType;
+    const passportDetails = selectedIdCard === 'passport'
+        ? basicDetailsFormValues.passportDetails
+        : emptyPassportDetails;
+    const voterDetails = selectedIdCard === 'voter'
+        ? basicDetailsFormValues.CardDetails
+        : emptyVoterDetails;
+    const panDetails = selectedIdCard === 'pan'
+        ? basicDetailsFormValues.PanCardDetails
+        : emptyPanDetails;
+
     // Append nested passport details
-    formData.append('passportappDocId', basicDetailsFormValues.passportDetails.appDocId);
-    formData.append('passportName', basicDetailsFormValues.passportDetails.passportName);
-    formData.append('passportNo', basicDetailsFormValues.passportDetails.passportNo);
-    formData.append('passportIssuingAuthority', basicDetailsFormValues.passportDetails.passportIssuingAuthority);
-    const passportExpiry = basicDetailsFormValues.passportDetails.passportExpiryDate;
+    formData.append('passportappDocId', passportDetails.appDocId);
+    formData.append('passportName', passportDetails.passportName);
+    formData.append('passportNo', passportDetails.passportNo);
+    formData.append('passportIssuingAuthority', passportDetails.passportIssuingAuthority);
+    const passportExpiry = passportDetails.passportExpiryDate;
     formData.append(
         'passportExpiryDate',
         passportExpiry && dayjs(passportExpiry).isValid() ? dayjs(passportExpiry).format('YYYY-MM-DD') : ''
     );
-    if (basicDetailsFormValues.passportDetails.file1) {
-        formData.append('file1', basicDetailsFormValues.passportDetails.file1);
-        formData.append('fileName1',basicDetailsFormValues.passportDetails.file1)
+    if (passportDetails.file1 instanceof File) {
+        formData.append('file1', passportDetails.file1);
+        formData.append('fileName1', passportDetails.file1.name);
     }
 
     // Append nested voter card details
-    formData.append('votarappDocId', basicDetailsFormValues.CardDetails.appDocId);
-    formData.append('voterCardName', basicDetailsFormValues.CardDetails.voterCardName);
-    formData.append('voterIdNo', basicDetailsFormValues.CardDetails.voterIdNo);
-    if (basicDetailsFormValues.CardDetails.file2) {
-        formData.append('file2', basicDetailsFormValues.CardDetails.file2);
-        formData.append('fileName2',basicDetailsFormValues.CardDetails.file2)
+    formData.append('votarappDocId', voterDetails.appDocId);
+    formData.append('voterCardName', voterDetails.voterCardName);
+    formData.append('voterIdNo', voterDetails.voterIdNo);
+    if (voterDetails.file2 instanceof File) {
+        formData.append('file2', voterDetails.file2);
+        formData.append('fileName2', voterDetails.file2.name);
     }
 
     // Append nested PAN card details
-    formData.append('panappDocId', basicDetailsFormValues.PanCardDetails.appDocId);
-    formData.append('panCardName', basicDetailsFormValues.PanCardDetails.panCardName);
-    formData.append('incomeTaxPanNo', basicDetailsFormValues.PanCardDetails.incomeTaxPanNo);
-    if (basicDetailsFormValues.PanCardDetails.file3) {
-        formData.append('file3', basicDetailsFormValues.PanCardDetails.file3);
-        formData.append('fileName3',basicDetailsFormValues.PanCardDetails.file3)
+    formData.append('panappDocId', panDetails.appDocId);
+    formData.append('panCardName', panDetails.panCardName);
+    formData.append('incomeTaxPanNo', panDetails.incomeTaxPanNo);
+    if (panDetails.file3 instanceof File) {
+        formData.append('file3', panDetails.file3);
+        formData.append('fileName3', panDetails.file3.name);
     }
 
     // Append nested professional details
-    formData.append('capitalappDocId', basicDetailsFormValues.ProfessionalDetails.appDocId);
+    formData.append('capitalappDocId', basicDetailsFormValues.ProfessionalDetails.appDocId || '');
     formData.append('capitalName', basicDetailsFormValues.ProfessionalDetails.capitalName);
     formData.append('userName', basicDetailsFormValues.useName);
     formData.append('capital', basicDetailsFormValues.ProfessionalDetails.capital);
-    if (basicDetailsFormValues.ProfessionalDetails.file4) {
-        formData.append('file4', basicDetailsFormValues.ProfessionalDetails.file4);
-        formData.append('fileName4',basicDetailsFormValues.ProfessionalDetails.file4)
+    const capitalFile = basicDetailsFormValues.ProfessionalDetails.file4;
+    if (capitalFile instanceof File) {
+        formData.append('file4', capitalFile);
+        formData.append('fileName4', capitalFile.name);
+    } else if (typeof capitalFile === 'string' && capitalFile.trim()) {
+        formData.append('fileName4', capitalFile);
     }
     console.log(formData)
             // No errors, proceed with form submission
@@ -680,6 +800,12 @@ const handleFileChange4 = (e) => {
                 console.error('Error downloading file:', error);
             }
         };
+
+    const showIdCardDropdown = true;
+    const selectedIdCard = basicDetailsFormValues.idCardType;
+    const showPassportFields = selectedIdCard === 'passport';
+    const showVoterFields = selectedIdCard === 'voter';
+    const showPanFields = selectedIdCard === 'pan';
 
     return (
         <Box component="form" noValidate onSubmit={handleFormSubmit}>
@@ -762,17 +888,43 @@ const handleFileChange4 = (e) => {
                 <Grid item sx={{ mt: 2, mb: 1 }}>
                     <Typography variant='h7'><b>ID Card Details(12,13,14)</b></Typography>
                 </Grid>
-                <Grid item sx={{ mt: 2, mb: 1 }}>
-                {formErrors.general && (
-    <FormHelperText error>{formErrors.general}</FormHelperText>
-)}
-
-</Grid>
             </Grid>
+            {showIdCardDropdown && (
+                <Grid container spacing={2}>
+                    <Grid item xs={12} sm>
+                        <InputLabel shrink={false} htmlFor="idCardType">
+                            <Typography variant='body1'>ID Card Details<span className="req-asterisk">*</span></Typography>
+                        </InputLabel>
+                        <FormControl variant="outlined" size="small" fullWidth margin="dense" error={!!formErrors.idCardType}>
+                            <Select
+                                id="idCardType"
+                                displayEmpty
+                                name="idCardType"
+                                value={selectedIdCard}
+                                onChange={handleIdCardTypeChange}
+                                disabled={!(isFieldEnabled("passportNo") || isFieldEnabled("voterIdNo") || isFieldEnabled("incomeTaxPanNo"))}
+                            >
+                                <MenuItem disabled value="">
+                                    Select ID Card Details
+                                </MenuItem>
+                                {ID_CARD_OPTIONS.map((option) => (
+                                    <MenuItem key={option.value} value={option.value}>
+                                        {option.label}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                            {formErrors.idCardType && <FormHelperText sx={{ ml: 0 }} error>{formErrors.idCardType}</FormHelperText>}
+                        </FormControl>
+                    </Grid>
+                    <Grid item xs={12} sm sx={{ display: { xs: 'none', sm: 'block' } }} />
+                </Grid>
+            )}
+            {showPassportFields && (
+            <>
             <Grid container spacing={2}>
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"passportNo"}>
-                        <Typography variant='body1'>Passport No</Typography>
+                        <Typography variant='body1'>Passport No{showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
                     <TextField
                         name='passportNo'
@@ -792,7 +944,7 @@ const handleFileChange4 = (e) => {
                 </Grid>
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"passportIssuingAuthority"}>
-                        <Typography variant='body1'>Passport Issuing Authority</Typography>
+                        <Typography variant='body1'>Passport Issuing Authority{showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
                     <TextField
                         name='passportIssuingAuthority'
@@ -812,107 +964,106 @@ const handleFileChange4 = (e) => {
                 </Grid>
             </Grid>
             <Grid container spacing={2}>
-    <Grid item xs={12} sm>
-        <InputLabel shrink={false} htmlFor={"passportExpiryDate"}>
-            <Typography variant='body1'>Passport Expiry Date</Typography>
-        </InputLabel>
-        <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <DatePicker
-                id="passportExpiryDate"
-                disablePast
-                minDate={dayjs().add(1, 'day')}
-                name="passportExpiryDate"
-                disabled={!isFieldEnabled("passportExpiryDate")}
-                onChange={(date) => handleDateChange('passportExpiryDate', date)}
-                value={
-                    basicDetailsFormValues.passportDetails.passportExpiryDate
-                    && dayjs(basicDetailsFormValues.passportDetails.passportExpiryDate).isValid()
-                        ? dayjs(basicDetailsFormValues.passportDetails.passportExpiryDate)
-                        : null
-                }
-                slotProps={{
-                    textField: {
-                        size: 'small',
-                        fullWidth: true,
-                        placeholder: "Passport Expiry Date",
-                        error: !!formErrors.passportExpiryDate,
-                        helperText: formErrors.passportExpiryDate || ''
-                    }
-                }}
-                sx={{ mt: 1 }}
-            />
-        </LocalizationProvider>
-    </Grid>
+                <Grid item xs={12} sm>
+                    <InputLabel shrink={false} htmlFor={"passportExpiryDate"}>
+                        <Typography variant='body1'>Passport Expiry Date{showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
+                    </InputLabel>
+                    <LocalizationProvider dateAdapter={AdapterDayjs}>
+                        <DatePicker
+                            id="passportExpiryDate"
+                            disablePast
+                            minDate={dayjs().add(1, 'day')}
+                            name="passportExpiryDate"
+                            disabled={!isFieldEnabled("passportExpiryDate")}
+                            onChange={(date) => handleDateChange('passportExpiryDate', date)}
+                            value={
+                                basicDetailsFormValues.passportDetails.passportExpiryDate
+                                && dayjs(basicDetailsFormValues.passportDetails.passportExpiryDate).isValid()
+                                    ? dayjs(basicDetailsFormValues.passportDetails.passportExpiryDate)
+                                    : null
+                            }
+                            slotProps={{
+                                textField: {
+                                    size: 'small',
+                                    fullWidth: true,
+                                    margin: 'dense',
+                                    placeholder: "Passport Expiry Date",
+                                    error: !!formErrors.passportExpiryDate,
+                                    helperText: formErrors.passportExpiryDate || ''
+                                }
+                            }}
+                        />
+                    </LocalizationProvider>
+                </Grid>
+                <Grid item xs={12} sm>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                        <InputLabel shrink={false} htmlFor={"pdffile"}>
+                            <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
+                        </InputLabel>
+                        {basicDetailsFormValues?.passportDetails?.appDocId && (
+                            <Link
+                                href="#"
+                                variant="body2"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleDownloadClick(basicDetailsFormValues?.passportDetails?.appDocId, "passportDocument");
+                                }}
+                            >
+                                Download
+                            </Link>
+                        )}
+                    </Box>
 
-    <Grid item xs={12} sm>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
-            <InputLabel shrink={false} htmlFor={"pdffile"}>
-                <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB)</Typography>
-            </InputLabel>
-            {basicDetailsFormValues?.passportDetails?.appDocId && (
-                <Link
-                    href="#"
-                    variant="body2"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        handleDownloadClick(basicDetailsFormValues?.passportDetails?.appDocId,"passportDocument");
-                    }}
-                >
-                    Download
-                </Link>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
+                        <Grid item>
+                            <Button
+                                component="label"
+                                variant="contained"
+                                startIcon={<CloudUploadIcon />}
+                            >
+                                Upload file
+                                <VisuallyHiddenInput
+                                    key={fileInputKey1}
+                                    type="file"
+                                    name="file1"
+                                    disabled={!isFieldEnabled("file1")}
+                                    error={!!(formErrors.file1 && formErrors.file1)}
+                                    helperText={formErrors?.file1}
+                                    onChange={handleFileChange1}
+                                />
+                            </Button>
+                        </Grid>
+
+                        <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', px: 2 }}>
+                            {fileName1 && (
+                                <Tooltip title={fileName1} placement="top">
+                                    <Typography variant='body2'
+                                        sx={{
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis',
+                                            textAlign: 'center'
+                                        }}>
+                                        {fileName1}
+                                    </Typography>
+                                </Tooltip>
+                            )}
+                        </Grid>
+                    </Grid>
+
+                    {formErrors.file1 && (
+                        <FormHelperText error>{formErrors.file1}</FormHelperText>
+                    )}
+                </Grid>
+            </Grid>
+            </>
             )}
-        </Box>
 
-        <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
-            <Grid item >
-                <Button
-                    component="label"
-                    variant="contained"
-                    startIcon={<CloudUploadIcon />}
-                >
-                    Upload file
-                    <VisuallyHiddenInput
-                        key={fileInputKey1}
-                        type="file"
-                        name="file1"
-                        disabled={!isFieldEnabled("file1")}
-                        error={!!(formErrors.file1 && formErrors.file1)}
-                        helperText={formErrors?.file1}
-                        onChange={handleFileChange1}
-                    />
-                </Button>
-            </Grid>
-
-            <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                {fileName1 && (
-                    <Tooltip title={fileName1} placement="top">
-                        <Typography variant='body2'
-                            sx={{
-                                display: 'inline-block',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                verticalAlign: 'middle',
-                                textAlign: 'center'
-                            }}>
-                            {fileName1}
-                        </Typography>
-                    </Tooltip>
-                )}
-            </Grid>
-        </Grid>
-
-        {formErrors.file1 && (
-            <FormHelperText error>{formErrors.file1}</FormHelperText>
-        )}
-    </Grid>
-
-</Grid>
-
+            {showVoterFields && (
             <Grid container spacing={2}>
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"firstName"}>
-                        <Typography variant='body1'>Voter’s Identity Card No.</Typography>
+                        <Typography variant='body1'>Voter’s Identity Card No.{showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
 
                     <TextField
@@ -928,13 +1079,14 @@ const handleFileChange4 = (e) => {
                         error={!!(formErrors.voterIdNo && formErrors.voterIdNo)}
                         helperText={formErrors?.voterIdNo}
                         size="small"
+                        margin="dense"
                         inputProps={{ maxLength: 14 }}
                     />
                 </Grid>
                 <Grid item xs={12} sm>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                         <InputLabel shrink={false} htmlFor={"pdffile"}>
-                            <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB)</Typography>
+                            <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.CardDetails?.appDocId && (
                             <Link
@@ -942,7 +1094,7 @@ const handleFileChange4 = (e) => {
                                 variant="body2"
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    handleDownloadClick(basicDetailsFormValues?.CardDetails?.appDocId,"voterDocument");
+                                    handleDownloadClick(basicDetailsFormValues?.CardDetails?.appDocId, "idCardDocument");
                                 }}
                             >
                                 Download
@@ -950,8 +1102,8 @@ const handleFileChange4 = (e) => {
                         )}
                     </Box>
 
-                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
-                        <Grid item >
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
+                        <Grid item>
                             <Button
                                 component="label"
                                 variant="contained"
@@ -968,17 +1120,14 @@ const handleFileChange4 = (e) => {
                                     onChange={handleFileChange2}
                                 />
                             </Button>
-
                         </Grid>
-                        <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', px: 2 }}>
                             {fileName2 && (
                                 <Tooltip title={fileName2} placement="top">
                                     <Typography variant='body2' sx={{
-                                        display: 'inline-block',
                                         whiteSpace: 'nowrap',
                                         overflow: 'hidden',
                                         textOverflow: 'ellipsis',
-                                        verticalAlign: 'middle',
                                         textAlign: 'center'
                                     }}>
                                         {fileName2}
@@ -989,14 +1138,16 @@ const handleFileChange4 = (e) => {
                     </Grid>
 
                     {formErrors.file2 && (
-                                        <FormHelperText error>{formErrors.file2}</FormHelperText>
-                                    )}
+                        <FormHelperText error>{formErrors.file2}</FormHelperText>
+                    )}
                 </Grid>
             </Grid>
+            )}
+            {showPanFields && (
             <Grid container spacing={2}>
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"incomTaxPanNo"}>
-                        <Typography variant='body1'>Income Tax PAN No.</Typography>
+                        <Typography variant='body1'>Income Tax PAN No.{showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                     </InputLabel>
                     <TextField
                         required
@@ -1008,6 +1159,7 @@ const handleFileChange4 = (e) => {
                         helperText={formErrors?.incomeTaxPanNo}
                         placeholder="Income Tax PAN No."
                         fullWidth
+                        margin="dense"
                         value={basicDetailsFormValues.PanCardDetails.incomeTaxPanNo}
                         variant="outlined"
                         size='small'
@@ -1017,7 +1169,7 @@ const handleFileChange4 = (e) => {
                 <Grid item xs={12} sm>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                         <InputLabel shrink={false} htmlFor={"pdffile"}>
-                            <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB)</Typography>
+                            <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.PanCardDetails?.appDocId && (
                             <Link
@@ -1025,7 +1177,7 @@ const handleFileChange4 = (e) => {
                                 variant="body2"
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    handleDownloadClick(basicDetailsFormValues?.PanCardDetails?.appDocId,"panDocument");
+                                    handleDownloadClick(basicDetailsFormValues?.PanCardDetails?.appDocId, "panDocument");
                                 }}
                             >
                                 Download
@@ -1033,8 +1185,8 @@ const handleFileChange4 = (e) => {
                         )}
                     </Box>
 
-                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px' }}>
-                        <Grid item >
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
+                        <Grid item>
                             <Button
                                 component="label"
                                 variant="contained"
@@ -1049,17 +1201,14 @@ const handleFileChange4 = (e) => {
                                     onChange={handleFileChange3}
                                 />
                             </Button>
-
                         </Grid>
-                        <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Grid item xs sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', px: 2 }}>
                             {fileName3 && (
                                 <Tooltip title={fileName3} placement="top">
                                     <Typography variant='body2' sx={{
-                                        display: 'inline-block',
                                         whiteSpace: 'nowrap',
                                         overflow: 'hidden',
                                         textOverflow: 'ellipsis',
-                                        verticalAlign: 'middle',
                                         textAlign: 'center'
                                     }}>
                                         {fileName3}
@@ -1070,12 +1219,11 @@ const handleFileChange4 = (e) => {
                     </Grid>
 
                     {formErrors.file3 && (
-                                        <FormHelperText error>{formErrors.file3}</FormHelperText>
-                                    )}
+                        <FormHelperText error>{formErrors.file3}</FormHelperText>
+                    )}
                 </Grid>
-
-
             </Grid>
+            )}
             <Grid container>
                 <Grid item sx={{ mt: 2, mb: 1 }}>
                     <Typography variant='h7' ><b>ISP Details<span className="req-asterisk">*</span>(15)</b></Typography>

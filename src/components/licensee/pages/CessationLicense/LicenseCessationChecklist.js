@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const MAX_FILE_SIZE_MB = 5; // Maximum file size in MB
 
@@ -291,8 +292,8 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
     <Grid item>
         <Button 
             type="button" 
-            variant="outlined" color="error" 
-            sx={{ minWidth: 110 }} 
+            variant="contained" 
+            sx={{ ...rejectButton, minWidth: 110 }} 
             aria-label="Reset"
             onClick={handleReset}
         >

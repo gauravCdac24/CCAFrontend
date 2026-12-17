@@ -17,6 +17,7 @@ import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import { isRenewalReviewRemark, useLicenseIssueDate } from '../../../global/util/renewalReviewRemarks';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
 
@@ -2315,7 +2316,7 @@ const downloads = async (momFile) => {
           <Grid container spacing={2}>
   <Grid item xs={12}>
     <Typography variant="h6" style={{ marginTop: '10px' }}>
-      CCA Remarks
+      Remarks
     </Typography>
     <TextField
       multiline
@@ -2340,7 +2341,7 @@ const downloads = async (momFile) => {
               <Button
                 type="submit"
                 variant="contained"
-                sx={{ minWidth: '160px', height: '40px', whiteSpace: 'nowrap' }}
+                sx={{ ...approveButton, minWidth: '160px', height: '40px', whiteSpace: 'nowrap' }}
                 //onClick={R}
                 aria-label="Submit"
                onClick={handleApprovedSubmit}
@@ -2351,9 +2352,8 @@ const downloads = async (momFile) => {
             <Grid item>
               <Button
                 type="button"
-                variant="outlined" color="error"
-                sx={{ minWidth: 110 }}
-                aria-label="Reset"
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                onClick={handleRejectedSubmit}
               >
              Rejected The Applicant

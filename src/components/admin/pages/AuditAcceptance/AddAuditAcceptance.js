@@ -14,6 +14,7 @@ import { styled } from '@mui/material/styles';
 import dayjs from 'dayjs';
 import AuditAcceptanceService from '../../../../service/AdminService/AuditAcceptanceService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -287,7 +288,7 @@ const AddAuditAcceptance = () => {
                             </Button>
                         </Grid>
                         <Grid item>
-                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                            <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                 Reset
                             </Button>
                         </Grid>

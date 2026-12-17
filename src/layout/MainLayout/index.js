@@ -2,11 +2,12 @@ import { Box } from "@mui/material";
 import { Header } from "./Header";
 import { Sidebar } from "./Sidebar";
 import { Outlet, useLocation } from "react-router-dom";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import SubHeader from "../../components/global/common/SubHeader";
 import AccessibilityUser from "../../components/global/common/AccessibilityUser";
 import UtilityBar from "../../components/global/common/UtilityBar";
 import BrandHeader from "../../components/global/common/BrandHeader";
+import LoaderProgress from "../../components/global/common/LoaderProgress";
 import Footer from "../../components/global/common/Footer";
 import usePageTracker from "./usePageTracker";
 import { PageActionsContext } from "./PageActions";
@@ -62,7 +63,10 @@ const MainLayout = () => {
                         {!isDashboard && <SubHeader tracker={tracker} actionsRef={setActionsSlot} tableSlot={tableSlot} />}
                         <PageActionsContext.Provider value={actionsSlot}>
                             <TableHeaderSlotContext.Provider value={setTableSlot}>
-                                <Outlet />
+                                {/* Only the page waits for its code: hiding the sidebar mid-animation crashes its Collapse */}
+                                <Suspense fallback={<LoaderProgress open />}>
+                                    <Outlet />
+                                </Suspense>
                             </TableHeaderSlotContext.Provider>
                         </PageActionsContext.Provider>
                     </Box>

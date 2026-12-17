@@ -5,6 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import dayjs from 'dayjs';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
+import { DELAY_DOCUMENT_TITLE } from './DelayOfRenewalUpload';
 import CPSDocService from '../../../../service/AdminService/CPSDocService';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -30,7 +31,7 @@ const errorMessages = {
     file: 'please select the file.',
 };
 
-const STANDARD_DOCUMENT_TITLES = [
+export const STANDARD_DOCUMENT_TITLES = [
     "Balance Sheet",
     "MCA Incorporation Certificate",
     "MoA",
@@ -468,6 +469,7 @@ const isFieldEnabled = (fieldName) => {
                     // Filter and map remaining documents (those not CPSDocument or specificDocs)
                     const otherDocuments = documents.filter(doc => 
                         doc.documentTitle !== "CPSDocument" &&
+                        doc.documentTitle !== DELAY_DOCUMENT_TITLE && // uploaded on the last step
                         !isStandardDocumentTitle(doc.documentTitle)
                     ).map(doc => ({
                         appDocId:doc.appDocId,
@@ -675,23 +677,27 @@ const isFieldEnabled = (fieldName) => {
             </Grid>
             <Grid container spacing={2}>
             <Grid item xs={12} sm>
-            <Button
-                onClick={handleDownload}
-               component="label"
-               variant="contained"
-                sx={{ margin: 1 }} 
-                startIcon={<DownloadIcon />}
-            >
-            Download CPS Template
-            </Button>
-</Grid>
+                    {/* Same height as the upload label, so both buttons are on one line */}
+                    <InputLabel shrink={false} aria-hidden sx={{ visibility: 'hidden', display: { xs: 'none', sm: 'block' } }}>
+                        <Typography variant='body1'>Upload CPS Document (Only PDF and Max allowed size 5 MB)*</Typography>
+                    </InputLabel>
+                    <Box sx={{ mt: 1, py: 1, border: 1, borderColor: 'transparent' }}>
+                        <Button
+                            onClick={handleDownload}
+                            variant="contained"
+                            startIcon={<DownloadIcon />}
+                        >
+                            Download CPS Template
+                        </Button>
+                    </Box>
+                </Grid>
 
                 <Grid item xs={12} sm>
                     <InputLabel shrink={false} htmlFor={"pdffile"}>
                         <Typography variant='body1'>Upload CPS Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                     </InputLabel>
 
-                    <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
+                    <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1 }}>
                         <Grid item >
                             <Button
                                 component="label"
@@ -836,7 +842,7 @@ const isFieldEnabled = (fieldName) => {
                 <>
                  {basicDetailsFormValues.additionalFile.map((record, index) => (
     <React.Fragment key={index}>
-        <Grid container spacing={2} sx={{ ml: 1 }}>
+        <Grid container spacing={2}>
             <Grid item xs={12} sm={5}>
                 <InputLabel shrink={false} htmlFor={`documentTitleName-${index}`}>
                     <Typography variant='body1'>
@@ -905,7 +911,7 @@ const isFieldEnabled = (fieldName) => {
                     </Typography>
                 )}
             </Grid>
-            <Grid item xs={2} sm={0.5} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', ml: 15 }}>
+            <Grid item xs={2} sm={0.5} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', ml: { sm: 2 } }}>
                 {basicDetailsFormValues.additionalFile.length > 1 && index === basicDetailsFormValues.additionalFile.length - 1 && basicDetailsFormValues.additionalFile.length < MAX_FILES ? (
                     <>
                         <IconButton sx={{ width: '20px', height: '20px', mt: { sm: 2 } }} onClick={handleAddssField}>

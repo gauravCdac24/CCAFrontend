@@ -10,6 +10,7 @@ import showAlert from '../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import useAnnualAuditRoute from '../../global/util/useAnnualAuditRoute';
 import FormWrapper from '../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../global/util/AuditAgencyDetails';
 import AuditAgency from '../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../service/AuditService/AuditService';
@@ -20,6 +21,7 @@ import API from '../../../api/ApplicationAPI';
 import { decrypt } from '../../global/util/EncryptDecrypt';
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
 import ActionButton from '../../global/common/ActionButton';
+import { rejectButton } from '../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -388,46 +390,12 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                         <Grid item xs={12}>
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ') // Join multiple numbers with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ') // Join multiple emails with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
 
                         </Grid>
@@ -711,7 +679,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                            <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                 Reset
                             </Button>
                         </Grid>

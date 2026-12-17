@@ -13,6 +13,7 @@ import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import dayjs from 'dayjs';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import AnnualAuditService from '../../../../service/AnnualAuditService/AnnualAuditService';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const toApiStartDate = (value) => {
   if (!value || value === '-') {
@@ -249,10 +250,10 @@ useEffect(() => {
             <Grid item>
               <Button
                 type="button"
-                color="inherit"
+
                 fullWidth
-                variant="outlined"
-                sx={{ minWidth: 110,color:'white' }}
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110 }}
                // onClick={handleReject}
               >
                 Reset

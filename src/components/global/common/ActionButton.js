@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
 import { Button } from '@mui/material';
+import { approveButton, rejectButton } from './decisionButtonStyles';
 
-// Darker than the theme shades so small white text stays readable.
 const COLORS = {
-    success: { color: '#FFFFFF', backgroundColor: '#2E7D32', '&:hover': { backgroundColor: '#1B5E20' } },
+    success: approveButton,
     info: { color: '#FFFFFF', backgroundColor: '#0277BD', '&:hover': { backgroundColor: '#01579B' } },
-    error: { color: '#FFFFFF', backgroundColor: '#C62828', '&:hover': { backgroundColor: '#8E0000' } },
+    error: rejectButton,
 };
 
 /**

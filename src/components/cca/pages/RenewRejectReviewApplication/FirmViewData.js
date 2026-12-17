@@ -18,6 +18,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import dateFormatter from '../../../global/util/DateFormatter';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton } from '../../../global/common/decisionButtonStyles';
 
 const FirmViewData = () => {
   const { id } = useParams();
@@ -860,7 +861,7 @@ const FirmViewData = () => {
 
   const handleSubmit = () => {
 
-    if (2 <= basicDetailesValues?.reviewApplications?.length) {
+    if (2 <= renewalReviews.length) {
       checkedRows.isreject = true;
     }
     ApplicationReview.addFirmApplicationReview(checkedRows)
@@ -2101,7 +2102,7 @@ const FirmViewData = () => {
                     <Grid container spacing={2}>
                       <Grid item xs={12}>
                         <Typography variant="h6" style={{ marginTop: '10px' }}>
-                          CCA Remarks
+                          Remarks
                         </Typography>
                         <TextField
                           multiline
@@ -2127,7 +2128,7 @@ const FirmViewData = () => {
                         <Button
                           type="submit"
                           variant="contained"
-                          sx={{ minWidth: 110, height: '40px' }}
+                          sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                           //onClick={R}
                           aria-label="Submit"
                           onClick={handleRejectedSubmit}
@@ -2143,7 +2144,7 @@ const FirmViewData = () => {
                 aria-label="Reset"
                onClick={handleApprovedSubmit}
               >
-               {2<=  basicDetailesValues?.reviewApplications?.length? 'Recommand for Rejection' : 'Rejected'}
+               {2 <= renewalReviews.length? 'Recommend for Rejection' : 'Rejected'}
               </Button>
             </Grid> */}
                     </Grid>
@@ -3329,7 +3330,7 @@ const FirmViewData = () => {
                         <Grid container spacing={2}>
                           <Grid item xs={12}>
                             <Typography variant="h6" style={{ marginTop: '10px' }}>
-                              CCA Remarks
+                              Remarks
                             </Typography>
                             <TextField
                               multiline

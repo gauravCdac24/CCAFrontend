@@ -234,13 +234,10 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
                 setLoading(true);
 
                 AuditService.addNewAuditAgencySlection(audiAgencyFormValues)
-                    .then((response) =>
+                    .then(() =>
                         showAlert({
                             messageTitle: 'Success',
-                            messageContent:
-                                typeof response.data === 'string' && response.data.trim()
-                                    ? response.data
-                                    : response.data?.message || 'Audit agency selected successfully.',
+                            messageContent: 'Audit Agency Selection and Details of CA (Annexure A2) Filled Successfully.',
                             confirmText: 'Ok',
                             onConfirm: () => window.location.href = '/applicant/applicationform',
                         })

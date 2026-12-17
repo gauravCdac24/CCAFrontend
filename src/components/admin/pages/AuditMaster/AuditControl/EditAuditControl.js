@@ -19,6 +19,7 @@ import MyTextEditor from '../../../../global/common/MyTextEditor';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
 import DOMPurify from 'dompurify';
 import PageActions from '../../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../../global/common/decisionButtonStyles';
 
 //Errors
 const errorMsg = {
@@ -504,7 +505,7 @@ const EditAuditControl = () => {
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                                        <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                             Reset
                                         </Button>
                                     </Grid>

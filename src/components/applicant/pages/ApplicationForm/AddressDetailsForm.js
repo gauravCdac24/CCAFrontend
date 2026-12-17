@@ -1111,8 +1111,7 @@ const isFieldEnabled = (fieldName) => isReviewFieldEnabled(applicationReviewData
                         disabled={!isFieldEnabled("officialPin")}
                     />
                 </Grid>
-                <Grid container spacing={2}>
-                    <Grid item xs={12} sm={3} sx={{ml:2}}>
+                <Grid item xs={12} sm={3}>
                         <InputLabel shrink={false} htmlFor="telephoneNo">
                             <Typography variant='body1'>Telephone No</Typography>
                         </InputLabel>
@@ -1156,7 +1155,6 @@ const isFieldEnabled = (fieldName) => isReviewFieldEnabled(applicationReviewData
                             disabled={!isFieldEnabled("officialFax")}
                         />
                     </Grid>
-                </Grid>
                 <Grid item xs={12}>
                     <Box display="flex" alignItems="center">
                         <Typography variant="body1">Address For Communication<span className="req-asterisk">*</span></Typography>

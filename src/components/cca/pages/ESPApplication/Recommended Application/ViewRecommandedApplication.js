@@ -15,6 +15,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../../global/util/DateFormatter';
 import ValidatePattern from '../../../../global/util/ValidatePattern';
 import PageActions from '../../../../../layout/MainLayout/PageActions';
+import { approveButton } from '../../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
 
@@ -616,7 +617,7 @@ const handleBack = () => {
 
         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="button" fullWidth variant="contained" sx={{maxWidth: '200px' }} onClick={approveForEsignGoLive}>
+                                            <Button type="button" fullWidth variant="contained" sx={{ ...approveButton, maxWidth: '200px' }} onClick={approveForEsignGoLive}>
                                                 Approve Application
                                             </Button>
                                         </Grid>

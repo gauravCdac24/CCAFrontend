@@ -1,35 +1,80 @@
-import React, { useEffect, useState } from "react";
-import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Link, Dialog, DialogContent } from "@mui/material";
-import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import AuditControlService from "../../../service/AdminService/AuditControlService";
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Typography, IconButton, Button, TextField, Dialog, DialogContent, DialogTitle } from "@mui/material";
+import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
+import PictureAsPdfOutlined from "@mui/icons-material/PictureAsPdfOutlined";
+import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import showAlert from "../../global/common/MessageBox/AlertService";
 import LoaderProgress from "../../global/common/LoaderProgress";
 import FormWrapper from "../../global/util/FormWrapper";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { decrypt } from "../../global/util/EncryptDecrypt";
 import AuditService from "../../../service/AuditService/AuditService";
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import { styled } from '@mui/material/styles';
 import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import dateFormatter from "../../global/util/DateFormatter";
 import CloseIcon from "@mui/icons-material/Close";
-const VisuallyHiddenInput = styled('input')({
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: '0',
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0,0,0,0)',
-  border: '0',
-});
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+
+const sectionTitle = { display: 'block', mb: 1.5, pl: 1.25, borderLeft: 4, borderLeftColor: 'tracker.link', fontWeight: 700, lineHeight: 1.4 };
+const card = { minWidth: 0, p: 2, border: 1, borderColor: 'tablecolor.border', borderRadius: '8px', backgroundColor: 'bodycolor.main', color: 'bodycolor.text' };
+const outlinedButton = { textTransform: 'none', color: 'tracker.link', borderColor: 'tracker.link', '&:hover': { color: 'tracker.link', borderColor: 'tracker.link', backgroundColor: 'formcolor.main' } };
+
+const REPORT = {
+  title: 'Final eSigned Report',
+  description: 'Audit report signed by the audit agency',
+  fileName: 'FinalReviewAuditReport.pdf',
+  load: AuditService.getFinalReviewReportBlob,
+  getError: (error, action) => error?.message || `Unable to ${action} the Final eSigned Report.`,
+};
+
+const ACCEPTANCE_LETTER = {
+  title: 'Acceptance Letter',
+  description: 'Acceptance of the audit report, signed by the applicant',
+  fileName: 'AcceptanceLetter.pdf',
+  load: AuditService.getAcceptanceLetterBlob,
+  getError: () => 'The eSigned Acceptance Letter is not available for this application.',
+};
+
+const DocumentCard = ({ document: { title, description }, onView, onDownload }) => (
+  <Box sx={{ ...card, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2 }}>
+    <PictureAsPdfOutlined aria-hidden sx={{ fontSize: 36, color: 'tracker.link' }} />
+    <Box sx={{ flex: '1 1 180px', minWidth: 0 }}>
+      <Box sx={{ fontWeight: 700 }}>{title}</Box>
+      <Box sx={{ mt: 0.25, fontSize: '13px' }}>{description}</Box>
+    </Box>
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+      <Button type="button" variant="outlined" startIcon={<VisibilityOutlined />} aria-label={`View ${title}`} onClick={onView} sx={outlinedButton}>View</Button>
+      <Button type="button" variant="contained" startIcon={<DownloadOutlined />} aria-label={`Download ${title}`} onClick={onDownload} sx={{ textTransform: 'none', color: 'primary.text' }}>Download</Button>
+    </Box>
+  </Box>
+);
+
+/** Remarks and reports given earlier by the applicant or the auditor. */
+const RemarksSection = ({ title, titleId, items, getFile, onDownload }) => (
+  <Box component="section" aria-labelledby={titleId} sx={{ mt: 3 }}>
+    <Typography component="h3" variant="body1" id={titleId} sx={sectionTitle}>{title}</Typography>
+    <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 2 }}>
+      {items.map((item, index) => (
+        <Box key={index} sx={card}>
+          <Box sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{item.remarks || '-'}</Box>
+          {getFile(item) && (
+            <Button type="button" variant="outlined" startIcon={<DownloadOutlined />} onClick={() => onDownload(getFile(item))} sx={{ ...outlinedButton, mt: 1.5 }}>
+              Download Report
+            </Button>
+          )}
+        </Box>
+      ))}
+    </Box>
+  </Box>
+);
 
 const AuditorControls = () => {
   const { id } = useParams();
   const ApplicantUserName = decrypt(id);
+  const navigate = useNavigate();
+  const remarksRef = useRef(null);
+  const [remarksError, setRemarksError] = useState("");
   const [isLoading, setLoading] = useState(false);
-  const [pdfUrl, setPdfUrl] = useState(null);
+  const [preview, setPreview] = useState({ title: "", url: null });
   const [radioValue, setRadioValue] = useState({
     compliance: "",
     applicantUserName: ApplicantUserName,
@@ -37,41 +82,24 @@ const AuditorControls = () => {
     remarks: '',
     isreject: false,
   });
-  const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const [open, setOpen] = useState(false);
 
 
+  // Release the PDF when another one is opened and when the page is left
+  useEffect(() => () => {
+    if (preview.url) window.URL.revokeObjectURL(preview.url);
+  }, [preview.url]);
 
-  useEffect(() => {
-    console.log("open:", open);
-    console.log("pdfUrl:", pdfUrl);
-  }, [open, pdfUrl]);
-  
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (pdfUrl) {
-        window.URL.revokeObjectURL(pdfUrl);
-        console.log("Revoked URL on unmount:", pdfUrl);
-      }
-    };
-  }, [pdfUrl]);
-  const handleViewDocument = async () => {
+  const withDocument = async (document, action, use) => {
     try {
       setLoading(true);
-      const pdfBlob = await AuditService.getFinalReviewReportBlob(ApplicantUserName);
-      if (pdfUrl) {
-        window.URL.revokeObjectURL(pdfUrl);
-      }
-      const url = window.URL.createObjectURL(pdfBlob);
-      setPdfUrl(url);
-      setOpen(true);
+      use(new Blob([await document.load(ApplicantUserName)], { type: "application/pdf" }));
     } catch (error) {
-      console.error("Error fetching and downloading file:", error);
+      console.error("Error fetching file:", error);
       showAlert({
         messageTitle: "Error",
-        messageContent: error?.message || "Unable to open the Final eSigned Report.",
+        messageContent: document.getError(error, action),
         confirmText: "Ok",
       });
     } finally {
@@ -79,81 +107,24 @@ const AuditorControls = () => {
     }
   };
 
-  const handleDownloadDocument = async () => {
-    try {
-      setLoading(true);
-      const pdfBlob = await AuditService.getFinalReviewReportBlob(ApplicantUserName);
-      const url = window.URL.createObjectURL(
-        new Blob([pdfBlob], { type: "application/pdf" })
-      );
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", "FinalReviewAuditReport.pdf");
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error fetching and downloading file:", error);
-      showAlert({
-        messageTitle: "Error",
-        messageContent: error?.message || "Unable to download the Final eSigned Report.",
-        confirmText: "Ok",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  const viewDocument = (document) => withDocument(document, "open", (blob) => {
+    setPreview({ title: document.title, url: window.URL.createObjectURL(blob) });
+    setOpen(true);
+  });
 
-  const handleViewAcceptanceLetter = async () => {
-    try {
-      setLoading(true);
-      const pdfBlob = await AuditService.getAcceptanceLetterBlob(ApplicantUserName);
-      if (pdfUrl) {
-        window.URL.revokeObjectURL(pdfUrl);
-      }
-      const url = window.URL.createObjectURL(pdfBlob);
-      setPdfUrl(url);
-      setOpen(true);
-    } catch (error) {
-      console.error("Error fetching and downloading file:", error);
-      showAlert({
-        messageTitle: "Error",
-        messageContent: "The eSigned Acceptance Letter is not available for this application.",
-        confirmText: "Ok",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDownloadAcceptanceLetter = async () => {
-    try {
-      setLoading(true);
-      const pdfBlob = await AuditService.getAcceptanceLetterBlob(ApplicantUserName);
-      const url = window.URL.createObjectURL(
-        new Blob([pdfBlob], { type: "application/pdf" })
-      );
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", "AcceptanceLetter.pdf");
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error fetching and downloading file:", error);
-      showAlert({
-        messageTitle: "Error",
-        messageContent: "The eSigned Acceptance Letter is not available for this application.",
-        confirmText: "Ok",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  const downloadDocument = (document) => withDocument(document, "download", (blob) => {
+    const url = window.URL.createObjectURL(blob);
+    const link = window.document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", document.fileName);
+    window.document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  });
 
   const handleChange = (event) => {
+    setRemarksError("");
     setRadioValue((prevState) => ({
       ...prevState,
       remarks: event.target.value,
@@ -272,11 +243,10 @@ const AuditorControls = () => {
     radioValue.isreject = isThirdRejectionAttempt;
 
     if (!radioValue.remarks.trim()) {
-      showAlert({
-        messageTitle: "Error",
-        messageContent: "Please enter remarks before rejecting.",
-        confirmText: "Ok",
-      });
+      setRemarksError(isThirdRejectionAttempt
+        ? "Please enter remarks before recommending rejection."
+        : "Please enter remarks before sending back to the applicant.");
+      remarksRef.current?.focus();
       return;
     }
 
@@ -358,12 +328,14 @@ const downloadAuditorReviewDocument = async (filename) => {
     applicantRemarks.append("remarks", radioValue.remarks);
     applicantRemarks.append("applicantUserName", radioValue.applicantUserName);
     applicantRemarks.append("isreject", radioValue.isreject)
+    setLoading(true);
     AuditService.changeTheStatusRejected(applicantRemarks)
-      .then((response) => {
-        //console.log(response.data)
+      .then(() => {
         showAlert({
           messageTitle: 'Success',
-          messageContent: response.data,
+          messageContent: radioValue.isreject
+            ? 'Application Recommended for Rejection Successfully.'
+            : 'NC Report Sent Back to Applicant Successfully.',
           confirmText: 'Ok',
           onConfirm: () => window.location.href = '/applicationreviewcommittee/ncreport',
         });
@@ -404,12 +376,12 @@ const downloadAuditorReviewDocument = async (filename) => {
     const applicantRemarks = new FormData();
     applicantRemarks.append("remarks", radioValue.remarks);
     applicantRemarks.append("applicantUserName", radioValue.applicantUserName);
+    setLoading(true);
     AuditService.changeTheStatusApprove(applicantRemarks)
-      .then((response) => {
-        //console.log(response.data)
+      .then(() => {
         showAlert({
           messageTitle: 'Success',
-          messageContent: response.data,
+          messageContent: 'eSigned Audit Report and Acceptance Letter Approved Successfully.',
           confirmText: 'Ok',
           onConfirm: () => window.location.href = '/applicationreviewcommittee/ncreport',
         });
@@ -426,235 +398,75 @@ const downloadAuditorReviewDocument = async (filename) => {
 
   }
 
-
   return (
     <>
       <LoaderProgress open={isLoading} />
-      <FormWrapper headingText="Review NC Details ">
-        <Box component="form" noValidate>
-
-
-          <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
-            <Grid item>
-              <Typography variant="h6" sx={{ mt: 1 }}>
-                Final eSigned Report:
-              </Typography>
-            </Grid>
-
-            <Grid item>
-              <Grid container spacing={2} direction="row">
-              <Grid item>
-                <Button variant="text" color="primary" onClick={handleViewDocument} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
-                >
-                  View
-                </Button>
-              </Grid>
-              <Grid item>
-                <Button variant="text" color="primary" onClick={handleDownloadDocument} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
-                >
-                  Download
-                </Button>
-              </Grid>
-              </Grid>
-            </Grid>
-          </Grid>
-
-          <Grid container spacing={2} alignItems="center" sx={{ mb: 3 }}>
-            <Grid item>
-              <Typography variant="h6" sx={{ mt: 1 }}>
-                Acceptance Letter:
-              </Typography>
-            </Grid>
-
-            <Grid item>
-              <Grid container spacing={2} direction="row">
-              <Grid item>
-                <Button variant="text" color="primary" onClick={handleViewAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
-                >
-                  View
-                </Button>
-              </Grid>
-              <Grid item>
-                <Button variant="text" color="primary" onClick={handleDownloadAcceptanceLetter} sx={{ "&:hover": { backgroundColor: "transparent", textDecoration: "none" } }}
-                >
-                  Download
-                </Button>
-              </Grid>
-              </Grid>
-            </Grid>
-          </Grid>
-
-          <Dialog open={open} onClose={handleClose} fullWidth maxWidth="md">
-              <DialogContent style={{ padding: 0, overflow: "hidden" }}>
-                <IconButton
-                  aria-label="close"
-                  onClick={handleClose}
-                  style={{ position: "absolute", right: 8, top: 8 }}
-                >
-                  <CloseIcon />
-                </IconButton>
-                {pdfUrl ? (
-                  <div>
-                    <iframe
-                      src={pdfUrl}
-                      width="100%"
-                      height="600px"
-                      style={{ border: "none" }}
-                      title="PDF Preview"
-                    />
-                    <Typography>
-                      If the PDF does not display,{" "}
-                      <a href={pdfUrl} download="document.pdf">
-                        download it here
-                      </a>.
-                    </Typography>
-                  </div>
-                ) : (
-                  <Typography>Loading PDF...</Typography>
-                )}
-              </DialogContent>
-            </Dialog>
-
-
-          {reviewRemarks.length > 0 && (
-          <Grid container spacing={2} sx={{ mt: 2, mb: 2 }}>
-            {reviewRemarks.map((item, index) => (
-              <React.Fragment key={index}> {/* Use Fragment to wrap all elements for each item */}
-                <Grid item xs={12}>
-                  <Typography variant="h6" sx={{ mt: 1, mb: 1 }}>
-                    Applicant Remarks
-                  </Typography>
-                  <TextField
-                    multiline
-                    rows={4}
-                    variant="outlined"
-                    value={item.remarks}
-                    disabled
-                    fullWidth
-                    InputProps={{
-                      style: {
-                        padding: '10px',
-                      },
-                    }}
-                  />
-                </Grid>
-
-
-                <Grid item xs={12}>
-                  <Grid container spacing={1} direction="row" alignItems="center">
-                    <Grid item>
-                      <Typography variant="h6" style={{ marginTop: "10px" }}>
-                        Applicant Report:
-                      </Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography
-                        variant="body1"
-                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
-                        onClick={() => downloadDigitallySignedDocument(item.shortcomingReport)}
-                      >
-                        {item.shortcomingReport}
-                      </Typography>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </React.Fragment>
+      <FormWrapper headingText="Review NC Details">
+        <Box component="section" aria-labelledby="auditDocumentsTitle">
+          <Typography component="h3" variant="body1" id="auditDocumentsTitle" sx={sectionTitle}>Audit Documents</Typography>
+          <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' } }}>
+            {[REPORT, ACCEPTANCE_LETTER].map((document) => (
+              <DocumentCard key={document.title} document={document} onView={() => viewDocument(document)} onDownload={() => downloadDocument(document)} />
             ))}
-          </Grid>
-          )}
+          </Box>
+        </Box>
 
+        {reviewRemarks.length > 0 && (
+          <RemarksSection
+            title="Applicant Remarks"
+            titleId="applicantRemarksTitle"
+            items={reviewRemarks}
+            getFile={(item) => item.shortcomingReport}
+            onDownload={downloadDigitallySignedDocument}
+          />
+        )}
 
- {auditorRemarks.length > 0 && (
- <Grid container spacing={2} sx={{ mt: 2, mb: 2 }}>
-            {auditorRemarks.map((item, index) => (
-              <React.Fragment key={index}> {/* Use Fragment to wrap all elements for each item */}
-                <Grid item xs={12}>
-                  <Typography variant="h6" sx={{ mt: 1, mb: 1 }}>
-                    Auditor Remarks
-                  </Typography>
-                  <TextField
-                    multiline
-                    rows={4}
-                    variant="outlined"
-                    value={item.remarks}
-                    disabled
-                    fullWidth
-                    InputProps={{
-                      style: {
-                        padding: '10px',
-                      },
-                    }}
-                  />
-                </Grid>
+        {auditorRemarks.length > 0 && (
+          <RemarksSection
+            title="Auditor Remarks"
+            titleId="auditorRemarksTitle"
+            items={auditorRemarks}
+            getFile={(item) => item.auditorReviewReport}
+            onDownload={downloadAuditorReviewDocument}
+          />
+        )}
 
+        <Box component="section" sx={{ mt: 3 }}>
+          <Typography component="label" variant="body1" htmlFor="reviewerRemarks" sx={sectionTitle}>Reviewer Remarks</Typography>
+          <TextField
+            id="reviewerRemarks"
+            inputRef={remarksRef}
+            multiline
+            rows={4}
+            fullWidth
+            placeholder="Enter your remarks on the audit report"
+            value={radioValue.remarks}
+            onChange={handleChange}
+            error={Boolean(remarksError)}
+            helperText={remarksError || `Remarks are required to ${isThirdRejectionAttempt ? 'recommend rejection' : 'send the report back to the applicant'}.`}
+            FormHelperTextProps={{ sx: { mx: 0 } }}
+            InputProps={{ style: { padding: '10px' } }}
+          />
+        </Box>
 
-                <Grid item xs={12}>
-                  <Grid container spacing={1} direction="row" alignItems="center">
-                    <Grid item>
-                      <Typography variant="h6" style={{ marginTop: "10px" }}>
-                        Auditor Report:
-                      </Typography>
-                    </Grid>
-                    <Grid item>
-                      <Typography
-                        variant="body1"
-                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
-                        onClick={() => downloadAuditorReviewDocument(item.auditorReviewReport	)}
-                      >
-                        {item.auditorReviewReport}
-                      </Typography>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </React.Fragment>
-            ))}
-          </Grid>
-          )}
-
-
-
-
-          <Grid container spacing={2} sx={{ mt: 4 }}>
-            <Grid item xs={12}>
-              <Typography variant="h6" sx={{ mt: 1, mb: 1 }}>Reviewer Remarks</Typography>
-              <TextField
-                multiline
-                rows={4}
-                variant="outlined"
-                value={radioValue.remarks}
-                fullWidth
-                onChange={handleChange}
-
-                InputProps={{
-                  style: {
-                    padding: '10px',
-                  },
-                }}
-              />
-            </Grid>
-          </Grid>
-
-          <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
-            <Grid item  >
-              <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }} onClick={handleApprovedSubmit} >
-                Approve
-              </Button>
-            </Grid>
-            <Grid item  >
-              <Button type="button" color="inherit" fullWidth variant="outlined" sx={{
-                maxWidth: 'auto',
-                color: 'formcolor.text', borderColor: 'tablecolor.border',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }} onClick={handleRejectedSubmit}>
-                {isThirdRejectionAttempt ? 'Recommend for Rejection' : 'Send Back to Applicant'}
-              </Button>
-            </Grid>
-          </Grid>
-
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 1.5, mt: 3, pt: 2, borderTop: 1, borderColor: 'tablecolor.border' }}>
+          <Button type="button" variant="outlined" color="inherit" sx={{ minWidth: 110, borderColor: 'tablecolor.border' }} onClick={() => navigate('/applicationreviewcommittee/ncreport')}>Back</Button>
+          <Button type="button" variant="contained" sx={{ ...rejectButton, minWidth: 110 }} onClick={handleRejectedSubmit}>
+            {isThirdRejectionAttempt ? 'Recommend for Rejection' : 'Send Back to Applicant'}
+          </Button>
+          <Button type="button" variant="contained" sx={{ ...approveButton, minWidth: 110 }} onClick={handleApprovedSubmit}>Approve</Button>
         </Box>
       </FormWrapper>
+
+      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="lg" aria-labelledby="documentPreviewTitle">
+        <DialogTitle id="documentPreviewTitle" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, py: 1, backgroundColor: 'primary.main', color: 'primary.text' }}>
+          {preview.title}
+          <IconButton aria-label="Close" onClick={handleClose} sx={{ color: 'primary.text' }}><CloseIcon /></IconButton>
+        </DialogTitle>
+        <DialogContent sx={{ p: 0, height: '75vh', overflow: 'hidden' }}>
+          {preview.url && <iframe src={preview.url} title={preview.title} width="100%" height="100%" style={{ border: 0, display: 'block' }} />}
+        </DialogContent>
+      </Dialog>
     </>
   );
 };

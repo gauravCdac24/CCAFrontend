@@ -23,6 +23,8 @@ import AuditControlService from "../../../service/AdminService/AuditControlServi
 import showAlert from "../../global/common/MessageBox/AlertService";
 import LoaderProgress from "../../global/common/LoaderProgress";
 import FormWrapper from "../../global/util/FormWrapper";
+import UploadHint from "../../global/util/UploadHint";
+import pickPdfFile from "../../global/util/pickPdfFile";
 import { useParams } from "react-router-dom";
 import { decrypt } from "../../global/util/EncryptDecrypt";
 import AuditService from "../../../service/AuditService/AuditService";
@@ -183,7 +185,7 @@ const SubCriteriaControlsTable = ({
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Control Type</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>References</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Compliance</TableCell>
-            <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Document</TableCell>
+            <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Document<UploadHint type="PDF" /></TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Remarks</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Action</TableCell>
           </TableRow>
@@ -232,7 +234,7 @@ const SubCriteriaControlsTable = ({
                       ))}
                     </TableCell>
                     <TableCell sx={{ border: 0.5 }}>
-                      <input type="file" onChange={(event) => onFileChange(event, parameterKey)} />
+                      <input type="file" accept=".pdf,application/pdf" onChange={(event) => onFileChange(event, parameterKey)} />
                       {selectedFiles[parameterKey]?.name ? (
                         <Box>{selectedFiles[parameterKey].name}</Box>
                       ) : null}
@@ -396,7 +398,7 @@ const AuditorControls = () => {
   };
 
   const handleFileChange = (event, controlIndex) => {
-    const selectedFile = event.target.files[0];
+    const selectedFile = pickPdfFile(event);
     setSelectedFiles((prevFiles) => ({
       ...prevFiles,
       [controlIndex]: selectedFile,
@@ -469,10 +471,10 @@ const AuditorControls = () => {
 
     setLoading(true);
     AuditService.changeTheStatusByApplicantUserName(applicantRemarks)
-      .then((response) => {
+      .then(() => {
         showAlert({
           messageTitle: "Success",
-          messageContent: response.data,
+          messageContent: "Audit NC Raised Successfully.",
           confirmText: "Ok",
           onConfirm: () => {
             window.location.href = "/auditagency/uploadundertaking";

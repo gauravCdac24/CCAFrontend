@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     
@@ -773,14 +774,14 @@ const handleBack = () => {
         {!isReviewd && (<Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
 
                                       <Grid item  >
-                                            <Button type="button" fullWidth variant="contained" sx={{maxWidth: '200px' }} onClick={recommendForeSignGoLive}>
+                                            <Button type="button" fullWidth variant="contained" sx={{ ...approveButton, maxWidth: '200px' }} onClick={recommendForeSignGoLive}>
                                                 Approve Application
                                             </Button>
                                         </Grid>
 
                                         <Grid item  >
-                                            <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '200px' }}>
-                                                {(minAttemptList.esignApplicationReview <= previousReviewData.length) ? 'Recommand for Rejection' : 'Submit for Review'}
+                                            <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '200px', ...(minAttemptList.esignApplicationReview <= previousReviewData.length && rejectButton) }}>
+                                                {(minAttemptList.esignApplicationReview <= previousReviewData.length) ? 'Recommend for Rejection' : 'Submit for Review'}
                                             </Button>
                                         </Grid>
                                        

@@ -9,7 +9,7 @@ import CPSDocumentDetails from './CPSDocumentDetails';
 import Declarization from './Declarization';
 import OrganizationalDetails from './OrganizationalDetails';
 import LoaderProgress from '../../../global/common/LoaderProgress';
-import FormWrapper from '../../../global/util/FormWrapper';
+import ApplicationFormLayout from '../../../global/util/ApplicationFormLayout';
 import { useNavigate } from 'react-router-dom';
 import FirmDetails from './FirmDetails';
 import IncomeTaxDocumentDetails from './IncomeTaxDocumentDetails';
@@ -27,7 +27,6 @@ import { clearCredentials } from '../../../../store/Auth/Reducer';
 import IndividualChecklistPage from './IndividualChecklistPage';
 import FirmChecklistPage from './FirmChecklistPage';
 import GovernmentChecklistPage from './GovernmentChecklistPage';
-import ProgressStepper from '../../../global/util/ProgressStepper';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
 
@@ -300,23 +299,24 @@ const AddApplicationForm = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            {/* <TimerApp onTimeout={logout} timeLimit={1800} /> */}
-            {!isLoading && steps.length > 0 && (
-                <StepTimerApp
-                    activeStep={activeStep}
-                    timeLimit={STEP_TIME_LIMIT_SECONDS}
-                    onDecline={handleStepTimeoutDecline}
-                />
-            )}
-
-            <FormWrapper wrapperWidth="100%" headingText={`Application Form for ${applicationTypeData?.appTypeMasterId?.appType || '...'}`}>
-                {!isLoading && steps.length > 0 && (
-                    <Box>
-                        <ProgressStepper steps={steps} activeStep={activeStep} />
-                        {renderStepContent(activeStep)}
-                    </Box>
+            <ApplicationFormLayout
+                title={`Application Form for ${applicationTypeData?.appTypeMasterId?.appType || '...'}`}
+                steps={isLoading ? [] : steps}
+                activeStep={activeStep}
+                timers={(
+                    <>
+                        {!isLoading && steps.length > 0 && (
+                            <StepTimerApp
+                                activeStep={activeStep}
+                                timeLimit={STEP_TIME_LIMIT_SECONDS}
+                                onDecline={handleStepTimeoutDecline}
+                            />
+                        )}
+                    </>
                 )}
-            </FormWrapper>
+            >
+                {!isLoading && steps.length > 0 && renderStepContent(activeStep)}
+            </ApplicationFormLayout>
         </>
     );
 };

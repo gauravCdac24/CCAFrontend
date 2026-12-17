@@ -16,6 +16,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import dateFormatter from "../../global/util/DateFormatter";
 import AnnualAuditService from "../../../service/AnnualAuditService/AnnualAuditService";
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 
 
 
@@ -953,13 +954,13 @@ disabled
 
           <Grid container direction="row" sx={{ mt: 4 }} spacing={2} justifyContent="center" alignItems="center">
                         <Grid item  >
-                            <Button type="submit" fullWidth variant="contained" sx={{ minWidth: 110 }}onClick={handleApprovedSubmit} >
+                            <Button type="submit" fullWidth variant="contained" sx={{ ...approveButton, minWidth: 110 }}onClick={handleApprovedSubmit} >
                                 Approve
                             </Button>
                         </Grid>
                         <Grid item  >
-                            <Button type="button"  color="inherit" fullWidth variant="outlined" sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }} onClick={handleRejectedSubmit}>
-                            {applicationReview <= allShortComming.length? 'Recommand for Rejection' : 'Rejected'}
+                            <Button type="button" fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }} onClick={handleRejectedSubmit}>
+                            {applicationReview <= allShortComming.length? 'Recommend for Rejection' : 'Rejected'}
                             </Button>
                         </Grid>
                     </Grid>

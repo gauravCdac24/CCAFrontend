@@ -12,8 +12,6 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import StateService from "../../../../service/AdminService/StateService";
 import { encrypt } from "../../../global/util/EncryptDecrypt";
-import LicenceTimeLeft from "./LicenceTimeLeft";
-import LicenseIssuanceService from "../../../../service/LicenseIssuanceService/LicenseIssuanceService";
 import EKYCModeService from "../../../../service/AdminService/EKYCModeService";
 import IssuanceDashboard from "../../Util/IssuanceDashboard";
 import { useLicenseePeriods } from '../../Util/useDataPeriods';
@@ -97,7 +95,6 @@ const LicenseeDashboard = () =>{
 
     const rolePath = useSelector((state) => state.jwtAuthentication.rolePath);
     const username = useSelector((state) => state.jwtAuthentication.username);
-    const [licenseDates, setLicenseDates] = useState(null);
 
     const navigate = useNavigate();
 
@@ -248,17 +245,6 @@ const LicenseeDashboard = () =>{
       getYearList();
       getMonthList();
       getStateList();
-
-      LicenseIssuanceService.getLicenseDetails()
-        .then((res) => {
-          setLicenseDates({
-            expiryDate: res.data?.expiryDate,
-            issueDate: res.data?.issueDate,
-          });
-        })
-        .catch(() => {
-          setLicenseDates(null);
-        });
     }, [])
 
 
@@ -283,7 +269,6 @@ const LicenseeDashboard = () =>{
     return (
         <IssuanceDashboard
             id="licensee"
-            banner={licenseDates && <LicenceTimeLeft expiryDate={licenseDates.expiryDate} issueDate={licenseDates.issueDate} />}
             cards={[
                 { label: 'Total ASP', value: infoList?.totalASP || 0, since: periods.asp, icon: RegisteredUserIcon, bgColor: 'statcard.color1', chartColor: '#16804B', onClick: navigateToASP },
                 { label: 'Total DSCs Issued', series: 'DSC Issued', value: infoList?.totalDSCIssued || 0, since: periods.dsc, icon: DSCIssuedIcon, bgColor: 'statcard.color3', chartColor: '#7C3AED', onClick: navigateToDSCIssued },

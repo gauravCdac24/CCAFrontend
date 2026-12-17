@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import FormWrapper from '../../../../global/util/FormWrapper';
 import RequiredLabel from '../../../../global/util/RequiredLabel';
 import PageActions from '../../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../../global/common/decisionButtonStyles';
 
 //Errors
 const errorMsg = {
@@ -227,7 +228,7 @@ const AddCountry = () => {
 
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 1.5, mt: 3 }}>
                             <Button type="submit" variant="contained" sx={{ minWidth: 110 }}>Submit</Button>
-                            <Button type="button" variant="outlined" onClick={handleReset} sx={{ minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>Reset</Button>
+                            <Button type="button" variant="contained" onClick={handleReset} sx={{ ...rejectButton, minWidth: 110 }}>Reset</Button>
                         </Box>
 
                         </Box>

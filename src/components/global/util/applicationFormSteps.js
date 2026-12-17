@@ -92,8 +92,8 @@ export const getStepErrorAlert = (appTypeMasterId, formKey, err) => {
 };
 
 export const getFinalSubmissionSuccessAlert = () => ({
-    messageTitle: 'Application Submitted Successfully',
-    messageContent: 'Your application form has been submitted successfully.',
+    messageTitle: 'Success',
+    messageContent: 'Application Form Submitted Successfully.',
 });
 
 export const getFinalSubmissionErrorAlert = (err) => {

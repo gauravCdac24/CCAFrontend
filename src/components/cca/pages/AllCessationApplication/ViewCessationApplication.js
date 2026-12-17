@@ -18,6 +18,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     
@@ -763,7 +764,7 @@ const handleDownloadClick = async(id) => {
                 <Grid item>
                   <Button
                     variant="contained"
-                    sx={{ minWidth: 110, height: '40px' }}
+                    sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                     onClick={handleReject}
                   >
                     Approval
@@ -771,8 +772,8 @@ const handleDownloadClick = async(id) => {
                 </Grid>
                 <Grid item>
                   <Button
-                    variant="outlined" color="error"
-                    sx={{ minWidth: 110 }}
+                    variant="contained"
+                    sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                     onClick={handleApprove}
                   >
                     Reject

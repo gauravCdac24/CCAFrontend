@@ -16,6 +16,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -498,7 +499,7 @@ const AddEsignAPIVersion = () => {
                                         </Button>
                                     </Grid>
                                     <Grid item  >
-                                        <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                                        <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                             Reset
                                         </Button>
                                     </Grid>

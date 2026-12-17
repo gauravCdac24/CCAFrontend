@@ -30,8 +30,8 @@ const FirmChecklistPage = ({ handleNext, handleBack }) => {
   const allChecked = checkedItems.every(Boolean);
 
   return (
-    <Box sx={{ p: 4 }}>
-      
+    <Box>
+      <Box className="form-check-list" sx={{ display: 'grid', gap: 1.5 }}>
         {checklistItems.map((item, index) => (
           <FormControlLabel
             key={index}
@@ -43,17 +43,17 @@ const FirmChecklistPage = ({ handleNext, handleBack }) => {
               />
             }
             label={item}
-            sx={{ display: 'block', mb: 1 }}
           />
         ))}
-      <Grid container justifyContent="space-between" sx={{ mt: 4 }}>
+      </Box>
+      <Box className="form-footer" sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Button sx={{ mr: 1 }}
                     variant="contained"
                     color="primary"  onClick={handleBacks}>Back</Button>
-        <Button variant="contained" disabled={!allChecked}onClick={handleNexts}>
+        <Button variant="contained" disabled={!allChecked} onClick={handleNexts}>
           Next
         </Button>
-      </Grid>
+      </Box>
     </Box>
   );
 };

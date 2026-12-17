@@ -17,6 +17,7 @@ import { decrypt } from "../../../global/util/EncryptDecrypt";
 import AuditService from "../../../../service/AuditService/AuditService";
 import { styled } from '@mui/material/styles';
 import CloseIcon from "@mui/icons-material/Close";
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
   position: 'absolute',
@@ -397,7 +398,7 @@ const handleRejectionSubmit = () => {
     <Button
       type="submit"
       variant="contained"
-      sx={{ maxWidth: 'auto', height: '40px' }} 
+      sx={{ ...rejectButton, maxWidth: 'auto', height: '40px' }} 
       onClick={handleApprovedSubmit}
       aria-label="Application Rejection"
     >

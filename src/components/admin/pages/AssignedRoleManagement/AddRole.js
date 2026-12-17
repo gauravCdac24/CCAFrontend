@@ -19,6 +19,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { Chip, Stack, OutlinedInput } from '@mui/material';
 import RoleMasterService from '../../../../service/AdminService/RoleMasterService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     salutation: {
@@ -601,7 +602,7 @@ const AddRole = () => {
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                                            <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                                 Reset
                                             </Button>
                                         </Grid>

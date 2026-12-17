@@ -9,7 +9,7 @@ import CPSDocumentDetails from './CPSDocumentDetails';
 import Declarization from './Declarization';
 import OrganizationalDetails from './OrganizationalDetails';
 import LoaderProgress from '../../../global/common/LoaderProgress';
-import FormWrapper from '../../../global/util/FormWrapper';
+import ApplicationFormLayout from '../../../global/util/ApplicationFormLayout';
 import { useNavigate } from 'react-router-dom';
 import FirmDetails from './FirmDetails';
 import IncomeTaxDocumentDetails from './IncomeTaxDocumentDetails';
@@ -21,10 +21,7 @@ import {setApplicationDetails} from "../../../../store/LicenseApplication/Reduce
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import FirmDeclarization from './FirmDeclarization';
 import GovernmentDeclarization from './GovernmentDeclarization';
-import TimerApp from '../../../global/util/TimerApp';
 import StepTimerApp from '../../../global/util/StepTimerApp';
-import { clearCredentials } from '../../../../store/Auth/Reducer';
-import ProgressStepper from '../../../global/util/ProgressStepper';
 
 const STEP_TIME_LIMIT_SECONDS = 600; // 10 minutes per step
 
@@ -248,16 +245,6 @@ const AddApplicationForm = () => {
 
     
 
-    //logout
-    const logout = () => {
-
-                dispatch(clearCredentials())
-                localStorage.removeItem("timers");
-                navigate("/login",{ replace: true });
-                
-        
-    }
-
     const handleStepTimeoutDecline = () => {
         // Discard unsaved current-step fields; prior Save & Next steps remain on server
         navigate(homePath || "/licensee/licenseedashboard", { replace: true });
@@ -266,23 +253,24 @@ const AddApplicationForm = () => {
     return (
         <>
             <LoaderProgress open={isLoading} />
-            <TimerApp onTimeout={logout} timeLimit={1800} />
-            {!isLoading && steps.length > 0 && (
-                <StepTimerApp
-                    activeStep={activeStep}
-                    timeLimit={STEP_TIME_LIMIT_SECONDS}
-                    onDecline={handleStepTimeoutDecline}
-                />
-            )}
-
-            <FormWrapper wrapperWidth="100%" headingText={`Application Form for ${applicationTypeData?.appTypeMasterId?.appType || '...'}`}>
-                {!isLoading && steps.length > 0 && (
-                    <Box>
-                        <ProgressStepper steps={steps} activeStep={activeStep} />
-                        {renderStepContent(activeStep)}
-                    </Box>
+            <ApplicationFormLayout
+                title={`Application Form for ${applicationTypeData?.appTypeMasterId?.appType || '...'}`}
+                steps={isLoading ? [] : steps}
+                activeStep={activeStep}
+                timers={(
+                    <>
+                        {!isLoading && steps.length > 0 && (
+                            <StepTimerApp
+                                activeStep={activeStep}
+                                timeLimit={STEP_TIME_LIMIT_SECONDS}
+                                onDecline={handleStepTimeoutDecline}
+                            />
+                        )}
+                    </>
                 )}
-            </FormWrapper>
+            >
+                {!isLoading && steps.length > 0 && renderStepContent(activeStep)}
+            </ApplicationFormLayout>
         </>
     );
 };

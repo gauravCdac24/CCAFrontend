@@ -112,7 +112,11 @@ const getAllAuditSelectionList = () =>{
 }
 
 const getAllAuditSelectionByUsername = (username) => {
-	return API.get(AUDIT_SERVICE + GET_ALL_DETAILS_BY_USERNAME + "/" + encrypt(username));
+	return API.get(AUDIT_SERVICE + GET_ALL_DETAILS_BY_USERNAME,{
+		params:{
+			userId:encrypt(username)
+		}
+	});
 }
 
 const getAuditorApplicationbyApplicatantUserName = (userName) =>{

@@ -13,8 +13,7 @@ const load = (key) => {
 };
 
 /** Documents to keep ready. Ticks are a personal aid, kept in this browser only. */
-const DocumentChecklist = ({ username, category }) => {
-    const storageKey = `applicantChecklist:${username}`;
+const DocumentChecklist = ({ username, category, storageKey = `applicantChecklist:${username}`, getGroups = documentGroups }) => {
     const [checked, setChecked] = useState(() => load(storageKey));
     const [selected, setSelected] = useState('individual');
     const [masterDocuments, setMasterDocuments] = useState([]);
@@ -30,7 +29,7 @@ const DocumentChecklist = ({ username, category }) => {
             .catch(() => setMasterDocuments([]));
     }, []);
 
-    const groups = documentGroups(category || selected, masterDocuments);
+    const groups = getGroups(category || selected, masterDocuments);
     const ids = groups.flatMap(({ items }) => items.map(([id]) => id));
     const readyCount = ids.filter((id) => checked.includes(id)).length;
 

@@ -21,6 +21,9 @@ import AuditControlService from "../../../../service/AdminService/AuditControlSe
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import FormWrapper from "../../../global/util/FormWrapper";
+import { getAuditorFilledControls } from "../../../global/util/auditorFilledControls";
+import UploadHint from "../../../global/util/UploadHint";
+import pickPdfFile from "../../../global/util/pickPdfFile";
 import useAnnualAuditRoute from "../../../global/util/useAnnualAuditRoute";
 import { useSelector } from "react-redux";
 import AnnualAuditService from "../../../../service/AnnualAuditService/AnnualAuditService";
@@ -63,16 +66,6 @@ const sanitizeAuditControlTree = (criteriaList) => {
     .filter((criteria) => criteria.auditSubCriteria.length > 0);
 };
 
-const countControlsInSubCriteria = (subCriteria) => {
-  if (!subCriteria?.auditParameterPayload?.length) {
-    return 0;
-  }
-  return subCriteria.auditParameterPayload.reduce(
-    (total, parameter) => total + (parameter?.auditControlPayload?.length || 0),
-    0
-  );
-};
-
 const hasNonBlankRemarks = (value) => String(value ?? "").trim().length > 0;
 
 const resolveAuditorRemarks = (matchedData, overallAuditorRemarks) => {
@@ -90,62 +83,8 @@ const resolveAuditorRemarks = (matchedData, overallAuditorRemarks) => {
   return "";
 };
 
-/** True when any control under this sub-section has auditor remarks / NC data. */
-const subCriteriaHasAuditorRemarks = (
-  subCriteria,
-  criteriaIndex,
-  subIndex,
-  applicantCriteriaMap,
-  overallAuditorRemarks
-) => {
-  let controlCounter = 0;
-  for (const parameter of subCriteria?.auditParameterPayload || []) {
-    for (const control of parameter?.auditControlPayload || []) {
-      controlCounter += 1;
-      const parameterKey = `3.${criteriaIndex + 1}.${subIndex + 1}.${controlCounter}`;
-      const controlRowId = `${parameterKey}-${control.auditControllId}`;
-      const matchedData =
-        applicantCriteriaMap.get(controlRowId) ||
-        applicantCriteriaMap.get(String(control.auditControllId)) ||
-        applicantCriteriaMap.get(parameterKey);
-      if (
-        hasNonBlankRemarks(resolveAuditorRemarks(matchedData, overallAuditorRemarks)) ||
-        (matchedData?.compliance && String(matchedData.compliance).trim()) ||
-        (matchedData?.document && String(matchedData.document).trim())
-      ) {
-        return true;
-      }
-    }
-  }
-  return false;
-};
-
-const buildApplicantSavedCriteriaMap = (criteriaList) => {
-  const map = new Map();
-  if (!Array.isArray(criteriaList)) {
-    return map;
-  }
-  criteriaList.forEach((item) => {
-    if (!item?.auditControlId) {
-      return;
-    }
-    map.set(String(item.auditControlId), item);
-    const [parameterKey, controlIdPart] = String(item.auditControlId).split("-");
-    if (parameterKey) {
-      map.set(parameterKey, item);
-    }
-    if (controlIdPart) {
-      map.set(controlIdPart, item);
-    }
-  });
-  return map;
-};
-
 const SubCriteriaControlsTable = ({
   subCriteria,
-  criteriaIndex,
-  subIndex,
-  applicantCriteriaMap,
   overallAuditorRemarks,
   remarksByControl,
   selectedFiles,
@@ -154,28 +93,6 @@ const SubCriteriaControlsTable = ({
   onSave,
   onDownload,
 }) => {
-  if (countControlsInSubCriteria(subCriteria) === 0) {
-    return (
-      <Box
-        sx={{
-          ml: 2,
-          mt: 2,
-          mb: 2,
-          p: 2,
-          border: "1px dashed #cfcfcf",
-          borderRadius: 1,
-          backgroundColor: "#fafafa",
-        }}
-      >
-        <Typography variant="body2" color="text.secondary">
-          No audit parameters or controls are configured for this section.
-        </Typography>
-      </Box>
-    );
-  }
-
-  let controlCounter = 0;
-
   return (
     <NCTableContainer columns={11}>
       <Table size="small">
@@ -189,7 +106,7 @@ const SubCriteriaControlsTable = ({
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Compliance</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Document</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Remarks</TableCell>
-            <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Applicant Document</TableCell>
+            <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Applicant Document<UploadHint type="PDF" /></TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Applicant Remarks</TableCell>
             <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>Action</TableCell>
           </TableRow>
@@ -206,13 +123,9 @@ const SubCriteriaControlsTable = ({
               </TableRow>
 
               {parameter.auditControlPayload?.map((control, controlIndex) => {
-                controlCounter += 1;
-                const parameterKey = `3.${criteriaIndex + 1}.${subIndex + 1}.${controlCounter}`;
+                const parameterKey = control.number;
                 const controlRowId = `${parameterKey}-${control.auditControllId}`;
-                const matchedData =
-                  applicantCriteriaMap.get(controlRowId) ||
-                  applicantCriteriaMap.get(String(control.auditControllId)) ||
-                  applicantCriteriaMap.get(parameterKey);
+                const matchedData = control.saved;
 
                 return (
                   <TableRow key={`control-${control.auditControllId || controlIndex}`}>
@@ -244,6 +157,7 @@ const SubCriteriaControlsTable = ({
                     <TableCell sx={{ border: 0.5 }}>
                       <input
                         type="file"
+                        accept=".pdf,application/pdf"
                         onChange={(event) => onFileChange(event, parameterKey)}
                       />
                       {selectedFiles[parameterKey]?.name ? (
@@ -298,9 +212,10 @@ const AuditorControls = () => {
   const [applicantCriteria, setApplicantCriteria] = useState([]);
   const [overallAuditorRemarks, setOverallAuditorRemarks] = useState("");
 
-  const applicantCriteriaMap = useMemo(
-    () => buildApplicantSavedCriteriaMap(applicantCriteria),
-    [applicantCriteria]
+  // Only the controls the auditor filled need a response here
+  const auditorFilledControls = useMemo(
+    () => getAuditorFilledControls(allAuditControlList, applicantCriteria),
+    [allAuditControlList, applicantCriteria]
   );
 
   const loadPageData = useCallback(async () => {
@@ -316,7 +231,12 @@ const AuditorControls = () => {
     try {
       const [controlResponse, criteriaResponse, remarksResponse] = await Promise.all([
         AuditControlService.data(applicantUserName),
-        AnnualAuditService.getByApplicantUserNames(applicantUserName).catch(() => ({ data: [] })),
+        AnnualAuditService.getByApplicantUserNames(applicantUserName).catch((err) => {
+          if (err.response?.status === 404) {
+            return { data: [] };
+          }
+          throw err;
+        }),
         AnnualAuditService.viewRemarks(applicantUserName).catch(() => ({ data: null })),
       ]);
 
@@ -367,7 +287,7 @@ const AuditorControls = () => {
   };
 
   const handleFileChange = (event, parameterKey) => {
-    const selectedFile = event.target.files[0];
+    const selectedFile = pickPdfFile(event);
     setSelectedFiles((prevFiles) => ({
       ...prevFiles,
       [parameterKey]: selectedFile,
@@ -511,19 +431,19 @@ const AuditorControls = () => {
         </Alert>
       ) : null}
 
-      {!loadError && !isLoading && allAuditControlList.length === 0 ? (
-        <Alert severity="info">No audit controls are available for this application.</Alert>
+      {!loadError && !isLoading && auditorFilledControls.length === 0 ? (
+        <Alert severity="info">The auditor has not filled any audit controls for this application.</Alert>
       ) : null}
 
       <Box component="form" noValidate onSubmit={handleSubmit}>
-        {allAuditControlList.map((criteria, criteriaIndex) => {
+        {auditorFilledControls.map((criteria, criteriaIndex) => {
           const criteriaOpen = Boolean(open[criteriaIndex]);
 
           return (
             <Box key={`criteria-${criteria.auditCriteria}-${criteriaIndex}`} sx={{ mb: 2 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h5" sx={{ color: 'tracker.link', flexGrow: 1 }}>
-                  {`3.${criteriaIndex + 1}. ${criteria.auditCriteria}`}
+                  {`${criteria.number}. ${criteria.auditCriteria}`}
                 </Typography>
                 <IconButton
                   onClick={() => handleToggle(criteriaIndex)}
@@ -542,13 +462,6 @@ const AuditorControls = () => {
                   {criteria.auditSubCriteria?.map((subCriteria, subIndex) => {
                     const subKey = `${criteriaIndex}-${subIndex}`;
                     const subOpen = Boolean(openSubCriteria[subKey]);
-                    const hasAuditorRemarks = subCriteriaHasAuditorRemarks(
-                      subCriteria,
-                      criteriaIndex,
-                      subIndex,
-                      applicantCriteriaMap,
-                      overallAuditorRemarks
-                    );
 
                     return (
                       <Box
@@ -560,24 +473,17 @@ const AuditorControls = () => {
                             variant="h6"
                             sx={{ color: 'tracker.link', mb: 2, flexGrow: 1 }}
                           >
-                            {`3.${criteriaIndex + 1}.${subIndex + 1}. ${subCriteria.auditSubCriteria}`}
+                            {`${subCriteria.number}. ${subCriteria.auditSubCriteria}`}
                           </Typography>
                           <IconButton
                             onClick={() => handleToggleSubCriteria(criteriaIndex, subIndex)}
                             size="small"
                             disableRipple
-                            title={
-                              hasAuditorRemarks
-                                ? "Auditor remarks available for this section"
-                                : "No auditor remarks for this section"
-                            }
                             sx={{
-                              backgroundColor: hasAuditorRemarks ? "success.main" : "info.main",
+                              backgroundColor: "success.main",
                               color: "white",
                               "&:hover": {
-                                backgroundColor: hasAuditorRemarks
-                                  ? "success.dark"
-                                  : "info.dark",
+                                backgroundColor: "success.dark",
                               },
                             }}
                           >
@@ -589,9 +495,6 @@ const AuditorControls = () => {
                           <Collapse in={subOpen} unmountOnExit>
                             <SubCriteriaControlsTable
                               subCriteria={subCriteria}
-                              criteriaIndex={criteriaIndex}
-                              subIndex={subIndex}
-                              applicantCriteriaMap={applicantCriteriaMap}
                               overallAuditorRemarks={overallAuditorRemarks}
                               remarksByControl={remarksByControl}
                               selectedFiles={selectedFiles}
@@ -611,7 +514,7 @@ const AuditorControls = () => {
           );
         })}
 
-        {allAuditControlList.length > 0 ? (
+        {auditorFilledControls.length > 0 ? (
           <Grid container justifyContent="center" sx={{ mt: 4 }} spacing={2}>
             <Grid item>
               <Button type="submit" variant="contained" sx={{ maxWidth: "120px" }}>

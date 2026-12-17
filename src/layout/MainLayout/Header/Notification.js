@@ -2,16 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { Menu, MenuList, Grid, Divider, Badge } from '@mui/material';
+import { Badge, Button, Chip, Popover } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
-import MenuItem from '@mui/material/MenuItem';
 import NotificationIcon from '@mui/icons-material/Notifications';
 import NotificationService from '../../../service/NotificationService/NotificationService';
-import CircleIcon from '@mui/icons-material/Circle';
 import showAlert from '../../../components/global/common/MessageBox/AlertService';
 import ViewNotificationDetails from './ViewNotificationDetails';
 import ViewAllNotification from './ViewAllNotification';
-import EmailIcon from '@mui/icons-material/Email';
+import NotificationCard, { NoNotifications } from './NotificationCard';
 
 const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotificationList, unread, setUnread}) => {
   
@@ -55,10 +53,11 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
 
   const showNotificationDetails = (obj) => {
 
+    handleCloseUserMenu();
 
     NotificationService.readNotificationById(obj.notificationId)
     .then((response)=>{
-
+      getNotificationList();
     }).catch((err)=>{
 
     })
@@ -69,7 +68,8 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
       enableHeaderCloseBtn: false,
       disableOutsideKeyDown: true,
       confirmText: 'Ok',
-      onConfirm: ()=>getNotificationList()
+      fullWidth: true,
+      maxWidth: 'sm'
   })
 
 
@@ -78,33 +78,9 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
 
 
 
-  const getDiffDate = (date) => {
-    
-    const givenDate = new Date(date);
-    const now = new Date();
-  
-    const diffInMillis = now - givenDate;
-  
-    const diffInMinutes = Math.floor(diffInMillis / (1000 * 60));
-    const diffInHours = Math.floor(diffInMillis / (1000 * 60 * 60));
-    const diffInDays = Math.floor(diffInMillis / (1000 * 60 * 60 * 24));
-    const diffInYears = Math.floor(diffInDays / 365);
-    if (diffInMinutes < 60) {
-      return `${diffInMinutes} minutes ago`;
-    } else if (diffInHours < 24) {
-      return `${diffInHours} hours ago`;
-    } else if (diffInDays < 365) {
-      return `${diffInDays} days ago`;
-    } else {
-      return `${diffInYears} years ago`;
-    }
-  };
-
-  
-
- 
   const handleViewAllNotification = () =>{
 
+      handleCloseUserMenu();
 
       showAlert({
           messageTitle: 'Notifications',
@@ -125,6 +101,17 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
     ref.current?.markAllNotificationRead();
 
   }
+
+  const markAllReadFromDropdown = () => {
+
+    NotificationService.readNotificationByUsernameAndRole()
+    .then(()=>{
+      getNotificationList();
+    }).catch((err)=>{
+
+    })
+
+  }
   
 
   useEffect(()=>{
@@ -139,10 +126,10 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
         <IconButton
           size="large"
           onClick={handleOpenUserMenu}
-          aria-label="show notifications"
+          aria-label={unread > 0 ? `show notifications, ${unread} unread` : 'show notifications'}
           color="inherit"
-          aria-controls={anchorElUser.notificationAnchor ? 'notification-menu' : undefined}
-          aria-haspopup="true"
+          aria-controls={anchorElUser.notificationAnchor ? 'notification-panel' : undefined}
+          aria-haspopup="dialog"
           aria-expanded={anchorElUser.notificationAnchor ? 'true' : undefined}
         >
           <Badge badgeContent={unread} color="error">
@@ -151,99 +138,66 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
         </IconButton>
       </Tooltip>
 
-      <Menu
-        id="notification-menu"
+      <Popover
+        id="notification-panel"
         anchorEl={anchorElUser.notificationAnchor}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
         open={Boolean(anchorElUser.notificationAnchor)}
         onClose={handleCloseUserMenu}
         slotProps={{
           paper: {
-            onMouseDown: (event) => event.preventDefault(),
+            role: 'dialog',
+            'aria-labelledby': 'notification-panel-title',
+            sx: {
+              display: 'flex',
+              flexDirection: 'column',
+              width: 400,
+              maxWidth: 'calc(100vw - 32px)',
+              maxHeight: 'min(560px, calc(100vh - 32px))',
+              mt: 1,
+              overflow: 'hidden',
+              border: 1,
+              borderColor: 'tablecolor.border',
+              borderRadius: '12px',
+              backgroundColor: 'formcolor.main',
+              backgroundImage: 'none',
+              color: 'formcolor.text',
+              boxShadow: '0 12px 36px rgba(16, 42, 82, 0.28)',
+            },
           },
         }}
-        elevation={4}
-        sx={{ mt: '49px',
-          '& .MuiMenu-paper':{
-            backgroundColor: 'bodycolor.main', 
-            color: 'bodycolor.text'
-          }
-        }}
       >
-        <MenuList autoFocus sx={{ p: 0 }}>
-        <Grid container direction="row" alignItems="center" sx={{ml: 2}}>
-          <Grid item>
-            <EmailIcon sx={{mt:0.6}} color="primary"/>
-          </Grid>
-          <Grid item sx={{ml: 1}}>
-            <Typography variant="h6">
-              Notifications
-            </Typography>
-          </Grid>
-        </Grid>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0, px: 2, py: 1.5, backgroundColor: 'primary.main', color: 'primary.text' }}>
+          <Typography component="h2" variant="h6" id="notification-panel-title">Notifications</Typography>
+          {unread > 0 && <Chip label={`${unread} new`} size="small" color="error" sx={{ fontWeight: 700 }} />}
+          {unread > 0 && (
+            <Button size="small" color="inherit" onClick={markAllReadFromDropdown} sx={{ ml: 'auto', textTransform: 'none', '&:hover': { color: 'inherit', backgroundColor: 'rgba(127, 127, 127, 0.25)' } }}>
+              Mark all read
+            </Button>
+          )}
+        </Box>
 
-        
-        <Box sx={{ maxHeight: '200px', width: '300px', overflowY: 'auto', overflowX: 'hidden' }}>
-            {notificationList.length > 0 ? (
-              notificationList.map((notification, index) => (
-                <Box key={index}>
-                  <MenuItem onClick={() => showNotificationDetails(notification)} sx={{ minWidth: '100px' }}>
-                    <Grid container direction="column">
-                      {/* Message and Icon */}
-                      <Grid item>
-                        <Grid container direction="row" sx={{ m: 0 }}>
-                          <Grid item xs={10}>
-                            <Typography
-                              variant="subtitle1"
-                              sx={{
-                                fontWeight: '300',
-                                wordWrap: 'break-word',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                                width: '200px',
-                              }}
-                            >
-                              {notification.message}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={2}>
-                            <CircleIcon sx={{ fontSize: '12px', color: notification.isread ? '#DDDDDD' : 'primary.main' }} />
-                          </Grid>
-                        </Grid>
-                      </Grid>
-
-                      {/* Timestamp */}
-                      <Grid item sx={{ pr: 1, mt: 1 }}>
-                        <Typography variant="subtitle2" sx={{ fontWeight: '300', color: '#BCBCBC' }}>
-                          {getDiffDate(notification.created)}
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </MenuItem>
-                  <Divider sx={{ borderStyle: 'dotted' }} />
-                </Box>
-              ))
-            ) : (
-              <Box sx={{textAlign: 'center', p: 4}}><Typography>No Notifications</Typography></Box>
-            )}
+        {notificationList.length > 0 ? (
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 1.5, display: 'flex', flexDirection: 'column', gap: 1, flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }}>
+            {notificationList.map((notification, index) => (
+              <li key={notification.notificationId ?? index}>
+                <NotificationCard notification={notification} clamp onClick={() => showNotificationDetails(notification)} />
+              </li>
+            ))}
           </Box>
+        ) : (
+          <NoNotifications />
+        )}
 
-        
-        {notificationList.length>0 && (<><Divider /> <MenuItem onClick={()=>handleViewAllNotification()} sx={{ minWidth: '100px', justifyContent: 'center', py: 2 }}>
-          <Typography variant="body2" color="primary">
-            View All
-          </Typography>
-        </MenuItem></>)}
-        </MenuList>
-      </Menu>
+        {notificationList.length > 0 && (
+          <Box sx={{ flexShrink: 0, p: 1.5, borderTop: 1, borderColor: 'tablecolor.border' }}>
+            <Button fullWidth variant="contained" onClick={handleViewAllNotification} sx={{ color: 'primary.text', textTransform: 'none' }}>
+              View all notifications
+            </Button>
+          </Box>
+        )}
+      </Popover>
     </Box>
   );
 };

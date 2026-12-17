@@ -18,6 +18,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     
@@ -765,7 +766,7 @@ const handleDownloadClick = async(id) => {
       <Button
         type="submit"
         variant="contained"
-        sx={{ minWidth: 110, height: '40px' }}
+        sx={{ ...approveButton, minWidth: 110, height: '40px' }}
         //onClick={R}
         aria-label="Submit"
         onClick={handleReject}
@@ -776,12 +777,11 @@ const handleDownloadClick = async(id) => {
     <Grid item>
       <Button
         type="button"
-        variant="outlined" color="primary"
-        sx={{ minWidth: 110 }}
-        aria-label="Reset"
+        variant={2 <= getAllActiveDataForCCAOfficer?.length ? 'contained' : 'outlined'} color="primary"
+        sx={{ minWidth: 110, height: '40px', ...(2 <= getAllActiveDataForCCAOfficer?.length && rejectButton) }}
         onClick={handleApprove}
       >
-        {(2 <= getAllActiveDataForCCAOfficer?.length) ? 'Recommand for Rejection' : 'Submit for Review'}
+        {(2 <= getAllActiveDataForCCAOfficer?.length) ? 'Recommend for Rejection' : 'Submit for Review'}
       </Button>
     </Grid>
   </Grid>

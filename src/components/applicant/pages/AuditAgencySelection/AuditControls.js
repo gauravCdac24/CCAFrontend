@@ -91,13 +91,10 @@ const AuditControls = ({ selectedAuditAgencyId }) => {
   const submitAuditData = () => {
     setLoading(true);
     AuditService.addNewAuditControl(checkedIds)
-      .then((response) =>
+      .then(() =>
         showAlert({
           messageTitle: "Success",
-          messageContent: resolveAlertMessage(
-            response.data,
-            "Audit controls submitted successfully."
-          ),
+          messageContent: "Audit Controls Selected Successfully.",
           confirmText: "Ok",
         })
       )

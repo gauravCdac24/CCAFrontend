@@ -9,6 +9,7 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { useNavigate, useParams } from 'react-router-dom';
 import FormWrapper from '../../../global/util/FormWrapper';
+import AuditAgencyDetails from '../../../global/util/AuditAgencyDetails';
 import AuditAgency from '../../../../service/AdminService/AuditAgency';
 import AuditorCertificateTypeService from '../../../../service/AdminService/AuditorCertificateTypeService';
 import AuditService from '../../../../service/AuditService/AuditService';
@@ -23,6 +24,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import ActionButton from '../../global/common/ActionButton';
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -509,7 +511,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Approve the Application? You cannot Upload changed Details again. Please verify before the Click the Approved Button.',
+            messageContent: 'Are you sure you want to approve the application? Please verify the details before approving.',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -524,7 +526,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         e.preventDefault()
         showAlert({
             messageTitle: 'Confirm',
-            messageContent: 'Are you sure, you want to Rejected the Application? You cannot  changed Details again. Please verify before the Click the Rejected Button.',
+            messageContent: 'Are you sure you want to reject the application?',
             confirmText: 'Yes',
             closeText: 'No',
             fullWidth: true,
@@ -681,46 +683,12 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                         <Grid item xs={12}>
                             {/* Render additional rows based on the selected agency */}
                             {audiAgencyFormValues?.name && (
-                                <>
-                                    <Grid container spacing={2}>
-                                        <Grid item sm>
-                                            <Typography variant="body2"><strong>Name:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">{audiAgencyFormValues?.name || 'N/A'}</Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Mobile No.:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.mobileNo?.length > 0
-                                                    ? audiAgencyFormValues.mobileNo
-                                                        .map((mobileObj) => mobileObj.mobile)
-                                                        .join(', ') // Join multiple numbers with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-
-                                    <Grid container spacing={2}>
-                                        <Grid item xs>
-                                            <Typography variant="body2"><strong>Email ID:</strong></Typography>
-                                        </Grid>
-                                        <Grid item sm>
-                                            <Typography variant="body2">
-                                                {audiAgencyFormValues?.emailId?.length > 0
-                                                    ? audiAgencyFormValues.emailId
-                                                        .map((emailObj) => emailObj.email)
-                                                        .join(', ') // Join multiple emails with a comma
-                                                    : 'N/A'}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
-                                </>
+                                <AuditAgencyDetails
+                                    name={audiAgencyFormValues.name}
+                                    mobileNo={audiAgencyFormValues.mobileNo}
+                                    emailId={audiAgencyFormValues.emailId}
+                                    sx={{ mb: 1 }}
+                                />
                             )}
 
                         </Grid>
@@ -1041,7 +1009,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         <Button 
             type="submit" 
             variant="contained" 
-            sx={{ minWidth: 110, height: '40px' }} 
+            sx={{ ...approveButton, minWidth: 110, height: '40px' }} 
             onClick={handleApprovedSubmit} 
             aria-label="Approve the request"
         >
@@ -1052,8 +1020,8 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
         <Button 
             type="button" 
             variant="contained" 
-            color="error" 
-            sx={{ minWidth: 110, height: '40px', color: '#FFFFFF' }} 
+ 
+            sx={{ ...rejectButton, minWidth: 110, height: '40px' }} 
             onClick={handleRejectedSubmit} 
             aria-label="Reject the request"
         >

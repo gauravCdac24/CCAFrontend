@@ -17,6 +17,7 @@ import CityService from '../../../service/AdminService/CityService';
 import IntentService from '../../../service/AdminService/IntentService';
 import showAlert from '../common/MessageBox/AlertService';
 import validatePattern from '../util/ValidatePattern';
+import { rejectButton } from '../common/decisionButtonStyles';
 
 
 
@@ -935,7 +936,7 @@ const IntentRegistration = () => {
                                             </Button>
                                         </Grid>
                                         <Grid item  >
-                                            <Button type="button" onClick={handleReset} color="inherit" fullWidth variant="outlined" sx={{minWidth: 110, color: 'formcolor.text', borderColor: 'tablecolor.border' }}>
+                                            <Button type="button" onClick={handleReset} fullWidth variant="contained" sx={{ ...rejectButton, minWidth: 110 }}>
                                                 Reset
                                             </Button>
                                         </Grid>

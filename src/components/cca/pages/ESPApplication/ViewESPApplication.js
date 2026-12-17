@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const errorMsg = {
     
@@ -674,7 +675,7 @@ const handleBack = () => {
                                         </Grid>
 
                                         <Grid item  >
-                                            <Button type="button" fullWidth variant="contained" sx={{maxWidth: '200px' }} onClick={submitForRejection}>
+                                            <Button type="button" fullWidth variant="contained" sx={{ ...rejectButton, maxWidth: '200px' }} onClick={submitForRejection}>
                                                 Reject Application
                                             </Button>
                                         </Grid>

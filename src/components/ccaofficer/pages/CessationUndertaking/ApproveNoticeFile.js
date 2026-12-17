@@ -8,6 +8,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import PageActions from '../../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 
 const ApproveNoticeFile = () => {
   const { id } = useParams();
@@ -201,7 +202,7 @@ console.log("cessationList==-=-=-=->",cessationList)
                 type="button"
                 fullWidth
                 variant="contained"
-                sx={{ minWidth: 110 }}
+                sx={{ ...approveButton, minWidth: 110 }}
                 onClick={handleApprove}
               >
                 Approve
@@ -210,10 +211,10 @@ console.log("cessationList==-=-=-=->",cessationList)
             <Grid item>
               <Button
                 type="button"
-                color="inherit"
+
                 fullWidth
-                variant="outlined"
-                sx={{ minWidth: 110,color:'white' }}
+                variant="contained"
+                sx={{ ...rejectButton, minWidth: 110 }}
                 onClick={handleReject}
               >
                 Reject

@@ -23,6 +23,8 @@ import dayjs from 'dayjs';
 import { styled } from '@mui/material/styles';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
+import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -756,7 +758,7 @@ const handleDownload = async (appDocId, documentTitle) => {
       //console.log(response.data)
         showAlert({
             messageTitle: 'Success',
-            messageContent: response.data,
+            messageContent: REVIEW_SUCCESS_MESSAGE,
             confirmText: 'Ok',
             onConfirm: () => window.location.href = '/applicationreviewcommittee/newapplication',
         });
@@ -812,7 +814,7 @@ const handleDownload = async (appDocId, documentTitle) => {
     .then((response) => {
         showAlert({
             messageTitle: 'Success',
-            messageContent: response.data,
+            messageContent: REVIEW_SUCCESS_MESSAGE,
             confirmText: 'Ok',
             onConfirm: () => window.location.href = '/applicationreviewcommittee/newapplication',
         });
@@ -1549,7 +1551,7 @@ const handleDownload = async (appDocId, documentTitle) => {
                        <Button
                          type="submit"
                          variant="contained"
-                         sx={{ minWidth: 110, height: '40px' }}
+                         sx={{ ...approveButton, minWidth: 110, height: '40px' }}
                          //onClick={R}
                          aria-label="Submit"
                         onClick={handleRejectedSubmit}
@@ -1561,14 +1563,13 @@ const handleDownload = async (appDocId, documentTitle) => {
                      <Grid item>
                       <Button
                         type="button"
-                        variant="outlined" color="primary"
-                        sx={{ minWidth: 110 }}
-                        aria-label="Reset"
+                        variant="contained"
+                        sx={{ ...rejectButton, minWidth: 110, height: '40px' }}
                         onClick={handleApprovedSubmit}
                       >
                        {2 <= basicDetailesValues?.reviewApplications?.length
-                  ? 'Recommand for Rejection'
-                  : 'Review the Application'}
+                  ? 'Recommend for Rejection'
+                  : 'Send Back to Applicant'}
                       </Button>
                     </Grid>
                    </Grid>
@@ -1608,7 +1609,7 @@ const handleDownload = async (appDocId, documentTitle) => {
 
               >
                 <Typography variant="h6" sx={{ flexGrow: 1 }}>
-                  Reviewed on {dateFormatter(Date.now())}
+                  Reviewed on {dateFormatter(element.created)}
                 </Typography>
                 <IconButton
 

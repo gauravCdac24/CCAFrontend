@@ -1,20 +1,34 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useState } from "react";
-import { TextField, Button, Grid, Typography, InputLabel, Tooltip, Box } from "@mui/material";
-import { DatePicker } from "@mui/x-date-pickers";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { useEffect, useState } from "react";
+import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField, Typography } from "@mui/material";
+import {
+  AccountBalanceOutlined, CalendarMonthOutlined, CloudUploadOutlined, CurrencyRupee,
+  NumbersOutlined, PersonOutlined, PictureAsPdfOutlined, ReceiptLongOutlined,
+} from "@mui/icons-material";
 import dayjs from "dayjs";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import FormWrapper from "../../../global/util/FormWrapper";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
-import ValidatePattern from "../../../global/util/ValidatePattern";
+import pickPdfFile from "../../../global/util/pickPdfFile";
 import { decrypt, encrypt } from "../../../global/util/EncryptDecrypt";
 import { useNavigate, useParams } from "react-router-dom";
-import dateFormatter from "../../../global/util/DateFormatter";
 import { useSelector } from "react-redux";
 import { hasLicenseAction } from "../../../global/util/licenseAcquisitionWorkflow";
+import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+
+const MAX_REASON_LENGTH = 500;
+
+const sectionTitle = { display: 'block', mb: 1.5, pl: 1.25, borderLeft: 4, borderLeftColor: 'tracker.link', fontWeight: 700, lineHeight: 1.4 };
+
+const Detail = ({ icon: Icon, label, value }) => (
+  <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5, minWidth: 0, p: 2, border: 1, borderColor: 'tablecolor.border', borderRadius: '8px', backgroundColor: 'bodycolor.main', color: 'bodycolor.text' }}>
+    <Icon aria-hidden sx={{ mt: 0.25, color: 'tracker.link' }} />
+    <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+      <Box component="dt" sx={{ fontSize: '13px' }}>{label}</Box>
+      <Box component="dd" sx={{ m: 0, mt: 0.25, fontWeight: 700 }}>{value || '-'}</Box>
+    </Box>
+  </Box>
+);
 
 const PaymentProof = () => {
 
@@ -32,9 +46,11 @@ const intentAppId = decrypt(id);
   const [applicantPaymentProofList, setApplicantPaymentProofList] = useState({});
   const [allowedActions, setAllowedActions] = useState([]);
   const [readOnly, setReadOnly] = useState(true);
-  const [fileInputKey, setFileInputKey] = useState(Date.now()); // Reset input on invalid file
   const [isLoading, setLoading] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const [rejectOpen, setRejectOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [reasonError, setReasonError] = useState("");
 
   // Update requiredDoc once payment proof data is available
 useEffect(() => {
@@ -52,31 +68,15 @@ useEffect(() => {
 
 
   const handleFileChange = (event) => {
-    const uploadedFile = event.target.files[0];
-    if (uploadedFile) {
-      if (uploadedFile.type !== "application/pdf") {
-        showAlert({
-          messageTitle: "Error",
-          messageContent: "Only PDF files are allowed.",
-          confirmText: "Ok",
-        });
-        setFileInputKey(Date.now()); // Reset input
-        return;
-      }
-      if (uploadedFile.size > 5 * 1024 * 1024) {
-        showAlert({
-          messageTitle: "Error",
-          messageContent: "File size must be less than 5MB.",
-          confirmText: "Ok",
-        });
-        setFileInputKey(Date.now()); // Reset input
-        return;
-      }
-      setRequiredDoc((prev) => ({ ...prev, file: uploadedFile }));
+    const file = pickPdfFile(event);
+    if (!file) {
+      // The input was cleared, so a file chosen earlier must not be sent either
+      if (!event.target.value) setRequiredDoc((prev) => ({ ...prev, file: null }));
+      return;
     }
+    setRequiredDoc((prev) => ({ ...prev, file }));
+    setFormErrors((prev) => ({ ...prev, file: "" }));
   };
-
-
 
   const getApplicantPaymentProofByIntentId = () => {
  
@@ -90,7 +90,6 @@ useEffect(() => {
                 transactionType: data.transactionType ?? paymentProof.transactionType,
                 draftNo: data.draftNo ?? paymentProof.draftNo,
               });
-              console.log("res.data", res.data)
              })
              .catch((err) => {
  
@@ -115,11 +114,6 @@ useEffect(() => {
   }, []);
 
   const canVerifyPayment = hasLicenseAction(allowedActions, 'VERIFY_PAYMENT');
-
-  const handleDateChange = (date) => {
-    setRequiredDoc((prev) => ({ ...prev, selectedDate: date ? date.toISOString() : "" }));
-    setFormErrors((prev) => ({ ...prev, date: date ? "" : "Date is required" }));
-  };
 
   const validateForm = () => {
     let errors = {};
@@ -160,7 +154,6 @@ useEffect(() => {
 
   const handleConfirmSubmit = () => {
     setLoading(true);
-console.log(requiredDoc)
 
     ApplicationForm.getPaymentVerificationApplicationForm(requiredDoc)
       .then((response) => {
@@ -188,10 +181,8 @@ console.log(requiredDoc)
       });
   };
 
-  console.log("requiredDoc", requiredDoc)
   const handleApprove = () => {
     const errors = validateForm();
-    console.log(errors)
     if (Object.keys(errors).length === 0) {
       showAlert({
         messageTitle: "Confirm",
@@ -207,176 +198,133 @@ console.log(requiredDoc)
   };
 
 
-  const handleReject = () => {
-   
-    
+  const openReject = () => {
+    setReason("");
+    setReasonError("");
+    setRejectOpen(true);
   };
 
+  const handleReject = () => {
+    if (!reason.trim()) {
+      setReasonError("Reason for rejection is required.");
+      return;
+    }
+    setRejectOpen(false);
+    setLoading(true);
+    ApplicationForm.rejectPaymentProof(intentAppId, reason.trim())
+      .then((response) => {
+        showAlert({
+          messageTitle: "Success",
+          messageContent: response.data,
+          confirmText: "Ok",
+          disableOutsideKeyDown: true,
+          onConfirm: handleBack,
+        });
+      })
+      .catch((err) => {
+        showAlert({
+          messageTitle: "Error",
+          messageContent: typeof err.response?.data === "string" && err.response.data
+            ? err.response.data
+            : "Your request cannot be processed at this time. Please try again later.",
+          confirmText: "Ok",
+        });
+      })
+      .finally(() => setLoading(false));
+  };
 
+  const { amount, dateOfPayment } = applicantPaymentProofList;
+  const paymentDate = dateOfPayment ? dayjs(dateOfPayment) : null;
+  const details = [
+    [PersonOutlined, 'Username', applicantPaymentProofList.indivApplicationId?.userName],
+    [CurrencyRupee, 'Amount', amount != null && `\u20B9 ${Number(amount).toLocaleString('en-IN')}`],
+    [CalendarMonthOutlined, 'Date of Payment', paymentDate?.isValid() && paymentDate.format('DD-MMM-YYYY')],
+    [AccountBalanceOutlined, 'Transaction Type', applicantPaymentProofList.transactionType],
+    [NumbersOutlined, 'DD / Cheque / UTR No.', applicantPaymentProofList.draftNo],
+    [ReceiptLongOutlined, 'Transaction ID', applicantPaymentProofList.transactionID],
+  ];
+  const detailErrors = [formErrors.amount, formErrors.transactionNumber, formErrors.date].filter(Boolean);
 
   return (
     <>
       <LoaderProgress open={isLoading} />
       <FormWrapper headingText={canVerifyPayment ? "Payment Proof Verification Details" : "Payment Proof Details (View Only)"}>
-        <Box component="form" noValidate onSubmit={handleApprove}>
-          <Grid container spacing={2} sx={{ maxWidth: 600, margin: "auto", p: 3 }}>
-            {/* File Upload */}
-
-            <Grid item xs={12}>
-
-{/* UserName */}
-<Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>UserName*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {applicantPaymentProofList?.indivApplicationId?.userName}
-    </Typography>
-  </Box>
-
-  {/* Amount */}
-  <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>Amount*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {applicantPaymentProofList.amount}
-    </Typography>
-  </Box>
-
-  {/* Transaction Type (from bank_draft) */}
-  <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>Transaction Type*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {applicantPaymentProofList.transactionType || "-"}
-    </Typography>
-  </Box>
-
-  {/* DD/Cheque No/UTR No (from bank_draft.draft_no) */}
-  <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>DD/Cheque No/UTR No*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {applicantPaymentProofList.draftNo || "-"}
-    </Typography>
-  </Box>
-
-  {/* Transaction ID */}
-  <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>Transaction Id*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {applicantPaymentProofList.transactionID}
-    </Typography>
-  </Box>
-   {/* Date of Payment */}
-   <Box display="flex" mb={1}>
-    <Typography variant="body1" sx={{ minWidth: 'min(200px, 100%)' }}>
-      <b>Date Of Payment*:</b>
-    </Typography>
-    <Typography variant="body1">
-      {dateFormatter(applicantPaymentProofList.dateOfPayment)}
-    </Typography>
-  </Box>
-</Grid>
-
-
-
-
-
-
-
-            {canVerifyPayment && (
-            <Grid item xs={12}>
-              <InputLabel shrink={false} htmlFor="netWorthDoc">
-                <Typography variant="body1">Upload Payment Verification Document (Only PDF, Max 5MB)<span className="req-asterisk">*</span></Typography>
-              </InputLabel>
-              <Grid container direction="row" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: "5px" }}>
-                <Grid item>
-                  <Button component="label" variant="contained" startIcon={<CloudUploadIcon />}>
-                    Upload file
-                    <input key={fileInputKey} type="file" name="file" hidden onChange={handleFileChange} />
-                  </Button>
-                </Grid>
-                <Grid item xs sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-                  {requiredDoc.file && (
-                    <Tooltip title={requiredDoc.file.name} placement="top">
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          display: "inline-block",
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          verticalAlign: "middle",
-                          textAlign: "center",
-                        }}
-                      >
-                        {requiredDoc.file.name}
-                      </Typography>
-                    </Tooltip>
-                  )}
-                </Grid>
-              </Grid>
-              {formErrors.file && (
-                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                  {formErrors.file}
-                </Typography>
-              )}
-            </Grid>
-            )}
-
-          </Grid>
-
-          {canVerifyPayment ? (
-          <Grid
-            container
-            direction="row"
-            sx={{ mt: 4 }}
-            spacing={2}
-            justifyContent="center"
-            alignItems="center"
-          >
-            <Grid item>
-              <Button
-                type="button"
-                fullWidth
-                variant="contained"
-                sx={{ minWidth: 110 }}
-                onClick={handleApprove}
-              >
-                Approve
-              </Button>
-            </Grid>
-            <Grid item>
-              <Button
-                type="button"
-                color="inherit"
-                fullWidth
-                variant="outlined"
-                sx={{ minWidth: 110,color:'white' }}
-                onClick={handleReject}
-              >
-                Reject
-              </Button>
-            </Grid>
-          </Grid>
-          ) : (
-            <Grid container justifyContent="center" sx={{ mt: 4 }}>
-              <Grid item>
-                <Button type="button" variant="outlined" onClick={handleBack}>
-                  Back
-                </Button>
-              </Grid>
-            </Grid>
+        <Box component="section" aria-labelledby="paymentDetailsTitle">
+          <Typography component="h3" variant="body1" id="paymentDetailsTitle" sx={sectionTitle}>Payment Details</Typography>
+          <Box component="dl" sx={{ m: 0, display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' } }}>
+            {details.map(([icon, label, value]) => <Detail key={label} icon={icon} label={label} value={value} />)}
+          </Box>
+          {detailErrors.length > 0 && (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              This payment cannot be approved: {detailErrors.join(' ')}
+            </Alert>
           )}
+        </Box>
 
+        {canVerifyPayment && (
+          <Box component="section" aria-labelledby="paymentDocumentTitle" sx={{ mt: 3 }}>
+            <Typography component="h3" variant="body1" id="paymentDocumentTitle" sx={sectionTitle}>
+              Payment Verification Document<span className="req-asterisk">*</span>
+            </Typography>
+            <Box
+              sx={{
+                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, p: 2,
+                border: 1, borderStyle: 'dashed', borderColor: formErrors.file ? 'error.main' : 'tracker.link', borderRadius: '8px',
+                backgroundColor: 'bodycolor.main', color: 'bodycolor.text',
+              }}
+            >
+              <PictureAsPdfOutlined aria-hidden sx={{ fontSize: 36, color: 'tracker.link' }} />
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <Box sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>{requiredDoc.file?.name || 'No file selected'}</Box>
+                <Box sx={{ mt: 0.25, fontSize: '13px' }}>Only PDF, maximum size 5 MB</Box>
+              </Box>
+              <Button component="label" variant="contained" startIcon={<CloudUploadOutlined />} sx={{ color: 'primary.text' }}>
+                {requiredDoc.file ? 'Change File' : 'Upload File'}
+                <input type="file" name="file" accept="application/pdf,.pdf" hidden onChange={handleFileChange} />
+              </Button>
+            </Box>
+            {formErrors.file && <Typography role="alert" color="error" variant="body2" sx={{ mt: 1 }}>{formErrors.file}</Typography>}
+          </Box>
+        )}
+
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 1.5, mt: 3, pt: 2, borderTop: 1, borderColor: 'tablecolor.border' }}>
+          <Button type="button" variant="outlined" color="inherit" sx={{ minWidth: 110, borderColor: 'tablecolor.border' }} onClick={handleBack}>Back</Button>
+          {canVerifyPayment && (
+            <>
+              <Button type="button" variant="contained" sx={{ ...rejectButton, minWidth: 110 }} onClick={openReject}>Reject</Button>
+              <Button type="button" variant="contained" sx={{ ...approveButton, minWidth: 110 }} onClick={handleApprove}>Approve</Button>
+            </>
+          )}
         </Box>
       </FormWrapper>
+
+      <Dialog open={rejectOpen} onClose={() => setRejectOpen(false)} fullWidth maxWidth="sm" aria-labelledby="rejectPaymentTitle">
+        <DialogTitle id="rejectPaymentTitle" sx={{ backgroundColor: 'primary.main', color: 'primary.text' }}>Reject Payment Proof</DialogTitle>
+        <DialogContent dividers sx={{ backgroundColor: 'formcolor.main', color: 'formcolor.text' }}>
+          <Typography variant="body1" sx={{ mb: 2 }}>
+            The applicant will see this reason and can then upload a corrected payment proof.
+          </Typography>
+          <Typography component="label" htmlFor="rejectionReason" variant="body1" sx={{ display: 'block', mb: 0.5, fontWeight: 700 }}>
+            Reason for Rejection<span className="req-asterisk">*</span>
+          </Typography>
+          <TextField
+            id="rejectionReason"
+            fullWidth
+            multiline
+            rows={4}
+            autoFocus
+            value={reason}
+            onChange={(event) => { setReason(event.target.value); setReasonError(""); }}
+            error={Boolean(reasonError)}
+            helperText={reasonError || `${reason.length}/${MAX_REASON_LENGTH}`}
+            inputProps={{ maxLength: MAX_REASON_LENGTH }}
+          />
+        </DialogContent>
+        <DialogActions sx={{ p: 2, gap: 1, backgroundColor: 'bodycolor.main' }}>
+          <Button type="button" variant="outlined" color="inherit" sx={{ color: 'formcolor.text', borderColor: 'tablecolor.border' }} onClick={() => setRejectOpen(false)}>Cancel</Button>
+          <Button type="button" variant="contained" sx={rejectButton} onClick={handleReject}>Reject Payment</Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 };

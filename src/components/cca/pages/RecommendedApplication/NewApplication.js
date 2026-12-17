@@ -160,7 +160,7 @@ const NewApplication = () => {
                 renderCell: (params) => (
                     <>
                         <ActionButton
-                            label="View"
+                            label={hasLicenseAction(params.row.allowedActions, 'GRANT_IN_PRINCIPLE') ? 'Grant In-Principle Approval' : 'View'}
                             color="success"
                             onClick={() => viewApplication(params.row.applicantUserName, params.row.applicationType, params.row.applicationCurrentStatus, params.row.intentAppId, params.row.allowedActions)}
                         />
