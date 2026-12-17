@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Grid, TextField, Typography, InputLabel, Box, Button, Tooltip, Radio, RadioGroup, FormControlLabel, FormControl, FormLabel, FormHelperText, Link } from '@mui/material';
+import { Grid, TextField, Typography, InputLabel, Box, Button, Tooltip, Radio, RadioGroup, FormControlLabel, FormControl, FormLabel, FormHelperText } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import dayjs from 'dayjs';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -16,6 +16,7 @@ import {
     isReviewFieldEnabled,
 } from '../../../global/util/reviewEditableFields';
 import DocumentService from '../../../../service/AdminService/DocumentService';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -682,17 +683,7 @@ const specificDocs = documents
                         <InputLabel shrink={false} htmlFor={"pdffile"}>
                             <Typography variant='body1'>Upload CPS Document (Only PDF and Max allowed size 5 MB)<span className="req-asterisk">*</span></Typography>
                         </InputLabel>
-                        <Link
-                            href="#"
-                            variant="body2"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                handleDownload();
-                            }}
-                            sx={{ whiteSpace: 'nowrap' }}
-                        >
-                            CPS Template
-                        </Link>
+                        <DownloadButton onClick={handleDownload}>CPS Template</DownloadButton>
                     </Box>
 
                     <Grid container alignItems="center" sx={{ border: 1, borderColor: 'tablecolor.border', borderRadius: '5px', mt: 1, p: 1 }}>
@@ -763,16 +754,10 @@ const specificDocs = documents
                                     </Typography>
                                 </InputLabel>
                                 {basicDetailsFormValues?.additionalsFile[index]?.appDocId && (
-                                    <Link
-                                        href="#"
-                                        variant="body2"
-                                        onClick={(e) => {
+                                    <DownloadButton onClick={(e) => {
                                             e.preventDefault();
                                             handleDownloadClick(basicDetailsFormValues?.additionalsFile[index]?.appDocId, `${item.documentName}`);
-                                        }}
-                                    >
-                                        Download
-                                    </Link>
+                                        }} />
                                 )}
                             </Box>
 

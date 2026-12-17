@@ -1,8 +1,6 @@
 // Content and status mapping for the applicant dashboard.
 // Step numbers are positions in `becomingCAGuide` (global/pages/guides/guides.js).
 
-import { buildFullName, isSalutationOnly, trimPart } from '../../../../layout/MainLayout/Header/profileNameUtils';
-
 /** The step that is next while no application has been started: "Start Application". */
 export const FIRST_STEP = 3;
 /** One past the last step: the license has been issued. */
@@ -29,23 +27,6 @@ const STATUS_STEPS = [
 export const stepForStatus = (status) => {
     const text = String(status || '').toLowerCase().replace(/[_\s-]+/g, ' ').trim();
     return STATUS_STEPS.find(([pattern]) => pattern.test(text))?.[1];
-};
-
-/**
- * Company name for firms, companies and government agencies, otherwise the applicant's own name.
- * `people` are name records in order of preference. Never returns the username.
- */
-export const welcomeName = ({ category, username, people, fallbackName }) => {
-    const known = (value) => {
-        const text = trimPart(value);
-        return text && text.toLowerCase() !== trimPart(username).toLowerCase() && !isSalutationOnly(text) ? text : '';
-    };
-    const person = (record) => known([record.firstName, record.middleName, record.lastName].map(trimPart).filter(Boolean).join(' '))
-        && buildFullName(record);
-    const records = people.filter(Boolean);
-    const company = category === 'individual' ? '' : records.map(({ organizationName }) => known(organizationName)).find(Boolean);
-
-    return company || records.map(person).find(Boolean) || known(fallbackName);
 };
 
 /** appTypeMasterId -> checklist category, as in AddApplicationForm. */

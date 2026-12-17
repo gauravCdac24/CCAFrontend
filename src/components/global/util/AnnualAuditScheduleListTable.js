@@ -18,6 +18,7 @@ const ACTION_CONFIG = {
     VERIFY_NC: { label: 'Review NC', title: 'Review NC Report filled by Licensee', color: 'error' },
     ESIGN_REPORT: { label: 'eSign', title: 'eSign acceptance letter', color: 'primary' },
     APPROVE_SCOPE: { label: 'Approve', title: 'Approve Audit Scope', color: 'success' },
+    REVIEW_REJECTION: { label: 'Review Rejection', title: 'Review Rejection', color: 'error' },
     REVIEW: { label: 'Review', title: 'Review Annual Audit', color: 'primary' },
     VIEW: { label: 'View', title: 'View', color: 'action' },
 };
@@ -26,6 +27,7 @@ const AnnualAuditScheduleListTable = ({
     role,
     contextId,
     detailRouteSuffix,
+    actionRouteSuffixes = {},
     relevantActions,
     onCustomAction,
     showSerialNo = false,
@@ -118,7 +120,7 @@ const AnnualAuditScheduleListTable = ({
 
         const routeId = `${row.userName},${row.auditScheduleId}`;
         const encryptedId = encodeURIComponent(encrypt(routeId));
-        navigate(`${routeRootPath}/${detailRouteSuffix}/${encryptedId}`, {
+        navigate(`${routeRootPath}/${actionRouteSuffixes[actionKey] || detailRouteSuffix}/${encryptedId}`, {
             state: {
                 readOnly: row.readOnly === true && actionKey === 'VIEW',
                 auditScheduleId: row.auditScheduleId,

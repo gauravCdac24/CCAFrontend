@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Link } from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton } from '@mui/material';
 import { useSelector } from 'react-redux';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -7,6 +7,7 @@ import CityService from '../../../../service/AdminService/CityService';
 import CountryService from '../../../../service/AdminService/CountryService';
 import StateService from '../../../../service/AdminService/StateService';
 import { getLatestApplicationDoc } from '../../../global/util/viewApplicationDocument';
+import ActionButton from '../../../global/common/ActionButton';
 
 const PreviewModal = ({checkedState,data}) => {
    
@@ -405,13 +406,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         data-app-doc-id={doc.appDocId}
         data-doc-title={doc.documentTitle || (Array.isArray(titles) ? titles[0] : titles)}
       >
-        <Link
-          data-print-hide
-          onClick={() => handleDownload(doc.appDocId, doc.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
       </Box>
     );
   };
@@ -1301,13 +1296,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
           data-app-doc-id={cpsDocument.appDocId}
           data-doc-title={cpsDocument.documentTitle || 'CPSDocument'}
         >
-            <Link
-                data-print-hide
-                onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-            >
-                view
-            </Link>
+            <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
         </Box>
     )}
 </Typography>
@@ -1349,20 +1338,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box sx={{ display: 'flex', ml: 4 }}>
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  data-print-hide
-                  onClick={() => handleDownloads(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" data-print-hide sx={{ mr: 1 }} onClick={() => handleDownloads(cpsDocument.appDocId, cpsDocument.documentTitle)} />
               </Box>
             )}
           </Grid>

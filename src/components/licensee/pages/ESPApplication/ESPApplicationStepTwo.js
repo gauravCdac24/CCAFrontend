@@ -1,25 +1,15 @@
-import { Box, Button, FormHelperText, Grid, InputLabel, Link, styled, TextField, Tooltip, Typography } from "@mui/material";
+import { Box, Button, FormHelperText, InputLabel, TextField, Typography } from "@mui/material";
+import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
+import DrawOutlined from "@mui/icons-material/DrawOutlined";
 import { useEffect, useState } from "react";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import ESPApplicationService from "../../../../service/ESPApplicationService/ESPApplicationService";
-import CloudUploadIcon from '@mui/icons-material/CloudUpload'; 
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import Esign from "../../../global/pages/Esign";
 import CallComponent from "../../../global/common/CallComponent/CallComponent";
 import EsignService from "../../../../service/EsignService/EsignService";
-import ActionButton from '../../../global/common/ActionButton';
-
-const VisuallyHiddenInput = styled('input')({
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    padding: '0',
-    margin: '-1px',
-    overflow: 'hidden',
-    clip: 'rect(0,0,0,0)',
-    border: '0',
-  });
+import { outlinedButton, Section, StepFooter, UploadField } from './espFormParts';
 
   //Errors
 const errorMsg = {
@@ -150,8 +140,8 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
         });
     };
 
-    const handleCoverFileChange = (e) => {
-        const file = e.target.files?.[0]; 
+    const handleCoverFileChange = (file) => {
+        setFormErrors((prev) => ({ ...prev, coverLetter: '' }));
     
         setCoverLetterDoc((prevState) => ({
             ...prevState,
@@ -176,8 +166,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
         });
     };
 
-    const handleEKYCApprovalDoc = (e, index) => {
-        const file = e.target.files?.[0]; 
+    const handleEKYCApprovalDoc = (file, index) => {
     
         setEKYCApprovalDoc((prevDocs) => {
             
@@ -357,7 +346,7 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                     //SuccessMessage("Success", "Saved successfully.", handleNext);
 
                     showAlert({
-                        messageTitle: 'Alert',
+                        messageTitle: 'Success',
                         messageContent: 'Cover Letter and eKYC approval saved successfully.',
                         enableHeaderCloseBtn: false,
                         disableOutsideKeyDown: true,
@@ -409,17 +398,18 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
                 try {
                     setIsLoading(true);
                     const response = await ESPApplicationService.downloadStepTwoDocument(coverLetterDoc.fid, "CoverLetter");
-                    const blob = new Blob([response.data], { type: response.headers['content-type'] });
+                    // The state is not updated yet when the eSign window opens, so it gets the file itself
+                    const file = new File([response.data], coverLetterDoc.fileName || 'CoverLetter.pdf', { type: response.headers['content-type'] });
                     setCoverLetterDoc((prev) => ({
                         ...prev,
-                        file: blob
+                        file
                     }));
     
                     CallComponent({
 
                         component: (
                             <Esign
-                            efile={coverLetterDoc.file}
+                            efile={file}
                             maxFileSize={5}
                             serviceName="/esign-application-service"
                             serviceUrl="/esign-cover-letter"
@@ -468,261 +458,125 @@ const ESPApplicationStepTwo = ({handleNext, handleBack}) => {
         getReviewData();
     },[])
 
+    const renderModeDetails = (element, index) => {
+        const kind = ekycModeKind(element.ekycModeTitle);
+        const doc = eKYCApprovalDoc[index];
+        if (!doc) {
+            return null;
+        }
+        const fieldError = formErrors?.eKYCApproval?.[index] || {};
+        const fieldsDisabled = !reviewData?.ekycMode;
+
+        const field = (name, label, type = 'text') => (
+            <Box key={name} sx={{ minWidth: 0 }}>
+                <InputLabel shrink={false} htmlFor={`${name}-${index}`}>
+                    <Typography variant="body1">{label}<span className="req-asterisk">*</span></Typography>
+                </InputLabel>
+                <TextField
+                    id={`${name}-${index}`}
+                    type={type}
+                    size="small"
+                    fullWidth
+                    sx={{ mt: 0.5 }}
+                    value={doc[name] || ''}
+                    onChange={(e) => handleDetailChange(index, name, e.target.value)}
+                    disabled={fieldsDisabled}
+                    inputProps={type === 'text' ? { maxLength: 255 } : undefined}
+                    error={Boolean(fieldError[name])}
+                    helperText={fieldError[name] || ''}
+                    FormHelperTextProps={{ sx: { mx: 0 } }}
+                />
+            </Box>
+        );
+
+        const fields = {
+            aadhaarOnline: () => field('serviceProviderName', 'Aadhaar Authorised Verification Service Provider Name'),
+            pan: () => field('serviceProviderName', 'PAN Authorised Verification Service Provider Name'),
+            banking: () => [
+                field('entityName', 'Bank Name'),
+                field('integrationDetails', 'Bank eKYC Integration'),
+                field('integrationDate', 'Date', 'date'),
+            ],
+            organisational: () => [
+                field('entityName', 'Organisation Name'),
+                field('integrationDetails', 'Organisational eKYC Integration'),
+                field('integrationDate', 'Date', 'date'),
+            ],
+        }[kind];
+
+        return (
+            <Box key={index} sx={{ p: 2, border: 1, borderColor: 'tablecolor.border', borderRadius: '10px' }}>
+                <Box component="h4" sx={{ m: 0, mb: 1.5, fontSize: '15px', fontWeight: 700 }}>2.{index + 1} {element.ekycModeTitle}</Box>
+
+                {fields && (
+                    <Box sx={{ display: 'grid', gap: 2, mb: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: ['banking', 'organisational'].includes(kind) ? 'repeat(3, minmax(0, 1fr))' : 'minmax(0, 1fr)' } }}>
+                        {fields()}
+                    </Box>
+                )}
+
+                {kind === 'aadhaarOffline' ? (
+                    <Box sx={{ fontSize: '14px' }}>Document upload is not required.</Box>
+                ) : (
+                    <UploadField
+                        label={`Upload approval for ${element.ekycModeTitle}`}
+                        file={doc.file}
+                        fileName={doc.fileName}
+                        inputKey={doc.fileKey}
+                        disabled={fieldsDisabled}
+                        error={fieldError.error}
+                        onChange={(file) => handleEKYCApprovalDoc(file, index)}
+                    />
+                )}
+
+                {fieldError.length && <FormHelperText error sx={{ mx: 0 }}>{fieldError.length}</FormHelperText>}
+            </Box>
+        );
+    };
+
     return (
         <>
             <LoaderProgress open={isLoading} />
 
             <Box component='form' noValidate onSubmit={handleFormSubmit}>
-            
-
-            <Grid container spacing={2} direction="row" sx={{mt:1}}>
-
-                <Grid item xs={12} sm>
-
-                            <InputLabel shrink={false} htmlFor={"coverLetter"} sx={{mb:1}}>
-                                <Typography variant='body1'><b>1. Upload Cover Letter</b> (Only PDF and Max allowed size is 5MB)</Typography>
-                            </InputLabel>
-
-                                    <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
-                                        <Grid item xs>
-                                            <Button
-                                            component="label"
-                                            variant="contained"
-                                            startIcon={<CloudUploadIcon />}
-                                            disabled={!reviewData?.coverLetter || false}
-                                        >
-                                            Upload file
-                                            <VisuallyHiddenInput
-                                                key={coverLetterDoc.fileKey}
-                                                type="file"
-                                                name="file"
-                                                onChange={handleCoverFileChange}
-                                            />
-                                        </Button>
-                                        
-                                        </Grid>
-                                        <Grid item xs sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                                        {coverLetterDoc.fileName && (
-                                            <Tooltip title={coverLetterDoc.fileName} placement="top">
-                                                <Typography variant='body2' sx={{
-                                                    display: 'inline-block',
-                                                    whiteSpace: 'nowrap',
-                                                    overflow: 'hidden',
-                                                    textOverflow: 'ellipsis',
-                                                    verticalAlign: 'middle',
-                                                    textAlign: 'center'
-                                                }}>
-                                                    {coverLetterDoc.fileName} {coverLetterDoc.file && (<>({Math.ceil(parseInt(coverLetterDoc.file.size)/1024)} KB) </>)}
-                                                </Typography>
-                                            </Tooltip>
-                                        )}    
-                                        </Grid>
-                                    </Grid>
-                                    
-                                    {formErrors.coverLetter && (
-                                        <FormHelperText error>{formErrors.coverLetter}</FormHelperText>
-                                    )}
- 
-                    </Grid>
-
-                    <Grid item xs={1} sx={{mt: {md: 4, sm: 4}}}>{coverLetterDoc.fid && !coverLetterDoc.signedId && (
-                        <ActionButton
-                            label="eSign the Document"
-                            color="info"
-                            onClick={eSignDocument}
-                        />)}
-                    </Grid>
-                    
-                    <Grid item xs sx={{mt: {md: 5, sm: 5}}}>{coverLetterDoc.fid && (<Grid item>
-                        {
-                            coverLetterDoc.signedId ? (
-                                <Link href="#" onClick={()=>downloadSignedDocument(coverLetterDoc.signedId, coverLetterDoc.fileName)}>Download</Link>
-                            ): (
-                                <Link href="#" onClick={()=>downloadDocument(coverLetterDoc.fid, "CoverLetter")}>Download</Link>
-                            )
-                        }
-                                            
-                                        </Grid>)}</Grid>
-                </Grid>
-
-                <Grid container spacing={2} direction="row" sx={{mt:1}}>
-
-                    <Grid item xs={12} sm>
-                    {selectedEKYCModes.length > 0 && (
-                         <InputLabel shrink={false} htmlFor={"ekycApprovals"} sx={{mb:1}}>
-                                <Typography variant='body1'><b>2. eKYC Approval Details</b> (Document upload: only PDF, max 5MB)</Typography>
-                        </InputLabel>
-                    )}
-
-
-                {
-                    selectedEKYCModes.map((element, index)=>{
-                        const kind = ekycModeKind(element.ekycModeTitle);
-                        const doc = eKYCApprovalDoc[index];
-                        if (!doc) {
-                            return null;
-                        }
-                        const fieldError = formErrors?.eKYCApproval?.[index] || {};
-                        const fieldsDisabled = !reviewData?.ekycMode;
-
-                        const textField = (field, label) => (
-                            <Box sx={{ mt: 1.5 }} key={field}>
-                                <InputLabel shrink={false} htmlFor={`${field}-${index}`}>
-                                    <Typography variant='body2'><b>{label}<span className="req-asterisk">*</span></b></Typography>
-                                </InputLabel>
-                                <TextField
-                                    id={`${field}-${index}`}
-                                    size="small"
-                                    fullWidth
-                                    value={doc[field] || ''}
-                                    onChange={(e) => handleDetailChange(index, field, e.target.value)}
-                                    disabled={fieldsDisabled}
-                                    inputProps={{ maxLength: 255 }}
-                                    error={Boolean(fieldError[field])}
-                                    helperText={fieldError[field] || ''}
-                                />
-                            </Box>
-                        );
-
-                        return (
-                        <Box key={index} sx={{ mt: 2, p: 1.5, border: '1px solid #e0e0e0', borderRadius: '6px' }}>
-                            <Typography variant='body1'><b>2.{index + 1} {element.ekycModeTitle}</b></Typography>
-
-                            {kind === 'aadhaarOnline' && textField('serviceProviderName', 'Aadhaar Authorised Verification Service Provider Name')}
-                            {kind === 'pan' && textField('serviceProviderName', 'PAN Authorised Verification Service Provider Name')}
-
-                            {kind === 'banking' && (
-                                <>
-                                    {textField('integrationDetails', 'Bank eKYC Integration')}
-                                    <Box sx={{ mt: 1.5, maxWidth: 280 }}>
-                                        <InputLabel shrink={false} htmlFor={`integrationDate-${index}`}>
-                                            <Typography variant='body2'><b>Date<span className="req-asterisk">*</span></b></Typography>
-                                        </InputLabel>
-                                        <TextField
-                                            id={`integrationDate-${index}`}
-                                            type="date"
-                                            size="small"
-                                            fullWidth
-                                            value={doc.integrationDate || ''}
-                                            onChange={(e) => handleDetailChange(index, 'integrationDate', e.target.value)}
-                                            disabled={fieldsDisabled}
-                                            InputLabelProps={{ shrink: true }}
-                                            error={Boolean(fieldError.integrationDate)}
-                                            helperText={fieldError.integrationDate || ''}
-                                        />
-                                    </Box>
-                                </>
-                            )}
-
-                            {kind === 'organisational' && (
-                                <>
-                                    {textField('integrationDetails', 'Organisational eKYC Integration')}
-                                    <Box sx={{ mt: 1.5, maxWidth: 280 }}>
-                                        <InputLabel shrink={false} htmlFor={`integrationDate-${index}`}>
-                                            <Typography variant='body2'><b>Date<span className="req-asterisk">*</span></b></Typography>
-                                        </InputLabel>
-                                        <TextField
-                                            id={`integrationDate-${index}`}
-                                            type="date"
-                                            size="small"
-                                            fullWidth
-                                            value={doc.integrationDate || ''}
-                                            onChange={(e) => handleDetailChange(index, 'integrationDate', e.target.value)}
-                                            disabled={fieldsDisabled}
-                                            InputLabelProps={{ shrink: true }}
-                                            error={Boolean(fieldError.integrationDate)}
-                                            helperText={fieldError.integrationDate || ''}
-                                        />
-                                    </Box>
-                                </>
-                            )}
-
-                            {kind === 'aadhaarOffline' && (
-                                <Typography variant='body2' sx={{ mt: 1 }}>Document upload is not required.</Typography>
-                            )}
-
-                            {kind !== 'aadhaarOffline' && (
-                            <Grid container spacing={1} direction="row" sx={{ mt: 1.5 }} alignItems="center">
-                            <Grid item xs={12} sm={8}>
-                            <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
-                                        <Grid item xs>
-                                            <Button
-                                            component="label"
-                                            variant="contained"
-                                            startIcon={<CloudUploadIcon />}
-                                            disabled={fieldsDisabled}
-                                        >
-                                            Upload file
-                                            <VisuallyHiddenInput
-                                                key={doc.fileKey}
-                                                type="file"
-                                                name="file"
-                                                onChange={(e)=>handleEKYCApprovalDoc(e, index)}
-                                            />
-                                        </Button>
-                                        
-                                        </Grid>
-                                        <Grid item xs sx={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                                        {doc.fileName && (
-                                            <Tooltip title={doc.fileName} placement="top">
-                                                <Typography variant='body2' sx={{
-                                                    display: 'inline-block',
-                                                    whiteSpace: 'nowrap',
-                                                    overflow: 'hidden',
-                                                    textOverflow: 'ellipsis',
-                                                    verticalAlign: 'middle',
-                                                    textAlign: 'center'
-                                                }}>
-                                                    {doc.fileName} {doc.file && (<>({Math.ceil(parseInt(doc.file.size)/1024)} KB) </>)}
-                                                </Typography>
-                                            </Tooltip>
-                                        )}    
-                                        </Grid>
-                                    </Grid>
-                                    {fieldError.error && (
-                                        <FormHelperText error>{fieldError.error}</FormHelperText>
-                                    )}
-                            </Grid>
-                            </Grid>
-                            )}
-
-                            {kind === 'banking' && textField('entityName', 'Bank Name')}
-                            {kind === 'organisational' && textField('entityName', 'Organisation Name')}
-
-                            {fieldError.length && (
-                                <FormHelperText error>{fieldError.length}</FormHelperText>
-                            )}
-                        </Box>
-                        );
-                    })
-                }
-
-               
-            </Grid>
-            </Grid> 
-                       
-                
-
-
-                    <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
-                                <Button
-                                    sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
-                                    variant="contained"
-                                    onClick = {handleBack}
-                                >
-                                    Back
-                                </Button> 
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    color="primary"
-                                >
-                                    Save & Next
+                <Section title="1. Upload Cover Letter" titleId="coverLetterTitle" hint="Upload the cover letter downloaded in the previous step." required>
+                    <UploadField
+                        label="Upload cover letter"
+                        file={coverLetterDoc.file}
+                        fileName={coverLetterDoc.fileName}
+                        inputKey={coverLetterDoc.fileKey}
+                        disabled={!reviewData?.coverLetter}
+                        error={formErrors.coverLetter}
+                        onChange={handleCoverFileChange}
+                    >
+                        {coverLetterDoc.fid && !coverLetterDoc.signedId && (
+                            <Button type="button" variant="outlined" startIcon={<DrawOutlined />} onClick={eSignDocument} sx={outlinedButton}>eSign the Document</Button>
+                        )}
+                        {coverLetterDoc.fid && (
+                            <Button
+                                type="button"
+                                variant="outlined"
+                                startIcon={<DownloadOutlined />}
+                                aria-label="Download cover letter"
+                                onClick={() => (coverLetterDoc.signedId
+                                    ? downloadSignedDocument(coverLetterDoc.signedId, coverLetterDoc.fileName)
+                                    : downloadDocument(coverLetterDoc.fid, "CoverLetter"))}
+                                sx={outlinedButton}
+                            >
+                                Download
                             </Button>
+                        )}
+                    </UploadField>
+                </Section>
 
-                    </Box>
+                {selectedEKYCModes.length > 0 && (
+                    <Section title="2. eKYC Approval Details" titleId="ekycApprovalTitle" hint="Fill the details and upload the approval of each selected eKYC mode." required>
+                        <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 2 }}>
+                            {selectedEKYCModes.map(renderModeDetails)}
+                        </Box>
+                    </Section>
+                )}
 
-
+                <StepFooter onBack={handleBack} />
             </Box>
     </>
     )

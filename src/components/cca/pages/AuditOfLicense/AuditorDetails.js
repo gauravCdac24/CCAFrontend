@@ -25,6 +25,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -696,12 +697,7 @@ const AuditorDetails = (() => {
                                                     </TableCell>
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
                                                         {row.certificateName && (
-                                                            <a
-                                                                onClick={() => downloadfile(row.auditorDescriptionId, row.certificateName)}
-                                                                className="app-link" style={{ textDecoration: 'none' }} // Optional styling
-                                                            >
-                                                                <span>{row.certificateName}</span>
-                                                            </a>
+                                                            <DownloadButton fileName={row.certificateName} onClick={() => downloadfile(row.auditorDescriptionId, row.certificateName)} />
                                                         )}
 
                                                     </TableCell>
@@ -754,12 +750,7 @@ const AuditorDetails = (() => {
                         <Grid item sm={6}>
                         <Typography variant="body1">
                         <strong>3. Undertaking File:</strong>{' '}
-                        <a
-                            onClick={() => downloadfiles(fileName)}
-                            className="app-link" style={{ textDecoration: 'none' }} // Optional styling
-                        >
-                            <span>{fileName}</span>
-                        </a>
+                        <DownloadButton fileName={fileName} onClick={() => downloadfiles(fileName)} />
                         </Typography>
                         </Grid>
                      

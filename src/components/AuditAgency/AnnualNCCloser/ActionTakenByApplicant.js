@@ -13,6 +13,7 @@ import FormWrapper from "../../global/util/FormWrapper";
 import useAnnualAuditRoute from "../../global/util/useAnnualAuditRoute";
 import AnnualAuditService from "../../../service/AnnualAuditService/AnnualAuditService";
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import DownloadButton from '../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled("input")({
   position: "absolute",
@@ -551,26 +552,16 @@ const ActionTakenByApplicant = () => {
                                             ))}
                                           </TableCell>
                                           <TableCell sx={{ border: 0.5 }}>
-                                            <a
-                                              onClick={() =>
+                                            <DownloadButton fileName={matchedData?.document || ""} onClick={() =>
                                                 downloadBlob(
                                                   AnnualAuditService.viewDocumentName(matchedData?.document || ""),
                                                   matchedData?.document || ""
                                                 )
-                                              }
-                                              style={{ textDecoration: "none", color: "blue", cursor: "pointer" }}
-                                            >
-                                              <span>{matchedData?.document || ""}</span>
-                                            </a>
+                                              } />
                                           </TableCell>
                                           <TableCell sx={{ border: 0.5 }}>{matchedData?.remarks}</TableCell>
                                           <TableCell sx={{ border: 0.5 }}>
-                                            <a
-                                              onClick={downloadApplicantFile}
-                                              style={{ textDecoration: "none", color: "blue", cursor: "pointer" }}
-                                            >
-                                              <span>{applicantActionFile}</span>
-                                            </a>
+                                            <DownloadButton fileName={applicantActionFile} onClick={downloadApplicantFile} />
                                           </TableCell>
                                           <TableCell sx={{ border: 0.5 }}>{applicantRemarkText}</TableCell>
                                           <TableCell sx={{ border: 0.5 }}>
@@ -604,17 +595,12 @@ const ActionTakenByApplicant = () => {
                                               {closureFileNames[masterId] || savedClosure}
                                             </Typography>
                                             {savedClosure ? (
-                                              <a
-                                                onClick={() =>
+                                              <DownloadButton onClick={() =>
                                                   downloadBlob(
                                                     AnnualAuditService.viewAuditorClosureDocument(savedClosure),
                                                     savedClosure
                                                   )
-                                                }
-                                                style={{ textDecoration: "none", color: "blue", cursor: "pointer" }}
-                                              >
-                                                Download
-                                              </a>
+                                                } />
                                             ) : null}
                                           </TableCell>
                                           <TableCell sx={{ border: 0.5 }}>

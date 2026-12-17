@@ -1,10 +1,12 @@
-import { Box, Button, Checkbox, FormControl, FormControlLabel, FormGroup, FormHelperText, Grid, InputLabel, MenuItem, Radio, RadioGroup, Select, Typography } from "@mui/material";
+import { Box, Button, Checkbox, FormControlLabel, Radio, RadioGroup } from "@mui/material";
+import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
 import EKYCModeService from "../../../../service/AdminService/EKYCModeService";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import { useEffect, useState } from "react";
 import ESPApplicationService from "../../../../service/ESPApplicationService/ESPApplicationService";
 import LicenseIssuanceService from "../../../../service/LicenseIssuanceService/LicenseIssuanceService";
 import showAlert from "../../../global/common/MessageBox/AlertService";
+import { optionGrid, outlinedButton, Section, StepFooter } from "./espFormParts";
 
 const MIN_EKYC_MODES = 2;
 
@@ -73,6 +75,7 @@ const handlePurposeChange = (event) => {
       ...formValues, 
       purpose: event.target.value, 
     });
+    setFormErrors((prev) => ({ ...prev, purpose: '' }));
   };
 
 
@@ -99,7 +102,7 @@ const handlePurposeChange = (event) => {
         };
 
         setFormValues(nextValues);
-        setFormErrors(validateForm(nextValues));
+        setFormErrors((prev) => ({ ...prev, ekycMode: validateForm(nextValues).ekycMode }));
 
     };
 
@@ -184,7 +187,7 @@ const handlePurposeChange = (event) => {
                 
 
                 showAlert({
-                    messageTitle: 'Alert',
+                    messageTitle: 'Success',
                     messageContent: 'Selected eKYC Mode saved successfully.',
                     enableHeaderCloseBtn: false,
                     disableOutsideKeyDown: true,
@@ -261,6 +264,9 @@ const handlePurposeChange = (event) => {
     }
 
 
+    const selectedCount = (formValues.ekycMode || []).length;
+    const canDownloadCoverLetter = selectedCount >= MIN_EKYC_MODES && Boolean(formValues.purpose);
+
     useEffect(()=>{
         getAlleKYCMode();
         getReviewData();
@@ -272,112 +278,55 @@ const handlePurposeChange = (event) => {
 
             <Box component='form' noValidate onSubmit={handleFormSubmit}>
             
-            <Grid item xs={12} sm>
-                <InputLabel shrink={false} htmlFor={"purpose"}>
-                    <Typography variant='body1'><b>1. Select the Purpose<span className="req-asterisk">*</span></b></Typography>
-                </InputLabel>
+                <Section title="1. Select the Purpose" titleId="purposeTitle" required error={formErrors.purpose}>
+                    <RadioGroup name="purpose" aria-labelledby="purposeTitle" value={formValues.purpose} onChange={handlePurposeChange} className="form-check-list" sx={optionGrid}>
+                        {['Internal', 'External'].map((purpose) => (
+                            <FormControlLabel key={purpose} value={purpose} control={<Radio />} label={purpose} disabled={!reviewData?.purpose} />
+                        ))}
+                    </RadioGroup>
+                </Section>
 
-                <RadioGroup
-                            row
-                            name="purpose"
-                            value={formValues.purpose} 
-                            onChange={handlePurposeChange} 
-                          
-                        >
+                <Section
+                    title="2. Select eKYC Mode(s)"
+                    titleId="ekycModeTitle"
+                    hint={`Select at least ${MIN_EKYC_MODES} modes.`}
+                    required
+                    error={formErrors.ekycMode}
+                    action={<Box aria-live="polite" sx={{ px: 1.5, py: 0.5, border: 1, borderColor: 'tracker.link', borderRadius: '16px', color: 'tracker.link', fontSize: '13px', fontWeight: 600 }}>{selectedCount} selected</Box>}
+                >
+                    <Box role="group" aria-labelledby="ekycModeTitle" className="form-check-list" sx={optionGrid}>
+                        {eKYCModeList.filter((item) => item.status === 'Active' || (formValues.ekycMode || []).includes(item.ekycModeId)).map((item) => (
                             <FormControlLabel
-                            value="Internal"
-                            control={<Radio />}
-                            label="Internal"
-                            disabled={!reviewData?.purpose}
-                            />
-                            <FormControlLabel
-                            value="External"
-                            control={<Radio />}
-                            label="External"
-                            disabled={!reviewData?.purpose}
-                            />
-                        </RadioGroup>
-
-                        {formErrors.purpose && (
-                        <FormHelperText error sx={{ml:0, mt: 2}}>{formErrors.purpose}</FormHelperText>
-                    )}
-
-            </Grid>
-
-
-
-            <Grid container spacing={2} direction="row" sx={{mt:1}}>
-
-          
-                <Grid item xs={12} sm>
-
-                    <InputLabel shrink={false} htmlFor={"ekycMode"}>
-                        <Typography variant='body1'><b>2. Select eKYC Mode(s)<span className="req-asterisk">*</span></b></Typography>
-                    </InputLabel>
-
-                    <FormControl variant="outlined" size="small" sx={{  mt: 1, width: '100%' }}>
-
-
-                        <FormGroup>
-
-                        {eKYCModeList.length>0 && eKYCModeList.filter((item) => item.status === 'Active' || (formValues.ekycMode || []).includes(item.ekycModeId)).map((item, index)=>(
-
-                            <FormControlLabel
-                                key={index}
+                                key={item.ekycModeId}
                                 control={
-                                    <Checkbox   checked={(formValues.ekycMode || []).includes(item.ekycModeId)} 
-                                                onChange={()=>handleInputChange(item.ekycModeId, item.ekycModeTitle)} 
-                                                name="ekycMode" sx={{color: 'inherit'}} disabled={!reviewData?.ekycMode}/>
+                                    <Checkbox
+                                        checked={(formValues.ekycMode || []).includes(item.ekycModeId)}
+                                        onChange={() => handleInputChange(item.ekycModeId, item.ekycModeTitle)}
+                                        name="ekycMode"
+                                        sx={{ color: 'inherit' }}
+                                        disabled={!reviewData?.ekycMode}
+                                    />
                                 }
                                 label={item.ekycModeTitle}
-                                sx={{width: 'auto', backgroundColor: (index%2===0) ?'checkboxbg.main': '', borderRadius: '3px'}}
-                                />
-
-                            ))}
-
-                        </FormGroup>
-
-                        {formErrors.ekycMode && (
-                        <FormHelperText error sx={{ml:0, mt: 2}}>{formErrors.ekycMode}</FormHelperText>
-                    )}
-                    </FormControl>
-                    </Grid>
-                </Grid>
-
-               
-                        <Box  sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1, mr: 1}}>
-                            <Box>
-                                <Typography variant="body1"><b>3. Download Cover Letter</b></Typography>
-                            </Box>
-                            <Box>
-                                <Button type="button" color="primary" onClick={downloadCoverLetter} disabled={(formValues.ekycMode || []).length < MIN_EKYC_MODES || !formValues.purpose}>
-                                        Download
-                                </Button>
-
-                            </Box>
-                        </Box>
-                  
-
-
-                    <Box sx={{ display: 'flex', justifyContent:'space-between', mt: 3 ,ml:1}}>
-                                 <Button
-                                    sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
-                                    variant="contained"
-                                    disabled   
-                                >
-                                    Back
-                                </Button> 
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    color="primary"
-                                >
-                                    Save & Next
-                            </Button>
-
+                            />
+                        ))}
                     </Box>
+                </Section>
 
+                <Section
+                    title="3. Download Cover Letter"
+                    titleId="coverLetterTitle"
+                    hint={canDownloadCoverLetter
+                        ? 'You will upload the cover letter in the next step.'
+                        : `Select the purpose and at least ${MIN_EKYC_MODES} eKYC modes to download the cover letter.`}
+                    action={(
+                        <Button type="button" variant="outlined" startIcon={<DownloadOutlined />} onClick={downloadCoverLetter} disabled={!canDownloadCoverLetter} sx={outlinedButton}>
+                            Download Cover Letter
+                        </Button>
+                    )}
+                />
 
+                <StepFooter />
             </Box>
         </>
     )

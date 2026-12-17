@@ -1,5 +1,5 @@
 import React, {useEffect, useImperativeHandle, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -18,6 +18,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const errorMsg = {
     
@@ -187,8 +188,8 @@ const ViewESPApplication = () => {
         // back
 
         showAlert({
-          messageTitle: 'Alert',
-          messageContent: 'Successfully submitted.',
+          messageTitle: 'Success',
+          messageContent: 'ESP Review Application Successfully.',
           confirmText: 'Ok',
           enableHeaderCloseBtn:false,
           disableOutsideKeyDown:true,
@@ -261,8 +262,8 @@ const ViewESPApplication = () => {
         // back
 
         showAlert({
-          messageTitle: 'Alert',
-          messageContent: 'Successfully submitted.',
+          messageTitle: 'Success',
+          messageContent: 'ESP Review Application Successfully.',
           confirmText: 'Ok',
           enableHeaderCloseBtn:false,
           disableOutsideKeyDown:true,
@@ -578,9 +579,9 @@ const handleBack = () => {
                     <TableBody>
                       {applicationObj?.ekycModes && applicationObj?.ekycModes.map((item, index) => (
                         <TableRow key={index}>
-                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "tablecolor.text" }}>{index+1}</TableCell>
-                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "tablecolor.text" }}>{item.ekycModeTitle}</TableCell>
-                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "tablecolor.text" }}>{(item.fileName && item.isApprovalRequired == true)?<Link href="#" onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")}>Download</Link> : "Not Required"}</TableCell>
+                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "bodycolor.text" }}>{index+1}</TableCell>
+                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "bodycolor.text" }}>{item.ekycModeTitle}</TableCell>
+                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "bodycolor.text" }}>{(item.fileName && item.isApprovalRequired == true)?<DownloadButton onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")} /> : "Not Required"}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -594,7 +595,7 @@ const handleBack = () => {
           <Typography variant="h6" fontWeight="bold" >3. Cover Letter</Typography>
         </Grid>
         <Grid item xs={4}>
-          <Link href="#" onClick={()=>downloadDocument(decrypt(applicationObj.coverLetterId), "CoverLetter")}>Download</Link>
+          <DownloadButton onClick={()=>downloadDocument(decrypt(applicationObj.coverLetterId), "CoverLetter")} />
         </Grid>
         <Grid item xs={2}>
               <FormControlLabel
@@ -652,7 +653,7 @@ const handleBack = () => {
                     </TableHead>
 
                     <TableBody>
-                        <TableRow sx={{color: "tablecolor.text"}}>
+                        <TableRow sx={{color: "bodycolor.text"}}>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "inherit" }}>{"1"}</TableCell>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "inherit" }}>{filteredAPIVersion?.esignApiSpecId?.apiSpecification}</TableCell>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: "inherit" }}>{filteredAPIVersion?.apiVersion}</TableCell>
@@ -668,7 +669,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >5. Audit Report</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(applicationObj.auditReportId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(applicationObj.auditReportId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel
@@ -693,7 +694,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >6. CPS Document</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(applicationObj.cpsDocumentId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(applicationObj.cpsDocumentId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel
@@ -808,7 +809,7 @@ const handleBack = () => {
                                         </Grid>
 
                                         <Grid item  >
-                                            <Button type="submit" fullWidth variant="contained" sx={{maxWidth: '200px', ...(minAttemptList.esignApplicationReview <= previousReviewData.length && rejectButton) }}>
+                                            <Button type="submit" fullWidth variant="contained" sx={{ ...rejectButton, maxWidth: '200px' }}>
                                                 {(minAttemptList.esignApplicationReview <= previousReviewData.length) ? 'Recommend for Rejection' : 'Submit for Review'}
                                             </Button>
                                         </Grid>
@@ -926,7 +927,7 @@ const handleBack = () => {
                         <TableRow key={index}>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{index+1}</TableCell>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{item.ekycModeTitle}</TableCell>
-                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{(item.fileName && item.isApprovalRequired == true)?<Link href="#" onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")}>Download</Link> : "Not Required"}</TableCell>
+                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{(item.fileName && item.isApprovalRequired == true)?<DownloadButton onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")} /> : "Not Required"}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -940,7 +941,7 @@ const handleBack = () => {
           <Typography variant="h6" fontWeight="bold" >2. Cover Letter</Typography>
         </Grid>
         <Grid item xs={4}>
-          <Link href="#" onClick={()=>downloadDocument(decrypt(element.previousData.coverLetterId), "CoverLetter")}>Download</Link>
+          <DownloadButton onClick={()=>downloadDocument(decrypt(element.previousData.coverLetterId), "CoverLetter")} />
         </Grid>
         <Grid item xs={2}>
               <FormControlLabel
@@ -1008,7 +1009,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >4. Audit Report</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(element.previousData.auditReportId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(element.previousData.auditReportId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel
@@ -1029,7 +1030,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >5. CPS Document</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(element.previousData.cpsDocumentId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(element.previousData.cpsDocumentId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel

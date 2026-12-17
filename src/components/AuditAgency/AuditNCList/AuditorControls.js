@@ -15,6 +15,7 @@ import AnnexureA2Main from "../UploadUndertaking/AnnexureA2/AnnexureA2Main";
 import stringToDateFormat from "../../global/util/DateUtil";
 import AuditorsEsignDialog from "./AuditorsEsignDialog";
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import DownloadButton from '../../global/common/DownloadButton';
 
 const formatScheduleDate = (dateStr) => {
   if (!dateStr) {
@@ -1350,24 +1351,14 @@ const AuditorControls = () => {
                                               />
                                             </TableCell>
                                             <TableCell sx={{ border: 0.5 }}>
-                                              <a
-                                                onClick={() => downloadfile(matchedData?.document || '')}
-                                                className="app-link" style={{ textDecoration: 'none' }}
-                                              >
-                                                <span>{matchedData?.document || ''}</span>
-                                              </a>
+                                              <DownloadButton fileName={matchedData?.document || ''} onClick={() => downloadfile(matchedData?.document || '')} />
                                             </TableCell>
                                             <TableCell sx={{ border: 0.5 }}>
                                               {matchedData?.remarks}
                                             </TableCell>
 
                                             <TableCell sx={{ border: 0.5 }}>
-                                              <a
-                                                onClick={() => downloadfiles(actionTakenData?.actionReport || '')}
-                                                className="app-link" style={{ textDecoration: 'none' }}
-                                              >
-                                                <span>{actionTakenData?.actionReport || ''}</span>
-                                              </a>
+                                              <DownloadButton fileName={actionTakenData?.actionReport || ''} onClick={() => downloadfiles(actionTakenData?.actionReport || '')} />
                                             </TableCell>
 
                                             <TableCell sx={{ border: 0.5 }}>

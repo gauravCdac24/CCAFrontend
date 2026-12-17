@@ -12,8 +12,10 @@ const pageContent = {
     '& > form > *': { flex: '0 0 auto' },
     '& > form > .form-captcha, & > form > :has(.form-captcha):not(:first-child)': { marginTop: 'auto', paddingTop: '16px' },
     '& > form:not(:has(.form-captcha)) > :last-child:not(:first-child):has(button):not(:has(input, textarea, table))': { marginTop: 'auto', paddingTop: '16px' },
-    '& .form-captcha': { width: '100%', maxWidth: 320, marginLeft: 'auto', marginRight: 'auto' },
 };
+
+// Pages and popups
+const captchaWidth = { '& .form-captcha': { width: '100%', maxWidth: 320, marginLeft: 'auto', marginRight: 'auto' } };
 
 /**
  * Card around a form. Inside the main layout it takes the full page width and stretches down to the
@@ -45,7 +47,7 @@ const FormWrapper = ({children, headingText, wrapperWidth}) => {
                         {headingText}
                     </Typography>
                 )}
-                <Box sx={{ px: { xs: 2, sm: 2.5 }, py: 2, ...(isPage && pageContent) }}>
+                <Box sx={{ px: { xs: 2, sm: 2.5 }, py: 2, ...captchaWidth, ...(isPage && pageContent) }}>
                     {children}
                 </Box>
             </Paper>

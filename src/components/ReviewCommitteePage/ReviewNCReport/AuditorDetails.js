@@ -24,6 +24,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
 import ActionButton from '../../global/common/ActionButton';
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import DownloadButton from '../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -784,12 +785,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                             onChange={(event) => handleFileChange(index, event)}
                                                         />
                                                   {row.certificateName && (
-    <a 
-        onClick={() => downloadfile( row.auditorDescriptionId,row.certificateName)} 
-        className="app-link" style={{ textDecoration: 'none' }} // Optional styling
-    >
-        <span>{row.certificateName}</span>
-    </a>
+    <DownloadButton fileName={row.certificateName} onClick={() => downloadfile( row.auditorDescriptionId,row.certificateName)} />
 )}
 
                                                     </TableCell>

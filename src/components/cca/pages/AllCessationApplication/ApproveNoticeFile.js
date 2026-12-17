@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Grid, Button, Typography, Link } from '@mui/material';
+import { Box, Grid, Button, Typography } from '@mui/material';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import FormWrapper from '../../../global/util/FormWrapper';
@@ -9,6 +9,7 @@ import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const ApproveNoticeFile = () => {
   const { id } = useParams();
@@ -179,12 +180,7 @@ console.log("cessationList==-=-=-=->",cessationList)
                 </Typography>
               </Grid>
               <Grid item xs={6}>
-                <Link
-                  href="#"
-                  onClick={() => downloadDocument(cessationList?.cessationAppId, 'cessationNoticeDocument')}
-                >
-                  Download
-                </Link>
+                <DownloadButton onClick={() => downloadDocument(cessationList?.cessationAppId, 'cessationNoticeDocument')} />
               </Grid>
             </Grid>
           </Grid>

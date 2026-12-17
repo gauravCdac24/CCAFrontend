@@ -8,6 +8,7 @@ import CustomBarChart from './CustomBarChart';
 import CustomPieChart from './CustomPieChart';
 import ChartCard from './ChartCard';
 import DashboardInfoCard from './DashboardInfoCard';
+import WelcomeBanner from './WelcomeBanner';
 
 // One colour per series in every chart
 const SERIES_COLORS = ['#7C3AED', '#2563EB'];
@@ -53,7 +54,7 @@ export const FilterField = ({ label, children }) => (
  *          series names the issuance series whose filtered total the summary charts show
  * filters: [{ name, items, onChange }] - applied to the issuance charts
  */
-const IssuanceDashboard = ({ id, banner, cards, filters, graphData, ekycModes = [], showCAChart = true, licensingTitle = 'CA With Year of Licensing', ekycTitle = 'ESP-wise approval of eKYC modes', showESPNames = true }) => {
+const IssuanceDashboard = ({ id, cards, filters, graphData, ekycModes = [], showCAChart = true, licensingTitle = 'CA With Year of Licensing', ekycTitle = 'ESP-wise approval of eKYC modes', showESPNames = true }) => {
     const labels = cards.map((card) => card.label);
     // The cards keep the overall totals; the summary charts follow the filters where they can.
     const values = cards.map((card) => (card.series ? seriesTotal(graphData?.monthwise, card.series) : card.value));
@@ -64,7 +65,7 @@ const IssuanceDashboard = ({ id, banner, cards, filters, graphData, ekycModes = 
 
     return (
         <Box component="div" sx={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: '14px' }}>
-            {banner}
+            <WelcomeBanner />
 
             <Grid container spacing={2}>
                 {cards.map(({ chartColor, series, ...card }) => <DashboardInfoCard key={card.label} {...card} />)}

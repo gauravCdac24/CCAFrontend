@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, InputLabel, Tooltip, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
+import { Typography, Button, Box, Grid, InputLabel, Tooltip, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
 import ApplicationForm from '../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../service/AdminService/CityService';
@@ -26,6 +26,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
+import ActionButton from '../../global/common/ActionButton';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -1359,12 +1360,7 @@ const handleDownload = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument?.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument?.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['firmCPSDocument'] || false}
@@ -1402,19 +1398,7 @@ const handleDownload = async (appDocId, documentTitle) => {
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box display="flex" alignItems="center" justifyContent="space-between">
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
 
                 {/* Render the checkbox for every document */}
                 <Checkbox
@@ -2124,12 +2108,7 @@ const handleDownload = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkIsDocChecked(cpsDocument.appDocId,element.reviewId) || false}

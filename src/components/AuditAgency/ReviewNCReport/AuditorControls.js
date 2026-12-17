@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Link, Dialog, DialogContent } from "@mui/material";
+import { Box, Typography, IconButton, Collapse, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Button, FormControlLabel, Radio, Grid, TextField, Tooltip, InputLabel, Dialog, DialogContent } from "@mui/material";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AuditControlService from "../../../service/AdminService/AuditControlService";
@@ -15,6 +15,7 @@ import MinimumAttempt from "../../../service/AdminService/MinimumAttempt";
 import dateFormatter from "../../global/util/DateFormatter";
 import CloseIcon from "@mui/icons-material/Close";
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
+import DownloadButton from '../../global/common/DownloadButton';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -567,13 +568,7 @@ const handleAcceptSubmit = (e) => {
                       </Typography>
                     </Grid>
                     <Grid item>
-                      <Typography
-                        variant="body1"
-                        className="app-link" style={{ marginLeft: '10px', cursor: 'pointer', textDecoration: 'underline' }}
-                        onClick={() => downloadDigitallySignedDocument(item.shortcomingReport)}
-                      >
-                        {item.shortcomingReport}
-                      </Typography>
+                      <DownloadButton fileName={item.shortcomingReport} onClick={() => downloadDigitallySignedDocument(item.shortcomingReport)} />
                     </Grid>
                   </Grid>
                 </Grid>

@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Grid, Switch, Typography } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { useEffect, useRef, useState } from 'react';
+import { Typography } from '@mui/material';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
-import CustomTable from '../../../global/util/CustomTable';
+import LoaderProgress from '../../../global/common/LoaderProgress';
 import { useNavigate } from 'react-router-dom';
 import { encrypt,decrypt } from '../../../global/util/EncryptDecrypt';
 import RoleService from '../../../../service/AdminService/RoleService';
@@ -28,18 +27,17 @@ import CallComponent from '../../../global/common/CallComponent/CallComponent';
 import EsignService from '../../../../service/EsignService/EsignService';
 import OfflinePaymentPage from './OfflinePaymentPage';
 import { canSelectAuditAgency, hasLicenseAction } from '../../../global/util/licenseAcquisitionWorkflow';
-import { getApplicationStatusText } from '../../../global/util/applicationStatusFlow';
 import printApplicationPreview from '../../../global/util/printApplicationPreview';
 import AuditService from '../../../../service/AuditService/AuditService';
 import AuditAcceptanceService from '../../../../service/AdminService/AuditAcceptanceService';
-import ActionButton from '../../../global/common/ActionButton';
+import { ApplicationCard, ApplicationLoadError, StartApplication } from './ApplicationOverview';
 
 
 const ViewApplicationForm = () => {
     const [allApplicationFormList, setAllApplicationFormList] = useState([]);
     const [isLoading, setLoading] = useState(false);
+    const [listState, setListState] = useState('loading');
     const [isAppTypeFound, setAppTypeFound] = useState(false);
-    const label = { inputProps: { 'aria-label': 'Switch' } };
     const navigate = useNavigate();
     const rolePath = useSelector((state)=>state.jwtAuthentication.rolePath);
 
@@ -124,21 +122,12 @@ const ViewApplicationForm = () => {
             .then((response) => {
                 const intentApp = response.data.intentApp;
                 const workflow = response.data.workflow || {};
-                console.log("-=---->",allApplicationTypeList)
                 if (intentApp) {
-                    const matchedType = allApplicationTypeList.find(
-                        (type) => type.appTypeMasterId === parseInt(intentApp.appTypeMasterId)
-                      );
-                      const applicationType = matchedType ? matchedType.appType : 'Unknown Type';
-                     
-                        let counter = 1;
-
                     const formattedIntentApp = {
-                        id: counter++,
                         created: dateFormatter(intentApp.created),
                         updated: dateFormatter(intentApp.updated),
                         status: intentApp.applicationStatus,
-                        applicationType: applicationType,
+                        appTypeMasterId: parseInt(intentApp.appTypeMasterId, 10),
                         intentAppId: intentApp.intentAppId,
                         allowedActions: workflow.allowedActions || [],
                         currentStep: workflow.currentStep,
@@ -150,11 +139,14 @@ const ViewApplicationForm = () => {
                 } else {
                     setAllApplicationFormList([]);
                 }
+                setListState('loaded');
             })
             .catch((err) => {
                 if (err.response?.status === 404) {
                     setAllApplicationFormList([]);
+                    setListState('loaded');
                 } else {
+                    setListState('failed');
                     console.error("Error fetching application details:", err);
                 }
             })
@@ -801,10 +793,10 @@ const createIndivReport = async (userName) => {
     };
 
 
-     const viewTracker = (intentAppId) => {
+     const viewTracker = (status) => {
          showAlert({
             messageTitle: 'Application Tracker',
-            messageContent: <SingleUserTracker />,
+            messageContent: <SingleUserTracker status={status} />,
             enableHeaderCloseBtn: true,
             disableOutsideKeyDown: true,
             fullWidth: true,
@@ -870,211 +862,82 @@ const createIndivReport = async (userName) => {
    
     
 
-    const columns = useMemo(
-        () => [
-            { field: 'id', headerName: 'Sl. No.', resizable: false, flex: 0.4, minWidth: 90 },
-            { field: 'applicationType', headerName: 'Application Type Name', resizable: false, flex: 1.4, minWidth: 200 },
-            { field: 'created', headerName: 'Submitted', resizable: false, flex: 1.2, minWidth: 170 },
-            { field: 'updated', headerName: 'Updated', resizable: false, flex: 1.2, minWidth: 170 },
-            {
-                field: 'status',
-                headerName: 'Status',
-                resizable: false,
-                flex: 1.2,
-                minWidth: 200,
-                renderCell: (params) => getApplicationStatusText(params.value),
-            },
-            {
-                field: 'action',
-                headerName: 'Action',
-                resizable: false,
-                flex: 1,
-                minWidth: 120,
-                sortable: false,
-                renderCell: (params) => {
-                    const actions = params.row.allowedActions || [];
-                    const actionButtons = [];
+    /** What can be done with the application now: documents to open, and the applicant's next steps. */
+    const getActions = (row) => {
+        const { allowedActions: actions = [], intentAppId, status } = row;
+        const can = (action) => hasLicenseAction(actions, action);
+        const documents = [];
+        const steps = [];
 
-                    if (hasLicenseAction(actions, 'VIEW')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="view"
-                                label="View"
-                                color="success"
-                                onClick={() => viewApplicationForm(params.row)}
-                            />
-                        );
-                    }
+        if (can('VIEW')) {
+            documents.push({ label: 'View Application', onClick: () => viewApplicationForm(row) });
+        }
+        if (can('DOWNLOAD')) {
+            documents.push(isPendingAuditAcceptance(status, actions)
+                ? { label: 'Download Audit Report', onClick: handleDownloadAuditReport }
+                : { label: 'Download Application Form', onClick: () => handleDownload(intentAppId) });
+        }
+        if (can('TRACKER')) {
+            documents.push({ label: 'Application Tracker', onClick: () => viewTracker(status) });
+        }
 
-                    if (hasLicenseAction(actions, 'DOWNLOAD')) {
-                        if (isPendingAuditAcceptance(params.row.status, actions)) {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="download-audit-report"
-                                    label="Download Audit Report"
-                                    color="info"
-                                    onClick={() => handleDownloadAuditReport()}
-                                />
-                            );
-                        } else {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="download"
-                                    label="Download Application Form"
-                                    color="info"
-                                    onClick={() => handleDownload(params.row.intentAppId)}
-                                />
-                            );
-                        }
-                    }
+        if (can('EDIT_FORM')) {
+            steps.push({
+                label: String(status).toLowerCase() === 'pending' ? 'Continue Application' : 'Edit Application',
+                onClick: handleEditApplicationForm,
+            });
+        }
+        if (can('PAYMENT')) {
+            steps.push({ label: 'Make Payment', onClick: () => handlePaymentApplicationForm(intentAppId) });
+        }
+        if (can('UPLOAD_PAYMENT_PROOF')) {
+            steps.push({ label: 'Upload Payment Proof', onClick: () => handlePaymentProofForm(intentAppId) });
+        }
+        if (can('UPLOAD_LICENSE_DOCUMENTS')) {
+            steps.push({ label: 'Submit Bank Guarantee, Agreement & CSR', onClick: () => uploadRequiredDocuments(intentAppId) });
+        }
+        if (can('SELECT_AUDIT_AGENCY') && canSelectAuditAgency(status)) {
+            steps.push({ label: 'Select Audit Agency', onClick: () => selectAuditAgency(intentAppId) });
+        }
+        if (can('NC_ACTION')) {
+            steps.push({ label: 'Respond to NC', onClick: () => auditorControls(userName) });
+        }
+        if (can('AUDIT_ACCEPTANCE')) {
+            const letterStep = {
+                NONE: { label: 'Download Audit Acceptance Letter', onClick: downloadAuditAcceptanceLetter },
+                DOWNLOADED: { label: 'Upload Audit Acceptance Letter', onClick: handleAcceptanceUploadClick },
+                UPLOADED: { label: 'eSign Audit Acceptance Letter', onClick: startAcceptanceLetterEsign },
+                SIGNED: { label: 'Audit Acceptance Letter eSigned', disabled: true },
+            }[String(acceptanceLetterStatus || 'NONE').toUpperCase()];
+            if (letterStep) steps.push(letterStep);
+        }
+        return { documents, steps };
+    };
 
-                    if (hasLicenseAction(actions, 'TRACKER')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="tracker"
-                                label="Application Tracker"
-                                color="info"
-                                onClick={() => viewTracker(params.row.intentAppId)}
-                            />
-                        );
-                    }
+    const application = allApplicationFormList[0];
+    const isReady = isAppTypeFound && listState !== 'loading';
 
-                    if (hasLicenseAction(actions, 'EDIT_FORM')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="edit"
-                                label="Edit"
-                                color="info"
-                                onClick={() => handleEditApplicationForm()}
-                            />
-                        );
-                    }
-
-                    if (hasLicenseAction(actions, 'PAYMENT')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="payment"
-                                label="Payment"
-                                color="info"
-                                onClick={() => handlePaymentApplicationForm(params.row.intentAppId)}
-                            />
-                        );
-                    }
-
-                    if (hasLicenseAction(actions, 'UPLOAD_PAYMENT_PROOF')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="payment-proof"
-                                label="Payment Proof"
-                                color="info"
-                                onClick={() => handlePaymentProofForm(params.row.intentAppId)}
-                            />
-                        );
-                    }
-
-                    if (hasLicenseAction(actions, 'UPLOAD_LICENSE_DOCUMENTS')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="upload-docs"
-                                label="Submission of Bank Guarantee, Agreement & CSR"
-                                color="error"
-                                onClick={() => uploadRequiredDocuments(params.row.intentAppId)}
-                            />
-                        );
-                    }
-
-                    if (
-                        hasLicenseAction(actions, 'SELECT_AUDIT_AGENCY') &&
-                        canSelectAuditAgency(params.row.status)
-                    ) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="select-audit"
-                                label="Select the Audit Agency"
-                                color="error"
-                                onClick={() => selectAuditAgency(params.row.intentAppId)}
-                            />
-                        );
-                    }
-
-                    if (hasLicenseAction(actions, 'NC_ACTION')) {
-                        actionButtons.push(
-                            <ActionButton
-                                key="nc-issued"
-                                label="NC Issued By Auditor"
-                                color="error"
-                                onClick={() => auditorControls(userName)}
-                            />
-                        );
-                    }
-
-                    if (hasLicenseAction(actions, 'AUDIT_ACCEPTANCE')) {
-                        const letterStatus = String(acceptanceLetterStatus || "NONE").toUpperCase();
-                        if (letterStatus === "NONE") {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="acceptance-download"
-                                    label="Download Audit acceptance letter"
-                                    color="info"
-                                    onClick={() => downloadAuditAcceptanceLetter()}
-                                />
-                            );
-                        } else if (letterStatus === "DOWNLOADED") {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="acceptance-upload"
-                                    label="Upload the Audit acceptance letter"
-                                    color="info"
-                                    onClick={() => handleAcceptanceUploadClick()}
-                                />
-                            );
-                        } else if (letterStatus === "UPLOADED") {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="acceptance-esign"
-                                    label="eSign Audit acceptance letter"
-                                    color="secondary"
-                                    onClick={() => startAcceptanceLetterEsign()}
-                                />
-                            );
-                        } else if (letterStatus === "SIGNED") {
-                            actionButtons.push(
-                                <ActionButton
-                                    key="acceptance-signed"
-                                    label="Audit acceptance letter eSigned"
-                                    color="success"
-                                    disabled
-                                />
-                            );
-                        }
-                    }
-
-                    return <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>{actionButtons}</Box>;
-                },
-            },
-        ],
-        [allApplicationFormList, acceptanceLetterStatus, userName]
-    );
-    
+    const renderPage = () => {
+        if (!isReady) return null;
+        if (application) {
+            const typeName = allApplicationTypeList.find((type) => type.appTypeMasterId === application.appTypeMasterId)?.appType;
+            return <ApplicationCard application={application} applicationType={typeName || applicationType.appType} {...getActions(application)} />;
+        }
+        if (listState === 'failed') return <ApplicationLoadError onRetry={getAllApplicationForm} />;
+        return <StartApplication applicationType={applicationType.appType} onStart={handleEditApplicationForm} />;
+    };
 
     return (
         <>
+            <LoaderProgress open={isLoading || !isReady} />
             <input
                 ref={acceptanceFileInputRef}
                 type="file"
                 accept="application/pdf,.pdf"
-                style={{ display: "none" }}
+                hidden
                 onChange={handleAcceptanceFileSelected}
             />
-            {allApplicationFormList.length > 0 ? (
-                <CustomTable columns={columns} rows={allApplicationFormList} hideColumnsForExport={['Action']} pageSizeOptions={[10, 25, 50, 100]} hidePagination={true} hideToolbar={true}/>
-            ) : (
-                !isLoading && (
-                    <Typography variant="body1" sx={{ mt: 2, color: 'text.secondary' }}>
-                        No application found.
-                    </Typography>
-                )
-            )}
+            {renderPage()}
         </>
     );
 };

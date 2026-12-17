@@ -6,7 +6,6 @@ import {
   Button,
   Grid,
   TextField,
-  Link,
   Dialog, DialogContent
 } from "@mui/material";
 import showAlert from "../../../global/common/MessageBox/AlertService";
@@ -18,6 +17,8 @@ import AuditService from "../../../../service/AuditService/AuditService";
 import { styled } from '@mui/material/styles';
 import CloseIcon from "@mui/icons-material/Close";
 import { rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
+import ActionButton from '../../../global/common/ActionButton';
 
 const VisuallyHiddenInput = styled('input')({
   position: 'absolute',
@@ -289,14 +290,10 @@ const handleRejectionSubmit = () => {
             <Grid item>
               <Grid container spacing={2} direction="row">
                 <Grid item>
-                  <Link href="#" onClick={handleViewDocument}>
-                    View
-                  </Link>
+                  <ActionButton type="button" label="View" onClick={handleViewDocument} />
                 </Grid>
                 <Grid item>
-                  <Link href="#" onClick={handleDownloadDocument}>
-                    Download
-                  </Link>
+                  <DownloadButton onClick={handleDownloadDocument} />
                 </Grid>
               </Grid>
             </Grid>
@@ -361,9 +358,7 @@ const handleRejectionSubmit = () => {
                       </Typography>
                     </Grid>
                     <Grid item>
-                      <Typography variant="body1" style={{ marginLeft: '10px' }} onClick={downloadDigitallySignedDocument(item.shortcomingReport)} href="#">
-                        {item.shortcomingReport}
-                      </Typography>
+                      <DownloadButton fileName={item.shortcomingReport} onClick={downloadDigitallySignedDocument(item.shortcomingReport)} />
                     </Grid>
                   </Grid>
                 </Grid>

@@ -1,11 +1,12 @@
-import { Box, Button, Grid, } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Alert, AlertTitle, Box } from "@mui/material";
 import ESPApplicationStepOne from "./ESPApplicationStepOne";
-import FormWrapper from "../../../global/util/FormWrapper";
 import ESPApplicationStepTwo from "./ESPApplicationStepTwo";
 import ESPApplicationStepThree from "./ESPApplicationStepThree";
 import ESPApplicationStepFinal from "./ESPApplicationStepFinal";
-import ProgressStepper from '../../../global/util/ProgressStepper';
+import ApplicationFormLayout from '../../../global/util/ApplicationFormLayout';
+import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
+import { correctionItems } from './correctionItems';
 
 const steps = [
     'Selection of eKYC Mode',
@@ -17,6 +18,14 @@ const steps = [
 const ESPApplication = () => {
 
     const [activeStep, setActiveStep] = useState(0);
+    const [review, setReview] = useState(null);
+
+    useEffect(() => {
+        // Answers with an error when the application was not sent back
+        ESPApplicationService.underReviewDataByUsername()
+            .then(({ data }) => setReview(data))
+            .catch(() => setReview(null));
+    }, []);
 
     const handleNext = () => {
         setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -43,15 +52,18 @@ const ESPApplication = () => {
     }
 
     return (
-        <FormWrapper wrapperWidth="100%" headingText="eSign Service Provider Application">
-
-            <ProgressStepper steps={steps} activeStep={activeStep} />
-
-            <Box sx={{mt: 2, mb: 2}}>                
-                 {renderStep(activeStep)}           
-            </Box>
-
-        </FormWrapper>
+        <>
+        {review && (
+            <Alert severity="warning" sx={{ mb: 2, overflowWrap: 'anywhere' }}>
+                <AlertTitle>Application sent back for correction</AlertTitle>
+                <Box><b>Please correct:</b> {correctionItems.filter(([name]) => review[name]).map(([, label]) => label).join(', ')}</Box>
+                <Box><b>Remarks:</b> {review.ccaRemarks || review.remarks}</Box>
+            </Alert>
+        )}
+        <ApplicationFormLayout title="eSign Service Provider Application" steps={steps} activeStep={activeStep}>
+            {renderStep(activeStep)}
+        </ApplicationFormLayout>
+        </>
     )
 }
 

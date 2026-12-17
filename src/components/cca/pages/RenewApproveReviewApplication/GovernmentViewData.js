@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../../service/AdminService/CityService';
@@ -19,6 +19,7 @@ import { isRenewalReviewRemark, useLicenseIssueDate } from '../../../global/util
 import GovernmentAgencyForm from '../../../../service/NewLicenseService/GovernmentAgencyForm';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import ActionButton from '../../../global/common/ActionButton';
 
 const errorMsg = {
 
@@ -1182,12 +1183,7 @@ const handleDownload = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['firmCPSDocument'] || false}
@@ -1808,12 +1804,7 @@ const handleDownload = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['firmCPSDocument'] || false}

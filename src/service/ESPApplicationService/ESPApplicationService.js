@@ -26,6 +26,7 @@ const SUBMIT_APPLICATION_FOR_REJECTION_OR_APPROVE = "/submit-application-approve
 const UNDER_REVIEW_DATA_BY_USERNAME = "/under-review-data-by-username";
 const RECOMMEND_FOR_ESIGN_GO_LIVE = "/recommend-for-esign-go-live";
 const APPROVE_ESIGN_GO_LIVE = "/approve-esign-go-live";
+const REJECT_ESIGN_GO_LIVE = "/reject-esign-go-live";
 const GET_ESP_APPLICATION_RECOMMANDED_FOR_ESIGN_GO_LIVE = "/get-esp-application-recommanded-for-esign-go-live";
 const GET_ESP_APPLICATION_APPROVED_FOR_ESIGN_GO_LIVE = "/get-esp-application-approved-for-esign-go-live";
 const GET_ESP_APPLICATION_REJECTED = "/get-esp-application-rejected";
@@ -338,6 +339,15 @@ const approveForeSignGoLive = (id, remarks) => {
     })
 }
 
+/** Sends the application back to the licensee; `items` holds true for each part to be corrected. */
+const rejectForeSignGoLive = (id, remarks, items) => {
+    return API.post(ESIGN_APPLICATION_SERVICE_BASE_URL + REJECT_ESIGN_GO_LIVE, {
+        ...items,
+        esignLicenseeAppId: encrypt(id),
+        remarks,
+    })
+}
+
 const getEspApplicationRecommandedForEsignGoLive = () => {
     return API.get(ESIGN_APPLICATION_SERVICE_BASE_URL + GET_ESP_APPLICATION_RECOMMANDED_FOR_ESIGN_GO_LIVE)
 }
@@ -419,6 +429,7 @@ export default{
     underReviewDataByUsername,
     recommandForeSignGoLive,
     approveForeSignGoLive,
+    rejectForeSignGoLive,
     getEspApplicationRecommandedForEsignGoLive,
     getEspApplicationApprovedForEsignGoLive,
     getEspApplicationRejected,

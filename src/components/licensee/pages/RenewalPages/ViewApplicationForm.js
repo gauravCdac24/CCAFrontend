@@ -3,6 +3,7 @@ import { Alert, Box, Button, Typography } from '@mui/material';
 import { CategoryOutlined, ChecklistOutlined, EventAvailableOutlined, UpdateOutlined } from '@mui/icons-material';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
+import { renewalSubmittedAt } from '../../../global/util/applicationHistory';
 import { getNextStepLabel, getStatusLabel } from '../../../global/util/applicationStatusFlow';
 import { useNavigate } from 'react-router-dom';
 import { encrypt,decrypt } from '../../../global/util/EncryptDecrypt';
@@ -34,6 +35,8 @@ import printApplicationPreview from '../../../global/util/printApplicationPrevie
 import OfflinePaymentPage from '../../../applicant/pages/ApplicationForm/OfflinePaymentPage';
 import RenewApplicationForm from '../../../../service/RenewLicenseService/ApplicationForm';
 import RenewalGuide from './RenewalGuide';
+import SingleUserTracker from '../../../applicant/pages/ApplicationForm/SingleUserTracker';
+import StageTracker, { hasStages } from '../../../applicant/pages/ApplicationForm/StageTracker';
 import { categoryForAppType } from '../../../applicant/pages/Dashboard/applicationJourney';
 import { cardSx, LicenseDetail, LicenseSummaryCard, StatusChip } from '../licenseCards';
 
@@ -759,6 +762,18 @@ const ViewApplicationForm = () => {
    
     
 
+    const viewTracker = (status) => {
+        showAlert({
+            messageTitle: 'Renewal Application Tracker',
+            messageContent: <SingleUserTracker status={status} renewal />,
+            enableHeaderCloseBtn: true,
+            disableOutsideKeyDown: true,
+            fullWidth: true,
+            maxWidth: 'md',
+            closeText: 'Close',
+        });
+    };
+
     /** What can be done with the application now: documents to open, and the licensee's next steps. */
     const getActions = ({ status, intentAppId, allowedActions = [] }) => {
         const documents = [];
@@ -776,6 +791,7 @@ const ViewApplicationForm = () => {
             } else {
                 documents.push({ label: 'Download Application Form', onClick: () => handleDownload(intentAppId) });
             }
+            documents.push({ label: 'Application Tracker', onClick: () => viewTracker(status) });
         }
 
         if (isPendingAcceptance) {
@@ -818,6 +834,19 @@ const ViewApplicationForm = () => {
     const { documents, steps } = application ? getActions(application) : { documents: [], steps: [] };
     const canRenew = steps.some((step) => step.label === 'Apply for Renewal');
     const isIssued = application?.status === 'LICENSE_ISSUED';
+
+    // The application's own date is that of the original license, so the renewal's comes from the history.
+    const [submittedOn, setSubmittedOn] = useState('');
+    const renewalStatus = isIssued ? undefined : application?.status;
+    useEffect(() => {
+        if (!renewalStatus) return undefined;
+        let active = true;
+        ApplicationForm.getAllApplicationTimelineList(userName)
+            .then(({ data }) => active && setSubmittedOn(dateFormatter(renewalSubmittedAt(data))))
+            .catch(() => active && setSubmittedOn(''));
+        return () => { active = false; };
+    }, [renewalStatus, userName]);
+
     let nextStep = getNextStepLabel(application?.status);
     if (isIssued) {
         nextStep = canRenew ? 'Apply for renewal of your license' : 'Renewal is not open';
@@ -893,9 +922,15 @@ const ViewApplicationForm = () => {
                             <StatusChip status={application.status} label={getStatusLabel(application.status)} />
                         </Box>
 
+                        {!isIssued && hasStages(application.status) && (
+                            <Box sx={{ px: { xs: 2, sm: 3 }, py: 3, borderBottom: 1, borderColor: 'tablecolor.border' }}>
+                                <StageTracker status={application.status} />
+                            </Box>
+                        )}
+
                         <Box component="dl" sx={{ m: 0, p: { xs: 2, sm: 3 }, display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(3, minmax(0, 1fr))' } }}>
                             <LicenseDetail icon={CategoryOutlined} label="Application Type">{application.applicationType}</LicenseDetail>
-                            <LicenseDetail icon={EventAvailableOutlined} label="Submitted On">{application.created || 'N/A'}</LicenseDetail>
+                            <LicenseDetail icon={EventAvailableOutlined} label="Submitted On">{(isIssued ? application.created : submittedOn) || 'N/A'}</LicenseDetail>
                             <LicenseDetail icon={UpdateOutlined} label="Last Updated">{application.updated || 'N/A'}</LicenseDetail>
                         </Box>
 

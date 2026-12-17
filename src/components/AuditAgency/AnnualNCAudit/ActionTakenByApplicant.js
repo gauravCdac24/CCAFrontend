@@ -15,6 +15,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { styled } from '@mui/material/styles';
 import { useSelector } from "react-redux";
 import { rejectButton } from '../../global/common/decisionButtonStyles';
+import DownloadButton from '../../global/common/DownloadButton';
 
 
 
@@ -460,12 +461,7 @@ disabled
     </Typography>
   </Grid>
   <Grid item>
-    <a
-      onClick={() => downloadfile(auditNCReport.ncs)}
-      className="app-link" style={{ textDecoration: 'none',  }} // Optional styling
-    >
-      <span>{auditNCReport.ncs}</span>
-    </a>
+    <DownloadButton fileName={auditNCReport.ncs} onClick={() => downloadfile(auditNCReport.ncs)} />
   </Grid>
 </Grid>
 

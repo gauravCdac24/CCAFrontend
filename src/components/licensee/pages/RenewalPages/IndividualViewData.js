@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Link } from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton } from '@mui/material';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../../service/AdminService/CityService';
 import CountryService from '../../../../service/AdminService/CountryService';
 import StateService from '../../../../service/AdminService/StateService';
+import ActionButton from '../../../global/common/ActionButton';
 
 const IndividualViewData = ({userName}) => {
    
@@ -905,13 +906,7 @@ const handleDownload = async (appDocId, documentTitle) => {
               data-doc-title={doc.documentTitle || 'passportDocument'}
             >
               {/* View Icon */}
-              <Link
-                data-print-hide
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-                View
-            </Link>
+              <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             </Box>
           ))}
       </Box>
@@ -955,13 +950,7 @@ const handleDownload = async (appDocId, documentTitle) => {
               data-doc-title={doc.documentTitle || 'panDocument'}
             >
               {/* View Icon */}
-              <Link
-                data-print-hide
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-                View
-            </Link>
+              <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             </Box>
           ))}
     </Grid>
@@ -1069,13 +1058,7 @@ const handleDownload = async (appDocId, documentTitle) => {
             data-app-doc-id={doc.appDocId}
             data-doc-title={doc.documentTitle || 'capitalDocument'}
           >
-              <Link
-                data-print-hide
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-                View
-            </Link>
+              <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
           </Box>
         ))}
     </Grid>
@@ -1224,13 +1207,7 @@ const handleDownload = async (appDocId, documentTitle) => {
           data-app-doc-id={cpsDocument.appDocId}
           data-doc-title={cpsDocument.documentTitle || 'CPSDocument'}
         >
-            <Link
-                data-print-hide
-                onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }}
-            >
-                view
-            </Link>
+            <ActionButton type="button" label="View" data-print-hide onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
         </Box>
     )}
 </Typography>

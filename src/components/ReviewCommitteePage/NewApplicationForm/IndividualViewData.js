@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, InputLabel, Tooltip, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
+import { Typography, Button, Box, InputLabel, Tooltip, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar } from '@mui/material';
 import ApplicationForm from '../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import CityService from '../../../service/AdminService/CityService';
@@ -24,6 +24,8 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
+import DownloadButton from '../../global/common/DownloadButton';
+import ActionButton from '../../global/common/ActionButton';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -1818,12 +1820,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
           .filter(doc => doc.documentTitle === "passportDocument") // Filter for passportDocument
           .map((doc, index) => (
             <React.Fragment key={index}>
-              <Link
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Use correct doc for downloading
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline, add margin
-              >
-                View
-              </Link>
+              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
               <Grid item sm={3} container justifyContent="flex-start">
                 <Checkbox
                   checked={checkedRows['passportDocument'] || false}
@@ -1881,12 +1878,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         .filter(doc => doc.documentTitle === "panDocument") // Filter for panDocument
         .map((doc, index) => (
           <React.Fragment key={index}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Use the correct document for downloading
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
               checked={checkedRows['panDocument'] || false}
               onChange={(e) => handleCheckboxChanges(e, 'panDocument', doc.appDocId)} // Pass appDocId here
@@ -2037,12 +2029,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         .filter(doc => doc.documentTitle === "capitalDocument") // Filter for capitalDocument
         .map((doc, index) => (
           <Box key={index} sx={{ display: 'flex', alignItems: 'center' }}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
               checked={checkedRows['capitalDocument'] || false}
               onChange={(e) => handleCheckboxChanges(e, 'capitalDocument', doc.appDocId)} // Pass appDocId here
@@ -2258,7 +2245,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>{getCityNameById(location.matchingAddress.city || '-')}</TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>{location.matchingAddress.pin || '-'}</TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}>{location.certificateLevel	}</TableCell>
-              <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}> <a onClick={() => handleDownloads(location.locationId,"certificateFile")} download target="_blank" rel="noopener noreferrer">{location.certificateFile	}</a></TableCell>
+              <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}> <DownloadButton fileName={location.certificateFile} onClick={() => handleDownloads(location.locationId,"certificateFile")} /></TableCell>
               <TableCell sx={{ border: 0.5, borderColor: 'grey.500' }}><Checkbox
                 checked={checkedRows[location.locationName] || false}
                 onChange={(e) => handleCheckboxChange(e, location.locationName)}
@@ -2289,12 +2276,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px',alignItems: 'center' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['individualCPSDocument'] || false}
@@ -2332,19 +2314,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box display="flex" alignItems="center" justifyContent="space-between">
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
 
                 {/* Render the checkbox for every document */}
                 <Checkbox
@@ -3526,12 +3496,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
           .filter(doc => doc.documentTitle === "passportDocument") // Filter for passportDocument
           .map((doc, index) => (
             <React.Fragment key={index}>
-              <Link
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Use correct doc for downloading
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline, add margin
-              >
-                View
-              </Link>
+              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
               <Grid item sm={3} container justifyContent="flex-start">
                 <Checkbox
                   checked={checkIsDocChecked(doc.appDocId, element.reviewId) || false}
@@ -3591,12 +3556,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         .filter(doc => doc.documentTitle === "panDocument") // Filter for panDocument
         .map((doc, index) => (
           <React.Fragment key={index}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Use the correct document for downloading
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
                checked={checkIsDocChecked(doc.appDocId, element.reviewId) || false}
               onChange={(e) => handleCheckboxChanges(e, 'panDocument', doc.appDocId)} // Pass appDocId here
@@ -3753,12 +3713,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         .filter(doc => doc.documentTitle === "capitalDocument") // Filter for capitalDocument
         .map((doc, index) => (
           <Box key={index} sx={{ display: 'flex', alignItems: 'center' }}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
                checked={checkIsDocChecked(doc.appDocId, element.reviewId) || false}
               onChange={(e) => handleCheckboxChanges(e, 'capitalDocument', doc.appDocId)} // Pass appDocId here
@@ -4009,12 +3964,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument?.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument?.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
        disabled

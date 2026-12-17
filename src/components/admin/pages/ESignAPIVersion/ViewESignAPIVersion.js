@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, Switch } from '@mui/material';
+import { Switch } from '@mui/material';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
@@ -10,6 +10,7 @@ import { encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import ESignAPIVersionMasterService from '../../../../service/AdminService/ESignAPIVersionMasterService';
 import ActionButton from '../../../global/common/ActionButton';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const ViewESignAPIVersion = () => {
     const [esignAPIVersionList, setESignAPIVersionList] = useState([]);
@@ -148,9 +149,9 @@ const ViewESignAPIVersion = () => {
             { field: 'releaseDate', headerName: 'Release date', resizable: false, width: 150 },
             { field: 'espReadinessBy', headerName: 'ESP readiness by', resizable: false, width: 150 },
             { field: 'deprecationDate', headerName: 'Deprecation date', resizable: false, width: 150 },
-            { field: 'download', headerName: 'Download', resizable: false, width: 100,
+            { field: 'download', headerName: 'Download', resizable: false, width: 130,
                 renderCell: (params) =>(
-                    <Link href="#" onClick={()=>downloadDocument(params.row.esignApiVerId, params.row.fileName)}>Download</Link>
+                    <DownloadButton onClick={()=>downloadDocument(params.row.esignApiVerId, params.row.fileName)} />
                 )
              },
             { field: 'created', headerName: 'Created', resizable: false, width: 150 },

@@ -9,6 +9,7 @@ import CrossCertificationTemplateService from '../../../../service/AdminService/
 import CustomTable from '../../../global/util/CustomTable';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
 import ActionButton from '../../../global/common/ActionButton';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const ViewCrossCertificationTemplate = () => {
     const label = { inputProps: { 'aria-label': 'Switch' } };
@@ -134,15 +135,10 @@ const ViewCrossCertificationTemplate = () => {
         { field: 'id', headerName: 'Sl. No.', width: 100, resizable: false },
         { field: 'document', headerName: 'Document Name', resizable: false, width: 150 },
         {
-            field: 'fileName', headerName: 'File Name', resizable: false, width: 150,
+            field: 'fileName', headerName: 'File Name', resizable: false, width: 240,
             renderCell: (params) => (
                 <Tooltip title="Click here to download">
-                    <Box component="span"
-                        sx={{ cursor: 'pointer', color: 'tracker.link', textDecoration: 'underline' }}
-                        onClick={() => handleDownload(params.row.templateId, params.row.fileName)}
-                    >
-                        {params.value}
-                    </Box>
+                    <DownloadButton fileName={params.value} onClick={() => handleDownload(params.row.templateId, params.row.fileName)} />
                 </Tooltip>
             )
         },

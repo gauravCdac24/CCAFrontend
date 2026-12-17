@@ -1,5 +1,5 @@
 import React, {useEffect, useImperativeHandle, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../global/common/LoaderProgress';
@@ -19,6 +19,7 @@ import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const errorMsg = {
     
@@ -690,17 +691,11 @@ const handleDownloadClick = async(id) => {
                         {/* Download Link */}
                         <Grid item xs={9} sm={4}>
                           {relatedUndertaking.length > 0 ? (
-                            <Link
-                              href="#"
-                              underline="hover"
-                              onClick={() =>
+                            <DownloadButton onClick={() =>
                                 handleDownloadClick(
                                   relatedUndertaking[0].appUndertakingId
                                 )
-                              }
-                            >
-                              Download Document
-                            </Link>
+                              }>Download Document</DownloadButton>
                           ) : (
                             <Typography variant="body2" color="textSecondary">
                               No Document Available
@@ -913,13 +908,7 @@ const handleDownloadClick = async(id) => {
             {/* Download Link */}
             <Grid item xs={9} sm={4}>
               {relatedUndertaking.length > 0 ? (
-                <Link
-                  href="#"
-                  underline="hover"
-                  onClick={() => handleDownloadClick(relatedUndertaking[0].appUndertakingId)}
-                >
-                  Download Document
-                </Link>
+                <DownloadButton onClick={() => handleDownloadClick(relatedUndertaking[0].appUndertakingId)}>Download Document</DownloadButton>
               ) : (
                 <Typography variant="body2" color="textSecondary">
                   No Document Available

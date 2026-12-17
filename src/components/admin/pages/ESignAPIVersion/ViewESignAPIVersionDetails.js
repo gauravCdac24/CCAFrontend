@@ -1,4 +1,5 @@
-import { Grid, Box, Typography, Link } from "@mui/material";
+import { Grid, Box, Typography } from "@mui/material";
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const ViewEsignAPIVersionDetails = ({apiVersionObj, downloadDocument}) =>{
 
@@ -56,7 +57,7 @@ const ViewEsignAPIVersionDetails = ({apiVersionObj, downloadDocument}) =>{
                     <Typography variant="h6" color="primary.tabletext">Download Document:</Typography> 
                 </Grid>
                 <Grid item sm={6}>
-                    <Link href="#" onClick={()=>downloadDocument(apiVersionObj.esignApiVerId, apiVersionObj.fileName)}>Download</Link>
+                    <DownloadButton onClick={()=>downloadDocument(apiVersionObj.esignApiVerId, apiVersionObj.fileName)} />
                 </Grid>
             </Grid>
 

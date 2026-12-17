@@ -93,7 +93,8 @@ const LicenseeDashboard = () =>{
   });
 
 
-    const rolePath = useSelector((state) => state.jwtAuthentication.rolePath);
+    // The dashboard of this role: an ex-licensee opens it at another address than a licensee.
+    const homePath = useSelector((state) => state.jwtAuthentication.homePath);
     const username = useSelector((state) => state.jwtAuthentication.username);
 
     const navigate = useNavigate();
@@ -227,15 +228,15 @@ const LicenseeDashboard = () =>{
     
 
     const navigateToASP = () => {
-      navigate(`${rolePath}/licenseedashboard/lasplist`);
+      navigate(`${homePath}/lasplist`);
     }
   
     const navigateToDSCIssued = () => {
-      navigate(`${rolePath}/licenseedashboard/ldscissued`);
+      navigate(`${homePath}/ldscissued`);
     }
 
     const navigateToeSignIssued = () => {
-      navigate(`${rolePath}/licenseedashboard/lesignissued`);
+      navigate(`${homePath}/lesignissued`);
     }
 
 

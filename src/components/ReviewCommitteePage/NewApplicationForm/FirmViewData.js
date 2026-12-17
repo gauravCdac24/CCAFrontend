@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { Typography, Button, Box, Grid, InputLabel, Tooltip, FormControlLabel, Link, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, FormHelperText } from '@mui/material';
+import { Typography, Button, Box, Grid, InputLabel, Tooltip, FormControlLabel, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, FormHelperText } from '@mui/material';
 import { useSelector } from 'react-redux';
 import ApplicationForm from '../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -25,6 +25,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import PageActions from '../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../global/common/decisionButtonStyles';
 import { REVIEW_SUCCESS_MESSAGE } from '../reviewMessages';
+import ActionButton from '../../global/common/ActionButton';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -1323,12 +1324,7 @@ console.log("dgghgf=-->",checkedRows)
       {basicDetailsFormValues2.applicationDocuments?.map((doc, index) =>
         doc.documentTitle === 'firmPanCardDocument' && doc.status==="Active" && (
           <React.Fragment key={index}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
               checked={checkedRows['firmPanCardDocument'] || false}
               onChange={(e) => handleCheckboxChanges(e, 'firmPanCardDocument', doc.appDocId)} // Pass appDocId here
@@ -1384,12 +1380,7 @@ console.log("dgghgf=-->",checkedRows)
           {basicDetailsFormValues2.applicationDocuments?.map((doc, index) =>
             doc.documentTitle === "firmNetWorthDocument" && doc.status==="Active" && (
               <React.Fragment key={index}>
-                <Link
-                  onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-                  sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
                 <Grid item sm={3} container justifyContent="flex-start">
                 
    
@@ -1426,12 +1417,7 @@ console.log("dgghgf=-->",checkedRows)
         if (doc.documentTitle === "paidUpCapitalDocument" && doc.status==="Active") {
           return (
             <React.Fragment key={index}>
-              <Link
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline, add margin
-              >
-                View
-              </Link>
+              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
               <Grid item sm={3} container justifyContent="flex-start">
               {/* <Checkbox
       checked={checkedRows['firmPaidUpCapitalDocument'] === basicDetailsFormValues2.applicationDocuments?.find(doc => doc.documentTitle ==='firmPaidUpCapitalDocument')?.appDocId || false}
@@ -1943,12 +1929,7 @@ console.log("dgghgf=-->",checkedRows)
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['firmCPSDocument'] || false}
@@ -1985,19 +1966,7 @@ console.log("dgghgf=-->",checkedRows)
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box display="flex" alignItems="center" justifyContent="space-between">
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
 
                 {/* Render the checkbox for every document */}
                 <Checkbox
@@ -2539,12 +2508,7 @@ console.log("dgghgf=-->",checkedRows)
       {basicDetailsFormValues2.applicationDocuments?.map((doc, index) =>
         doc.documentTitle === 'firmPanCardDocument' && (
           <React.Fragment key={index}>
-            <Link
-              onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-              sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline
-            >
-              View
-            </Link>
+            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             <Checkbox
               checked={checkedRows['firmPanCardDocument'] || false}
               onChange={(e) => handleCheckboxChanges(e, 'firmPanCardDocument', doc.appDocId)} // Pass appDocId here
@@ -2600,12 +2564,7 @@ console.log("dgghgf=-->",checkedRows)
           {basicDetailsFormValues2.applicationDocuments?.map((doc, index) =>
             doc.documentTitle === "firmNetWorthDocument" && (
               <React.Fragment key={index}>
-                <Link
-                  onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-                  sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
                 <Grid item sm={3} container justifyContent="flex-start">
                 
    
@@ -2642,12 +2601,7 @@ console.log("dgghgf=-->",checkedRows)
         if (doc.documentTitle === "firmNetWorthDocument") {
           return (
             <React.Fragment key={index}>
-              <Link
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '8px' }} // Set text color to red and underline, add margin
-              >
-                View
-              </Link>
+              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
               <Grid item sm={3} container justifyContent="flex-start">
               {/* <Checkbox
       checked={checkedRows['firmPaidUpCapitalDocument'] === basicDetailsFormValues2.applicationDocuments?.find(doc => doc.documentTitle ==='firmPaidUpCapitalDocument')?.appDocId || false}
@@ -3159,12 +3113,7 @@ console.log("dgghgf=-->",checkedRows)
         {cpsDocument ? 'Y' : 'N'}
       </Typography>
       {cpsDocument && (
-        <Link
-          onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-          sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', marginRight: '12px' }} // Increased margin
-        >
-          View
-        </Link>
+        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
       )}
        <Checkbox
       checked={checkedRows['firmCPSDocument'] || false}
@@ -3202,19 +3151,7 @@ console.log("dgghgf=-->",checkedRows)
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box display="flex" alignItems="center" justifyContent="space-between">
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
 
                 {/* Render the checkbox for every document */}
                 <Checkbox

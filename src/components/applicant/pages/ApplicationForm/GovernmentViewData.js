@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Link } from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell,Table, TableBody, TableContainer, TableHead, TableRow, IconButton } from '@mui/material';
 import ApplicationForm from '../../../../service/NewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
 import FirmApplicationForm from '../../../../service/NewLicenseService/FirmApplicationForm';
@@ -10,6 +10,7 @@ import StateService from '../../../../service/AdminService/StateService';
 import VisibilityIcon from '@mui/icons-material/Visibility'; // Importing View Icon
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import { keepLatestDocumentPerTitle, openApplicationDocument } from '../../../global/util/viewApplicationDocument';
+import ActionButton from '../../../global/common/ActionButton';
 
 
 const GovernmentViewData = ({userName}) => {
@@ -766,15 +767,7 @@ const handleDownload = async (appDocId, documentTitle, event) => {
           data-app-doc-id={cpsDocument.appDocId}
           data-doc-title={cpsDocument.documentTitle || 'CPSDocument'}
         >
-            <Link
-                data-print-hide
-                component="button"
-                type="button"
-                onClick={(e) => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle, e)}
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline', border: 0, background: 'none', p: 0, font: 'inherit' }}
-            >
-                view
-            </Link>
+            <ActionButton type="button" label="View" data-print-hide onClick={(e) => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle, e)} />
         </Box>
     )}
 </Typography>
@@ -814,26 +807,7 @@ const handleDownload = async (appDocId, documentTitle, event) => {
             {cpsDocument.documentTitle !== 'CPSDocument' && cpsDocument && (
               <Box sx={{ display: 'flex', ml: 4 }}>
                 {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                <Link
-                  component="button"
-                  type="button"
-                  data-print-hide
-                  onClick={(e) => handleDownloads(cpsDocument.appDocId, cpsDocument.documentTitle, e)}
-                  sx={{
-                    color: 'red',
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    marginRight: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    border: 0,
-                    background: 'none',
-                    p: 0,
-                    font: 'inherit',
-                  }}
-                >
-                  View
-                </Link>
+                <ActionButton type="button" label="View" data-print-hide sx={{ mr: 1 }} onClick={(e) => handleDownloads(cpsDocument.appDocId, cpsDocument.documentTitle, e)} />
               </Box>
             )}
           </Grid>

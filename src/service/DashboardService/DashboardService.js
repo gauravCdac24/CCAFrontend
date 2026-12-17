@@ -7,6 +7,7 @@ import store from '../../store';
 	const UPDATE_DSC_ESIGN_ISSUED = "/update-dsc-esign-issued";
 
 	const GET_ALL_DSC_ESIGN_ISSUED = "/get-all-dsc-esign-issued";
+	const GET_LICENSEE_DSC_ESIGN_ISSUED = "/get-licensee-dsc-esign-issued";
 	const GET_DSC_ESIGN_ISSUED_BY_ID = "/get-dsc-esign-issued-by-id";
 	const ADD_ASP_DETAILS = "/add-asp-details";
 	const GET_ALL_ASP = "/get-all-asp";
@@ -172,6 +173,16 @@ import store from '../../store';
 
 	const getAllDSCeSignIssued = () =>{
 		return API.get(DASHBOARD_SERVICE_BASE_URL + GET_ALL_DSC_ESIGN_ISSUED);
+	}
+
+	/** Only the entries of the logged-in licensee. */
+	const getLicenseeDSCeSignIssued = () => {
+		const username = auth().username;
+		return API.get(DASHBOARD_SERVICE_BASE_URL + GET_LICENSEE_DSC_ESIGN_ISSUED, {
+			params: {
+				id: encrypt(username)
+			}
+		});
 	}
 
 	const getASPByID = (id) =>{
@@ -514,6 +525,7 @@ export default{
 	addASPDetails,
 	getAllASP,
 	getAllDSCeSignIssued,
+	getLicenseeDSCeSignIssued,
 	getASPByID,
 	downloadAspAuditReports,
 	getDSCeSignIssuedByID,

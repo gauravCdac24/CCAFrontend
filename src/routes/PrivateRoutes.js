@@ -295,6 +295,7 @@ const EditASP = lazy(()=>import('../components/dashboard/ASPDetails/EditASP'))
 const CCADashboard = lazy(()=>import('../components/dashboard/Dashboards/CCA/CCADashboard'));
 const CCAOfficerDashboard = lazy(()=>import('../components/dashboard/Dashboards/CCAOfficer/CCAOfficerDashboard'));
 const AdminDashboard = lazy(()=>import('../components/dashboard/Dashboards/Admin/AdminDashboard'));
+const SharedDashboard = lazy(()=>import('../components/dashboard/Dashboards/SharedDashboard'));
 const LicenseeDashboard = lazy(()=>import('../components/dashboard/Dashboards/Licensee/LicenseeDashboard'));
 
 const LicenseeASPList = lazy(()=>import('../components/dashboard/Dashboards/Licensee/ViewASP'));
@@ -346,6 +347,8 @@ const UploadAuditReport = lazy(()=>import('../components/AuditAgency/AnnualAudit
 
 const UploadAuditorAudits = lazy(()=>import('../components/cca/pages/AnnualAudit/AnnualAudit'))
 const UploadAuditReports = lazy(()=>import('../components/cca/pages/AnnualAudit/AuditorDetails'))
+
+const AnnualAuditRejection = lazy(()=>import('../components/cca/pages/AnnualAudit/AnnualAuditRejection'))
 
 const AnnualNCAudit = lazy(()=>import('../components/AuditAgency/AnnualNCAudit/AnnualAudit'))
 const UploadNCControl = lazy(()=>import('../components/AuditAgency/AnnualNCAudit/AuditorControls'))
@@ -1772,11 +1775,28 @@ const PrivateRoutesConfig = {
 
 
 
-//Temp
 {
     path: 'dashboard',
     element:(
-        <PrivateRoute component={CCAOfficerDashboard} />
+        <PrivateRoute component={SharedDashboard} />
+    )
+},
+{
+    path: 'dashboard/lesignissued',
+    element:(
+        <PrivateRoute component={LicenseeEsignIssued} />
+    )
+},
+{
+    path: 'dashboard/lasplist',
+    element:(
+        <PrivateRoute component={LicenseeASPList} />
+    )
+},
+{
+    path: 'dashboard/ldscissued',
+    element:(
+        <PrivateRoute component={LicenseeDSCIssued} />
     )
 },
 
@@ -1833,6 +1853,13 @@ const PrivateRoutesConfig = {
     path: 'uploadannualundertakings/annualauditreports/:id',
     element:(
         <PrivateRoute  component={UploadAuditReports} />
+    )
+},
+
+{
+    path: 'uploadannualundertakings/annualauditrejection/:id',
+    element:(
+        <PrivateRoute  component={AnnualAuditRejection} />
     )
 },
 

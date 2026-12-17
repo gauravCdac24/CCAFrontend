@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Grid, Button, Checkbox, Typography, FormControlLabel, Link } from '@mui/material';
+import { Box, Grid, Button, Checkbox, Typography, FormControlLabel } from '@mui/material';
 import CessationService from '../../../../service/CessationService/CessationService';
 import { useNavigate, useParams } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
@@ -9,6 +9,7 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const MAX_FILE_SIZE_MB = 5; // Maximum file size in MB
 
@@ -347,13 +348,7 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
           )}
           <Box>
             {relatedUndertakings.length > 0 ? (
-              <Link
-                href="#"
-                underline="hover"
-                onClick={() => handleDownloadClick(relatedUndertakings[0].appUndertakingId)}
-              >
-                Download Document
-              </Link>
+              <DownloadButton onClick={() => handleDownloadClick(relatedUndertakings[0].appUndertakingId)}>Download Document</DownloadButton>
             ) : (
               <Typography variant="body2" color="textSecondary">
                 No Document Available

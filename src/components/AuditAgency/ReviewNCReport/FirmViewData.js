@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, Link, TableCell, TableRow, TableBody, Table, TableHead, TableContainer, Paper } from '@mui/material';
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, TableRow, TableBody, Table, TableHead, TableContainer, Paper } from '@mui/material';
 import { useSelector } from 'react-redux';
 import ApplicationForm from '../../../service/RenewLicenseService/ApplicationForm';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -7,6 +7,7 @@ import FirmApplicationForm from '../../../service/RenewLicenseService/FirmApplic
 import StateService from '../../../service/AdminService/StateService';
 import CityService from '../../../service/AdminService/CityService';
 import CountryService from '../../../service/AdminService/CountryService';
+import ActionButton from '../../global/common/ActionButton';
 
 const FirmViewData = ({userName}) => {
    
@@ -669,12 +670,7 @@ const handleDownload = async (appDocId, documentTitle) => {
           {basicDetailsFormValues2.applicationDocuments?.map((doc, index) => 
             doc.documentTitle === "firmNetWorthDocument" && (
 
-            <Link
-            onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-            sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-        >
-            View
-        </Link>
+            <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
             )
           )}
         </Grid>
@@ -694,12 +690,7 @@ const handleDownload = async (appDocId, documentTitle) => {
           <Grid item sm={7}>
             {basicDetailsFormValues2.applicationDocuments?.map((doc, index) => 
               doc.documentTitle === "firmPanCardDocument" && (
-                <Link
-                onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} // Change the handler function if needed
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-            >
-                View
-            </Link>
+                <ActionButton type="button" label="View" onClick={() => handleDownload(doc.appDocId, doc.documentTitle)} />
               )
             )}
           </Grid>
@@ -981,12 +972,7 @@ const handleDownload = async (appDocId, documentTitle) => {
     {/* Adding a Box to contain the link */}
     {cpsDocument && (
         <Box sx={{ display: 'flex', alignItems: 'center', ml: 2 }}>
-            <Link
-                onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} // Change the handler function if needed
-                sx={{ color: 'red', cursor: 'pointer', textDecoration: 'underline' }} // Set text color to red and underline
-            >
-                view
-            </Link>
+            <ActionButton type="button" label="View" onClick={() => handleDownload(cpsDocument.appDocId, cpsDocument.documentTitle)} />
         </Box>
     )}
 </Typography>

@@ -5,7 +5,7 @@ import React, {
   useImperativeHandle,
   useState,
 } from "react";
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, Link, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, InputLabel } from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Tabs, Tab, IconButton, TableRow, TableBody, Table, TableHead, TableContainer, Paper, Checkbox, TextField, Collapse, InputLabel } from "@mui/material";
 import { useSelector } from "react-redux";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
@@ -23,6 +23,8 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LoaderProgress from "../../../global/common/LoaderProgress";
 import dateFormatter from "../../../global/util/DateFormatter";
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
+import ActionButton from '../../../global/common/ActionButton';
 
 const FirmViewData = (props) => {
   const { id } = useParams();
@@ -1454,22 +1456,12 @@ const FirmViewData = (props) => {
                               doc.documentTitle === "firmPanCardDocument" &&
                               doc.status === "Active" && (
                                 <React.Fragment key={index}>
-                                  <Link
-                                    onClick={() =>
+                                  <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                       handleDownload(
                                         doc.appDocId,
                                         doc.documentTitle
                                       )
-                                    } // Change the handler function if needed
-                                    sx={{
-                                      color: "red",
-                                      cursor: "pointer",
-                                      textDecoration: "underline",
-                                      marginRight: "8px",
-                                    }} // Set text color to red and underline
-                                  >
-                                    View
-                                  </Link>
+                                    } />
 
                                   <Checkbox
                                     checked={checkIsDocChecked(
@@ -1548,21 +1540,12 @@ const FirmViewData = (props) => {
                               doc.documentTitle === "firmNetWorthDocument" &&
                               doc.status === "Active" && (
                                 <React.Fragment key={index}>
-                                  <Link
-                                    onClick={() =>
+                                  <ActionButton type="button" label="View" onClick={() =>
                                       handleDownload(
                                         doc.appDocId,
                                         doc.documentTitle
                                       )
-                                    } // Change the handler function if needed
-                                    sx={{
-                                      color: "red",
-                                      cursor: "pointer",
-                                      textDecoration: "underline",
-                                    }} // Set text color to red and underline
-                                  >
-                                    View
-                                  </Link>
+                                    } />
                                   <Grid
                                     item
                                     sm={3}
@@ -1617,22 +1600,12 @@ const FirmViewData = (props) => {
                               ) {
                                 return (
                                   <React.Fragment key={index}>
-                                    <Link
-                                      onClick={() =>
+                                    <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                         handleDownload(
                                           doc.appDocId,
                                           doc.documentTitle
                                         )
-                                      } // Change the handler function if needed
-                                      sx={{
-                                        color: "red",
-                                        cursor: "pointer",
-                                        textDecoration: "underline",
-                                        marginRight: "8px",
-                                      }} // Set text color to red and underline, add margin
-                                    >
-                                      View
-                                    </Link>
+                                      } />
                                     <Grid
                                       item
                                       sm={3}
@@ -2617,22 +2590,12 @@ const FirmViewData = (props) => {
                             {cpsDocument ? "Y" : "N"}
                           </Typography>
                           {cpsDocument && (
-                            <Link
-                              onClick={() =>
+                            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                 handleDownload(
                                   cpsDocument.appDocId,
                                   cpsDocument.documentTitle
                                 )
-                              }
-                              sx={{
-                                color: "red",
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                                marginRight: "12px",
-                              }} // Increased margin
-                            >
-                              View
-                            </Link>
+                              } />
                           )}
                           <Checkbox
                             checked={checkIsDocChecked(
@@ -2698,24 +2661,12 @@ const FirmViewData = (props) => {
                                     justifyContent="space-between"
                                   >
                                     {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                                    <Link
-                                      onClick={() =>
+                                    <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                         handleDownload(
                                           cpsDocument.appDocId,
                                           cpsDocument.documentTitle
                                         )
-                                      }
-                                      sx={{
-                                        color: "red",
-                                        cursor: "pointer",
-                                        textDecoration: "underline",
-                                        marginRight: "12px",
-                                        display: "flex",
-                                        alignItems: "center",
-                                      }}
-                                    >
-                                      View
-                                    </Link>
+                                      } />
 
                                     {/* Render the checkbox for every document */}
                                     <Checkbox
@@ -2813,18 +2764,7 @@ const FirmViewData = (props) => {
                           </Typography>
                         </InputLabel>
                         <Typography variant="body1" sx={{ ml: 1 }}>
-                          <Link
-                            onClick={() => downloads(element?.momFile)}
-                            sx={{
-                              color: "red",
-                              cursor: "pointer",
-                              textDecoration: "underline",
-                              display: "flex",
-                              alignItems: "center",
-                            }}
-                          >
-                            Download
-                          </Link>
+                          <DownloadButton onClick={() => downloads(element?.momFile)} />
                         </Typography>
                       </Box>
                     </Grid>
@@ -3488,22 +3428,12 @@ const FirmViewData = (props) => {
                                   doc.documentTitle === "firmPanCardDocument" &&
                                   doc.status === "Active" && (
                                     <React.Fragment key={index}>
-                                      <Link
-                                        onClick={() =>
+                                      <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                           handleDownload(
                                             doc.appDocId,
                                             doc.documentTitle
                                           )
-                                        } // Change the handler function if needed
-                                        sx={{
-                                          color: "red",
-                                          cursor: "pointer",
-                                          textDecoration: "underline",
-                                          marginRight: "8px",
-                                        }} // Set text color to red and underline
-                                      >
-                                        View
-                                      </Link>
+                                        } />
 
                                       <Checkbox
                                         checked={checkIsDocChecked(
@@ -3592,21 +3522,12 @@ const FirmViewData = (props) => {
                                     "firmNetWorthDocument" &&
                                   doc.status === "Active" && (
                                     <React.Fragment key={index}>
-                                      <Link
-                                        onClick={() =>
+                                      <ActionButton type="button" label="View" onClick={() =>
                                           handleDownload(
                                             doc.appDocId,
                                             doc.documentTitle
                                           )
-                                        } // Change the handler function if needed
-                                        sx={{
-                                          color: "red",
-                                          cursor: "pointer",
-                                          textDecoration: "underline",
-                                        }} // Set text color to red and underline
-                                      >
-                                        View
-                                      </Link>
+                                        } />
                                       <Grid
                                         item
                                         sm={3}
@@ -3665,22 +3586,12 @@ const FirmViewData = (props) => {
                                   ) {
                                     return (
                                       <React.Fragment key={index}>
-                                        <Link
-                                          onClick={() =>
+                                        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                             handleDownload(
                                               doc.appDocId,
                                               doc.documentTitle
                                             )
-                                          } // Change the handler function if needed
-                                          sx={{
-                                            color: "red",
-                                            cursor: "pointer",
-                                            textDecoration: "underline",
-                                            marginRight: "8px",
-                                          }} // Set text color to red and underline, add margin
-                                        >
-                                          View
-                                        </Link>
+                                          } />
                                         <Grid
                                           item
                                           sm={3}
@@ -4712,22 +4623,12 @@ const FirmViewData = (props) => {
                                 {cpsDocument ? "Y" : "N"}
                               </Typography>
                               {cpsDocument && (
-                                <Link
-                                  onClick={() =>
+                                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                     handleDownload(
                                       cpsDocument.appDocId,
                                       cpsDocument.documentTitle
                                     )
-                                  }
-                                  sx={{
-                                    color: "red",
-                                    cursor: "pointer",
-                                    textDecoration: "underline",
-                                    marginRight: "12px",
-                                  }} // Increased margin
-                                >
-                                  View
-                                </Link>
+                                  } />
                               )}
                               <Checkbox
                                 checked={checkIsDocChecked(
@@ -4798,24 +4699,12 @@ const FirmViewData = (props) => {
                                         justifyContent="space-between"
                                       >
                                         {/* Conditionally render the "View" link if the document title is not "CPSDocument" */}
-                                        <Link
-                                          onClick={() =>
+                                        <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                             handleDownload(
                                               cpsDocument.appDocId,
                                               cpsDocument.documentTitle
                                             )
-                                          }
-                                          sx={{
-                                            color: "red",
-                                            cursor: "pointer",
-                                            textDecoration: "underline",
-                                            marginRight: "12px",
-                                            display: "flex",
-                                            alignItems: "center",
-                                          }}
-                                        >
-                                          View
-                                        </Link>
+                                          } />
 
                                         {/* Render the checkbox for every document */}
                                         <Checkbox
@@ -4919,18 +4808,7 @@ const FirmViewData = (props) => {
                               </Typography>
                             </InputLabel>
                             <Typography variant="body1" sx={{ ml: 1 }}>
-                              <Link
-                                onClick={() => downloads(element?.momFile)}
-                                sx={{
-                                  color: "red",
-                                  cursor: "pointer",
-                                  textDecoration: "underline",
-                                  display: "flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                Download
-                              </Link>
+                              <DownloadButton onClick={() => downloads(element?.momFile)} />
                             </Typography>
                           </Box>
                         </Grid>

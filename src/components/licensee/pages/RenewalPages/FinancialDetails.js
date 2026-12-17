@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Grid, TextField, Typography, MenuItem, FormControl, InputLabel, Select, Box, Button, Tooltip, FormHelperText, Link } from '@mui/material';
+import { Grid, TextField, Typography, MenuItem, FormControl, InputLabel, Select, Box, Button, Tooltip, FormHelperText } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -16,6 +16,7 @@ import { REVIEW_TO_APPLICANT_FIELD_MAP } from '../../../global/util/reviewEditab
 
 import AdditionalDetails from './AdditionalDetails';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DownloadButton from '../../../global/common/DownloadButton';
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
     width: '1px',
@@ -1001,16 +1002,10 @@ const handleFileChange4 = (e) => {
                             <Typography variant='body1'>Upload Passport Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.passportDetails?.appDocId && (
-                            <Link
-                                href="#"
-                                variant="body2"
-                                onClick={(e) => {
+                            <DownloadButton onClick={(e) => {
                                     e.preventDefault();
                                     handleDownloadClick(basicDetailsFormValues?.passportDetails?.appDocId, "passportDocument");
-                                }}
-                            >
-                                Download
-                            </Link>
+                                }} />
                         )}
                     </Box>
 
@@ -1089,16 +1084,10 @@ const handleFileChange4 = (e) => {
                             <Typography variant='body1'>Upload ID Card Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.CardDetails?.appDocId && (
-                            <Link
-                                href="#"
-                                variant="body2"
-                                onClick={(e) => {
+                            <DownloadButton onClick={(e) => {
                                     e.preventDefault();
                                     handleDownloadClick(basicDetailsFormValues?.CardDetails?.appDocId, "idCardDocument");
-                                }}
-                            >
-                                Download
-                            </Link>
+                                }} />
                         )}
                     </Box>
 
@@ -1172,16 +1161,10 @@ const handleFileChange4 = (e) => {
                             <Typography variant='body1'>Upload Pan Document (Only PDF and Max allowed size 5 MB){showIdCardDropdown && <span className="req-asterisk">*</span>}</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.PanCardDetails?.appDocId && (
-                            <Link
-                                href="#"
-                                variant="body2"
-                                onClick={(e) => {
+                            <DownloadButton onClick={(e) => {
                                     e.preventDefault();
                                     handleDownloadClick(basicDetailsFormValues?.PanCardDetails?.appDocId, "panDocument");
-                                }}
-                            >
-                                Download
-                            </Link>
+                                }} />
                         )}
                     </Box>
 
@@ -1351,16 +1334,10 @@ const handleFileChange4 = (e) => {
                             <Typography variant='body1'>Upload Document<span className="req-asterisk">*</span>(Only PDF and Max allowed size 5 MB)</Typography>
                         </InputLabel>
                         {basicDetailsFormValues?.ProfessionalDetails?.appDocId && (
-                            <Link
-                                href="#"
-                                variant="body2"
-                                onClick={(e) => {
+                            <DownloadButton onClick={(e) => {
                                     e.preventDefault();
                                     handleDownloadClick(basicDetailsFormValues?.ProfessionalDetails?.appDocId,"capitalDocument");
-                                }}
-                            >
-                                Download
-                            </Link>
+                                }} />
                         )}
                     </Box>
 

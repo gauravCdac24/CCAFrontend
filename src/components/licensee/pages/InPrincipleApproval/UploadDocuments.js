@@ -1,5 +1,5 @@
 import React, { forwardRef, useImperativeHandle, useState} from 'react';
-import { Box, Grid, Button, Typography, InputLabel, FormHelperText, Tooltip, Link } from '@mui/material';
+import { Box, Grid, Button, Typography, InputLabel, FormHelperText, Tooltip } from '@mui/material';
 import Captcha from '../../../global/util/Captcha';
 import LoaderProgress from '../../../global/common/LoaderProgress';
 import showAlert from '../../../global/common/MessageBox/AlertService';
@@ -10,6 +10,7 @@ import IssuanceService from '../../../../service/NewLicenseService/IssuanceServi
 import BankGuaranteeTemplateService from '../../../../service/AdminService/BankGuaranteeTemplateService';
 import AgreementTemplateService from '../../../../service/AdminService/AgreementTemplateService';
 import CrossCertificationTemplateService from '../../../../service/AdminService/CrossCertificationTemplateService';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -354,15 +355,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 <InputLabel shrink={false} htmlFor={"bankGuarantee"} sx={fieldLabelSx}>
                                     <Typography variant='body1'>Upload Bank Guarantee<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
-                                <Link
-                                    component="button"
-                                    type="button"
-                                    underline="hover"
-                                    onClick={() => handleDownloadTemplate('BankGuaranteeTemplate.pdf')}
-                                    sx={{ fontSize: '0.875rem', whiteSpace: 'nowrap' }}
-                                >
-                                    Download Template
-                                </Link>
+                                <DownloadButton onClick={() => handleDownloadTemplate('BankGuaranteeTemplate.pdf')}>Download Template</DownloadButton>
                             </Box>
 
                                     <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
@@ -412,15 +405,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 <InputLabel shrink={false} htmlFor={"csr"} sx={fieldLabelSx}>
                                     <Typography variant='body1'>Upload CSR<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
-                                <Link
-                                    component="button"
-                                    type="button"
-                                    underline="hover"
-                                    onClick={() => handleDownloadTemplate('CSRTemplate.pdf')}
-                                    sx={{ fontSize: '0.875rem', whiteSpace: 'nowrap' }}
-                                >
-                                    Download Template
-                                </Link>
+                                <DownloadButton onClick={() => handleDownloadTemplate('CSRTemplate.pdf')}>Download Template</DownloadButton>
                             </Box>
 
                                     <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
@@ -471,15 +456,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 <InputLabel shrink={false} htmlFor={"agreement"} sx={fieldLabelSx}>
                                     <Typography variant='body1'>Upload Agreement<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
-                                <Link
-                                    component="button"
-                                    type="button"
-                                    underline="hover"
-                                    onClick={() => handleDownloadTemplate('AgreementTemplate.pdf')}
-                                    sx={{ fontSize: '0.875rem', whiteSpace: 'nowrap' }}
-                                >
-                                    Download Template
-                                </Link>
+                                <DownloadButton onClick={() => handleDownloadTemplate('AgreementTemplate.pdf')}>Download Template</DownloadButton>
                             </Box>
 
                                     <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>
@@ -529,15 +506,7 @@ const UploadDocuments = forwardRef(({intentAppId, refreshList}, ref) => {
                                 <InputLabel shrink={false} htmlFor={"crossCertificationArrangement"} sx={fieldLabelSx}>
                                     <Typography variant='body1'>Upload Cross Certification Arrangement<span className="req-asterisk">*</span></Typography>
                                 </InputLabel>
-                                <Link
-                                    component="button"
-                                    type="button"
-                                    underline="hover"
-                                    onClick={() => handleDownloadTemplate('CrossCertificationArrangementTemplate.pdf')}
-                                    sx={{ fontSize: '0.875rem', whiteSpace: 'nowrap' }}
-                                >
-                                    Download Template
-                                </Link>
+                                <DownloadButton onClick={() => handleDownloadTemplate('CrossCertificationArrangementTemplate.pdf')}>Download Template</DownloadButton>
                             </Box>
 
                                     <Grid container direction="row" sx={{border: 1, borderColor: 'tablecolor.border', borderRadius: '5px'}}>

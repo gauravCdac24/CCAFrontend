@@ -1,5 +1,5 @@
 import React, {useEffect, useState } from 'react';
-import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Link, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
+import { Grid, Typography, Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextareaAutosize, TextField, Divider, FormControlLabel, Checkbox, FormHelperText, Collapse, IconButton, Tabs, Tab, AppBar, Button } from '@mui/material';
 import ESPApplicationService from '../../../../../service/ESPApplicationService/ESPApplicationService';
 import { decrypt } from '../../../../global/util/EncryptDecrypt';
 import LoaderProgress from '../../../../global/common/LoaderProgress';
@@ -14,8 +14,10 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../../global/util/DateFormatter';
 import ValidatePattern from '../../../../global/util/ValidatePattern';
+import { correctionItems } from '../../../../licensee/pages/ESPApplication/correctionItems';
 import PageActions from '../../../../../layout/MainLayout/PageActions';
-import { approveButton } from '../../../../global/common/decisionButtonStyles';
+import { approveButton, rejectButton } from '../../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../../global/common/DownloadButton';
 
 const errorMsg = {
 
@@ -42,13 +44,15 @@ const ViewESPApplication = () => {
     const [previousReviewData, setPreviousReviewData] = useState([]);
     const [collapseItem, setCollapseItem] = useState([]);
     const [remarks, setRemarks] = useState('');
+    const [itemsToCorrect, setItemsToCorrect] = useState({});
+    const [isRejecting, setIsRejecting] = useState(false);
     
     const {id} = useParams();
     const routeRootPath = useSelector((state) => state.jwtAuthentication.rolePath);
     const navigate = useNavigate();
   
 
-    const validateForm = () => {
+    const validateForm = (isReject) => {
 
       const error = {};
 
@@ -64,23 +68,31 @@ const ViewESPApplication = () => {
         error.remarks = errorMsg.remarks.length;
       }
 
+      if (isReject && !Object.values(itemsToCorrect).some(Boolean)) {
+        error.items = 'Please select at least one item the licensee has to correct.';
+      }
+
     return error;
 
     }
 
 
-    const handleConfirmSubmit = () => {
+    const handleConfirmSubmit = (isReject) => {
 
       setIsLoading(true);
 
-      ESPApplicationService.approveForeSignGoLive(decrypt(id), remarks.trim())
+      const request = isReject
+        ? ESPApplicationService.rejectForeSignGoLive(decrypt(id), remarks.trim(), itemsToCorrect)
+        : ESPApplicationService.approveForeSignGoLive(decrypt(id), remarks.trim());
+
+      request
       .then((response)=>{
 
         // back
 
         showAlert({
           messageTitle: 'Success',
-          messageContent: 'Successfully submitted.',
+          messageContent: isReject ? 'ESP Application Rejected and Sent Back to Licensee Successfully.' : 'ESP application approved by CCA successfully.',
           confirmText: 'Ok',
           enableHeaderCloseBtn:false,
           disableOutsideKeyDown:true,
@@ -110,9 +122,17 @@ const ViewESPApplication = () => {
 
     // validate form
 
-    const approveForEsignGoLive = () => {
-    
-      const errors = validateForm();
+    const submitDecision = (isReject) => {
+
+      // The first click on Reject only asks which items have to be corrected
+      if (isReject !== isRejecting) {
+        setIsRejecting(isReject);
+        setItemsToCorrect({});
+        setFormError({});
+        if (isReject) return;
+      }
+
+      const errors = validateForm(isReject);
 
       if (Object.keys(errors).length === 0) {
           setFormError({});
@@ -121,10 +141,12 @@ const ViewESPApplication = () => {
 
               showAlert({
                   messageTitle: 'Confirm',
-                  messageContent: 'Are you sure, you want to submit?',
+                  messageContent: isReject
+                    ? 'Are you sure, you want to reject this application and send it back to the licensee?'
+                    : 'Are you sure, you want to submit?',
                   confirmText: 'Yes',
                   closeText: 'No',
-                  onConfirm: ()=>handleConfirmSubmit()
+                  onConfirm: ()=>handleConfirmSubmit(isReject)
               })
 
               
@@ -389,7 +411,7 @@ const handleBack = () => {
                         <TableRow key={index}>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{index+1}</TableCell>
                           <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{item.ekycModeTitle}</TableCell>
-                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{(item.fileName && item.isApprovalRequired == true)?<Link href="#" onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")}>Download</Link> : "Not Required"}</TableCell>
+                          <TableCell sx={{ border: 0.5, borderColor: 'grey.500', padding: 1, color: 'inherit' }}>{(item.fileName && item.isApprovalRequired == true)?<DownloadButton onClick={()=>downloadDocument(item.ekycModeId, "eKYCApproval")} /> : "Not Required"}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -403,7 +425,7 @@ const handleBack = () => {
           <Typography variant="h6" fontWeight="bold" >3. Cover Letter</Typography>
         </Grid>
         <Grid item xs={4}>
-          <Link href="#" onClick={()=>downloadDocument(decrypt(element.previousData.coverLetterId), "CoverLetter")}>Download</Link>
+          <DownloadButton onClick={()=>downloadDocument(decrypt(element.previousData.coverLetterId), "CoverLetter")} />
         </Grid>
         <Grid item xs={2}>
               <FormControlLabel
@@ -471,7 +493,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >5. Audit Report</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(element.previousData.auditReportId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(element.previousData.auditReportId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel
@@ -492,7 +514,7 @@ const handleBack = () => {
             <Typography variant="h6" fontWeight="bold" >6. CPS Document</Typography>
           </Grid>
           <Grid item xs={4}>
-            <Link href="#" onClick={()=>downloadFiles(decrypt(element.previousData.cpsDocumentId))}>Download</Link>
+            <DownloadButton onClick={()=>downloadFiles(decrypt(element.previousData.cpsDocumentId))} />
           </Grid>
           <Grid item xs={2}>
               <FormControlLabel
@@ -601,6 +623,26 @@ const handleBack = () => {
 
         <Box sx={{textAlign: 'right', mt:1}}>Characters: {remarks.length}</Box>
 
+        {isRejecting && <Box component="fieldset" sx={{ m: 0, mt: 2, p: 2, minWidth: 0, border: 1, borderColor: formError.items ? 'error.main' : 'tablecolor.border', borderRadius: '8px' }}>
+          <Box component="legend" sx={{ px: 1, fontWeight: 700 }}>Select the items to be corrected by the licensee, then click Reject Application again<span className="req-asterisk">*</span></Box>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2 }}>
+            {correctionItems.map(([name, label], index) => (
+              <FormControlLabel
+                key={name}
+                label={label}
+                control={
+                  <Checkbox
+                    autoFocus={index === 0}
+                    checked={Boolean(itemsToCorrect[name])}
+                    onChange={(e) => setItemsToCorrect((prev) => ({ ...prev, [name]: e.target.checked }))}
+                  />
+                }
+              />
+            ))}
+          </Box>
+          {formError.items && <FormHelperText error role="alert" sx={{ mx: 0 }}>{formError.items}</FormHelperText>}
+        </Box>}
+
 <><Grid container sx={{mt: 2, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
           <Grid item>
             <Captcha setCaptcha={setCaptchaText}
@@ -617,8 +659,13 @@ const handleBack = () => {
 
         <Grid container direction="row" sx={{ mt: 4}} spacing={2} justifyContent="center" alignItems="center">
                                         <Grid item  >
-                                            <Button type="button" fullWidth variant="contained" sx={{ ...approveButton, maxWidth: '200px' }} onClick={approveForEsignGoLive}>
+                                            <Button type="button" fullWidth variant="contained" sx={{ ...approveButton, maxWidth: '200px' }} onClick={() => submitDecision(false)}>
                                                 Approve Application
+                                            </Button>
+                                        </Grid>
+                                        <Grid item  >
+                                            <Button type="button" fullWidth variant="contained" sx={{ ...rejectButton, maxWidth: '200px' }} onClick={() => submitDecision(true)}>
+                                                Reject Application
                                             </Button>
                                         </Grid>
                                        

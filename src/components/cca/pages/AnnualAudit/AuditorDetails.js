@@ -27,6 +27,7 @@ import dayjs from 'dayjs';
 import AnnualAuditService from '../../../../service/AnnualAuditService/AnnualAuditService';
 import ActionButton from '../../../global/common/ActionButton';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const VisuallyHiddenInput = styled('input')({
     position: 'absolute',
@@ -825,12 +826,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                             onChange={(event) => handleFileChange(index, event)}
                                                         />
                                                   {row.certificateName && (
-    <a 
-        onClick={() => downloadfile( row.auditorDescriptionId,row.certificateName)} 
-        className="app-link" style={{ textDecoration: 'none' }} // Optional styling
-    >
-        <span>{row.certificateName}</span>
-    </a>
+    <DownloadButton fileName={row.certificateName} onClick={() => downloadfile( row.auditorDescriptionId,row.certificateName)} />
 )}
 
                                                     </TableCell>
@@ -979,12 +975,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                             <Typography variant="body1">
                                 <strong>3. Undertaking File:</strong>{' '}
                                 {fileName ? (
-                                    <a
-                                        onClick={() => downloadfiles(fileName)}
-                                        className="app-link" style={{ textDecoration: 'none', cursor: 'pointer' }}
-                                    >
-                                        <span>{fileName}</span>
-                                    </a>
+                                    <DownloadButton fileName={fileName} onClick={() => downloadfiles(fileName)} />
                                 ) : (
                                     <span>N/A</span>
                                 )}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Checkbox,
   FormControlLabel,
@@ -13,9 +13,10 @@ import { useSelector } from "react-redux";
 import AuditService from "../../../../service/AuditService/AuditService";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 
-const AuditControls = ({ selectedAuditAgencyId }) => {
+const AuditControls = ({ selectedAuditAgencyId, onSavedChange }) => {
   const userName = useSelector((state) => state.jwtAuthentication.username);
   const [checkedIds, setCheckedIds] = useState([]);
+  const [savedIds, setSavedIds] = useState([]);
   const [allExpanded, setAllExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -32,6 +33,46 @@ const AuditControls = ({ selectedAuditAgencyId }) => {
     { id: 10, label: "Other Business and Legal Matters" },
     { id: 11, label: "CA website, Application software, CA software requirements" },
   ];
+
+  // Show the controls already saved for this applicant. Saving again replaces them.
+  useEffect(() => {
+    if (!userName) {
+      return undefined;
+    }
+    let cancelled = false;
+    AuditService.getAuditControls(userName)
+      .then((response) => {
+        if (cancelled) {
+          return;
+        }
+        const controls = Array.isArray(response?.data) ? response.data : [];
+        const ids = items
+          .map((item) => item.id)
+          .filter((id) => controls.some((control) => Number(control?.controlId) === id));
+        setSavedIds(ids);
+        // Do not discard boxes ticked while the request was running.
+        setCheckedIds((prev) =>
+          prev.length > 0 ? prev : ids.map((controlId) => ({ controlId, userName }))
+        );
+      })
+      .catch(() => {
+        // Keep the selection empty; the applicant can still tick and save controls.
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userName]);
+
+  // True only when the ticked controls are exactly the ones stored.
+  const selectionSaved =
+    checkedIds.length > 0 &&
+    checkedIds.length === savedIds.length &&
+    checkedIds.every((item) => savedIds.includes(item.controlId));
+
+  useEffect(() => {
+    onSavedChange?.(selectionSaved);
+  }, [selectionSaved, onSavedChange]);
 
   const toggleAll = () => setAllExpanded((prev) => !prev);
 
@@ -91,13 +132,14 @@ const AuditControls = ({ selectedAuditAgencyId }) => {
   const submitAuditData = () => {
     setLoading(true);
     AuditService.addNewAuditControl(checkedIds)
-      .then(() =>
+      .then(() => {
+        setSavedIds(checkedIds.map((item) => item.controlId));
         showAlert({
           messageTitle: "Success",
           messageContent: "Audit Controls Selected Successfully.",
           confirmText: "Ok",
-        })
-      )
+        });
+      })
       .catch((err) =>
         showAlert({
           messageTitle: "Error",

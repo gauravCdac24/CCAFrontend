@@ -44,6 +44,7 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
     const [captchaInput, setCaptchaInput] = useState('');
     const [isLoading, setLoading] = useState(false);
     const [allAuditAgencyList, setAllAuditAgencyList] = useState([]);
+    const [controlsSaved, setControlsSaved] = useState(false);
     const [isAccessAllowed, setIsAccessAllowed] = useState(null);
 
     // Reset form values
@@ -195,6 +196,15 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
         if (Object.keys(errors).length === 0) {
             setFormErrors({});
 
+            if (!controlsSaved) {
+                showAlert({
+                    messageTitle: 'Error',
+                    messageContent: 'Your audit controls are not saved. Please select the audit controls and click "Next" under the list before submitting.',
+                    confirmText: 'Ok',
+                });
+                return;
+            }
+
             if (captchaInput === captchaText) {
                 showAlert({
                     messageTitle: 'Confirm',
@@ -289,7 +299,10 @@ const AuditAgencySelection = forwardRef(({intentAppId}, ref) => {
             />
 
 <Box mb={2}> {/* This adds margin bottom */}
-  <AuditControls selectedAuditAgencyId={audiAgencyFormValues.auditAgencyId} />
+  <AuditControls
+    selectedAuditAgencyId={audiAgencyFormValues.auditAgencyId}
+    onSavedChange={setControlsSaved}
+  />
 </Box>
 
           <Grid container spacing={2}>

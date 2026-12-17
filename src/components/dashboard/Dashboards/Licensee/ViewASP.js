@@ -2,22 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import DashboardService from '../../../../service/DashboardService/DashboardService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
-import { useNavigate } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import { timeStampToDate } from '../../../global/util/TimestampConverter';
 import CountryService from '../../../../service/AdminService/CountryService';
 
-import { Button } from '@mui/material';
 import StateService from '../../../../service/AdminService/StateService';
-import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewASP = () => {
     const [aspList, setASPList] = useState([]);
     const [isLoading, setLoading] = useState(false);
     const [countryList, setCountryList] = useState([]);
     const [stateList, setStateList] = useState([]);
-    const navigate = useNavigate();
     const rolePath = useSelector((state) => state.jwtAuthentication.rolePath);
 
 
@@ -81,9 +77,6 @@ const ViewASP = () => {
     }, []);
 
 
-    const handleBack = () => {
-        navigate(-1);
-    }
 
     const columns = useMemo(
         () => [
@@ -101,9 +94,6 @@ const ViewASP = () => {
     return (
         <>
 
-            <PageActions><Button variant="contained"  onClick={handleBack}>
-                    Back
-                </Button></PageActions>
             <CustomTable customTitle = "Application Service Provider List" columns={columns} rows={aspList} hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>
     );

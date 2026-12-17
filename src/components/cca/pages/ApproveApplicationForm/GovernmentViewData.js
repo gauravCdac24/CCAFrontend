@@ -5,7 +5,7 @@ import React, {
   useImperativeHandle,
   useState,
 } from "react";
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
 import CityService from "../../../../service/AdminService/CityService";
@@ -23,6 +23,8 @@ import { useParams } from "react-router-dom";
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import GovernmentAgencyForm from "../../../../service/NewLicenseService/GovernmentAgencyForm";
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
+import ActionButton from '../../../global/common/ActionButton';
 
 const errorMsg = {
   issue: {
@@ -1397,22 +1399,12 @@ const GovernmentViewData = (props) => {
                       {cpsDocument ? "Y" : "N"}
                     </Typography>
                     {cpsDocument && (
-                      <Link
-                        onClick={() =>
+                      <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                           handleDownload(
                             cpsDocument.appDocId,
                             cpsDocument.documentTitle
                           )
-                        }
-                        sx={{
-                          color: "red",
-                          cursor: "pointer",
-                          textDecoration: "underline",
-                          marginRight: "12px",
-                        }} // Increased margin
-                      >
-                        View
-                      </Link>
+                        } />
                     )}
                     <Checkbox
                       checked={checkedRows["firmCPSDocument"] || false}
@@ -1499,18 +1491,7 @@ const GovernmentViewData = (props) => {
                   </InputLabel>
                   <Typography variant="body1" sx={{ ml: 1 }}>
                     {activeReviewApplication?.momFile ? (
-                      <Link
-                        onClick={() => downloads(activeReviewApplication.momFile)}
-                        sx={{
-                          color: "red",
-                          cursor: "pointer",
-                          textDecoration: "underline",
-                          display: "flex",
-                          alignItems: "center",
-                        }}
-                      >
-                        Download
-                      </Link>
+                      <DownloadButton onClick={() => downloads(activeReviewApplication.momFile)} />
                     ) : (
                       "N/A"
                     )}
@@ -2438,22 +2419,12 @@ const GovernmentViewData = (props) => {
                               {cpsDocument ? "Y" : "N"}
                             </Typography>
                             {cpsDocument && (
-                              <Link
-                                onClick={() =>
+                              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                   handleDownload(
                                     cpsDocument.appDocId,
                                     cpsDocument.documentTitle
                                   )
-                                }
-                                sx={{
-                                  color: "red",
-                                  cursor: "pointer",
-                                  textDecoration: "underline",
-                                  marginRight: "12px",
-                                }} // Increased margin
-                              >
-                                View
-                              </Link>
+                                } />
                             )}
                             <Checkbox
                               checked={checkedRows["firmCPSDocument"] || false}
@@ -2567,18 +2538,7 @@ const GovernmentViewData = (props) => {
                           </InputLabel>
                           <Typography variant="body1" sx={{ ml: 1 }}>
                             {element?.momFile ? (
-                              <Link
-                                onClick={() => downloads(element?.momFile)}
-                                sx={{
-                                  color: "red",
-                                  cursor: "pointer",
-                                  textDecoration: "underline",
-                                  display: "flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                Download
-                              </Link>
+                              <DownloadButton onClick={() => downloads(element?.momFile)} />
                             ) : (
                               "N/A"
                             )}

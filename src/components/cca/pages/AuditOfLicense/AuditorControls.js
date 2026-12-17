@@ -11,6 +11,7 @@ import { useParams } from "react-router-dom";
 import { decrypt } from "../../global/util/EncryptDecrypt";
 import AuditService from "../../../service/AuditService/AuditService";
 import { rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
 
 const AuditorControls = () => {
   const { id } = useParams();
@@ -474,12 +475,7 @@ const downloadfile = async ( documentTitle) => {
                                       ) : null}
                                       {/* {<span>{fileName[controlIndex]}</span>} */}
 
-                                      <a 
-        onClick={() => downloadfile( fileName[controlIndex])} 
-        className="app-link" style={{ textDecoration: 'none' }} // Optional styling
-    >
-        <span>{fileName[controlIndex]}</span>
-    </a>
+                                      <DownloadButton fileName={fileName[controlIndex]} onClick={() => downloadfile( fileName[controlIndex])} />
                                     </TableCell>
                                     <TableCell sx={{ border: 0.5 }}>
                                       <Button

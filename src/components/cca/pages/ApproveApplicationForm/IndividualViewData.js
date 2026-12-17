@@ -5,7 +5,7 @@ import React, {
   useImperativeHandle,
   useState,
 } from "react";
-import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, Link, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
+import { Typography, Button, Box, Grid, RadioGroup, Radio, FormControlLabel, TableCell, Table, TableBody, TableContainer, TableHead, TableRow, IconButton, Checkbox, TextField, TextareaAutosize, Divider, FormHelperText, Collapse, Tabs, Tab, AppBar, InputLabel } from "@mui/material";
 import ApplicationForm from "../../../../service/NewLicenseService/ApplicationForm";
 import DownloadIcon from "@mui/icons-material/Download";
 import CityService from "../../../../service/AdminService/CityService";
@@ -22,6 +22,8 @@ import dateFormatter from "../../../global/util/DateFormatter";
 import { useParams } from "react-router-dom";
 import { decrypt } from "../../../global/util/EncryptDecrypt";
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
+import DownloadButton from '../../../global/common/DownloadButton';
+import ActionButton from '../../../global/common/ActionButton';
 
 const errorMsg = {
   issue: {
@@ -2151,22 +2153,12 @@ const ViewCessationApplication = (props) => {
                             ) // Filter for passportDocument
                             .map((doc, index) => (
                               <React.Fragment key={index}>
-                                <Link
-                                  onClick={() =>
+                                <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                     handleDownload(
                                       doc?.appDocId,
                                       doc.documentTitle
                                     )
-                                  } // Use correct doc for downloading
-                                  sx={{
-                                    color: "red",
-                                    cursor: "pointer",
-                                    textDecoration: "underline",
-                                    marginRight: "8px",
-                                  }} // Set text color to red and underline, add margin
-                                >
-                                  View
-                                </Link>
+                                  } />
                                 <Grid
                                   item
                                   sm={3}
@@ -2246,22 +2238,12 @@ const ViewCessationApplication = (props) => {
                           .filter((doc) => doc.documentTitle === "panDocument") // Filter for panDocument
                           .map((doc, index) => (
                             <React.Fragment key={index}>
-                              <Link
-                                onClick={() =>
+                              <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                   handleDownload(
                                     doc?.appDocId,
                                     doc.documentTitle
                                   )
-                                } // Use the correct document for downloading
-                                sx={{
-                                  color: "red",
-                                  cursor: "pointer",
-                                  textDecoration: "underline",
-                                  marginRight: "8px",
-                                }} // Set text color to red and underline
-                              >
-                                View
-                              </Link>
+                                } />
                               <Checkbox
                                 checked={
                                   checkIsDocChecked(
@@ -2455,21 +2437,12 @@ const ViewCessationApplication = (props) => {
                               key={index}
                               sx={{ display: "flex", alignItems: "center" }}
                             >
-                              <Link
-                                onClick={() =>
+                              <ActionButton type="button" label="View" onClick={() =>
                                   handleDownload(
                                     doc?.appDocId,
                                     doc.documentTitle
                                   )
-                                } // Change the handler function if needed
-                                sx={{
-                                  color: "red",
-                                  cursor: "pointer",
-                                  textDecoration: "underline",
-                                }} // Set text color to red and underline
-                              >
-                                View
-                              </Link>
+                                } />
                               <Checkbox
                                 checked={
                                   checkIsDocChecked(
@@ -2979,22 +2952,12 @@ const ViewCessationApplication = (props) => {
                             {cpsDocument ? "Y" : "N"}
                           </Typography>
                           {cpsDocument && (
-                            <Link
-                              onClick={() =>
+                            <ActionButton type="button" label="View" sx={{ mr: 1 }} onClick={() =>
                                 handleDownload(
                                   cpsDocument.appDocId,
                                   cpsDocument.documentTitle
                                 )
-                              }
-                              sx={{
-                                color: "red",
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                                marginRight: "12px",
-                              }} // Increased margin
-                            >
-                              View
-                            </Link>
+                              } />
                           )}
                           <Checkbox
                             disabled
@@ -3088,18 +3051,7 @@ const ViewCessationApplication = (props) => {
                           </Typography>
                         </InputLabel>
                         <Typography variant="body1" sx={{ ml: 1 }}>
-                          <Link
-                            onClick={() => downloads(element?.momFile)}
-                            sx={{
-                              color: "red",
-                              cursor: "pointer",
-                              textDecoration: "underline",
-                              display: "flex",
-                              alignItems: "center",
-                            }}
-                          >
-                            Download
-                          </Link>
+                          <DownloadButton onClick={() => downloads(element?.momFile)} />
                         </Typography>
                       </Box>
                     </Grid>

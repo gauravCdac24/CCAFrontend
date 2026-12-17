@@ -5,7 +5,8 @@ const AnnualAudit = () => (
         role="CCA"
         contextId="CCA"
         detailRouteSuffix="uploadannualundertakings/annualauditreports"
-        relevantActions={['APPROVE_SCOPE', 'VIEW']}
+        actionRouteSuffixes={{ REVIEW_REJECTION: 'uploadannualundertakings/annualauditrejection' }}
+        relevantActions={['REVIEW_REJECTION', 'APPROVE_SCOPE', 'VIEW']}
         showSerialNo
     />
 );

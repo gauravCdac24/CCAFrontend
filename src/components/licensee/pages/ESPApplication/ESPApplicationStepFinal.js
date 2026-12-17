@@ -1,7 +1,8 @@
-import { Box, Button, Checkbox, FormControlLabel, Grid, Typography } from "@mui/material";
+import { Box, Button, Checkbox, FormControlLabel } from "@mui/material";
 import { useState } from "react";
 import ESPApplicationService from "../../../../service/ESPApplicationService/ESPApplicationService";
-import { ErrorMessage } from "../../../global/common/MessageBox/ShowCustomMessage";
+import LoaderProgress from "../../../global/common/LoaderProgress";
+import { Section } from "./espFormParts";
 import showAlert from "../../../global/common/MessageBox/AlertService";
 import PreviewApplication from "./PreviewApplication";
 import { useNavigate } from "react-router-dom";
@@ -31,7 +32,7 @@ const ESPApplicationStepFinal = ({handleBack}) => {
       let isReviewed = decrypt(response.data)==="Review";
      
       showAlert({
-        messageTitle: 'Alert',
+        messageTitle: 'Success',
         messageContent: isReviewed?(<>You have successfully submitted the application.</>):(<><p>Your application has been successfully submitted.</p><p>Your Application Number is <b>{decrypt(response.data)}</b></p></>),
         confirmText: 'Ok',
         onConfirm: ()=>navigate(`${rolePath}/viewlicense`),
@@ -90,70 +91,27 @@ const ESPApplicationStepFinal = ({handleBack}) => {
 
   }
 
-
-  
   return (
-    <Box component="form" noValidate sx={{ mt: 2, p: 2, maxWidth: '900px' }} onSubmit={handleFormSubmit}>
-      
-      <Grid container spacing={2}>
-            
-            <Grid item xs={12} sx={{ mt: 2, mb: 1 }}>
-            <Typography variant="h7"><b>Undertaking</b></Typography>
-            </Grid>
+    <>
+      <LoaderProgress open={isLoading} />
 
-    </Grid>
+      <Box component="form" noValidate onSubmit={handleFormSubmit}>
+        <Section title="Undertaking" titleId="undertakingTitle" hint="Preview the application, then accept the undertaking to submit it.">
+          <Box className="form-check-list">
+            <FormControlLabel
+              control={<Checkbox name="undertaking" checked={isChecked} onChange={() => setIsChecked(!isChecked)} />}
+              label={undertakingText.trim()}
+            />
+          </Box>
+        </Section>
 
-    <Grid container>
-
-        <Grid item xs={0.4} sx={{mt: 2, maxWidth: '10px'}}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    name="undertaking"
-                    checked={isChecked}  
-                    onChange={() => setIsChecked(!isChecked)}
-                  />
-                }
-                
-              />
-            </Grid>
-
-        <Grid item xs={11} sx={{textJustify: 'inter-word', textAlign: 'justify', whiteSpace: 'pre-line'}}>
-            {undertakingText}
-        </Grid>
-    
-
-    </Grid>
-
-
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 3, ml: 1 }}>
-        <Button
-          sx={{ mr: 1, backgroundColor: 'primary.main', color: 'primary.contrastText' }}
-          onClick={handleBack}
-          variant="contained"
-        >
-          Back
-        </Button>
-
-        <Button
-          onClick={previewApplication}
-          sx={{ mr: 1 }}
-          variant="contained"
-          color="secondary"
-        >
-          Preview
-        </Button>
-
-        <Button
-          type="submit"
-          variant="contained"
-          color="primary"
-          disabled={!isChecked}
-        >
-          Submit Application
-        </Button>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+          <Button type="button" variant="contained" onClick={handleBack}>Back</Button>
+          <Button type="button" variant="contained" onClick={previewApplication}>Preview</Button>
+          <Button type="submit" variant="contained" color="primary" disabled={!isChecked}>Submit Application</Button>
+        </Box>
       </Box>
-    </Box>
+    </>
   );
 }
 

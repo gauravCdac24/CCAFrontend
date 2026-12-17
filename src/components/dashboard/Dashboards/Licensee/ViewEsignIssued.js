@@ -2,20 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import DashboardService from '../../../../service/DashboardService/DashboardService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
-import { useNavigate } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
 import { useSelector } from 'react-redux';
 import CountryService from '../../../../service/AdminService/CountryService';
 import StateService from '../../../../service/AdminService/StateService';
-import { Button } from '@mui/material';
-import PageActions from '../../../../layout/MainLayout/PageActions';
 
 const ViewEsignIssued = () => {
     const [dsceSignIssued, setDSCeSignIssued] = useState([]);
     const [isLoading, setLoading] = useState(false);
     const [countryList, setCountryList] = useState([]);
     const [stateList, setStateList] = useState([]);
-    const navigate = useNavigate();
     const rolePath = useSelector((state) => state.jwtAuthentication.rolePath);
 
     
@@ -27,7 +23,7 @@ const ViewEsignIssued = () => {
 
                 const [DSCeSignIssuedResponse, countries, states] = await Promise.all([
 
-                    DashboardService.getAllDSCeSignIssued(),
+                    DashboardService.getLicenseeDSCeSignIssued(),
                     CountryService.getAllCountryList(),
                     StateService.getAllStateList()
 
@@ -92,15 +88,9 @@ const ViewEsignIssued = () => {
         [dsceSignIssued] 
     );
 
-    const handleBack = () => {
-        navigate(-1);
-    }
 
     return (
         <>
-         <PageActions><Button variant="contained"  onClick={handleBack}>
-                    Back
-                </Button></PageActions>
 
             <CustomTable customTitle = "eSign Issued List" columns={columns} rows={dsceSignIssued} hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />
         </>

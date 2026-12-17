@@ -39,6 +39,7 @@ const CHANGE_STATUS_APPROVED="/review-by-committees"
 const GET_ALL_DATA_REVIEW_REMARKS="/get-All-ShortComming";
 const CHANGE_APPLICANT_TO_REVIEWE="/reviewer-remarks-by-applicant";
 const APPLICATION_REJECTED="/review-by-cca";
+const CCA_SEND_BACK_TO_APPLICANT="/cca-send-back-to-applicant";
 const GET_ANNUAL_AUDIT_START_DATE_BY_USERNAME="/get-annual-audit-started";
 const GET_ANNUAL_AUDIT_SCHEDULES_FOR_AGENCY_SELECTION="/get-annual-audit-schedules-for-agency-selection";
 const GET_ANNUAL_AUDIT_SCHEDULE_LIST="/get-annual-audit-schedule-list";
@@ -291,6 +292,10 @@ const applicationRejected = (obj) =>{
 	return API.post(AUDIT_SERVICE+APPLICATION_REJECTED,obj)
 }
 
+const ccaSendBackToApplicant = (obj) =>{
+	return API.post(AUDIT_SERVICE+CCA_SEND_BACK_TO_APPLICANT,obj)
+}
+
 const submitLicenseeAuditForm = (obj) =>{
 	return API.post(AUDIT_SERVICE+ADD_AUNNUAL_AUDIT,obj)
 }
@@ -464,6 +469,7 @@ export default{
 				viewReviewerRemarks,
 				changestatusToReviewer,
 				applicationRejected,
+				ccaSendBackToApplicant,
 				submitLicenseeAuditForm,
 				downloadAuditorReport,
 				getAcceptanceLetterStatus,
