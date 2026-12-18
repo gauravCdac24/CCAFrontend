@@ -349,6 +349,7 @@ const UploadAuditorAudits = lazy(()=>import('../components/cca/pages/AnnualAudit
 const UploadAuditReports = lazy(()=>import('../components/cca/pages/AnnualAudit/AuditorDetails'))
 
 const AnnualAuditRejection = lazy(()=>import('../components/cca/pages/AnnualAudit/AnnualAuditRejection'))
+const AnnualAuditFinalApproval = lazy(()=>import('../components/cca/pages/AnnualAudit/AnnualAuditFinalApproval'))
 
 const AnnualNCAudit = lazy(()=>import('../components/AuditAgency/AnnualNCAudit/AnnualAudit'))
 const UploadNCControl = lazy(()=>import('../components/AuditAgency/AnnualNCAudit/AuditorControls'))
@@ -1860,6 +1861,13 @@ const PrivateRoutesConfig = {
     path: 'uploadannualundertakings/annualauditrejection/:id',
     element:(
         <PrivateRoute  component={AnnualAuditRejection} />
+    )
+},
+
+{
+    path: 'uploadannualundertakings/annualauditfinalapproval/:id',
+    element:(
+        <PrivateRoute  component={AnnualAuditFinalApproval} />
     )
 },
 

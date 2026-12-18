@@ -8,6 +8,7 @@ import LicenseIssuanceService from '../../../service/LicenseIssuanceService/Lice
 import AnnualAuditService from '../../../service/AnnualAuditService/AnnualAuditService';
 import { encrypt } from './EncryptDecrypt';
 import ActionButton from '../common/ActionButton';
+import { Box } from '@mui/material';
 
 const ACTION_CONFIG = {
     SELECT_AGENCY: { label: 'Select', title: 'Select Audit Agency', color: 'success' },
@@ -19,6 +20,7 @@ const ACTION_CONFIG = {
     ESIGN_REPORT: { label: 'eSign', title: 'eSign acceptance letter', color: 'primary' },
     APPROVE_SCOPE: { label: 'Approve', title: 'Approve Audit Scope', color: 'success' },
     REVIEW_REJECTION: { label: 'Review Rejection', title: 'Review Rejection', color: 'error' },
+    FINAL_APPROVAL: { label: 'Final Approval', title: 'Final Approval', color: 'success' },
     REVIEW: { label: 'Review', title: 'Review Annual Audit', color: 'primary' },
     VIEW: { label: 'View', title: 'View', color: 'action' },
 };
@@ -32,6 +34,9 @@ const AnnualAuditScheduleListTable = ({
     onCustomAction,
     showSerialNo = false,
     licenseLookup = 'all',
+    hideRowsWithoutAction = false,
+    rowFilter,
+    renderExtraActions,
 }) => {
     const [rows, setRows] = useState([]);
     const navigate = useNavigate();
@@ -40,13 +45,18 @@ const AnnualAuditScheduleListTable = ({
 
     const loadRows = () => {
         const scheduleRequestId = contextId || loggedInUser;
+        // The username arrives from the store after the first render: wait for it.
+        if (!scheduleRequestId) {
+            return;
+        }
         const licenseRequest =
             licenseLookup === 'single'
                 ? LicenseIssuanceService.getLicenseDetailsByUserName(scheduleRequestId)
                 : LicenseIssuanceService.getAllLicenseDetails();
 
         Promise.all([
-            licenseRequest,
+            // License details only fill the license columns; without them the schedules still show.
+            licenseRequest.catch(() => ({ data: [] })),
             AnnualAuditService.getAnnualAuditScheduleList(scheduleRequestId, role),
         ])
             .then(([licenseResponse, schedulesResponse]) => {
@@ -96,11 +106,17 @@ const AnnualAuditScheduleListTable = ({
 
     useEffect(() => {
         loadRows();
-    }, [role, contextId]);
+    }, [role, contextId, loggedInUser]);
 
     const resolveAction = (row) => {
-        const actions = row.allowedActions || [];
-        const actionPriority = relevantActions || Object.keys(ACTION_CONFIG);
+        const agencyAlreadySelected =
+            row.agencySelected === true || row.auditStatus === 'Agency Selection';
+        const actions = (row.allowedActions || []).filter(
+            (action) => !(agencyAlreadySelected && action === 'SELECT_AGENCY')
+        );
+        // relevantActions may depend on the row: a function of the row returning the action keys.
+        const actionPriority =
+            (typeof relevantActions === 'function' ? relevantActions(row) : relevantActions) || Object.keys(ACTION_CONFIG);
         const matched = actionPriority.find((action) => actions.includes(action));
         if (!matched) {
             return null;
@@ -157,19 +173,25 @@ const AnnualAuditScheduleListTable = ({
             field: 'action',
             headerName: 'Action',
             resizable: false,
-            width: 150,
+            width: renderExtraActions ? 260 : 150,
             renderCell: (params) => {
                 const resolved = resolveAction(params.row);
-                if (!resolved) {
+                const extra = renderExtraActions ? renderExtraActions(params.row) : null;
+                if (!resolved && !extra) {
                     return null;
                 }
 
                 return (
-                    <ActionButton
-                        label={resolved.title}
-                        color={resolved.color}
-                        onClick={() => handleAction(params.row)}
-                    />
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                        {resolved && (
+                            <ActionButton
+                                label={resolved.title}
+                                color={resolved.color}
+                                onClick={() => handleAction(params.row)}
+                            />
+                        )}
+                        {extra}
+                    </Box>
                 );
             },
         },
@@ -178,7 +200,13 @@ const AnnualAuditScheduleListTable = ({
     return (
         <CustomTable
             columns={columns}
-            rows={rows}
+            rows={
+                hideRowsWithoutAction || rowFilter
+                    ? rows
+                          .filter((row) => (!hideRowsWithoutAction || resolveAction(row)) && (!rowFilter || rowFilter(row)))
+                          .map((row, i) => ({ ...row, slNo: i + 1 }))
+                    : rows
+            }
             hideColumnsForExport={['Action']}
             pageSizeOptions={[10, 25, 50, 100]}
         />

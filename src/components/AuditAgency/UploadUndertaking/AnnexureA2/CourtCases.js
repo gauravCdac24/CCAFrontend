@@ -6,6 +6,8 @@ import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 // Regex Pattern to validate allowed characters
 const STRING_PATTERN = /^[A-Za-z0-9().,&\-\s]+$/;
@@ -13,7 +15,8 @@ const STRING_PATTERN = /^[A-Za-z0-9().,&\-\s]+$/;
 const CourtCases = () => {
 
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
 
 
   const [initialRAAuditData, setInitialRAAuditData] = useState({
@@ -254,6 +257,7 @@ console.log(initialRAAuditData);
                 variant="outlined"
                 fullWidth
                 value={annexure?.auditorVerification || ''} // Ensure it's not undefined
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
                 InputProps={{ style: { padding: '10px' } }} />
             </Grid>
@@ -262,7 +266,7 @@ console.log(initialRAAuditData);
 
         {/* Submit Button */}
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleSubmit}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
             ADD
           </Button>
         </Box>

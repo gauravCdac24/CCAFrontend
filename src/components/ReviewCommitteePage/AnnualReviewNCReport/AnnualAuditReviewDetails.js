@@ -12,9 +12,9 @@ import { ACCEPTANCE_LETTER_CARD, card, DocumentsSection, RemarksSection, section
 
 const REPORT = {
   title: "Annual Audit Report",
-  description: "Audit controls and documents filled by the auditor",
+  description: "Audit report eSigned by the auditors",
   fileName: "AnnualAuditReport.pdf",
-  load: async (userName) => (await AnnualAuditService.downloadAuditorReport(userName)).data,
+  load: AnnualAuditService.getAuditReportBlob,
   getError: (error, action) => `Unable to ${action} the Annual Audit Report.`,
 };
 

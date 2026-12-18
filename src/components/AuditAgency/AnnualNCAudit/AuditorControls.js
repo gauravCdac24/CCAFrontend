@@ -474,13 +474,6 @@ const AuditorControls = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!radioValue.remarks || radioValue.remarks.trim() === "") {
-      setErrors((prevErrors) => ({
-        ...prevErrors,
-        remarks: "Please enter the remarks",
-      }));
-      return;
-    }
     showAlert({
       messageTitle: "Confirm",
       messageContent: "Are you sure, you want to submit?",
@@ -636,24 +629,6 @@ const AuditorControls = () => {
 
         {allAuditControlList.length > 0 ? (
           <>
-            <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12}>
-                <Typography variant="h6">Remarks</Typography>
-                <TextField
-                  multiline
-                  rows={4}
-                  variant="outlined"
-                  fullWidth
-                  value={radioValue.remarks}
-                  onChange={handleOverallRemarksChange}
-                  error={!!errors.remarks}
-                  helperText={errors.remarks || ""}
-                  InputProps={{
-                    style: { padding: "10px" },
-                  }}
-                />
-              </Grid>
-            </Grid>
             <Grid container justifyContent="center" sx={{ mt: 4 }} spacing={2}>
               <Grid item>
                 <Button type="submit" variant="contained" sx={{ maxWidth: "120px" }}>

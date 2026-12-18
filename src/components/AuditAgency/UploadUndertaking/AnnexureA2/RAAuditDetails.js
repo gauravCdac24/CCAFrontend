@@ -20,13 +20,16 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureService';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const DIGITS_PATTERN = /^[0-9]{1,9}$/; 
 const STRING_PATTERN = /^[a-zA-Z0-9 .,\\-]{3,200}$/;
 
 const RAAuditDetails = () => {
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
 
   const [initialRAAuditData, setInitialRAAuditData] = useState({
     raAuditMainId: '',
@@ -319,6 +322,7 @@ console.log(initialRAAuditData);
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -331,7 +335,7 @@ console.log(initialRAAuditData);
           </Grid>
         </Box>
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleSubmit}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
             ADD
           </Button>
         </Box>

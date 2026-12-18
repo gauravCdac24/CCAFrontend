@@ -21,13 +21,15 @@ import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Box, Collapse, IconButton, Typography } from '@mui/material';
 import { useState } from 'react';
+import { AnnexureReadOnlyProvider } from './AnnexureReadOnlyContext';
 
-const AnnexureA2Main = () => {
+/** readOnly: auditor remarks are shown but cannot be added or changed (e.g. on the NC closure report). */
+const AnnexureA2Main = ({ readOnly = false }) => {
 
     const [isCollapse, setIsCollapse] = useState(false);
 
     return (
-        <>
+        <AnnexureReadOnlyProvider value={readOnly}>
         <Box sx={{ display: "flex", 
             alignItems: "center", 
             backgroundColor: "primary.main", p:1, 
@@ -74,7 +76,7 @@ const AnnexureA2Main = () => {
                     <DownTimeAuditPeriod />
                     <TrustedPersonsList /> 
             </Collapse>
-        </>
+        </AnnexureReadOnlyProvider>
     )
 }
 

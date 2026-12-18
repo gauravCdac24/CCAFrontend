@@ -254,14 +254,20 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
                   }
                   label={item.label}
                 />
-                <Button variant="outlined" component="label" sx={{ ml: 2, flexShrink: 0 }}>
-                  Attach File
-                  <input
-                    type="file"
-                    hidden
-                    onChange={handleFileUpload(key)}
-                  />
-                </Button>
+                <Box sx={{ ml: 2, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <Button variant="outlined" component="label">
+                    Attach File
+                    <input
+                      type="file"
+                      hidden
+                      accept="application/pdf,.pdf"
+                      onChange={handleFileUpload(key)}
+                    />
+                  </Button>
+                  <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, whiteSpace: 'nowrap' }}>
+                    PDF only, max {MAX_FILE_SIZE_MB} MB
+                  </Typography>
+                </Box>
                 {item.file && (
                   <Typography variant="body2" sx={{ ml: 2 }}>
                     {item.file.name}

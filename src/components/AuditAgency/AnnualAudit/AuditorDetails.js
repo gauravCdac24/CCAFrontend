@@ -177,6 +177,16 @@ const AuditorDetails = (() => {
 
     const handleFileChange = (index, event) => {
         const file = event.target.files?.[0] || null;
+        if (file && file.type !== 'application/pdf') {
+            alert('Only PDF files are allowed!');
+            event.target.value = '';
+            return;
+        }
+        if (file && file.size > 5 * 1024 * 1024) {
+            alert('File size exceeds 5 MB!');
+            event.target.value = '';
+            return;
+        }
         setAudiAgencyFormValues((prev) => {
             const updatedRows = (prev.auditorDesscription || []).map((row, i) =>
                 i === index ? { ...row, file } : row
@@ -660,7 +670,7 @@ const AuditorDetails = (() => {
                                             <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>Auditor Name</TableCell>
                                             <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>Certificate Type</TableCell>
                                             <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>Certificate Expiry</TableCell>
-                                            <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>File Upload</TableCell>
+                                            <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>File Upload (Only PDF and Max allowed size 5 MB)</TableCell>
                                             <TableCell sx={{ border: 0.5, borderColor: 'grey.100', fontWeight: 'bold' }}>Action</TableCell>
                                         </TableRow>
                                     </TableHead>
@@ -726,6 +736,7 @@ const AuditorDetails = (() => {
                                                     <TableCell sx={{ border: 0.5, borderColor: 'grey.100' }}>
                                                         <input
                                                             type="file"
+                                                            accept="application/pdf"
                                                             onChange={(event) => handleFileChange(index, event)}
                                                         />
                                                     </TableCell>

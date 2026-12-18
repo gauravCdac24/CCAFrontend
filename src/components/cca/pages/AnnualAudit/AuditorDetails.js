@@ -93,6 +93,15 @@ const AuditorDetails = (() => {
                 return `${month}/${day}/${year}`;
             };
 
+            const toIsoDate = (dateStr) => {
+                if (!dateStr) return '';
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return '';
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${date.getFullYear()}-${month}-${day}`;
+            };
+
             // Update the form values
             const updatedValues = {
                 auditAgencyName: response.data.auditAgencyName ?? audiAgencyFormValues.auditAgencyName,
@@ -108,7 +117,7 @@ const AuditorDetails = (() => {
                         certificateType: item.certificateType ?? '',
                         file: item.file ?? null,
                         certificateName: item.certificateName ?? '',
-                        certificateExpiry: processDates(item.certificateExpiry),
+                        certificateExpiry: toIsoDate(item.certificateExpiry),
                     }))
                     : audiAgencyFormValues.auditorDesscription,
                 auditScope: response.data.auditScope
@@ -793,7 +802,10 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                             <MenuItem value="" disabled>
                                                                 Select Certificate Type
                                                             </MenuItem>
-                                                            {certificateTypes.map((type) => (
+                                                            {(row.certificateType && !certificateTypes.includes(row.certificateType)
+                                                                ? [...certificateTypes, row.certificateType]
+                                                                : certificateTypes
+                                                            ).map((type) => (
                                                                 <MenuItem key={type} value={type}>
                                                                     {type}
                                                                 </MenuItem>
@@ -804,7 +816,7 @@ audiAgencyFormValues.auditScope.forEach((item, index) => {
                                                         <TextField
                                                             type="date"
                                                             disabled
-                                                            value={row.date || ''}
+                                                            value={row.certificateExpiry || row.date || ''}
                                                             onChange={(event) =>
                                                                 handleSelectChange(index, 'date', event.target.value)
                                                             }

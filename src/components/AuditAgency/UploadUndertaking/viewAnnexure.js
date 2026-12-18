@@ -7,10 +7,10 @@ import showAlert from '../../global/common/MessageBox/AlertService';
 import FormWrapper from '../../global/util/FormWrapper';
 import AnnexureService from '../../../service/AnnexureA2Service/AnnexureService';
 import AnnexureA2Main from './AnnexureA2/AnnexureA2Main';
-import { decrypt } from '../../global/util/EncryptDecrypt';
 import {
   setAnnualAuditScheduleId,
   clearAnnualAuditScheduleId,
+  parseAnnualAuditRouteId,
 } from '../../global/util/annualAuditSchedule';
 import {
   setRenewalIntentAppId,
@@ -228,7 +228,11 @@ const getAuditorRemarks = (data) => {
 const ViewAnnexure = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const applicantUserName = id ? decrypt(decodeURIComponent(id)) : '';
+  // Annual audit links carry "userName,auditScheduleId"; fresh-application links only the user name.
+  const { userName: applicantUserName, auditScheduleId: routeScheduleId } = id
+    ? parseAnnualAuditRouteId(decodeURIComponent(id))
+    : { userName: '', auditScheduleId: '' };
+  const backPath = routeScheduleId ? '/auditagency/uploadannualundertaking' : '/auditagency/uploadundertaking';
 
   const [formErrors, setFormErrors] = useState({});
   const [captchaText, setCaptchaText] = useState('');
@@ -244,9 +248,15 @@ const ViewAnnexure = () => {
       return undefined;
     }
 
+    clearRenewalIntentAppId();
+    if (routeScheduleId) {
+      setAnnualAuditScheduleId(routeScheduleId);
+      setAnnexureReady(true);
+      return () => clearAnnualAuditScheduleId();
+    }
+
     let cancelled = false;
     setAnnexureReady(false);
-    clearRenewalIntentAppId();
     AnnexureService.getAnnexureMainByUsername(applicantUserName)
       .then((response) => {
         if (cancelled) {
@@ -283,7 +293,7 @@ const ViewAnnexure = () => {
       clearAnnualAuditScheduleId();
       clearRenewalIntentAppId();
     };
-  }, [applicantUserName]);
+  }, [applicantUserName, routeScheduleId]);
 
   const validateForm = () => {
     const errors = {};
@@ -355,7 +365,7 @@ const ViewAnnexure = () => {
             ? response.data
             : 'Annexure A2 verification submitted successfully.',
         confirmText: 'Ok',
-        onConfirm: () => navigate('/auditagency/uploadundertaking'),
+        onConfirm: () => navigate(backPath),
       });
     } catch (err) {
       const serverMessage =

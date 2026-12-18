@@ -24,11 +24,14 @@ import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureServi
 import stringToDateFormat from '../../../global/util/DateUtil';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const EmpanelmentCryptoToken = () => {
 
   const {id}=useParams();
-  const applicantUserName = decrypt(id);
+  const applicantUserName = parseAnnualAuditRouteId(id).userName;
+  const annexureReadOnly = useAnnexureReadOnly();
 
   const [cryptoData, setCryptoData] = useState([
     { id: 1, brandName: '', oemDetails: '', fipCertUpTo: '',  secAuditDetails: null, makInPercentage: '' },
@@ -361,6 +364,7 @@ const handleChanges = (e, field) => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -375,7 +379,7 @@ const handleChanges = (e, field) => {
 
         {/* Action Buttons */}
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleSubmit}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
             ADD
           </Button>
         </Box>

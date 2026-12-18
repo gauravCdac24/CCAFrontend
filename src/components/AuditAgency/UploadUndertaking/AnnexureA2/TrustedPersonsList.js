@@ -12,6 +12,8 @@ import ValidatePattern from '../../../global/util/ValidatePattern';
 import trustedPersonsTable from '../../../global/util/trustedPersonsTable';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const errorMsg = {
   fullName: {
@@ -64,7 +66,8 @@ const errorMsg = {
 const TrustedPersonsList = () => {
 
   const { id } = useParams();
-  const applicantUserName = decrypt(id);
+  const applicantUserName = parseAnnualAuditRouteId(id).userName;
+  const annexureReadOnly = useAnnexureReadOnly();
 
   const [open, setOpen] = useState(false);
   const [isLoading, setLoading] = useState(false);
@@ -452,6 +455,7 @@ const TrustedPersonsList = () => {
                     variant="outlined"
                     value={annexure.auditorVerification}
                     fullWidth
+                    disabled={annexureReadOnly}
                     onChange={(e) => handleChanges(e, 'remarks')}
 
                     InputProps={{
@@ -464,7 +468,7 @@ const TrustedPersonsList = () => {
               </Grid>
             </Box>
             <Box display="flex" justifyContent="right" mt={3}>
-              <Button variant="contained" color="primary" onClick={handleSubmit}>Add</Button>
+              <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>Add</Button>
             </Box>
           </Box>
         </Collapse>

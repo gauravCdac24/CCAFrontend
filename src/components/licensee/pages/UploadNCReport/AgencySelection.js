@@ -10,6 +10,11 @@ import CessationService from '../../../../service/CessationService/CessationServ
 import LicenseIssuanceService from '../../../../service/LicenseIssuanceService/LicenseIssuanceService';
 import AuditorControls from './AuditorControls';
 import ActionButton from '../../../global/common/ActionButton';
+import AnnualAuditService from '../../../../service/AnnualAuditService/AnnualAuditService';
+
+// The licensee only has to act while the auditor's NC is waiting for a response.
+const isAwaitingLicenseeNcAction = (status) =>
+    String(status || '').replace(/[\s_-]+/g, '').toLowerCase() === 'ncissuedbyauditor';
 
 const AnnualAudit = () => {
     const [allApplicationList, setAllApplicationList] = useState([]);
@@ -20,8 +25,16 @@ const AnnualAudit = () => {
     const userName = useSelector((state) => state.jwtAuthentication.username);
     const getAllApplications = () => {
        
-        LicenseIssuanceService.getLicenseDetailsByUserName(userName)
-        .then((response) => {
+        Promise.all([
+            LicenseIssuanceService.getLicenseDetailsByUserName(userName),
+            AnnualAuditService.getAnnualAuditScheduleList(userName, 'LICENSEE'),
+        ])
+        .then(([response, schedulesResponse]) => {
+            const schedules = schedulesResponse.data || [];
+            if (!schedules.some((schedule) => isAwaitingLicenseeNcAction(schedule.status))) {
+                setAllApplicationList([]);
+                return;
+            }
             console.log(response.data);
 
             // Check if the response data is an object and not an array

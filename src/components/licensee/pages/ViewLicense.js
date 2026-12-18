@@ -18,7 +18,15 @@ import ActionButton from '../../global/common/ActionButton';
 import { cardSx, iconBoxSx, LicenseSummaryCard, StatusChip } from './licenseCards';
 import LicenceTimeLeft from '../../dashboard/Dashboards/Licensee/LicenceTimeLeft';
 
-const OptionCard = ({ icon: Icon, title, description, buttonText, onClick }) => (
+const CESSATION_STATUS_LABELS = {
+    cessation_form_submitted: 'Submitted for Scrutiny',
+    approval_from_cca_officer: 'Pending CCA Approval',
+    'Recommand For Rejection': 'Recommended for Rejection',
+    reject_from_cca_officer: 'Sent Back for Correction',
+    'cessace the licensee': 'License Ceased',
+};
+
+const OptionCard = ({ icon: Icon, title, description, buttonText, onClick, disabled = false }) => (
     <Box component="section" sx={{ ...cardSx, p: 2.5, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
             <Box aria-hidden sx={iconBoxSx}><Icon /></Box>
@@ -27,7 +35,7 @@ const OptionCard = ({ icon: Icon, title, description, buttonText, onClick }) => 
                 <Typography variant="body2" sx={{ mt: 0.5 }}>{description}</Typography>
             </Box>
         </Box>
-        <Button type="button" variant="contained" onClick={onClick} sx={{ mt: 'auto', alignSelf: 'flex-start' }}>
+        <Button type="button" variant="contained" onClick={onClick} disabled={disabled} sx={{ mt: 'auto', alignSelf: 'flex-start' }}>
             {buttonText}
         </Button>
     </Box>
@@ -319,7 +327,7 @@ useEffect(() => {
 
         showAlert({
             messageTitle: 'Cessation Upload Notice File',
-            messageContent: <CessationNoticeFile ref={ref} applicantUsername={userName} refreshList={licenseDetails} />,
+            messageContent: <CessationNoticeFile ref={ref} applicantUsername={userName} refreshList={licenseDetails} onUploaded={getAllLicenseDetails} />,
             enableHeaderCloseBtn: true,
             disableOutsideKeyDown: true,
             buttonOneText: "Submit",
@@ -374,6 +382,25 @@ useEffect(() => {
     const canApplyForESP = isActive && applicationDetails !== undefined && !applicationDetails;
     const showCessationOption = isActive && !hasCessation;
     const canApplyForCessation = getAllLicenseId?.status === 'ApprovedNotice';
+    // An uploaded notice stays 'Active' until CCA approves it ('ApprovedNotice') or rejects it ('Inactive').
+    const noticeAwaitingApproval = getAllLicenseId?.status === 'Active';
+    const cessationCard = canApplyForCessation
+        ? {
+            description: 'Your cessation notice is approved by CCA. Start the cessation of license procedure.',
+            buttonText: 'Start Cessation Procedure',
+            onClick: applyForCessation,
+        }
+        : noticeAwaitingApproval
+            ? {
+                description: 'Your cessation notice has been uploaded and is with CCA for approval. You can start the cessation procedure once it is approved.',
+                buttonText: 'Notice Awaiting CCA Approval',
+                disabled: true,
+            }
+            : {
+                description: 'To stop operating as a Certifying Authority, first upload your cessation notice.',
+                buttonText: 'Upload Notice',
+                onClick: uploadForCessation,
+            };
     const espStatus = applicationDetails?.applicationStatus;
 
     const currentApplications = [];
@@ -382,7 +409,7 @@ useEffect(() => {
             key: 'cessation',
             name: 'License Cessation',
             number: getAllLicenseId?.userName,
-            status: getAllLicenseId?.status,
+            status: CESSATION_STATUS_LABELS[getAllLicenseId?.status] || getAllLicenseId?.status,
             actions: (
                 <>
                     <ActionButton label="View" color="success" onClick={viewCessationApplication} />
@@ -478,11 +505,7 @@ useEffect(() => {
                             <OptionCard
                                 icon={HighlightOffOutlined}
                                 title="Cessation of License"
-                                description={canApplyForCessation
-                                    ? 'Your cessation notice is approved. You can now apply for cessation.'
-                                    : 'To stop operating as a Certifying Authority, first upload your cessation notice.'}
-                                buttonText={canApplyForCessation ? 'Apply' : 'Upload Notice'}
-                                onClick={canApplyForCessation ? applyForCessation : uploadForCessation}
+                                {...cessationCard}
                             />
                         )}
                     </Box>

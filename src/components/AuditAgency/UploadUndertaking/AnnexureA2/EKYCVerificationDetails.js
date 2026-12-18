@@ -21,6 +21,8 @@ import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureServi
 import stringToDateFormat from '../../../global/util/DateUtil';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const errorMsg = {
   approvalDate: {
@@ -64,7 +66,8 @@ const errorMsg = {
 const EKYCVerificationDetails = () => {
 
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
   // ✅ Store the final data in a single object
   const [data, setData] = useState({
     ekycAcMainId: '',
@@ -468,6 +471,7 @@ useEffect(() => {
                 variant="outlined"
                 value={(annexure.auditorVerification)}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -482,7 +486,7 @@ useEffect(() => {
 
         {/* Action Buttons */}
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleAdd}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleAdd}>
             ADD
           </Button>
         </Box>

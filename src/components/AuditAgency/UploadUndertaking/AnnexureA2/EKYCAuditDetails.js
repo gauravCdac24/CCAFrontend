@@ -22,6 +22,8 @@ import stringToDateFormat from '../../../global/util/DateUtil';
 import ValidatePattern from '../../../global/util/ValidatePattern';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -41,7 +43,8 @@ const buildDefaultEkycRows = () =>
 
 const EKYCAuditDetails = () => {
   const { id } = useParams();
-  const applicantUserName = id ? decrypt(decodeURIComponent(id)) : '';
+  const applicantUserName = id ? parseAnnualAuditRouteId(decodeURIComponent(id)).userName : '';
+  const annexureReadOnly = useAnnexureReadOnly();
 
   const [auditData, setAuditData] = useState(buildDefaultEkycRows());
   const [open, setOpen] = useState(true);
@@ -243,6 +246,7 @@ const EKYCAuditDetails = () => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
                 onKeyDown={(e) => ValidatePattern(e, /^[A-Za-z0-9\(\),.\-& ]+$/)}
                 slotProps={{ htmlInput: { maxLength: 500 } }}
@@ -252,7 +256,7 @@ const EKYCAuditDetails = () => {
           </Grid>
         </Box>
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleSubmit} disabled={isLoading}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit} disabled={isLoading}>
             SAVE REMARKS
           </Button>
         </Box>

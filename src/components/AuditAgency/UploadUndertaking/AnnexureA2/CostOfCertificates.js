@@ -6,11 +6,14 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureService';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const CostOfCertificates = () => {
 
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
 
   const [open, setOpen] = useState(false);
   const [costData, setCostData] = useState({
@@ -244,6 +247,7 @@ useEffect(() => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -256,7 +260,7 @@ useEffect(() => {
           </Grid>
         </Box>
           <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-            <Button variant="contained" color="primary" onClick={handleSubmit}>
+            <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
               ADD
             </Button>
           </Box>

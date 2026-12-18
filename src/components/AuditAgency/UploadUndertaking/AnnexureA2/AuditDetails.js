@@ -11,6 +11,8 @@ import stringToDateFormat from '../../../global/util/DateUtil';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
 import AnnexureAuditorService from '../../../../service/AnnexureA2Service/AnnexureAuditorService';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const errorMsg = {
 
@@ -36,7 +38,8 @@ const errorMsg = {
 
 const AuditDetails = () => {
     const {id}=useParams();
-    const applicantUserName = decrypt(id);
+    const applicantUserName = parseAnnualAuditRouteId(id).userName;
+    const annexureReadOnly = useAnnexureReadOnly();
     
     const [data, setData] = useState([
             { id: 1, periodDetailsId: '', description: 'Audit period of last Annual Audit', fromDate: '', toDate: '', observations: '' },
@@ -322,6 +325,7 @@ const AuditDetails = () => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -338,7 +342,7 @@ const AuditDetails = () => {
                     <Button
                     variant="contained"
                     color="primary"
-                    onClick={handleSubmit}
+                    sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}
                 >
                     ADD
                 </Button>

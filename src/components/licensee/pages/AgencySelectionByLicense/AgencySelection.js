@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import AnnualAuditScheduleListTable from '../../../global/util/AnnualAuditScheduleListTable';
 import { encrypt } from '../../../global/util/EncryptDecrypt';
+import AcceptanceFormActions, { isSentForReview } from './AcceptanceFormActions';
 
 const AgencySelection = () => {
     const navigate = useNavigate();
@@ -30,7 +31,11 @@ const AgencySelection = () => {
             role="LICENSEE"
             licenseLookup="single"
             detailRouteSuffix="agencyselection/selectauditagency"
-            relevantActions={['ESIGN_REPORT', 'SELECT_AGENCY', 'UPDATE_AGENCY', 'VIEW']}
+            // After the licensee's eSign the audit is with the committee and CCA: nothing to open here.
+            relevantActions={(row) =>
+                isSentForReview(row.auditStatus) ? [] : ['SELECT_AGENCY', 'UPDATE_AGENCY', 'VIEW']
+            }
+            renderExtraActions={(row) => <AcceptanceFormActions row={row} />}
             onCustomAction={handleAction}
         />
     );

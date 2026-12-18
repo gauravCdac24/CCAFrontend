@@ -1506,7 +1506,7 @@ const AuditorControls = () => {
             </Box>
             <Collapse in={showAnnexureA2}>
               <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 1, p: 1 }}>
-                <AnnexureA2Main />
+                <AnnexureA2Main readOnly />
               </Box>
             </Collapse>
           </Box>

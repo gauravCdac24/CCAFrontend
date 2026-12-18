@@ -6,12 +6,15 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureService';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const CASelfAssessment = () => {
   const [open, setOpen] = useState(false);
   
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
   // Patterns for validation
   const STRING_PATTERN = /^[A-Za-z0-9().,&\-\s]+$/;
   const DIGITS_PATTERN = /^[0-9]+$/;
@@ -408,6 +411,7 @@ useEffect(() => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -420,7 +424,7 @@ useEffect(() => {
           </Grid>
         </Box>
           <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-            <Button variant="contained" color="primary" onClick={handleSubmit}>
+            <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
               ADD
             </Button>
           </Box>

@@ -22,6 +22,8 @@ import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureServi
 import stringToDateFormat from '../../../global/util/DateUtil';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 // Regex validation patterns
 const NAME_PATTERN = /^[A-Za-z, ]+$/;
@@ -31,7 +33,8 @@ const DESCRIPTION_PATTERN = /^[A-Za-z0-9 ]+$/;
 const CADetails = () => {
 
   const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
 
   const [caData, setCaData] = useState([
     { id: 1, description: 'CA Software', developedBy: '', databaseUsed: '', certification: '', lastSecurityAudit: '' },
@@ -315,6 +318,7 @@ const handleChanges = (e, field) => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -329,7 +333,7 @@ const handleChanges = (e, field) => {
 
         {/* Add Button */}
         <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-          <Button variant="contained" color="primary" onClick={handleAdd}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleAdd}>
             ADD
           </Button>
         </Box>

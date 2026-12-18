@@ -22,6 +22,8 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import ValidatePattern from '../../../global/util/ValidatePattern';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const DEFAULT_CONNECTIVITY_ROWS = [
   {
@@ -52,7 +54,8 @@ const DEFAULT_CONNECTIVITY_ROWS = [
 
 const CASoftwareExternalConnectivity = () => {
   const { id } = useParams();
-  const applicantUserName = id ? decrypt(decodeURIComponent(id)) : '';
+  const applicantUserName = id ? parseAnnualAuditRouteId(decodeURIComponent(id)).userName : '';
+  const annexureReadOnly = useAnnexureReadOnly();
 
   const [open, setOpen] = useState(false);
   const [isLoading, setLoading] = useState(false);
@@ -215,6 +218,7 @@ const CASoftwareExternalConnectivity = () => {
                     variant="outlined"
                     value={annexure.auditorVerification}
                     fullWidth
+                    disabled={annexureReadOnly}
                     onChange={(e) => handleChanges(e, 'remarks')}
                     onKeyDown={(e) => ValidatePattern(e, /^[A-Za-z0-9\(\),.\-& ]+$/)}
                     slotProps={{ htmlInput: { maxLength: 500 } }}
@@ -224,7 +228,7 @@ const CASoftwareExternalConnectivity = () => {
               </Grid>
             </Box>
             <Box display="flex" justifyContent="right" mt={3} sx={{ gap: 2 }}>
-              <Button variant="contained" color="primary" onClick={handleSubmit} disabled={isLoading}>
+              <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit} disabled={isLoading}>
                 SAVE REMARKS
               </Button>
             </Box>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Grid, Button, Checkbox, Typography, FormControlLabel } from '@mui/material';
+import { Alert, Box, Grid, Button, Checkbox, Typography, FormControlLabel } from '@mui/material';
 import CessationService from '../../../../service/CessationService/CessationService';
 import { useNavigate, useParams } from 'react-router-dom';
 import { decrypt, encrypt } from '../../../global/util/EncryptDecrypt';
@@ -233,14 +233,36 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
   }, [cessationAppId]);
 
 
+  // Only the documents marked during scrutiny can be replaced, and each of them must be.
+  const validateFlaggedDocuments = () => {
+    const flaggedIds = new Set(
+      (getAllActiveDataForCCAOfficer?.cessationDocument || []).map((doc) => String(doc.undertakingId).trim())
+    );
+    let isValid = flaggedIds.size > 0;
+    const updated = { ...checklist };
+    Object.keys(updated).forEach((key) => {
+      if (!flaggedIds.has(String(updated[key].id))) {
+        return;
+      }
+      if (!updated[key].checked || !updated[key].file) {
+        updated[key] = { ...updated[key], error: 'Tick the item and attach the corrected document.' };
+        isValid = false;
+      }
+    });
+    setChecklist(updated);
+    return isValid;
+  };
+
   const handleApprove = (e) => {
    
     e.preventDefault(); 
-  
+    if (!validateFlaggedDocuments()) {
+      return;
+    }
   
       showAlert({
         messageTitle: 'Confirm',
-        messageContent: 'Are you sure you want to cessation this application?',
+        messageContent: 'Are you sure you want to resubmit the corrected documents for the cessation application?',
         confirmText: 'Yes',
         closeText: 'No',
         fullWidth: true,
@@ -291,6 +313,24 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
 
     <FormWrapper headingText="Edit License Cessation Checklist">
                 <Box component="form" noValidate >
+                {(() => {
+                  const review = (getAllActiveDataForCCAOfficer?.reviewDocument || [])[0];
+                  const flaggedCount = (getAllActiveDataForCCAOfficer?.cessationDocument || []).length;
+                  return (
+                    <Alert severity="warning" sx={{ mb: 2 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        Your cessation application was sent back for correction.
+                        {flaggedCount > 0 ? ` Re-upload the ${flaggedCount} marked document(s) below; the others cannot be changed.` : ''}
+                      </Typography>
+                      {review?.ccaRemarks && (
+                        <Typography variant="body2" sx={{ mt: 1 }}><b>Remarks by CCA:</b> {review.ccaRemarks}</Typography>
+                      )}
+                      {review?.remarks && (
+                        <Typography variant="body2" sx={{ mt: 1 }}><b>Remarks by O/o CCA:</b> {review.remarks}</Typography>
+                      )}
+                    </Alert>
+                  );
+                })()}
                 <Grid container spacing={2}>
   {Object.keys(checklist).map((key) => {
     const item = checklist[key];
@@ -327,15 +367,19 @@ console.log("getAllActiveDataForCCAOfficer-=-=-=-=-=-=->",response.data);
               marginRight: '16px',
             }}
           />
-          <Button
-            variant="outlined"
-            component="label"
-            sx={{ marginRight: '16px' }}
-            disabled={isDisabled}
-          >
-            Attach File
-            <input type="file" hidden onChange={handleFileUpload(key)} />
-          </Button>
+          <Box sx={{ marginRight: '16px', flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Button
+              variant="outlined"
+              component="label"
+              disabled={isDisabled}
+            >
+              Attach File
+              <input type="file" hidden accept="application/pdf,.pdf" onChange={handleFileUpload(key)} />
+            </Button>
+            <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, whiteSpace: 'nowrap' }}>
+              PDF only, max {MAX_FILE_SIZE_MB} MB
+            </Typography>
+          </Box>
           {item.file && (
             <Typography variant="body2" sx={{ marginRight: '16px' }}>
               {item.file.name}

@@ -17,9 +17,11 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
+import CessationReviewHistory from '../../../global/cessation/CessationReviewHistory';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 import DownloadButton from '../../../global/common/DownloadButton';
+import CessationNoticeStage from './CessationNoticeStage';
 
 const errorMsg = {
     
@@ -82,6 +84,7 @@ const ViewCessationApplication = () => {
       })
     }
     const[getAllActiveDataForCCAOfficer,setAllActiveDataForCCAOfficer]=useState([]);
+    const [flaggedItemsByReview, setFlaggedItemsByReview] = useState({});
     const [getAllCessationAppUndertakings, setAllCessationAppUndertakings] = useState([]);
 
     const getReviewData = (id) => {
@@ -95,6 +98,7 @@ const ViewCessationApplication = () => {
        console.log("vfhfg-=-=-=-->",response.data)
           const cessationDocuments = response.data?.reviewDocuments || [];
           setAllActiveDataForCCAOfficer(cessationDocuments)
+          setFlaggedItemsByReview(response.data?.flaggedItemsByReview || {});
 
         })
         .catch((err)=>{
@@ -483,7 +487,7 @@ console.log("formData=-=-=-=-=-=-=-=->",formData)
       
         showAlert({
           messageTitle: 'Confirm',
-          messageContent: 'Are you sure you want to rejected  this application?',
+          messageContent: 'Are you sure you want to approve this application?',
           confirmText: 'Yes',
           closeText: 'No',
           fullWidth: true,
@@ -777,71 +781,20 @@ const handleDownloadClick = async(id) => {
               </Grid>
             </Grid>
           ) : (
-            <Box sx={{ textAlign: 'center', mt: 4 }}>No Records Found</Box>
+            <CessationNoticeStage cessationAppId={cessationAppId} setLoading={setLoading} onDecision={handleBack} />
           )}
         </Box>
       </CustomTabPanel>
 
       <CustomTabPanel value={tabValue} index={1}>
-        {reviewHistory.length > 0 ? (
-          reviewHistory.map((element, index) => (
-            <Box sx={{ mb: 1, pb: 2, color: 'primary.text' }} key={index}>
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  backgroundColor: 'primary.main',
-                  p: 1,
-                  borderRadius: '5px',
-                  boxShadow: 'rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;',
-                  cursor: 'pointer',
-                }}
-                onClick={() =>
-                  setCollapseItem((prev) => {
-                    const newCollapseItem = [...prev];
-                    newCollapseItem[index] = !newCollapseItem[index];
-                    return newCollapseItem;
-                  })
-                }
-              >
-                <Typography variant="h6" sx={{ flexGrow: 1 }}>
-                  Reviewed on {dateFormatter(element.created)}
-                </Typography>
-                <IconButton
-                  sx={{
-                    backgroundColor: 'transparent',
-                    '&:hover': { backgroundColor: 'transparent' },
-                    fontSize: '20px',
-                    color: 'primary.text',
-                  }}
-                >
-                  {collapseItem[index] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                </IconButton>
-              </Box>
-
-              <Collapse in={collapseItem[index]} sx={{ pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text' }}>
-                <Grid container spacing={2}>
-                  {renderChecklistRows()}
-                  <Grid item xs={12}>
-                    <Typography variant="h6" fontWeight="bold" sx={{ mt: 2 }}>
-                      Remarks by O/o CCA
-                    </Typography>
-                    <TextField
-                      multiline
-                      rows={3}
-                      sx={{ width: '100%', mt: 1 }}
-                      disabled
-                      value={element.remarks || ''}
-                    />
-                  </Grid>
-                </Grid>
-              </Collapse>
-            </Box>
-          ))
-        ) : (
-          <Box sx={{ textAlign: 'center', mt: 4 }}>No Previous Reviews Found</Box>
-        )}
-      </CustomTabPanel>
+      <CessationReviewHistory
+        reviews={getAllActiveDataForCCAOfficer}
+        flaggedItemsByReview={flaggedItemsByReview}
+        checklist={checklist}
+        undertakings={getAllCessationAppUndertakings}
+        onDownload={handleDownloadClick}
+      />
+    </CustomTabPanel>
 
     </Box>
   );

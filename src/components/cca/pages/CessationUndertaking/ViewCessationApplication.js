@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CessationService from '../../../../service/CessationService/CessationService';
+import CessationReviewHistory from '../../../global/cessation/CessationReviewHistory';
 import PageActions from '../../../../layout/MainLayout/PageActions';
 import { approveButton, rejectButton } from '../../../global/common/decisionButtonStyles';
 import DownloadButton from '../../../global/common/DownloadButton';
@@ -82,6 +83,7 @@ const ViewCessationApplication = () => {
       })
     }
     const[getAllActiveDataForCCAOfficer,setAllActiveDataForCCAOfficer]=useState([]);
+    const [flaggedItemsByReview, setFlaggedItemsByReview] = useState({});
 
     const getReviewData = (id) => {
 
@@ -94,6 +96,7 @@ const ViewCessationApplication = () => {
        console.log("vfhfg-=-=-=-->",response.data)
           const cessationDocuments = response.data?.reviewDocuments;
           setAllActiveDataForCCAOfficer(cessationDocuments)
+          setFlaggedItemsByReview(response.data?.flaggedItemsByReview || {});
 
         })
         .catch((err)=>{
@@ -825,172 +828,14 @@ const handleDownloadClick = async(id) => {
 
 
     <CustomTabPanel value={tabValue} index={1}>
-
-      {/* Previous Reviewd Data */}
-
-    {
-     getAllActiveDataForCCAOfficer && Array.isArray(getAllActiveDataForCCAOfficer) && getAllActiveDataForCCAOfficer?.length > 0 ? (<>
-    {
-      getAllActiveDataForCCAOfficer.map((element, index)=>(
-      
-        <Box sx={{ mb: 1, pb: 2, color: 'primary.text' }} key={index}>
-
-        <Box sx={{ display: "flex", 
-                   alignItems: "center", 
-                   backgroundColor: "primary.main", p:1, 
-                   borderRadius: '5px',
-                   boxShadow: 'rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;', cursor: 'pointer'}}
-                   
-                   onClick={() =>
-                    setCollapseItem((prev) => {
-                      const newCollapseItem = [...prev]; 
-                      newCollapseItem[index] = !newCollapseItem[index]; 
-                      return newCollapseItem; 
-                    })
-                  }
-
-                   >
-                      <Typography variant="h6" sx={{flexGrow: 1 }}>
-                        Reviewed on {dateFormatter(element.created)}
-                      </Typography>
-                      <IconButton 
-                        
-                      sx={{ backgroundColor: "transparent",
-                        '&:hover': {
-                            backgroundColor: "transparent"
-                          },
-                          fontSize: '20px',
-                          color: 'primary.text'
-                      }}>
-                        {collapseItem[index] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                      </IconButton>
-
-                    
-        </Box>
-
-        <Collapse in={collapseItem[index]} sx={{pl: 1, pr: 1, backgroundColor: 'formcolor.main', color: 'bodycolor.text'}}>
-        
-        <Grid container spacing={2}>
-  {Object.keys(checklist).map((key) => {
-    const item = checklist[key];
-
-    // Filter related undertakings and cessation documents
-    const relatedUndertaking = getAllCessationAppUndertakings.filter(
-      (undertaking) => undertaking.undertakingId === String(item.id)
-    );
-
-    const cessationDocuments = getAllActiveForCCAOfficer?.cessationDocument || [];
-    const relatedUndertakings = cessationDocuments.filter(
-      (undertaking) => String(undertaking.undertakingId).trim() === String(item.id).trim()
-    );
-
-    console.log("relatedUndertaking-=-=-=-=-=->", relatedUndertaking);
-    console.log("String(item.id)-=-=-=-=-=->", item.id);
-
-    // Determine if the checkbox is disabled or checked
-    const isDisabled = relatedUndertakings.length === 0;
-
-    return (
-      <Grid item xs={12} key={item.id}>
-        <Box>
-          {/* Checklist Item */}
-          <Grid container spacing={2} alignItems="center">
-            {/* Label */}
-            <Grid item xs={12} sm={6}>
-              <Typography
-                variant="h6"
-                fontWeight="bold"
-              >
-                {`${item.id}. ${item.label}`}
-              </Typography>
-            </Grid>
-
-            {/* Download Link */}
-            <Grid item xs={9} sm={4}>
-              {relatedUndertaking.length > 0 ? (
-                <DownloadButton onClick={() => handleDownloadClick(relatedUndertaking[0].appUndertakingId)}>Download Document</DownloadButton>
-              ) : (
-                <Typography variant="body2" color="textSecondary">
-                  No Document Available
-                </Typography>
-              )}
-            </Grid>
-
-            {/* Checkbox */}
-            <Grid item xs={2}>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={!isDisabled} 
-                    onChange={handleCheckboxChange(key)}
-                    disabled={!isDisabled} 
-                  />
-                }
-                label=""
-              />
-            </Grid>
-          </Grid>
-
-          {/* Additional Info (File and Error Messages) */}
-          {item.file && (
-            <Typography variant="body2" sx={{ mt: 1, ml: 2 }}>
-              {item.file.name}
-            </Typography>
-          )}
-          {item.error && (
-            <Typography variant="body2" sx={{ mt: 1, ml: 2, color: "red" }}>
-              {item.error}
-            </Typography>
-          )}
-        </Box>
-      </Grid>
-    );
-  })}
-
-  {/* Remarks Section */}
-  <Grid container sx={{ mt: 2 }}>
-    <Grid item xs>
-      <Typography variant="h6" fontWeight="bold">
-        Remarks by O/o CCA
-      </Typography>
-    </Grid>
-  </Grid>
-
-  <Grid container sx={{ mt: 2 }}>
-    <Grid item xs={12} sm>
-      <TextField
-        multiline
-        rows={3}
-        sx={{ width: "100%", color: "primary.text" }}
-        onChange={(e) =>
-          setFormValues((prev) => ({
-            ...prev,
-            remarks: e.target.value,
-          }))
-        }
-        onKeyDown={(e) => ValidatePattern(e, /^[A-Za-z0-9,./ ]+$/)}
-        disabled
-        value={element.remarks}
-        inputProps={{ maxLength: 500 }}
-        placeholder="Write your remarks..."
+      <CessationReviewHistory
+        reviews={getAllActiveDataForCCAOfficer}
+        flaggedItemsByReview={flaggedItemsByReview}
+        checklist={checklist}
+        undertakings={getAllCessationAppUndertakings}
+        onDownload={handleDownloadClick}
       />
-    </Grid>
-  </Grid>
-
-  {formError.remarks && <FormHelperText error>{formError.remarks}</FormHelperText>}
-</Grid>
-
-
-        </Collapse>
-      </Box>
-    ))
-  }</>):(<Box sx={{textAlign: 'center', mt: 4}}>
-    No Records Found
-  </Box>)
-
-}
-      {/*--------------- END -----------*/}
-</CustomTabPanel>
+    </CustomTabPanel>
     </Box>
   );
 };

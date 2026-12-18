@@ -6,10 +6,13 @@ import showAlert from '../../../global/common/MessageBox/AlertService';
 import AnnexureService from '../../../../service/AnnexureA2Service/AnnexureService';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 const DCDetails = () => {
   const {id}=useParams();
-  const applicantUserName = decrypt(id);
+  const applicantUserName = parseAnnualAuditRouteId(id).userName;
+  const annexureReadOnly = useAnnexureReadOnly();
   const [dcData, setDcData] = useState([
     {
       locationDetailsId: 1,
@@ -320,6 +323,7 @@ const handleChanges = (e, field) => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -332,7 +336,7 @@ const handleChanges = (e, field) => {
           </Grid>
         </Box>
         <Box display="flex" justifyContent="right" mt={3}>
-          <Button variant="contained" color="primary" onClick={handleSubmit}>
+          <Button variant="contained" color="primary" sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}>
             ADD
           </Button>
         </Box>

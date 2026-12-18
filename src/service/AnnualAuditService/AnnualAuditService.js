@@ -299,25 +299,43 @@ const ccaSendBackToApplicant = (obj) =>{
 const submitLicenseeAuditForm = (obj) =>{
 	return API.post(AUDIT_SERVICE+ADD_AUNNUAL_AUDIT,obj)
 }
-const getAcceptanceLetterStatus = (userName) => {
-	return API.get(AUDIT_SERVICE + "/acceptance-letter-status", { params: { userName } });
+const getAcceptanceLetterStatus = (userName, auditScheduleId) => {
+	return API.get(AUDIT_SERVICE + "/acceptance-letter-status", { params: { userName, auditScheduleId } });
 };
 
-const uploadAcceptanceLetter = (userName, file) => {
+const uploadAcceptanceLetter = (userName, file, auditScheduleId) => {
 	const formData = new FormData();
 	formData.append("userName", userName);
+	if (auditScheduleId) {
+		formData.append("auditScheduleId", auditScheduleId);
+	}
 	formData.append("file", file);
 	return API.post(AUDIT_SERVICE + "/upload-acceptance-letter", formData, {
 		headers: { "Content-Type": "multipart/form-data" },
 	});
 };
 
-const downloadUploadedAcceptanceLetter = (userName) => {
+const downloadUploadedAcceptanceLetter = (userName, auditScheduleId) => {
 	return API.get(AUDIT_SERVICE + "/download-uploaded-acceptance-letter", {
-		params: { userName },
+		params: { userName, auditScheduleId },
 		responseType: "blob",
 		...sconfig,
 	});
+};
+
+/** CCA's final approval of an annual audit the Review Committee approved; completes the audit. */
+const ccaFinalApproval = (formData) => API.post(AUDIT_SERVICE + "/cca-final-approval", formData);
+
+/** The audit report as eSigned by the auditors; audits signed before that step get the generated report. */
+const getAuditReportBlob = async (userName) => {
+	const statusRes = await getAcceptanceLetterStatus(userName);
+	const signedDocId = statusRes?.data?.auditorSignedReportDocId;
+	if (signedDocId) {
+		const EsignService = (await import("../EsignService/EsignService")).default;
+		const signedBlob = await EsignService.viewDigitallySignedDocument(signedDocId);
+		return new Blob([signedBlob], { type: "application/pdf" });
+	}
+	return (await downloadAuditorReport(userName)).data;
 };
 
 /** The licensee's eSigned acceptance letter, for the Review Committee. */
@@ -340,6 +358,28 @@ const downloadAuditorReport = (applicantUserName, thisScheduleOnly = false) =>{
 	})
 }
 
+
+/** The annual audit report with the uploaded cover report and annexures merged in. */
+const downloadAnnualAuditReport = (formData) =>
+	API.post(AUDIT_SERVICE + "/download-annual-audit-report", formData, { responseType: 'blob', ...sconfig });
+
+/** Each auditor of the current annual audit and whether they have eSigned the audit report. */
+const getAnnualAuditorEsignStatus = (userName) =>
+	API.get(AUDIT_SERVICE + "/annual-auditor-esign-status", { params: { userName } });
+
+const prepareAnnualAuditorEsign = (userName, appAuditorId) => {
+	const formData = new FormData();
+	formData.append("userName", userName);
+	formData.append("appAuditorId", appAuditorId);
+	return API.post(AUDIT_SERVICE + "/prepare-annual-auditor-esign", formData);
+};
+
+/** Sends rejected NCs back to the licensee for fresh action. */
+const forwardNcToLicensee = (applicantUserName) => {
+	const formData = new FormData();
+	formData.append("applicantUserName", applicantUserName);
+	return API.post(AUDIT_SERVICE + "/annual-forward-to-licensee", formData);
+};
 
 const getAnnualAuditStartDateByUsername= (userName) =>{
 
@@ -472,6 +512,12 @@ export default{
 				ccaSendBackToApplicant,
 				submitLicenseeAuditForm,
 				downloadAuditorReport,
+				getAuditReportBlob,
+				ccaFinalApproval,
+				getAnnualAuditorEsignStatus,
+				downloadAnnualAuditReport,
+				prepareAnnualAuditorEsign,
+				forwardNcToLicensee,
 				getAcceptanceLetterStatus,
 				uploadAcceptanceLetter,
 				downloadUploadedAcceptanceLetter,

@@ -197,7 +197,7 @@ const Login = () =>{
                 }}
             >
                 <Typography component="h1" sx={{ fontSize: { xs: '24px !important', sm: '32px !important' }, fontWeight: 700, lineHeight: 1.25, textWrap: 'balance', color: 'tracker.link' }}>
-                    Apply online for a Certifying Authority License
+                    Online Portal for Certifying Authority Licenses
                 </Typography>
                 <Box aria-hidden sx={{ width: 110, height: 4, my: 2, background: 'linear-gradient(to right, #FF9933 33%, #FFFFFF 33% 66%, #138808 66%)' }} />
                 <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 1.5 }}>

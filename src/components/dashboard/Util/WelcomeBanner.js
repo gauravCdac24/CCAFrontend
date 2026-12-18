@@ -37,10 +37,16 @@ const useWelcomeName = () => {
 /** "Welcome <name>" at the top of every dashboard. Children go below it, `action` to the right. */
 const WelcomeBanner = ({ action, children }) => {
     const name = useWelcomeName();
+    const isExLicensee = useSelector((state) => state.jwtAuthentication.currentRole) === 'ROLE_EXLICENSEE';
     return (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, p: { xs: 2, sm: 3 }, borderRadius: '8px', backgroundColor: 'primary.main', color: 'primary.text' }}>
             <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                 <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>{name ? `Welcome ${name}` : 'Welcome'}</Typography>
+                {isExLicensee && (
+                    <Typography variant="body1" sx={{ mt: 1, color: '#ff6b6b', fontWeight: 700 }}>
+                        Note: License for this user has been ceased.
+                    </Typography>
+                )}
                 {children}
             </Box>
             {action}

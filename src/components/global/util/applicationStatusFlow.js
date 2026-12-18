@@ -46,6 +46,7 @@ const STATUSES = [
   ["Pending Audit Acceptance", "Pending Audit Acceptance", 5, "Acceptance of Audit Report by Applicant"],
   ["Review Audit Report", "Review of Audit Report", 5, "Audit Report Review by Audit Agency"],
   ["Review NC Report", "Review of NC Report", 5, "NC Report Review by Review Committee"],
+  ["Pending CCA Approval", "Pending CCA Approval", 5, "Final Approval of Annual Audit by CCA"],
   ["RECOMMENDED_IN_PRINCIPLE_APPROVAL", "Recommended for In-Principle Approval", 6, "In-Principle Approval by CCA"],
   ["IN_PRINCIPLE_APPROVAL_GRANTED", "In-Principle Approval Granted", 6, "Upload of Bank Guarantee, Agreement & CSR by Applicant"],
   ["DOCUMENT_SUBMITTED_FOR_LICENSE", "Documents Submitted for License", 7, "Bank Guarantee Verification by CCA Officer"],

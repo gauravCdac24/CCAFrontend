@@ -86,7 +86,7 @@ const AuditorControls = () => {
       onConfirm: () => submit(
         AnnualAuditService.changeTheStatusApprove,
         {},
-        "Annual Audit Report and Acceptance Letter Approved Successfully."
+        "Annual Audit Report and Acceptance Letter Approved Successfully. The annual audit has been sent to CCA for final approval."
       ),
     });
   };

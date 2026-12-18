@@ -9,6 +9,8 @@ import LoaderProgress from '../../../global/common/LoaderProgress';
 import stringToDateFormat from '../../../global/util/DateUtil';
 import { useParams } from 'react-router-dom';
 import { decrypt } from '../../../global/util/EncryptDecrypt';
+import { parseAnnualAuditRouteId } from '../../../global/util/annualAuditSchedule';
+import { useAnnexureReadOnly } from './AnnexureReadOnlyContext';
 
 
 const errorMsg = {
@@ -40,7 +42,8 @@ const errorMsg = {
 
 const InternalAuditDetails = () => {
     const {id}=useParams();
- const applicantUserName = decrypt(id);
+ const applicantUserName = parseAnnualAuditRouteId(id).userName;
+ const annexureReadOnly = useAnnexureReadOnly();
     const [data, setData] = useState([
             { id: 1, inAuditDetailsId: '', description: 'Date of Last Internal Audit', fromDate: '', toDate: '', observations: '', auditorDetails: '' },
             { id: 2, inAuditDetailsId: '', description: 'Date of next Internal Audit', fromDate: '', toDate: '', observations: '', auditorDetails: '' },
@@ -350,6 +353,7 @@ const InternalAuditDetails = () => {
                 variant="outlined"
                 value={annexure.auditorVerification}
                 fullWidth
+                disabled={annexureReadOnly}
                 onChange={(e) => handleChanges(e, 'remarks')}
 
                 InputProps={{
@@ -366,7 +370,7 @@ const InternalAuditDetails = () => {
                     <Button
                     variant="contained"
                     color="primary"
-                    onClick={handleSubmit}
+                    sx={annexureReadOnly ? { display: 'none' } : undefined} onClick={handleSubmit}
                 >
                     ADD
                 </Button>

@@ -40,7 +40,7 @@ const errorMsg = {
     },
 };
 
-const CessationNoticeFile = forwardRef(({applicantUsername, refreshList}, ref) => {
+const CessationNoticeFile = forwardRef(({applicantUsername, refreshList, onUploaded}, ref) => {
     const [requiredDoc, setRequiredDoc] = useState({
         userName: applicantUsername,
         cessationNotice: null,
@@ -123,8 +123,11 @@ const CessationNoticeFile = forwardRef(({applicantUsername, refreshList}, ref) =
         formData.append("licenseId",requiredDoc.licenseId)
         CessationService.addCessationNoticeFile(formData)
             .then((response) => {
+                if (typeof onUploaded === 'function') {
+                    onUploaded();
+                }
                 showAlert({
-                    messageTitle: 'Uoload Notice File',
+                    messageTitle: 'Upload Notice File',
                     messageContent: response.data,
                     confirmText: 'Ok',
                     enableHeaderCloseBtn:false,
