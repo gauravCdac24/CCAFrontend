@@ -22,24 +22,28 @@ const UtilityBar = ({ children }) => {
             sx={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                justifyContent: { xs: 'center', sm: 'flex-end' },
+                justifyContent: { xs: 'center', sm: 'space-between' },
                 alignItems: 'center',
                 columnGap: 1.5,
                 px: { xs: 1.5, sm: 3 },
                 minHeight: 34,
                 flexShrink: 0,
-                backgroundColor: '#E5EDF7',
-                color: '#18304D',
-                fontSize: '13px',
+                backgroundColor: '#150202',
+                color: '#FFFFFF',
+                fontSize: '14px',
             }}
         >
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontWeight: 500 }}>
+                <span lang="hi">भारत सरकार</span> | Government of India
+            </Box>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 1.5 }}>
             {textSizes.map(({ text, label, action }) => (
                 <ButtonBase
                     key={text}
                     aria-label={label}
                     title={label}
                     onClick={() => dispatch(action())}
-                    sx={{ minWidth: 30, minHeight: 30, fontSize: '13px', borderRadius: '4px', '&:hover, &:focus-visible': { backgroundColor: '#CFDDEE' } }}
+                    sx={{ minWidth: 30, minHeight: 30, fontSize: '14px', borderRadius: '4px', '&:hover, &:focus-visible': { backgroundColor: 'rgba(255,255,255,0.16)' } }}
                 >
                     {text}
                 </ButtonBase>
@@ -48,6 +52,7 @@ const UtilityBar = ({ children }) => {
                 Skip to main content
             </Link>
             {children}
+            </Box>
         </Box>
     );
 };

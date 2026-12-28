@@ -18,7 +18,7 @@ const ViewIntentUniqueCode = () => {
     const getAllIntentUniqueCode = () => {
         setLoading(true);
 
-        IntentUniqueCodeService.getIntentUniqueCodeList()
+        return IntentUniqueCodeService.getIntentUniqueCodeList()
             .then((response) => {
                 const list = response.data.map((obj, index) => {
                     obj['id'] = index + 1;
@@ -30,6 +30,7 @@ const ViewIntentUniqueCode = () => {
                     return obj;
                 });
                 setAllUnicodeList(list);
+                return list;
             })
             .catch((err) => {
                 showAlert({
@@ -54,7 +55,9 @@ const ViewIntentUniqueCode = () => {
         if (intentUniqueCode) {
             showAlert({
                 messageTitle: 'View Intent Code',
-                messageContent: <ViewIntentUniqueCodeDetails intentUniqueCodeObj={intentUniqueCode} />,
+                messageContent: (
+                    <ViewIntentUniqueCodeDetails intentUniqueCodeObj={intentUniqueCode} onRegenerate={regenerateCode} />
+                ),
                 confirmText: 'Ok',
                 enableHeaderCloseBtn: true,
                 disableOutsideKeyDown: true,
@@ -72,57 +75,28 @@ const ViewIntentUniqueCode = () => {
         }
     };
 
-    const regenrateCode = (id) => {
-        setLoading(true);
-        IntentUniqueCodeService.regenerateUniqueCodeById(id)
-            .then((response) => {
-                showAlert({
-                    messageTitle: 'Regenrate Code',
-                    messageContent: response.data,
-                    confirmText: 'OK',
-                    enableHeaderCloseBtn: true,
-                    disableOutsideKeyDown: false,
-                });
-                getAllIntentUniqueCode(); //Refresh
-            })
-            .catch((err) => {
-                showAlert({
-                    messageTitle: 'Regenrate Code',
-                    messageContent: 'Error in generating unique code.',
-                    confirmText: 'OK',
-                    enableHeaderCloseBtn: true,
-                    disableOutsideKeyDown: false,
-                });
-            })
-            .finally(() => {
-                setLoading(false);
-            });
-    }
-
-    const regenerateIntentUniqueCode = (cid) => {
-        const intentUniqueCode = allUnicodeList.find((obj) => obj.id === cid);
-        if (intentUniqueCode) {
+    /** Resolves to the updated record, or to undefined when the code was not regenerated. */
+    const regenerateCode = async (uniqueCodeId) => {
+        try {
+            const response = await IntentUniqueCodeService.regenerateUniqueCodeById(uniqueCodeId);
             showAlert({
                 messageTitle: 'Regenerate Code',
-                messageContent: 'Are you sure you want to regenrate unique code?',
-                confirmText: 'Yes',
-                closeText: 'No',
-                onConfirm: () => regenrateCode(intentUniqueCode.uniqueCodeId),
+                messageContent: response.data,
+                confirmText: 'OK',
                 enableHeaderCloseBtn: true,
-                disableOutsideKeyDown: true,
-                
             });
-        } else {
+        } catch {
             showAlert({
-                messageTitle: 'Regenrate Code',
-                messageContent: 'Error in generating unique code, try after some time.',
-                confirmText: 'Ok',
+                messageTitle: 'Regenerate Code',
+                messageContent: 'Error in generating unique code.',
+                confirmText: 'OK',
                 enableHeaderCloseBtn: true,
-                disableOutsideKeyDown: true,
             });
+            return undefined;
         }
+        const list = await getAllIntentUniqueCode();
+        return list?.find((obj) => obj.uniqueCodeId === uniqueCodeId);
     };
-
 
     const editIntentUniqueCode = (cid) => {
         const intentUniqueCode = allUnicodeList.find((obj) => obj.id === cid);
@@ -175,18 +149,11 @@ const ViewIntentUniqueCode = () => {
                                 onClick={() => viewIntentUniqueCode(params.id)}
                             />
                             {params.row.status === 'Active' && (
-                                <>
                                 <ActionButton
                                     label="Edit"
                                     color="info"
                                     onClick={() => editIntentUniqueCode(params.id)}
                                 />
-                                <ActionButton
-                                    label="Regenerate Unique Code"
-                                    color="info"
-                                    onClick={() => regenerateIntentUniqueCode(params.id)}
-                                />
-                            </>
                             )}
                         </>
                     );

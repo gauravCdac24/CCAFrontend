@@ -1,5 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import {
+  Alert,
   Box,
   Typography,
   Grid,
@@ -53,6 +54,9 @@ const TRANSACTION_TYPE_LABELS = {
   },
 };
 
+const ONLINE_UNAVAILABLE_NOTE =
+  'Online payment is temporarily unavailable on this portal. Please select Offline to pay by Demand Draft, Banker\'s Cheque or UTR.';
+
 const OfflinePaymentPage = forwardRef(({ cid, submitPayment, redirectPath = '/applicant/applicationform' }, ref) => {
   const [paymentMode, setPaymentMode] = useState('');
   const [basicDetailsFormValues, setBasicDetailsFormValues] = useState({
@@ -76,15 +80,8 @@ const OfflinePaymentPage = forwardRef(({ cid, submitPayment, redirectPath = '/ap
   const showPaymentFields = paymentMode === 'offline' && Boolean(transactionType);
 
   const handlePaymentChange = (event) => {
-    const mode = event.target.value;
-    setPaymentMode(mode);
-    setBasicDetailsFormValues((prev) => ({
-      ...prev,
-      bankDraft: {
-        ...prev.bankDraft,
-        transactionType: mode === 'offline' ? prev.bankDraft.transactionType : '',
-      },
-    }));
+    // Entered details are kept, so checking Online and coming back loses nothing
+    setPaymentMode(event.target.value);
     setFormErrors({ bankDraft: {} });
   };
 
@@ -172,6 +169,17 @@ const OfflinePaymentPage = forwardRef(({ cid, submitPayment, redirectPath = '/ap
   }));
 
   const handleSubmit = () => {
+    if (paymentMode === 'online') {
+      showAlert({
+        messageTitle: 'Online Payment Unavailable',
+        messageContent: ONLINE_UNAVAILABLE_NOTE,
+        confirmText: 'OK',
+        enableHeaderCloseBtn: true,
+        disableOutsideKeyDown: true,
+      });
+      return;
+    }
+
     if (!validateFields()) {
       showAlert({
         messageTitle: 'Validation Error',
@@ -186,7 +194,7 @@ const OfflinePaymentPage = forwardRef(({ cid, submitPayment, redirectPath = '/ap
     showAlert({
       messageTitle: 'Confirm Offline Payment Submission',
       messageContent:
-        'Once you submit the offline payment details, you cannot be edited. Please ensure all information is correct before proceeding. Do you want to continue?',
+        'Once you submit the offline payment details, they cannot be edited. Please ensure all information is correct before proceeding. Do you want to continue?',
       confirmText: 'Yes',
       closeText: 'Cancel',
       maxWidth: 'sm',
@@ -270,10 +278,16 @@ const OfflinePaymentPage = forwardRef(({ cid, submitPayment, redirectPath = '/ap
 
       <FormControl component="fieldset">
         <RadioGroup row value={paymentMode} onChange={handlePaymentChange}>
-          <FormControlLabel value="online" control={<Radio />} label={<Typography>Online</Typography>} disabled />
+          <FormControlLabel value="online" control={<Radio />} label={<Typography>Online</Typography>} />
           <FormControlLabel value="offline" control={<Radio />} label={<Typography>Offline</Typography>} />
         </RadioGroup>
       </FormControl>
+
+      {paymentMode === 'online' && (
+        <Alert severity="info" sx={{ mt: 2, borderRadius: '10px', typography: 'body1' }}>
+          <b>Note:</b> {ONLINE_UNAVAILABLE_NOTE}
+        </Alert>
+      )}
 
       {paymentMode === 'offline' && (
         <Box mt={4}>

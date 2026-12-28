@@ -144,7 +144,7 @@ export const ReviewerDecision = ({ remarks, remarksError, remarksRef, isFinalRej
     </Box>
 
     <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 1.5, mt: 3, pt: 2, borderTop: 1, borderColor: 'tablecolor.border' }}>
-      <Button type="button" variant="outlined" color="inherit" sx={{ minWidth: 110, borderColor: 'tablecolor.border' }} onClick={onBack}>Back</Button>
+      <Button type="button" variant="outlined" color="inherit" sx={{ mr: 'auto', minWidth: 110, borderColor: 'tablecolor.border' }} onClick={onBack}>Back</Button>
       <Button type="button" variant="contained" sx={{ ...rejectButton, minWidth: 110 }} onClick={onReject}>
         {isFinalRejection ? 'Recommend for Rejection' : 'Send Back to Applicant'}
       </Button>

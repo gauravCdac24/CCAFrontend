@@ -51,6 +51,7 @@ const VIEW_APPLICANT_ACTION_TAKEN_FILES="/applicant-action-taken-document-name";
 const AUDITOR_REJECT_NC="/auditor-reject-nc";
 
 const AUDITOR_APPROVE_NC="/auditor-accept-nc";
+const VIEW_AUDITOR_CLOSURE_DOCUMENT="/auditor-closure-document-name";
 
 const FORWORD_TO_APPLICANT="/forword-to-applicant";
 const DOWNLOAD_FINAL_RIVISION="/download-auditor-report";
@@ -326,6 +327,20 @@ return API.get(AUDIT_SERVICE+VIEW_APPLICANT_ACTION_TAKEN_FILES,{
 })
 }
 
+const viewAuditorClosureDocument = (documentName) => {
+	return API.get(AUDIT_SERVICE+VIEW_AUDITOR_CLOSURE_DOCUMENT,{
+		params:{
+			documentName:encrypt(documentName)
+		},
+		responseType: 'blob',
+		...sconfig
+	})
+}
+
+const addAuditorDocument = (obj) => {
+	return API.post(AUDIT_SERVICE+"/add-auditor-document",obj)
+}
+
 const getAuditorRejectedData = (obj) =>{
 	return API.post(AUDIT_SERVICE+AUDITOR_REJECT_NC,obj)
 }
@@ -587,6 +602,8 @@ export default{
 				changeTheStatusOfApplication,
 				getByApplicantActionTaken,
 				viewApplicantActionTaken,
+				viewAuditorClosureDocument,
+				addAuditorDocument,
 				getAuditorRejectedData,
 				getAuditorApprovedData,
 				forwordToApplicant,

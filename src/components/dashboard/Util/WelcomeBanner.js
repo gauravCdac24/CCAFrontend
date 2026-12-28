@@ -29,7 +29,7 @@ const useWelcomeName = () => {
             .then((profile) => active && setLoadedName(buildFullName(profile || {})))
             .catch(() => {}); // the name received at login is shown
         return () => { active = false; };
-    }, [username, currentRole]);
+    }, [username, currentRole, name]); // name: reload after the profile is edited
 
     return nameToShow(loadedName, username) || nameToShow(name, username);
 };
@@ -39,11 +39,11 @@ const WelcomeBanner = ({ action, children }) => {
     const name = useWelcomeName();
     const isExLicensee = useSelector((state) => state.jwtAuthentication.currentRole) === 'ROLE_EXLICENSEE';
     return (
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, p: { xs: 2, sm: 3 }, borderRadius: '8px', backgroundColor: 'primary.main', color: 'primary.text' }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, p: { xs: 2, sm: 3 }, borderRadius: '8px', backgroundColor: 'primary.main', color: 'primary.text', backgroundImage: (theme) => theme.palette.mode === 'dark' ? 'none' : `linear-gradient(110deg, ${theme.palette.primary.main} 55%, #5c0f1d)` }}>
             <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                 <Typography component="h1" variant="h5" sx={{ fontWeight: 700 }}>{name ? `Welcome ${name}` : 'Welcome'}</Typography>
                 {isExLicensee && (
-                    <Typography variant="body1" sx={{ mt: 1, color: '#ff6b6b', fontWeight: 700 }}>
+                    <Typography variant="body1" sx={{ mt: 1, color: '#f3c9cf', fontWeight: 700 }}>
                         Note: License for this user has been ceased.
                     </Typography>
                 )}

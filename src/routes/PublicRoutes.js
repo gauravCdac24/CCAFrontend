@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import MinimalLayout from '../layout/MinimalLayout'
+import { documentTabs } from '../components/global/pages/documents/documents'
 import { annualAuditGuide, auditGuide, becomingCAGuide, dscAspGuide, esignGuide, intentGuide } from '../components/global/pages/guides/guides'
 
 
@@ -7,6 +8,11 @@ const LoginPage = lazy(()=> import('../components/global/pages/Login'));
 const EsignPage = lazy(()=> import('../components/global/pages/Esign'));
 const ForgotPasswordPage = lazy(()=> import('../components/global/pages/forgotpwd/ForgotPassword'));
 const IntentRegistration = lazy(()=> import('../components/global/pages/IntentRegistration'));
+const AboutCCAPage = lazy(()=> import('../components/global/pages/AboutCCA'));
+const ContactPage = lazy(()=> import('../components/global/pages/ContactUs'));
+const ServicesPage = lazy(()=> import('../components/global/pages/Services'));
+const FaqPage = lazy(()=> import('../components/global/pages/Faq'));
+const DocumentsPage = lazy(()=> import('../components/global/pages/documents/DocumentsPage'));
 const RegisteredCAs = lazy(()=> import('../components/global/pages/RegisteredCAs'));
 const GuidePage = lazy(()=> import('../components/global/pages/guides/GuidePage'))
 const PageNotFound = lazy(()=> import('../components/global/pages/PageNotFound'))
@@ -41,6 +47,18 @@ const PublicRoutes = {
             element: <IntentRegistration />
         },
         {
+            path: 'about',
+            element: <AboutCCAPage />
+        },
+        {
+            path: 'contact',
+            element: <ContactPage />
+        },
+        {
+            path: 'services',
+            element: <ServicesPage />
+        },
+        {
             path: 'registeredcas',
             element: <RegisteredCAs />
         },
@@ -68,6 +86,14 @@ const PublicRoutes = {
             path: 'guides/dsc-esign-asp',
             element: <GuidePage guide={dscAspGuide} />
         },
+        {
+            path: 'faq',
+            element: <FaqPage />
+        },
+        ...documentTabs.map((docs) => ({
+            path: docs.path.slice(1),
+            element: <DocumentsPage docs={docs} />
+        })),
         {
             path: '*',
             element: <PageNotFound />

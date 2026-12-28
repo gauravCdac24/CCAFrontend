@@ -11,10 +11,9 @@ const Tracker = (props) =>{
     
     linkStyle:{
       cursor: "pointer",
-      textDecoration: "none" ,
       color: "tracker.link",
       '&:hover': {
-        color: theme.palette.hovercolor.main,
+        color: theme.palette.mode === 'dark' ? theme.palette.hovercolor.main : theme.palette.primary.dark,
      },
     },
 
@@ -25,19 +24,20 @@ const Tracker = (props) =>{
     }
   }
 
+    // MeitY style breadcrumb: 15px, crimson underlined links, current page in bold ink
+    const text = { display: 'inline', fontSize: '15px', lineHeight: 1.6 };
+
     return(
         <>
-           
-            
                 {props.trackerpath.map((item, index) => (
                     <Fragment key={index}>
-                    {item.path === "" ? <Typography display="inline" variant='h6' >{item.name}</Typography> : <Typography display="inline" variant='h6' ><Link href={item.path} sx={styles.linkStyle}>{item.name}</Link></Typography>}
-                    
-                    {index < props.trackerpath.length - 1 ? <Typography display="inline" variant='h6' sx={{fontWeight: '300'}}>&nbsp;/&nbsp;</Typography> : null}
+                    {item.path === ""
+                        ? <Typography variant="inherit" component="span" sx={{ ...text, fontWeight: index === props.trackerpath.length - 1 ? 600 : 400 }} aria-current={index === props.trackerpath.length - 1 ? 'page' : undefined}>{item.name}</Typography>
+                        : <Typography variant="inherit" component="span" sx={text}><Link href={item.path} underline="always" sx={styles.linkStyle}>{item.name}</Link></Typography>}
+
+                    {index < props.trackerpath.length - 1 ? <Typography variant="inherit" component="span" aria-hidden sx={{ ...text, mx: 0.75, opacity: 0.6 }}>/</Typography> : null}
                     </Fragment>
                 ))}
-            
-
         </>
     )
 

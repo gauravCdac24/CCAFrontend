@@ -28,29 +28,41 @@ const MuiDataGrid = (theme) => {
                     '& .MuiDataGrid-sortIcon, & .MuiDataGrid-columnHeader .MuiIconButton-root': {
                         color: tablecolor.text,
                     },
+                    '& .MuiDataGrid-row:nth-of-type(even)': {
+                        backgroundColor: tablecolor.stripe,
+                    },
+                    '& .MuiDataGrid-row:hover, & .MuiDataGrid-row.Mui-hovered': {
+                        backgroundColor: tablecolor.hover,
+                    },
+                    '& .MuiDataGrid-row.Mui-selected, & .MuiDataGrid-row.Mui-selected:hover': {
+                        backgroundColor: tablecolor.hover,
+                    },
                     '& .MuiInputBase-colorPrimary': {
                         color: tablecolor.toolbarsearch,
                     },
                 },
                 columnHeaders: {
                     backgroundColor: tablecolor.main,
+                    borderBottom: `2px solid ${tablecolor.accent}`,
                 },
                 columnHeader: {
                     backgroundColor: tablecolor.main,
                     color: tablecolor.text,
                     borderBottom: 'none',
                     userSelect: 'none',
+                    fontWeight: 600,
+                    '& .MuiDataGrid-columnHeaderTitle': { fontWeight: 600 },
                 },
                 footerContainer: {
-                    backgroundColor: tablecolor.main,
-                    color: tablecolor.text,
-                    borderTop: 'none',
+                    backgroundColor: tablecolor.body,
+                    color: tablecolor.bodytext,
+                    borderTop: `1px solid ${tablecolor.border}`,
                     '& .MuiButton-root, & .MuiIconButton-root, & .MuiTablePagination-root, & .MuiTablePagination-toolbar, & .MuiInputBase-root, & .MuiInputBase-input, & .MuiSelect-icon': {
-                        color: tablecolor.text,
+                        color: tablecolor.bodytext,
                         backgroundColor: 'transparent',
                     },
                     '& .MuiIconButton-root.Mui-disabled': {
-                        color: tablecolor.text,
+                        color: tablecolor.bodytext,
                         opacity: 0.45,
                     },
                 },

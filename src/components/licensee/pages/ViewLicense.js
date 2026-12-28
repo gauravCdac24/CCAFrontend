@@ -16,7 +16,7 @@ import ViewCessationApplication from "./CessationLicense/ViewCessationApplicatio
 
 import ActionButton from '../../global/common/ActionButton';
 import { cardSx, iconBoxSx, LicenseSummaryCard, StatusChip } from './licenseCards';
-import LicenceTimeLeft from '../../dashboard/Dashboards/Licensee/LicenceTimeLeft';
+import LicenseTimeLeft from '../../dashboard/Dashboards/Licensee/LicenseTimeLeft';
 
 const CESSATION_STATUS_LABELS = {
     cessation_form_submitted: 'Submitted for Scrutiny',
@@ -455,7 +455,7 @@ useEffect(() => {
             <Box sx={{ width: '100%', maxWidth: 1040, mx: 'auto', mt: 2, mb: 3, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 3 }}>
 
                 {hasLicense && (
-                    <LicenceTimeLeft expiryDate={licenseDetails.expiryDate} issueDate={licenseDetails.issueDate} />
+                    <LicenseTimeLeft expiryDate={licenseDetails.expiryDate} issueDate={licenseDetails.issueDate} />
                 )}
 
                 {hasLicense && (

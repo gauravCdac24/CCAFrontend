@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import LicenseIssuanceService from '../../../service/LicenseIssuanceService/LicenseIssuanceService';
 
-/** A review belongs to the renewal only when it was recorded after the current licence was issued. */
+/** A review belongs to the renewal only when it was recorded after the current license was issued. */
 export const isRenewalReviewRemark = (review, licenseIssueDate) => {
   if (!review?.created || !licenseIssueDate) {
     return false;
@@ -26,7 +26,7 @@ export const useLicenseIssueDate = (username) => {
       .then((res) => {
         if (active) {
           // issueDate holds only the day, so reviews of the fresh application done earlier that day
-          // would count as renewal reviews. The record is created at the moment the licence is granted.
+          // would count as renewal reviews. The record is created at the moment the license is granted.
           setLicenseIssueDate(res.data?.created || res.data?.issueDate || null);
         }
       })

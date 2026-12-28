@@ -26,7 +26,7 @@ const AccessibilityUser = () =>{
   const isDarkMode = useSelector((state) => state.colorMode.isDarkMode);
 
       const themeColors=[
-            "#092E62",
+            "#a11d33", "#092E62",
                 "#BD0F10", 
             "#27AE60", 
             "#3498DB", 
@@ -42,7 +42,7 @@ const AccessibilityUser = () =>{
       ];
 
     const footerColors=[
-            "#092E62",
+            "#150202", "#092E62",
                 "#8B4513",
             "#756464", 
             "#FFFACD", 
@@ -58,7 +58,7 @@ const AccessibilityUser = () =>{
       ];
 
     const appbarColors=[
-            "#092E62",
+            "#FFFFFF", "#092E62",
                 "#BD0F10",
             "#FF7F7F",
             "#756464",
@@ -74,7 +74,7 @@ const AccessibilityUser = () =>{
       ];
     
     const sidebarColors=[
-                "#092E62",
+                "#150202", "#092E62",
                 "#804397", 
                 "#d4a8c4", 
                 "#aed5af",

@@ -834,7 +834,7 @@ const downloads = async (momFile) => {
 
               <Box sx={{ width: '100%' }}>
 
-<Typography variant="h4" >Form for Application for Grant of Licence to be a Certifying Authority</Typography>
+<Typography variant="h4" >Form for Application for Grant of License to be a Certifying Authority</Typography>
 <Box>
   <Typography variant="h4" color="primary.tabletext">
     For Individual
@@ -2114,7 +2114,7 @@ const downloads = async (momFile) => {
 
       {/* Bank Draft Section */}
       <Typography variant="h6" style={{ marginTop: '10px' }}>
-        30. Whether bank draft/pay order for licence fee enclosed: {bankDraft ? 'Y' : 'N'}
+        30. Whether bank draft/pay order for license fee enclosed: {bankDraft ? 'Y' : 'N'}
       </Typography>
 
       {bankDraft && (

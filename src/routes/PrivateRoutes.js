@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 const AdminReports = lazy(()=>import('../components/admin/pages/Reports'))
 
 //Country
+const HomepageMedia = lazy(()=>import('../components/admin/pages/HomepageMedia/HomepageMedia'))
 const Country = lazy(()=>import('../components/admin/pages/LocationMaster/Country/Country'))
 const AddCountry = lazy(()=>import('../components/admin/pages/LocationMaster/Country/AddCountry'))
 const EditCountry = lazy(()=>import('../components/admin/pages/LocationMaster/Country/EditCountry'))
@@ -430,6 +431,10 @@ const PrivateRoutesConfig = {
         },
         //Country
 
+        {
+            path: 'homepagemedia',
+            element: <PrivateRoute component={HomepageMedia} />
+        },
         {
             path: 'country',
             element:(

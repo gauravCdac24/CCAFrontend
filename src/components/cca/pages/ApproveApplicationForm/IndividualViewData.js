@@ -809,7 +809,7 @@ const ViewCessationApplication = (props) => {
               >
                 <Box sx={{ width: "100%" }}>
                   <Typography variant="h4">
-                    Form for Application for Grant of Licence to be a Certifying
+                    Form for Application for Grant of License to be a Certifying
                     Authority
                   </Typography>
                   <Box>
@@ -2596,7 +2596,7 @@ const ViewCessationApplication = (props) => {
 
                     {/* Bank Draft Section */}
                     <Typography variant="h6" style={{ marginTop: "10px" }}>
-                      30. Whether bank draft/pay order for licence fee enclosed:{" "}
+                      30. Whether bank draft/pay order for license fee enclosed:{" "}
                       {bankDraft ? "Y" : "N"}
                     </Typography>
 

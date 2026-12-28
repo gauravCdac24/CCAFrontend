@@ -4,6 +4,8 @@ import PropTypes from 'prop-types';
 import Typography from './typography';
 import Palette from './palette';
 import componentsOverride from './overrides';
+import notoSans from '../assets/fonts/notosans.woff2';
+import notoDeva from '../assets/fonts/notodeva.woff2';
 
 import { useSelector } from "react-redux";
 import { CssBaseline, GlobalStyles, StyledEngineProvider } from '@mui/material';
@@ -26,7 +28,7 @@ const MyTheme = ({ children }) => {
   const appbarColor = useSelector((state) => state.colorMode.appbarColor);
   const increment = useSelector((state)=>state.fontSize.incdec);
   
-  const themeTypography = Typography(`Arial, Helvetica, sans-serif`, increment);
+  const themeTypography = Typography(`'Noto Sans', 'Noto Sans Devanagari', Arial, sans-serif`, increment);
   const themePalette = Palette(colorMode,footerColor,isDarkMode, sidebarColor, appbarColor);
 
   const dispatch = useDispatch();
@@ -41,6 +43,7 @@ const MyTheme = ({ children }) => {
       }
     },
     palette: themePalette.palette,
+    shape: { borderRadius: 4 },
     typography: themeTypography,
   }), [colorMode,footerColor,isDarkMode, increment, sidebarColor, appbarColor]);
 
@@ -84,6 +87,10 @@ const MyTheme = ({ children }) => {
             <CssBaseline />
             <GlobalStyles
               styles={{
+                '@font-face': [
+                  { fontFamily: 'Noto Sans', fontWeight: '100 900', fontDisplay: 'swap', src: `url(${notoSans}) format('woff2')` },
+                  { fontFamily: 'Noto Sans Devanagari', fontWeight: '100 900', fontDisplay: 'swap', src: `url(${notoDeva}) format('woff2')` },
+                ],
                 '.MuiTypography-root, .MuiTableCell-body': { overflowWrap: 'break-word' },
                 '.MuiGrid-item > .MuiTypography-root, h1.MuiTypography-root, h2.MuiTypography-root, h3.MuiTypography-root, h4.MuiTypography-root, h5.MuiTypography-root, h6.MuiTypography-root': { overflowWrap: 'anywhere' },
                 // Text boxes inside tables keep a usable width on phones; the table scrolls

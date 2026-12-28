@@ -1,4 +1,5 @@
 
+import PageBanner from '../common/PageBanner';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
@@ -469,7 +470,13 @@ const IntentRegistration = () => {
     return (
         <> 
           <LoaderProgress open={isLoading} />
-          
+
+    <PageBanner
+        title={uniCodeObj !== null ? 'Intent Registration' : 'Validate your Intent Unique Code'}
+        intro={uniCodeObj !== null ? 'Fill in your details to register your Intent. Fields marked * are required.' : 'Enter the Intent Unique Code you received from the O/o CCA to start your registration.'}
+        crumbs={[['Home', '/login'], ['Intent Registration']]}
+    />
+
     <Box component='div' sx={{ maxWidth: uniCodeObj !== null ? 'none' : 480, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: uniCodeObj !== null ? 2 : { xs: 3, sm: 5 } }}>
     <FormWrapper wrapperWidth="100%" headingText={uniCodeObj !==null ? "Intent Registration": "Intent Unique Code"}>
                 

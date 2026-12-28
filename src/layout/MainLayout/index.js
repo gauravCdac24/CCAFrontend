@@ -29,7 +29,7 @@ const MainLayout = () => {
             <UtilityBar>
                 <AccessibilityUser />
             </UtilityBar>
-            <BrandHeader />
+            <BrandHeader showTitle />
 
             <Box sx={{ display: 'flex', flex: '1 1 auto', minWidth: 0, [fixedShell]: { minHeight: 0 } }}>
                 <Sidebar
@@ -52,6 +52,8 @@ const MainLayout = () => {
                         sx={{
                             flex: '1 1 auto',
                             minWidth: 0,
+                            display: 'flex',
+                            flexDirection: 'column',
                             p: { xs: 1.5, sm: 2, lg: 2.5 },
                             outline: 'none',
                             backgroundColor: 'bodycolor.main',
@@ -69,11 +71,14 @@ const MainLayout = () => {
                                 </Suspense>
                             </TableHeaderSlotContext.Provider>
                         </PageActionsContext.Provider>
+                        {/* Footer sits at the end of the scrolling content, not pinned under the screen */}
+                        <Box sx={{ mx: { xs: -1.5, sm: -2, lg: -2.5 }, mb: { xs: -1.5, sm: -2, lg: -2.5 }, mt: 'auto', pt: 4 }}>
+                            <Footer compact />
+                        </Box>
                     </Box>
                 </Box>
             </Box>
 
-            <Footer />
         </Box>
     );
 };

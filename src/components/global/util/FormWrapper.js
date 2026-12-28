@@ -38,12 +38,15 @@ const FormWrapper = ({children, headingText, wrapperWidth}) => {
                     ...(isPage && { display: 'flex', flexDirection: 'column' }),
                     borderRadius: '8px',
                     borderColor: 'tablecolor.border',
+                    // MeitY style: crimson rule along the top of every form card
+                    borderTop: '4px solid',
+                    borderTopColor: 'primary.main',
                     backgroundColor: 'formcolor.main',
                     color: 'formcolor.text',
                 }}
             >
                 {headingText && (
-                    <Typography component="h2" variant="h6" sx={{ px: { xs: 2, sm: 2.5 }, py: 1.75, borderBottom: 1, borderColor: 'tablecolor.border', overflowWrap: 'anywhere' }}>
+                    <Typography component="h2" sx={{ px: { xs: 2, sm: 2.5 }, py: 1.75, fontSize: { xs: '18px', md: '20px' }, fontWeight: 600, lineHeight: 1.3, borderBottom: 1, borderColor: 'tablecolor.border', overflowWrap: 'anywhere' }}>
                         {headingText}
                     </Typography>
                 )}

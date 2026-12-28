@@ -40,7 +40,7 @@ const Notification = ({anchorElUser, setAnchorElUser, notificationList, setNotif
 
     NotificationService.getNotificationByUsernameAndRole()
     .then((response)=>{
-      setNotificationList(response.data);
+      setNotificationList(Array.isArray(response.data) ? response.data : []);
 
       const obj = response.data.filter((item)=>!item.isread);
       setUnread(obj.length)

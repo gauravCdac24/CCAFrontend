@@ -1,7 +1,9 @@
 import { Box } from '@mui/material';
 
 /** White government identity strip shared by the public and signed-in layouts. */
-const BrandHeader = () => (
+/** `showTitle`: the portal title in the middle. Public pages leave it out, as in Design 5; the homepage shows it in its own red title band. */
+const BrandHeader = ({ showTitle = false }) => {
+    return (
     <Box
         component="header"
         sx={{
@@ -14,7 +16,8 @@ const BrandHeader = () => (
             py: 1,
             flexShrink: 0,
             backgroundColor: '#FFFFFF',
-            color: '#18304D',
+            color: '#150202',
+            borderBottom: '1px solid #d6d1d1',
         }}
     >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 }, minWidth: 0 }}>
@@ -23,33 +26,34 @@ const BrandHeader = () => (
                 <span lang="hi">सत्यमेव जयते</span>
             </Box>
             <Box component="img" src="/images/brand/cca.jpg" alt="CCA logo" sx={{ flexShrink: 0, height: { xs: 36, sm: 50 } }} />
-            <Box sx={{ minWidth: 0, lineHeight: 1.3 }}>
-                <Box sx={{ color: '#B22222', fontWeight: 700, fontSize: { xs: '12px', sm: '16px' } }}>Controller of Certifying Authorities</Box>
-                <Box sx={{ display: { xs: 'none', sm: 'block' }, fontSize: '13px' }}>Ministry of Electronics and Information Technology</Box>
-                <Box sx={{ color: '#123568', fontWeight: 600, fontSize: { xs: '11px', sm: '14px' } }}>Government of India</Box>
+            <Box sx={{ minWidth: 0, lineHeight: 1.35 }}>
+                <Box lang="hi" sx={{ fontWeight: 600, fontSize: { xs: '12px', sm: '16px' } }}>प्रमाणन प्राधिकारी नियंत्रक</Box>
+                <Box sx={{ color: '#a11d33', fontWeight: 700, fontSize: { xs: '15px', sm: '20px', md: '24px' }, lineHeight: 1.25 }}>Controller of Certifying Authorities</Box>
+                <Box sx={{ display: { xs: 'none', sm: 'block' }, fontSize: '16px' }}>Ministry of Electronics and Information Technology, Government of India</Box>
             </Box>
         </Box>
 
-        <Box
+        {showTitle && <Box
             sx={{
                 gridColumn: { xs: '1 / -1', lg: 2 },
                 gridRow: { xs: 2, lg: 1 },
                 textAlign: 'center',
-                color: '#C62828',
+                color: '#a11d33',
                 fontWeight: 700,
                 lineHeight: 1.25,
-                whiteSpace: 'nowrap',
-                fontSize: { xs: 'min(14px, 3.2vw)', sm: '18px', lg: '16px', xl: 'clamp(20px, 1.2vw, 22px)' },
+                fontSize: { xs: 'min(15px, 3.4vw)', sm: '20px', md: '24px' },
+                whiteSpace: { xs: 'normal', xl: 'nowrap' },
             }}
         >
             Licensing of Certifying Authorities and Dashboard for DSCs
-        </Box>
+        </Box>}
 
         <Box sx={{ gridColumn: { xs: 2, lg: 3 }, gridRow: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: { xs: 0.5, sm: 2 } }}>
             <Box component="img" src="/images/brand/swachh-bharat.jpg" alt="Swachh Bharat" sx={{ height: { xs: 40, sm: 64, lg: 84 } }} />
             <Box component="img" src="/images/brand/g20.jpg" alt="G20 India 2023" sx={{ height: { xs: 40, sm: 64, lg: 84 } }} />
         </Box>
     </Box>
-);
+    );
+};
 
 export default BrandHeader;

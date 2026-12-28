@@ -2234,7 +2234,7 @@ const FirmViewData = (props) => {
 
                     {/* Bank Draft Section */}
                     <Typography variant="h6" style={{ marginTop: "10px" }}>
-                      30. Whether bank draft/pay order for licence fee enclosed:{" "}
+                      30. Whether bank draft/pay order for license fee enclosed:{" "}
                       {bankDraft ? "Y" : "N"}
                     </Typography>
 
@@ -2709,7 +2709,7 @@ const FirmViewData = (props) => {
                           1. Whoever makes any misrepresentation to, or
                           suppresses any material fact from the Controller or
                           the Certifying Authority for obtaining any licence or
-                          Electronic Signature Certificate, as the case may be,
+                          electronic signature Certificate, as the case may be,
                           shall be punished with imprisonment for a term which
                           may extend to two years, or with fine which may extend
                           to one lakh rupees, or with both.
@@ -4233,7 +4233,7 @@ const FirmViewData = (props) => {
 
                         {/* Bank Draft Section */}
                         <Typography variant="h6" style={{ marginTop: "10px" }}>
-                          30. Whether bank draft/pay order for licence fee
+                          30. Whether bank draft/pay order for license fee
                           enclosed: {bankDraft ? "Y" : "N"}
                         </Typography>
 
@@ -4747,7 +4747,7 @@ const FirmViewData = (props) => {
                               1. Whoever makes any misrepresentation to, or
                               suppresses any material fact from the Controller
                               or the Certifying Authority for obtaining any
-                              licence or Electronic Signature Certificate, as
+                              licence or electronic signature Certificate, as
                               the case may be, shall be punished with
                               imprisonment for a term which may extend to two
                               years, or with fine which may extend to one lakh

@@ -44,7 +44,7 @@ const errorMsg = {
     length: "The length must not exceed 9 digits.",
   },
   externalService: {
-    kuaLicenseDate: "Please enter KUA Licence Date.",
+    kuaLicenseDate: "Please enter KUA License Date.",
     panKYCServiceDetails: "Please enter PAN KYC service details.",
     gstServiceDetails: "Please enter GST service details.",
   },
@@ -121,7 +121,7 @@ useEffect(() => {
  
   const [verificationData, setVerificationData] = useState([
     { id: 1, option: 'Offline Aadhaar eKYC', approvalDate: '', noDSC: '', externalService: '',detailsExternalService:'', extraData: '', },
-    { id: 2, option: 'Online Aadhaar eKYC', approvalDate: '', noDSC: '', externalService: 'KUA Licence date:' ,detailsExternalService:'', extraData: '',},
+    { id: 2, option: 'Online Aadhaar eKYC', approvalDate: '', noDSC: '', externalService: 'KUA License date:' ,detailsExternalService:'', extraData: '',},
     { id: 3, option: 'PAN eKYC', approvalDate: '', noDSC: '', externalService: 'PAN KYC service details:',detailsExternalService:'' , extraData: '',},
     { id: 4, option: 'CA eKYC', approvalDate: '', noDSC: '', externalService: '' ,detailsExternalService:'', extraData: '',},
     { id: 5, option: 'Organisational eKYC', approvalDate: '', noDSC: '', externalService: 'GST Service Details',detailsExternalService:'', extraData: '', },
@@ -291,7 +291,7 @@ useEffect(() => {
       }
 
       // Validation for External Service Details
-      if (item.externalService === "KUA Licence date:" && !item.extraData) {
+      if (item.externalService === "KUA License date:" && !item.extraData) {
         errors[index].extraData = errorMsg.externalService.kuaLicenseDate;
       } else if (item.externalService === "PAN KYC service details:" && !item.extraData) {
         errors[index].extraData = errorMsg.externalService.panKYCServiceDetails;

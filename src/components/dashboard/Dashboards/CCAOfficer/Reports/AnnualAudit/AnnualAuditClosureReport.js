@@ -93,11 +93,11 @@ const AnnualAuditClosureReport = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditClosureReport}>
-                            Download Report
-                        </Button>
-                        <Button variant="contained"  onClick={handleBack}>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
                             Back
+                        </Button>
+                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditClosureReport}>
+                            Download Report
                         </Button></PageActions>
 
         <CustomTable customTitle = "Annual Audits Closure Report" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />

@@ -30,6 +30,9 @@ const changeLoginStatus = (bid) =>{
   })
 }
 
+// Ends the session on the server. publicRequest: a 401 here must not start a token refresh.
+const logout = () => API.post(AUTH_SERVICE+"/logout", null, { publicRequest: true });
+
 const getNewToken = (refreshToken) =>{
   return API.post(AUTH_SERVICE+"/refreshtoken", refreshToken);
 };
@@ -108,4 +111,10 @@ const resendLoginOTP = (username)=>{
 
 
 
-export default {getUserLoginByUsername, getNewToken, resendForgotOTP, createNewLogin, authenticate, validateOTP, changeLoginStatus, forgotPassword, validateForgotOTP, changePassword, resendLoginOTP, validateEmailId};
+const resendStaffCredentials = (staffId, emailId) =>
+  API.post(AUTH_SERVICE+"/resend-cca-staff-credentials", {userId: encrypt(staffId), emailId: encrypt(emailId)});
+
+const resendAuditAgencyCredentials = (auditAgencyId) =>
+  API.post(AUTH_SERVICE+"/resend-audit-agency-credentials", {userId: encrypt(auditAgencyId)});
+
+export default {logout, resendAuditAgencyCredentials, resendStaffCredentials, getUserLoginByUsername, getNewToken, resendForgotOTP, createNewLogin, authenticate, validateOTP, changeLoginStatus, forgotPassword, validateForgotOTP, changePassword, resendLoginOTP, validateEmailId};

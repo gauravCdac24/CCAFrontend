@@ -57,7 +57,7 @@ const AnnualAuditFinalApproval = () => {
         )}
 
         <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 1.5, mt: 3, pt: 2, borderTop: 1, borderColor: "tablecolor.border" }}>
-          <Button type="button" variant="outlined" color="inherit" sx={{ minWidth: 110, borderColor: "tablecolor.border" }} onClick={() => navigate(LIST_PAGE)}>Back</Button>
+          <Button type="button" variant="outlined" color="inherit" sx={{ mr: 'auto', minWidth: 110, borderColor: "tablecolor.border" }} onClick={() => navigate(LIST_PAGE)}>Back</Button>
           <Button
             type="button"
             variant="contained"

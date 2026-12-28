@@ -84,11 +84,11 @@ const CASiteLocations = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadCASiteLocations}>
-                            Download Report
-                        </Button>
-                        <Button variant="contained"  onClick={handleBack}>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
                             Back
+                        </Button>
+                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadCASiteLocations}>
+                            Download Report
                         </Button></PageActions>
 
         <CustomTable customTitle = "Report on CA Site Location(s)" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />

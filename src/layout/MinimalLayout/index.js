@@ -23,7 +23,7 @@ const MinimalLayout = () => {
                     backgroundColor: 'bodycolor.main',
                     backgroundImage: (theme) => theme.palette.bodycolor.text === '#FFFFFF'
                         ? 'none'
-                        : 'linear-gradient(120deg, #F3F9FC, #E4F2FA, #C5E3F4)',
+                        : 'none',
                 }}
             >
                 <Outlet />

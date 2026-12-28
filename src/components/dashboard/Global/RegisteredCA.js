@@ -43,8 +43,8 @@ const RegisteredCA = () => {
         () => [
             { field: 'id', headerName: 'Sl. No.', resizable: false, width: 90 },
             { field: 'licenseName', headerName: 'Licensed CA', resizable: false, width: 350 },
-            { field: 'issueDate', headerName: 'Date of grant of Licence', resizable: false, width: 200 },
-            { field: 'expiryDate', headerName: 'Licence Valid upto', resizable: false, width: 200 }, 
+            { field: 'issueDate', headerName: 'Date of grant of License', resizable: false, width: 200 },
+            { field: 'expiryDate', headerName: 'License Valid upto', resizable: false, width: 200 }, 
         ],
         [registeredCAList] 
     );

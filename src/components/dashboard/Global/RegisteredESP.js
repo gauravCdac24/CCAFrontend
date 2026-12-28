@@ -44,8 +44,8 @@ const RegisteredESP = () => {
         () => [
             { field: 'id', headerName: 'Sl. No.', resizable: false, width: 90 },
             { field: 'licenseeName', headerName: 'Licensed CA', resizable: false, width: 350 },
-            { field: 'licenseIssueDate', headerName: 'Date of grant of Licence', resizable: false, width: 200 },
-            { field: 'licenseExpiryDate', headerName: 'Licence Valid upto', resizable: false, width: 200 }, 
+            { field: 'licenseIssueDate', headerName: 'Date of grant of License', resizable: false, width: 200 },
+            { field: 'licenseExpiryDate', headerName: 'License Valid upto', resizable: false, width: 200 }, 
             { field: 'empanelmentDate', headerName: 'ESP Empanelment Date', resizable: false, width: 200 },
         ],
         [registeredCAList] 

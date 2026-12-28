@@ -495,7 +495,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
   return (
         <Box sx={{ width: '100%' }}>
 
-<Typography variant="h4" >Form for Application for Grant of Licence to be a Certifying Authority</Typography>
+<Typography variant="h4" >Form for Application for Grant of License to be a Certifying Authority</Typography>
 <Box>
   <Typography variant="h4" color="primary.tabletext">
     For Individual
@@ -1275,7 +1275,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
 
       {/* Bank Draft Section */}
       <Typography variant="h6" style={{ marginTop: '10px' }}>
-        19. Whether bank draft/pay order for licence fee enclosed: {bankDraft ? 'Y' : 'N'}
+        19. Whether bank draft/pay order for license fee enclosed: {bankDraft ? 'Y' : 'N'}
       </Typography>
 
       <Grid container spacing={2} sx={{ ml: 1 }}>
@@ -1421,7 +1421,7 @@ const handleDownloads = async (appDocId, documentTitle) => {
             <Grid item xs={12}>
               <Box>
                 <Typography variant="body1">
-                  { "Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or Electronic Signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."}
+                  { "Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or electronic signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."}
                 </Typography>
               </Box>
             </Grid>

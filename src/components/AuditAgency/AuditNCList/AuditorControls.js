@@ -68,6 +68,9 @@ const AuditorControls = () => {
   const [selectedFiles, setSelectedFiles] = useState([]); // Track files per row
   const [locallyApprovedIds, setLocallyApprovedIds] = useState(() => new Set());
   const [rowAuditorRemarks, setRowAuditorRemarks] = useState({});
+  const [auditorFiles, setAuditorFiles] = useState({});
+  // Locked until the server confirms that no auditor has eSigned the report yet
+  const [reportSigned, setReportSigned] = useState(true);
   const [applicantCriteria, setApplicantCriteria] = useState([]);
   const [fileName, setFileName] = useState([]);
   const [applicantActionTaken, setApplicantActionTaken] = useState([]);
@@ -334,6 +337,9 @@ const AuditorControls = () => {
 
 
   const loadAuditEsignStatus = () => {
+    AuditService.getMultiAuditorEsignStatus(ApplicantUserName)
+      .then((response) => setReportSigned(response.data?.reportSigned !== false))
+      .catch(() => setReportSigned(true));
     AuditService.getAuditEsignStatus(ApplicantUserName)
       .then((response) => setAuditEsignStatus(response.data || {}))
       .catch(() =>
@@ -498,6 +504,9 @@ const AuditorControls = () => {
     formData.append("controlId", id);
     formData.append("remarks", remarksToSave);
     formData.append("applicantUserName", radioValue.applicantUserName);
+    if (auditorFiles[parameterKey]) {
+      formData.append("file", auditorFiles[parameterKey]);
+    }
 
     // Call the API
     AuditService.getAuditorRejectedData(formData)
@@ -597,6 +606,9 @@ const AuditorControls = () => {
     formData.append("remarks", remarksToSave);
     formData.append("compliance", validCompliance);
     formData.append("applicantUserName", radioValue.applicantUserName);
+    if (auditorFiles[parameterKey]) {
+      formData.append("file", auditorFiles[parameterKey]);
+    }
 
     setLoading(true);
     AuditService.getAuditorApprovedData(formData)
@@ -920,6 +932,91 @@ const AuditorControls = () => {
   };
 
 
+  const pickAuditorPdf = (event) => {
+    const file = event.target.files?.[0];
+    // Lets the same file be chosen again after an error
+    event.target.value = "";
+    if (!file) {
+      return null;
+    }
+    const isPdf = file.type === "application/pdf" && file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf || file.size > 5 * 1024 * 1024) {
+      showAlert({
+        messageTitle: "Validation Error",
+        messageContent: isPdf ? "File size should not exceed 5 MB." : "Only PDF files are allowed.",
+        confirmText: "Ok",
+      });
+      return null;
+    }
+    return file;
+  };
+
+  const handleAuditorFileChange = (event, parameterKey) => {
+    const file = pickAuditorPdf(event);
+    if (file) {
+      setAuditorFiles((prev) => ({ ...prev, [parameterKey]: file }));
+    }
+  };
+
+  // Approved controls: the document is saved on its own, without reviewing the control again
+  const handleAddAuditorDocument = (event, controlId) => {
+    const file = pickAuditorPdf(event);
+    if (!file) {
+      return;
+    }
+    showAlert({
+      messageTitle: "Confirm",
+      messageContent: `Add "${file.name}" to this approved control? It cannot be changed later.`,
+      confirmText: "Yes",
+      closeText: "No",
+      onConfirm: () => saveAuditorDocument(controlId, file),
+    });
+  };
+
+  const saveAuditorDocument = (controlId, file) => {
+    const formData = new FormData();
+    formData.append("applicantUserName", ApplicantUserName);
+    formData.append("controlId", controlId);
+    formData.append("file", file);
+
+    setLoading(true);
+    AuditService.addAuditorDocument(formData)
+      .then((response) => {
+        showAlert({ messageTitle: "Success", messageContent: response.data, confirmText: "Ok" });
+      })
+      .catch((err) => {
+        showAlert({
+          messageTitle: "Error",
+          messageContent:
+            typeof err.response?.data === "string"
+              ? err.response.data
+              : "Request failed. Please try again later.",
+          confirmText: "Ok",
+        });
+      })
+      .finally(() => {
+        // Shows the saved name, or the lock if the report was eSigned meanwhile
+        loadAuditEsignStatus();
+        getAllAuditControl();
+      });
+  };
+
+  const downloadAuditorFile = async (documentName) => {
+    try {
+      const response = await AuditService.viewAuditorClosureDocument(documentName);
+      const url = window.URL.createObjectURL(new Blob([response.data], { type: "application/pdf" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", documentName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading auditor document:", error);
+    }
+  };
+
   const downloadfiles = async (documentTitle) => {
     try {
       // Fetch the file from the server
@@ -1175,7 +1272,7 @@ const AuditorControls = () => {
                         </IconButton>
                       </Box>
                       <Collapse in={openSubCriteria[`${criteriaIndex}-${subIndex}`]}>
-                        <NCTableContainer columns={12}>
+                        <NCTableContainer columns={13}>
                           <Table>
                             <TableHead>
                               <TableRow sx={{ backgroundColor: "tablecolor.main", color: 'tablecolor.text' }}>
@@ -1214,7 +1311,9 @@ const AuditorControls = () => {
                                 <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>
                                   Auditor Remarks
                                 </TableCell>
-
+                                <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>
+                                  Auditor Document
+                                </TableCell>
 
                                 <TableCell sx={{ border: 0.5, fontWeight: "bold" }}>
                                   Action
@@ -1227,7 +1326,7 @@ const AuditorControls = () => {
                                   <React.Fragment key={`parameter-${paramIndex}`}>
                                     <TableRow>
                                       <TableCell
-                                        colSpan={12}
+                                        colSpan={13}
                                         sx={{
                                           border: 0.5,
                                           fontWeight: "bold",
@@ -1392,6 +1491,51 @@ const AuditorControls = () => {
                                                     style: { padding: "5px", width: "150px" },
                                                   }}
                                                 />
+                                              )}
+                                            </TableCell>
+
+                                            <TableCell sx={{ border: 0.5 }}>
+                                              {alreadyApproved && !actionTakenData?.auditorClosureDocument ? (
+                                                <>
+                                                  <Typography variant="body2">Not uploaded</Typography>
+                                                  {!reportSigned && (
+                                                    <Button
+                                                      component="label"
+                                                      variant="contained"
+                                                      size="small"
+                                                      disabled={ncReviewRejected}
+                                                      sx={{ mt: 1 }}
+                                                    >
+                                                      Add PDF
+                                                      <input
+                                                        type="file"
+                                                        accept="application/pdf"
+                                                        hidden
+                                                        onChange={(e) => handleAddAuditorDocument(e, fullControlId)}
+                                                      />
+                                                    </Button>
+                                                  )}
+                                                </>
+                                              ) : alreadyApproved ? (
+                                                <DownloadButton
+                                                  fileName={actionTakenData.auditorClosureDocument}
+                                                  onClick={() => downloadAuditorFile(actionTakenData.auditorClosureDocument)}
+                                                />
+                                              ) : (
+                                                <>
+                                                  <Button component="label" variant="contained" size="small" disabled={ncReviewRejected}>
+                                                    Upload PDF
+                                                    <input
+                                                      type="file"
+                                                      accept="application/pdf"
+                                                      hidden
+                                                      onChange={(e) => handleAuditorFileChange(e, parameterKey)}
+                                                    />
+                                                  </Button>
+                                                  <Typography variant="body2" sx={{ mt: 1, wordBreak: "break-word" }}>
+                                                    {auditorFiles[parameterKey]?.name || "Optional, up to 5 MB"}
+                                                  </Typography>
+                                                </>
                                               )}
                                             </TableCell>
 

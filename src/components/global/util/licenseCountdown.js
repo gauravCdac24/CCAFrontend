@@ -1,7 +1,7 @@
 /**
- * Remaining licence term as Year:Months:Days HH:MM:SS.
- * A licence is valid for 5 years from the grant date, through the end of the
- * day before that anniversary (the stored "Licence Valid upto" date).
+ * Remaining license term as Year:Months:Days HH:MM:SS.
+ * A license is valid for 5 years from the grant date, through the end of the
+ * day before that anniversary (the stored "License Valid upto" date).
  * The countdown reaches zero at local midnight when that validity ends.
  */
 
@@ -44,7 +44,7 @@ const addMonthsClamped = (date, months) => {
 };
 
 /**
- * Instant the licence stops being valid.
+ * Instant the license stops being valid.
  * Prefers the stored expiry date. Falls back to five years after the issue date.
  */
 export const getLicenseCountdownTarget = (expiryDate, issueDate) => {

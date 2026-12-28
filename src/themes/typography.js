@@ -10,7 +10,7 @@ const Typography = (fontFamily, increment) => {
       fontFamily: fontFamily,
       h1: {
         fontWeight: 600,
-        fontSize: `${34 + increment}px`,
+        fontSize: `${36 + increment}px`,
         lineHeight: 1.5,
         '@media (max-width: 1200px), (max-height: 600px)':{
           fontSize: `${32 + increment}px`,
@@ -26,11 +26,11 @@ const Typography = (fontFamily, increment) => {
         }
       },
       h2: {
-        fontWeight: 600,
-        fontSize: `${32 + increment}px`,
+        fontWeight: 700,
+        fontSize: `${24 + increment}px`,
         lineHeight: 1.51,
         '@media (max-width: 1200px), (max-height: 600px) ':{
-          fontSize: `${28 + increment}px`,
+          fontSize: `${24 + increment}px`,
         },
         '@media (max-width: 900px)':{
           fontSize: `${24 + increment}px`,
@@ -44,13 +44,13 @@ const Typography = (fontFamily, increment) => {
       },
       h3: {
         fontWeight: 600,
-        fontSize: `${28 + increment}px`,
+        fontSize: `${20 + increment}px`,
         lineHeight: 1.52,
         '@media (max-width: 1200px), (max-height: 600px)':{
-          fontSize: `${24 + increment}px`,
+          fontSize: `${20 + increment}px`,
         },
         '@media (max-width: 900px)':{
-          fontSize: `${22 + increment}px`,
+          fontSize: `${20 + increment}px`,
         },
         '@media (max-width: 600px)':{
           fontSize: `${18 + increment}px`,
@@ -60,7 +60,7 @@ const Typography = (fontFamily, increment) => {
         }
       },
       h4: {
-        fontWeight: 600,
+        fontWeight: 700,
         fontSize: `${24 + increment}px`,
         lineHeight: 1.53,
         '@media (max-width: 1200px), (max-height: 600px)':{

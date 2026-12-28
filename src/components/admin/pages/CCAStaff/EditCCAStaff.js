@@ -32,6 +32,7 @@ const errorMsg = {
         format: "Please enter valid middle name."
     },
     lastName:{
+        blank: "Last Name cannot be empty.",
         length: "The length must be between 3 and 45 characters.",
         format: "Please enter valid last name."
     },
@@ -47,7 +48,6 @@ const errorMsg = {
     },
     designation: {
         blank: "Designation cannot be empty.",
-        length: "The length must be between 3 and 50 characters.",
         format: "Please enter valid Designation."
     },
     captchaError: {
@@ -168,8 +168,9 @@ const EditCCAStaff = () => {
             errors.middleName = errorMsg.middleName.format;
         }
 
-        if(!staffFormValues.lastName){}
-        else if (staffFormValues.lastName && (staffFormValues.lastName.length < 3 || staffFormValues.lastName.length > 45)) {
+        if(!staffFormValues.lastName){
+            errors.lastName = errorMsg.lastName.blank;
+        } else if (staffFormValues.lastName.length < 3 || staffFormValues.lastName.length > 45) {
             errors.lastName = errorMsg.lastName.length;
         }else if(!/^[A-Za-z]+$/.test(staffFormValues.lastName)){
             errors.lastName = errorMsg.lastName.format;
@@ -197,8 +198,6 @@ const EditCCAStaff = () => {
 
         if(!staffFormValues.designation){
             errors.designation = errorMsg.designation.blank;
-        } else if (staffFormValues.designation.length < 3 || staffFormValues.designation.length > 30) {
-            errors.designation = errorMsg.designation.length;
         } else if(!/^[A-Za-z ]+$/.test(staffFormValues.designation)){
             errors.designation = errorMsg.designation.format;
         }
@@ -363,7 +362,7 @@ const EditCCAStaff = () => {
                                 
                                 <Grid item xs={12} sm>
                                     <InputLabel shrink={false} htmlFor={"lastName"}>
-                                        <Typography variant='body1'>Last Name</Typography>
+                                        <Typography variant='body1'>Last Name<span className="req-asterisk">*</span></Typography>
                                     </InputLabel>
                                     <TextField
                                         id="lastName"

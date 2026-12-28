@@ -89,12 +89,12 @@ const RegisteredCA = () => {
                 </Box>
             )
         },
-        { field: 'issueDate', headerName: 'Date of grant of Licence', resizable: false, width: 200 },
-        { field: 'expiryDate', headerName: 'Licence Valid upto', resizable: false, width: 200 },
+        { field: 'issueDate', headerName: 'Date of grant of License', resizable: false, width: 200 },
+        { field: 'expiryDate', headerName: 'License Valid upto', resizable: false, width: 200 },
         {
             field: 'daysLeft',
             headerName: 'Days Left',
-            description: 'Year:Months:Days HH:MM:SS remaining in the 5-year licence term',
+            description: 'Year:Months:Days HH:MM:SS remaining in the 5-year license term',
             resizable: false,
             width: 220,
             renderCell: (params) => (

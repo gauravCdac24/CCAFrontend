@@ -8,6 +8,7 @@ import { formatMenuDisplayLabel } from '../Util/menuLabelUtils';
 import { useDispatch } from 'react-redux';
 import { clearCredentials } from '../../../store/Auth/Reducer';
 import showAlert from '../../../components/global/common/MessageBox/AlertService';
+import AuthService from '../../../service/AuthService/AuthService';
 import { useSelector } from 'react-redux';
 import SubMenuMasterService from '../../../service/AdminService/SubMenuMasterService';
 import LoaderProgress from '../../../components/global/common/LoaderProgress';
@@ -29,7 +30,8 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
                 SubMenuMasterService.getSidebarByRole(roleName)
                 .then((response)=>{
                     setIsLoading(false);
-                    setMenuItems(response.data);
+                    // Anything but a list (an error page, an empty body) would crash the whole layout
+                    setMenuItems(Array.isArray(response.data) ? response.data : []);
                 })
                 .catch ((err) =>{
                     setIsLoading(false);
@@ -90,8 +92,11 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
             confirmText: 'Yes',
             closeText: 'No',
             onConfirm: () => {
-                dispatch(clearCredentials())
-                navigate("/login",{ replace: true });
+                // The local session is cleared even if the server cannot be reached
+                AuthService.logout().catch(() => {}).finally(() => {
+                    dispatch(clearCredentials())
+                    navigate("/login",{ replace: true });
+                });
             }
         })
         
@@ -108,7 +113,9 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
       };
 
 
-    const highlight = (theme) => alpha(theme.palette.sidebar.text, 0.15);
+    const highlight = (theme) => alpha(theme.palette.sidebar.text, 0.12);
+    // Current page: crimson marker on the left, as in the MeitY menu
+    const activeBar = { boxShadow: 'inset 4px 0 0 #a11d33', backgroundColor: (theme) => alpha(theme.palette.sidebar.text, 0.16), fontWeight: 700 };
 
     const drawer = (
         <List component="nav" aria-label="Sections" sx={{ py: 1 }}>
@@ -127,14 +134,14 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
                                     minHeight: 42,
                                     px: 1.75,
                                     py: 0.75,
-                                    ...(active && { backgroundColor: highlight }),
+                                    ...(active && activeBar),
                                     '&:hover, &.Mui-focusVisible': { backgroundColor: highlight },
                                 }}
                             >
                                 <ListItemIcon sx={{ color: 'inherit', minWidth: 32, '& svg': { fontSize: '20px' } }}>
                                     <DynamicIcon iconName={item.menuIcon} />
                                 </ListItemIcon>
-                                <ListItemText disableTypography primary={formatMenuDisplayLabel(item.menuName)} sx={{ fontSize: '14px', lineHeight: 1.35, overflowWrap: 'anywhere' }} />
+                                <ListItemText disableTypography primary={formatMenuDisplayLabel(item.menuName)} sx={{ fontSize: '15px', fontWeight: active ? 700 : 500, lineHeight: 1.4, overflowWrap: 'anywhere' }} />
                                 {hasChildren && (expanded ? <ExpandMore sx={{ fontSize: '20px' }} /> : <ChevronRight sx={{ fontSize: '20px' }} />)}
                             </ListItemButton>
                         </ListItem>
@@ -145,7 +152,7 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
                                         const childActive = isChildPathMatching(child);
                                         return (
                                             <ListItem key={index} disablePadding sx={{ gap: 1.25, py: 0.25 }}>
-                                                <Lens aria-hidden sx={{ fontSize: '6px', flexShrink: 0 }} />
+                                                <Lens aria-hidden sx={{ fontSize: '6px', flexShrink: 0, color: '#f3c9cf' }} />
                                                 <ListItemButton
                                                     aria-current={childActive ? 'page' : undefined}
                                                     onClick={() => handleNavigation(getChildPath(child))}
@@ -154,14 +161,14 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
                                                         px: 1,
                                                         py: 0.5,
                                                         borderRadius: '4px',
-                                                        ...(childActive && { backgroundColor: highlight }),
+                                                        ...(childActive && activeBar),
                                                         '&:hover, &.Mui-focusVisible': { backgroundColor: highlight },
                                                     }}
                                                 >
                                                     <ListItemText
                                                         disableTypography
                                                         primary={formatMenuDisplayLabel(child.subMenuName)}
-                                                        sx={{ my: 0.25, fontSize: '14px', lineHeight: 1.35, fontWeight: childActive ? 700 : 400, overflowWrap: 'anywhere' }}
+                                                        sx={{ my: 0.25, fontSize: '14px', lineHeight: 1.4, fontWeight: childActive ? 700 : 400, overflowWrap: 'anywhere' }}
                                                     />
                                                 </ListItemButton>
                                             </ListItem>
@@ -176,7 +183,7 @@ const Sidebar = ({ desktopOpen, mobileOpen, handleMobileClose }) => {
         </List>
     );
 
-    const surface = { width: drawerWidth, backgroundColor: 'sidebar.main', color: 'sidebar.text' };
+    const surface = { width: drawerWidth, backgroundColor: 'sidebar.main', color: 'sidebar.text', borderRight: '1px solid rgba(255,255,255,0.08)' };
 
     return (
         <>

@@ -6,7 +6,7 @@ import {
     getLicenseCountdownTarget,
 } from "../../../global/util/licenseCountdown";
 
-const LicenceTimeLeft = ({ expiryDate, issueDate }) => {
+const LicenseTimeLeft = ({ expiryDate, issueDate }) => {
     const target = useMemo(
         () => getLicenseCountdownTarget(expiryDate, issueDate)?.getTime() ?? null,
         [expiryDate, issueDate]
@@ -58,4 +58,4 @@ const LicenceTimeLeft = ({ expiryDate, issueDate }) => {
     );
 };
 
-export default LicenceTimeLeft;
+export default LicenseTimeLeft;

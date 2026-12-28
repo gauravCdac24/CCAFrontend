@@ -271,9 +271,9 @@ const LicenseeDashboard = () =>{
         <IssuanceDashboard
             id="licensee"
             cards={[
-                { label: 'Total ASP', value: infoList?.totalASP || 0, since: periods.asp, icon: RegisteredUserIcon, bgColor: 'statcard.color1', chartColor: '#16804B', onClick: navigateToASP },
-                { label: 'Total DSCs Issued', series: 'DSC Issued', value: infoList?.totalDSCIssued || 0, since: periods.dsc, icon: DSCIssuedIcon, bgColor: 'statcard.color3', chartColor: '#7C3AED', onClick: navigateToDSCIssued },
-                { label: 'Total eSign Issued', series: 'eSign Issued', value: infoList?.totaleSignIssued || 0, since: periods.esign, icon: EsignIssuedIcon, bgColor: 'statcard.color4', chartColor: '#2563EB', onClick: navigateToeSignIssued },
+                { label: 'Total ASP', value: infoList?.totalASP || 0, since: periods.asp, icon: RegisteredUserIcon, bgColor: 'statcard.color1', chartColor: '#5c0f1d', onClick: navigateToASP },
+                { label: 'Total DSCs Issued', series: 'DSC Issued', value: infoList?.totalDSCIssued || 0, since: periods.dsc, icon: DSCIssuedIcon, bgColor: 'statcard.color3', chartColor: '#a11d33', onClick: navigateToDSCIssued },
+                { label: 'Total eSign Issued', series: 'eSign Issued', value: infoList?.totaleSignIssued || 0, since: periods.esign, icon: EsignIssuedIcon, bgColor: 'statcard.color4', chartColor: '#a39595', onClick: navigateToeSignIssued },
             ]}
             filters={[
                 { name: 'Year', items: yearList, onChange: setSelectedYear },

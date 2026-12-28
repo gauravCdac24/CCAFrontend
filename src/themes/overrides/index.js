@@ -15,6 +15,7 @@ import MuiButton from './MuiButton';
 import MuiGrid from './MuiGrid';
 import MuiTabs from './MuiTabs';
 import MuiTableCell from './MuiTableCell';
+import MeityComponents from './MeityComponents';
 
 const ComponentsOverrides = (theme) => {
     return merge(
@@ -30,7 +31,8 @@ const ComponentsOverrides = (theme) => {
         MuiButton(theme),
         MuiTableCell(theme),
         MuiGrid(theme),
-        MuiTabs(theme)
+        MuiTabs(theme),
+        MeityComponents(theme)
     );
 }
 

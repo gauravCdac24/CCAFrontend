@@ -25,7 +25,7 @@ const Accessibility = () =>{
   const drawerWidth = 220;
   const isDarkMode = useSelector((state) => state.colorMode.isDarkMode);
 
-  const themeColors=["#092E62",
+  const themeColors=["#a11d33", "#092E62",
                 "#BD0F10", 
                 "#27AE60", 
                 "#3498DB", 
@@ -40,7 +40,7 @@ const Accessibility = () =>{
                 "#FF1493"];
 
   const footerColors=[
-                "#092E62",
+                "#150202", "#092E62",
                 "#8B4513",
                 "#756464", 
                 "#FFFACD", 
@@ -55,7 +55,7 @@ const Accessibility = () =>{
                 "#373B45"];
   
   const appbarColors=[
-                "#092E62",
+                "#FFFFFF", "#092E62",
                 "#BD0F10",
                 "#FF7F7F",
                 "#756464",

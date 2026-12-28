@@ -11,7 +11,7 @@ import DashboardInfoCard from './DashboardInfoCard';
 import WelcomeBanner from './WelcomeBanner';
 
 // One colour per series in every chart
-const SERIES_COLORS = ['#7C3AED', '#2563EB'];
+const SERIES_COLORS = ['#a11d33', '#a39595'];
 
 export const chartGrid = { display: 'grid', gap: 2, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' } };
 
@@ -116,8 +116,8 @@ const IssuanceDashboard = ({ id, cards, filters, graphData, ekycModes = [], show
                                     <TableHead>
                                         <TableRow sx={headRow}>
                                             <TableCell sx={{ ...headCell, width: '70px' }}>Sl. No.</TableCell>
-                                            <TableCell sx={headCell}>Date of grant of Licence</TableCell>
-                                            <TableCell sx={headCell}>Licence Valid upto</TableCell>
+                                            <TableCell sx={headCell}>Date of grant of License</TableCell>
+                                            <TableCell sx={headCell}>License Valid upto</TableCell>
                                             <TableCell sx={headCell}>License Number</TableCell>
                                         </TableRow>
                                     </TableHead>

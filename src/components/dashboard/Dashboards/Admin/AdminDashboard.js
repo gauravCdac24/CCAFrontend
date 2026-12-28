@@ -264,10 +264,10 @@ const AdminDashboard = () =>{
         <IssuanceDashboard
             id="admin"
             cards={[
-                { label: 'Registered CA', value: infoList?.totalCA || 0, since: periods.ca, icon: RegisteredUserIcon, bgColor: 'statcard.color1', chartColor: '#16804B', onClick: navigateToRegisteredCA },
-                { label: 'Registered ESP', value: infoList?.totalESP || 0, since: periods.esp, icon: VerifiedUserIcon, bgColor: 'statcard.color2', chartColor: '#B65B15', onClick: navigateToRegisteredESP },
-                { label: 'Total DSCs Issued', series: 'DSC Issued', value: infoList?.totalDSCIssued || 0, since: periods.dsc, icon: DSCIssuedIcon, bgColor: 'statcard.color3', chartColor: '#7C3AED', onClick: navigateToDSCIssued },
-                { label: 'Total eSign Issued', series: 'eSign Issued', value: infoList?.totaleSignIssued || 0, since: periods.esign, icon: EsignIssuedIcon, bgColor: 'statcard.color4', chartColor: '#2563EB', onClick: navigateToeSignIssued },
+                { label: 'Registered CA', value: infoList?.totalCA || 0, since: periods.ca, icon: RegisteredUserIcon, bgColor: 'statcard.color1', chartColor: '#5c0f1d', onClick: navigateToRegisteredCA },
+                { label: 'Registered ESP', value: infoList?.totalESP || 0, since: periods.esp, icon: VerifiedUserIcon, bgColor: 'statcard.color2', chartColor: '#c98791', onClick: navigateToRegisteredESP },
+                { label: 'Total DSCs Issued', series: 'DSC Issued', value: infoList?.totalDSCIssued || 0, since: periods.dsc, icon: DSCIssuedIcon, bgColor: 'statcard.color3', chartColor: '#a11d33', onClick: navigateToDSCIssued },
+                { label: 'Total eSign Issued', series: 'eSign Issued', value: infoList?.totaleSignIssued || 0, since: periods.esign, icon: EsignIssuedIcon, bgColor: 'statcard.color4', chartColor: '#a39595', onClick: navigateToeSignIssued },
             ]}
             filters={[
                 { name: 'Year', items: yearList, onChange: setSelectedYear },

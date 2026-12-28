@@ -1,13 +1,12 @@
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 import Link from '@mui/material/Link';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Captcha from '../util/Captcha';
 import {  IconButton, Typography } from '@mui/material';
-import { useState, } from 'react';
-import {VisibilityOff, Visibility, Person, Security, Verified, Draw, AssignmentTurnedIn, ArrowForward} from '@mui/icons-material';
+import { useEffect, useState } from 'react';
+import {VisibilityOff, Visibility, Person} from '@mui/icons-material';
 import InputAdornment from '@mui/material/InputAdornment';
 import CustomSnackBar from '../util/CustomSanckBar';
 import OTP from '../util/OTP';
@@ -16,14 +15,10 @@ import {decrypt} from "../util/EncryptDecrypt" ;
 import LoaderProgress from '../common/LoaderProgress';
 import validatePattern from '../util/ValidatePattern';
 import RequiredLabel from '../util/RequiredLabel';
-import WavingFlag from '../common/WavingFlag';
-
-const features = [
-    { icon: Security, title: 'Secure CA Licensing', text: 'Apply and track your application online' },
-    { icon: Verified, title: 'Manage DSCs', text: 'Submit monthly DSC and eSign data' },
-    { icon: Draw, title: 'eSign / ESP Services', text: 'Apply to become an eSign Service Provider' },
-    { icon: AssignmentTurnedIn, title: 'Audit & Compliance', text: 'Complete audits and close NCs online' },
-];
+import PageBanner from '../common/PageBanner';
+import HeroCarousel from './home/HeroCarousel';
+import { AboutCCA, KeyServices, LicenseSteps, Remarks } from './home/HomeSections';
+import { pagePx } from '../../../themes/meity';
 
 const errorMsg = {
     captchaError: {
@@ -57,6 +52,14 @@ const Login = () =>{
     const [isLoading, setLoading] = useState(false);
 
 
+
+    // Links such as /login#login: scroll once the sections have been drawn
+    useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (!id) return undefined;
+        const timer = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 150);
+        return () => clearTimeout(timer);
+    }, []);
 
     //Show & Hide Password
     const [showPassword, setShowPassowrd] = useState(false);
@@ -165,82 +168,56 @@ const Login = () =>{
 
     <LoaderProgress open={isLoading} />
 
-    <WavingFlag />
+    <PageBanner
+        title="Licensing of Certifying Authorities and Dashboard for DSCs"
+        intro="Online Portal for Certifying Authority Licenses."
+        titleColor="#a11d33"
+    />
 
+    <HeroCarousel />
+
+    <Remarks />
 
         <Box
             sx={{
-                position: 'relative',
-                overflow: 'hidden',
-                minHeight: '100%',
                 display: 'grid',
                 gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(340px, 430px)' },
-                alignItems: 'center',
-                gap: { xs: 4, md: 6, lg: 12 },
-                maxWidth: 1440,
-                mx: 'auto',
-                px: { xs: 2, sm: 4, lg: 6 },
-                py: { xs: 3, sm: 5 },
+                alignItems: 'start',
+                gap: { xs: 4, md: 5, lg: 6 },
+                px: pagePx,
+                py: { xs: 4, md: 6 },
+                backgroundColor: 'formcolor.main',
             }}
         >
-
-            <Box
-                sx={{
-                    order: { xs: 2, md: 1 },
-                    minWidth: 0,
-                    p: { xs: 2.5, sm: 4 },
-                    borderRadius: '18px',
-                    boxShadow: '0 8px 30px rgba(0, 53, 110, 0.10)',
-                    // Mostly opaque, so the text stays readable while the flag moves behind it.
-                    backgroundColor: (theme) => alpha(theme.palette.formcolor.main, 0.78),
-                    color: 'formcolor.text',
-                }}
-            >
-                <Typography component="h1" sx={{ fontSize: { xs: '24px !important', sm: '32px !important' }, fontWeight: 700, lineHeight: 1.25, textWrap: 'balance', color: 'tracker.link' }}>
-                    Online Portal for Certifying Authority Licenses
-                </Typography>
-                <Box aria-hidden sx={{ width: 110, height: 4, my: 2, background: 'linear-gradient(to right, #FF9933 33%, #FFFFFF 33% 66%, #138808 66%)' }} />
-                <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 1.5 }}>
-                    This portal enables individuals and organizations to apply online for a license to operate as a Certifying Authority (CA). Licenses are granted by the Controller of Certifying Authorities (CCA) under the Information Technology Act, 2000, and only a licensed CA may issue Digital Signature Certificates (DSCs).
-                </Typography>
-                <Typography variant="body1" sx={{ lineHeight: 1.7, mb: 3 }}>
-                    Applicants can complete the application form, upload the required supporting documents and receive updates at each stage of the process by email, SMS and on their dashboard.
-                </Typography>
-                <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' } }}>
-                    {features.map(({ icon: Icon, title, text }) => (
-                        <Box component="li" key={title} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5, border: 1, borderColor: 'tablecolor.border', borderRadius: '12px', backgroundColor: 'formcolor.main' }}>
-                            <Box aria-hidden sx={{ flexShrink: 0, display: 'grid', placeContent: 'center', width: 44, height: 44, borderRadius: '10px', backgroundColor: 'primary.main', color: 'primary.text' }}>
-                                <Icon />
-                            </Box>
-                            <Box sx={{ minWidth: 0 }}>
-                                <Box sx={{ fontWeight: 700, color: 'tracker.link' }}>{title}</Box>
-                                <Box sx={{ fontSize: '13px', lineHeight: 1.4 }}>{text}</Box>
-                            </Box>
-                        </Box>
-                    ))}
-                </Box>
-                <Button variant="contained" href="/guides/becoming-ca" endIcon={<ArrowForward />} sx={{ mt: 3 }}>
-                    See how to apply
-                </Button>
+            <Box sx={{ order: { xs: 2, md: 1 }, minWidth: 0 }}>
+                <KeyServices />
             </Box>
 
             <Paper
                 elevation={0}
+                id="login"
+                component="section"
+                aria-label="Login"
                 sx={{
+                    scrollMarginTop: '16px',
+                    border: 1,
+                    borderColor: 'tablecolor.border',
+                    borderTop: '4px solid',
+                    borderTopColor: 'primary.main',
                     order: { xs: 1, md: 2 },
                     width: '100%',
                     maxWidth: 430,
                     mx: 'auto',
                     px: { xs: 2, sm: 3.5 },
                     py: 3,
-                    borderRadius: '18px',
-                    boxShadow: '0 8px 30px rgba(0, 53, 110, 0.15)',
+                    borderRadius: '8px',
+                    boxShadow: '0 6px 24px rgba(21, 2, 2, 0.08)',
                     backgroundColor: 'formcolor.main',
                     color: 'formcolor.text',
                 }}
             >
-                    <Typography component="h2" variant="h6" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, px: 2, py: 0.75, borderRadius: '25px', backgroundColor: 'primary.main', color: 'primary.text' }}>
-                        <Person fontSize="small" aria-hidden /> Login
+                    <Typography component="h2" variant="inherit" sx={{ display: "flex", alignItems: "center", gap: 1, fontSize: "24px", fontWeight: 700 }}>
+                        <Person aria-hidden sx={{ color: 'primary.main' }} /> Login
                     </Typography>
 
                     <Box component="form"  noValidate sx={{ mt: 2 }} onSubmit={handleFormSubmit}>
@@ -326,6 +303,9 @@ const Login = () =>{
                     </Box>
             </Paper>
         </Box>
+
+    <AboutCCA />
+    <LicenseSteps />
 
     <OTP userName={loginFormValues.username} open={openOTP} handleClose={()=>setOpenOTP(false)} />
 

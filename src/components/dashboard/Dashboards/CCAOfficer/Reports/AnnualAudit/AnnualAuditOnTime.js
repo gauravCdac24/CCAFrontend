@@ -87,11 +87,11 @@ const AnnualAuditOnTime = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditInitiatedOnTime}>
-                            Download Report
-                        </Button>
-                        <Button variant="contained"  onClick={handleBack}>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
                             Back
+                        </Button>
+                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditInitiatedOnTime}>
+                            Download Report
                         </Button></PageActions>
 
         <CustomTable customTitle = "Report on Annual Audits Initiated on Time" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />

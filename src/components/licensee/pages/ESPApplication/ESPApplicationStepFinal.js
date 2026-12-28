@@ -11,7 +11,7 @@ import { decrypt } from "../../../global/util/EncryptDecrypt";
 
 
 const undertakingText = `
-Whoever makes any misrepresentation to, or suppresses any material fact from, the Controller or the Certifying Authority for obtaining any licence or Digital Signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both.
+Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or electronic signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both.
 `;
 
 const ESPApplicationStepFinal = ({handleBack}) => {
@@ -105,8 +105,8 @@ const ESPApplicationStepFinal = ({handleBack}) => {
           </Box>
         </Section>
 
-        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          <Button type="button" variant="contained" onClick={handleBack}>Back</Button>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+          <Button type="button" variant="contained" onClick={handleBack} sx={{ mr: 'auto' }}>Back</Button>
           <Button type="button" variant="contained" onClick={previewApplication}>Preview</Button>
           <Button type="submit" variant="contained" color="primary" disabled={!isChecked}>Submit Application</Button>
         </Box>

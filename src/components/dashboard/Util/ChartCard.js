@@ -14,7 +14,7 @@ const ChartCard = ({ title, scroll = false, children }) => (
             color: 'formcolor.text',
         }}
     >
-        <Typography component="h2" variant="subtitle1" sx={{ mb: 1.5 }}>{title}</Typography>
+        <Typography component="h2" sx={{ mb: 1.5, pb: 1, fontSize: '20px', fontWeight: 600, lineHeight: 1.3, borderBottom: 1, borderColor: 'tablecolor.border' }}>{title}</Typography>
         <Box sx={scroll ? { maxHeight: 460, overflowY: 'auto' } : undefined}>{children}</Box>
     </Box>
 );

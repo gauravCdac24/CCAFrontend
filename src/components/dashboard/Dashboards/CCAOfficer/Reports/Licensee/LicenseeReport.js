@@ -90,11 +90,11 @@ const LicenseeReport = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadLicensingReport}>
-                            Download Report
-                        </Button>
-                        <Button variant="contained"  onClick={handleBack}>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
                             Back
+                        </Button>
+                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadLicensingReport}>
+                            Download Report
                         </Button></PageActions>
 
         <CustomTable customTitle = "Licensing Report of CAs and ESPs from beginning" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />

@@ -89,11 +89,11 @@ const AnnualAuditDelayed = () => {
     return(
         <>
             <LoaderProgress open={isLoading} />
-            <PageActions><Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditDelayed}>
-                            Download Report
-                        </Button>
-                        <Button variant="contained"  onClick={handleBack}>
+            <PageActions><Button variant="contained"  onClick={handleBack}>
                             Back
+                        </Button>
+                        <Button variant="contained"  sx={{mr: 2}} onClick={downloadAnnualAuditDelayed}>
+                            Download Report
                         </Button></PageActions>
 
         <CustomTable customTitle = "Report on Annual Audits Delayed" columns={columns} rows={data}  hideColumnsForExport={['']} pageSizeOptions={[10, 25, 50, 100]} />

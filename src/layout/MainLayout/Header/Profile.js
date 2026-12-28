@@ -14,11 +14,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { clearCredentials,setCredentials } from '../../../store/Auth/Reducer';
 import showAlert from '../../../components/global/common/MessageBox/AlertService';
 import RoleMasterService from '../../../service/AdminService/RoleMasterService';
-import ProfileDetails from './ProfileDetails';
+import ProfileDetails, { DEFAULT_PROFILE_IMAGE } from './ProfileDetails';
+import ProfileService from '../../../service/AuthService/ProfileService';
 import ChangePassword from './ChangePassword';
+import AuthService from '../../../service/AuthService/AuthService';
 import NotificationService from '../../../service/NotificationService/NotificationService';
 import store from '../../../store';
 import {
+  buildFullName,
   isSalutationOnly,
   resolveApplicantDisplayName,
   resolveProfileDetails,
@@ -37,6 +40,26 @@ const Profile = ({anchorElUser, setAnchorElUser, setNotificationList, setUnread}
   const ref = useRef();
   const [displayName, setDisplayName] = useState(authSelector.name || '');
   const [nameToPersist, setNameToPersist] = useState(null);
+  const [imageUrl, setImageUrl] = useState(null);
+
+  useEffect(() => {
+    if (!authSelector.username) {
+      return undefined;
+    }
+    let active = true;
+    ProfileService.getImage()
+      .then((image) => active && setImageUrl(image))
+      .catch(() => {}); // the default picture is shown
+    return () => { active = false; };
+  }, [authSelector.username]);
+
+  const handleProfileChange = (profile) => {
+    // Read from the store: the token may have been refreshed since the popup was opened.
+    dispatch(setCredentials({
+      ...store.getState().jwtAuthentication,
+      name: buildFullName(profile),
+    }));
+  };
 
   useEffect(() => {
     const storedName = trimPart(authSelector.name);
@@ -129,8 +152,17 @@ const Profile = ({anchorElUser, setAnchorElUser, setNotificationList, setUnread}
 
       showAlert({
         messageTitle: 'Profile',
-        messageContent: <ProfileDetails profileObj={profileObj} />,
-        confirmText: 'Ok',
+        messageContent: (
+          <ProfileDetails
+            profileObj={profileObj}
+            roleName={authSelector.roleName}
+            canEdit={currentRole === 'ROLE_ADMIN'}
+            imageUrl={imageUrl}
+            onImageChange={setImageUrl}
+            onProfileChange={handleProfileChange}
+          />
+        ),
+        showFooter: false,
         enableHeaderCloseBtn: true,
       });
     } catch {
@@ -166,9 +198,12 @@ const Profile = ({anchorElUser, setAnchorElUser, setNotificationList, setUnread}
         confirmText: 'Yes',
         closeText: 'No',
         onConfirm: () => {
-            dispatch(clearCredentials())
-            localStorage.removeItem("timers");
-            navigate("/login",{ replace: true });
+            // The local session is cleared even if the server cannot be reached
+            AuthService.logout().catch(() => {}).finally(() => {
+                dispatch(clearCredentials())
+                localStorage.removeItem("timers");
+                navigate("/login",{ replace: true });
+            });
         }
     })
     
@@ -273,7 +308,7 @@ const settings = [
           aria-haspopup="true"
           aria-expanded={anchorElUser.profileAnchor ? 'true' : undefined}
         >
-          <Avatar alt="Profile" src="/images/profile.png" />
+          <Avatar alt="Profile" src={imageUrl || DEFAULT_PROFILE_IMAGE} />
         </IconButton>
       </Tooltip>
 

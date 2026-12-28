@@ -50,7 +50,6 @@ const errorMsg = {
     },
     designation: {
         blank: "Designation cannot be empty.",
-        length: "The length must be between 3 and 50 characters.",
         format: "Please enter valid Designation."
     },
     captchaError: {
@@ -261,8 +260,6 @@ const AddRole = () => {
 
         if(!staffFormValues.designation){
             errors.designation = errorMsg.designation.blank;
-        } else if (staffFormValues.designation.length < 3 || staffFormValues.designation.length > 30) {
-            errors.designation = errorMsg.designation.length;
         } else if(!/^[A-Za-z ]+$/.test(staffFormValues.designation)){
             errors.designation = errorMsg.designation.format;
         }

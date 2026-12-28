@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {Box, Link } from '@mui/material';
 import CCAStaffService from '../../../../service/AdminService/CCAStaffService';
+import RoleMasterService from '../../../../service/AdminService/RoleMasterService';
 import showAlert from '../../../global/common/MessageBox/AlertService';
 import dateFormatter from '../../../global/util/DateFormatter';
 import CustomTable from '../../../global/util/CustomTable';
@@ -12,10 +13,33 @@ import ActionButton from '../../../global/common/ActionButton';
 
 const ViewCCAStaff = () => {
     const [allCCAStaffList, setAllCCAStaffList] = useState([]);
+    // staffId -> whether any role is assigned; a missing entry means not loaded.
+    const [hasRoleByStaffId, setHasRoleByStaffId] = useState({});
     const [isLoading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const routeRootPath = useSelector((state) => state.jwtAuthentication.rolePath);
+
+    const loadAssignedRoles = async (staffList) => {
+        const results = await Promise.allSettled(
+            staffList.map((staff) => RoleMasterService.getDetailsByUserid(staff.staffId))
+        );
+        const hasRole = {};
+        results.forEach((result, index) => {
+            if (result.status === 'fulfilled' && Array.isArray(result.value.data)) {
+                hasRole[staffList[index].staffId] = result.value.data.length > 0;
+            }
+        });
+        setHasRoleByStaffId(hasRole);
+
+        if (Object.keys(hasRole).length < staffList.length) {
+            showAlert({
+                messageTitle: 'Error',
+                messageContent: 'Role details could not be loaded for some employees. Please try again later.',
+                confirmText: 'OK',
+            });
+        }
+    };
 
     const getAllCCAStaff = () => {
         setLoading(true);
@@ -31,6 +55,7 @@ const ViewCCAStaff = () => {
                     return obj;
                 });
                 setAllCCAStaffList(list);
+                loadAssignedRoles(list);
             })
             .catch((err) => {
                 showAlert({
@@ -53,7 +78,7 @@ const ViewCCAStaff = () => {
         if (ccaStaff) {
             showAlert({
                 messageTitle: 'View Registered Employee',
-                messageContent: <ViewCCAStaffDetails ccaStaffObj={ccaStaff} />,
+                messageContent: <ViewCCAStaffDetails ccaStaffObj={ccaStaff} hasLogin={hasRoleByStaffId[ccaStaff.staffId] === true} />,
                 confirmText: 'Ok',
                 enableHeaderCloseBtn: true,
                 disableOutsideKeyDown: true,
@@ -85,6 +110,11 @@ const ViewCCAStaff = () => {
         }
     };
 
+    const openRolePage = (staffId, page) => {
+        const encryptedId = encodeURIComponent(encrypt(staffId));
+        navigate(`${routeRootPath}/addrole/${page}/${encryptedId}`);
+    };
+
     const columns = useMemo(
         () => [
             { field: 'id', headerName: 'Sl. No.', resizable: false, width: 100 },
@@ -104,7 +134,7 @@ const ViewCCAStaff = () => {
                 headerName: 'Action',
                 resizable: false,
                 flex: 1,
-                minWidth: 100,
+                minWidth: 200,
                 sortable: false,
                 renderCell: (params) => (
                     <>
@@ -118,11 +148,23 @@ const ViewCCAStaff = () => {
                             color="info"
                             onClick={() => editCCAStaff(params.id)}
                         />
+                        {hasRoleByStaffId[params.row.staffId] === false && (
+                            <ActionButton
+                                label="Assign Role"
+                                onClick={() => openRolePage(params.row.staffId, 'addassignedrole')}
+                            />
+                        )}
+                        {hasRoleByStaffId[params.row.staffId] === true && (
+                            <ActionButton
+                                label="Edit Role"
+                                onClick={() => openRolePage(params.row.staffId, 'editassignedrole')}
+                            />
+                        )}
                     </>
                 ),
             },
         ],
-        [allCCAStaffList] 
+        [allCCAStaffList, hasRoleByStaffId]
     );
 
     return (

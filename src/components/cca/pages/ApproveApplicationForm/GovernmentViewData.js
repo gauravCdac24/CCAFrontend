@@ -1083,7 +1083,7 @@ const GovernmentViewData = (props) => {
 
               {/* Bank Draft Section */}
               <Typography variant="h6" style={{ marginTop: "10px" }}>
-                30. Whether bank draft/pay order for licence fee enclosed:{" "}
+                30. Whether bank draft/pay order for license fee enclosed:{" "}
                 {bankDraft ? "Y" : "N"}
               </Typography>
 
@@ -1437,7 +1437,7 @@ const GovernmentViewData = (props) => {
                     sx={{ lineHeight: 1.5, letterSpacing: "0.5px" }}
                   >
                     {
-                      "1. Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or Electronic Signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."
+                      "1. Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or electronic signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."
                     }
                   </Typography>
                 </Box>
@@ -2035,7 +2035,7 @@ const GovernmentViewData = (props) => {
 
                       {/* Bank Draft Section */}
                       <Typography variant="h6" style={{ marginTop: "10px" }}>
-                        30. Whether bank draft/pay order for licence fee
+                        30. Whether bank draft/pay order for license fee
                         enclosed: {bankDraft ? "Y" : "N"}
                       </Typography>
 
@@ -2461,7 +2461,7 @@ const GovernmentViewData = (props) => {
                             sx={{ lineHeight: 1.5, letterSpacing: "0.5px" }}
                           >
                             {
-                              "1. Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or Electronic Signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."
+                              "1. Whoever makes any misrepresentation to, or suppresses any material fact from the Controller or the Certifying Authority for obtaining any licence or electronic signature Certificate, as the case may be, shall be punished with imprisonment for a term which may extend to two years, or with fine which may extend to one lakh rupees, or with both."
                             }
                           </Typography>
                         </Box>

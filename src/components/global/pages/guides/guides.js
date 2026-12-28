@@ -5,6 +5,10 @@ import {
 } from '@mui/icons-material';
 
 export const intentGuide = {
+    path: '/guides/intent-registration',
+    tab: 'Validate Intent and Register on CCALMS Portal',
+    heroIcon: HowToReg,
+    start: ['Start Intent Registration', '/intentregistration'],
     crumb: 'Intent Registration',
     title: 'Guide for Intent Validation and Registration on CCALMS Portal',
     intro: 'Steps to validate Intent and Register at CCALMS Portal.',
@@ -21,6 +25,10 @@ export const intentGuide = {
 };
 
 export const becomingCAGuide = {
+    path: '/guides/becoming-ca',
+    tab: 'Apply for CA',
+    heroIcon: WorkspacePremium,
+    start: ['Login to the portal', '/login#login'],
     crumb: 'Becoming a CA',
     title: 'Guide for Becoming a Certifying Authority (CA)',
     intro: "Steps for submitting online application and issuance of CA's Certificate.",
@@ -71,6 +79,10 @@ export const becomingCAGuide = {
 };
 
 export const esignGuide = {
+    path: '/guides/esign-service-provider',
+    tab: 'Apply for eSign Service Provider',
+    heroIcon: Draw,
+    start: ['Login to the portal', '/login#login'],
     crumb: 'eSign Application',
     title: 'Guide for eSign Service Provider Application',
     intro: 'After becoming a licensed CA, the Licensee may apply to become an eSign Service Provider (ESP).',
@@ -87,6 +99,10 @@ export const esignGuide = {
 };
 
 export const auditGuide = {
+    path: '/guides/audit-agency',
+    tab: 'Audit Agency Guide',
+    heroIcon: FactCheck,
+    start: ['Login to your audits', '/login#login'],
     crumb: 'Audit Agency Guide',
     title: 'Guide for Audit Agency / Auditor',
     intro: 'Step-by-step procedure for Empaneled Audit Agencies and Auditors.',
@@ -105,10 +121,14 @@ export const auditGuide = {
 };
 
 export const annualAuditGuide = {
+    path: '/guides/annual-audit',
+    tab: 'Apply for Annual Audit',
+    heroIcon: AssignmentTurnedIn,
+    start: ['Login to the portal', '/login#login'],
     crumb: 'Annual Audit',
     title: 'Guide for Annual Audit',
     intro: 'Steps for a licensed CA to complete its annual audit on the CCALMS Portal.',
-    columns: 4,
+    columns: 5,
     steps: [
         [Notifications, 'Audit Schedule', 'The O/o CCA publishes the annual audit schedule. Licensed CAs are notified by email/SMS.'],
         [Lock, 'Login', 'Sign in to the portal and open your annual audit from the list of schedules.'],
@@ -125,6 +145,10 @@ export const annualAuditGuide = {
 };
 
 export const dscAspGuide = {
+    path: '/guides/dsc-esign-asp',
+    tab: 'Add DSC and eSign ASP',
+    heroIcon: UploadFile,
+    start: ['Login to the portal', '/login#login'],
     crumb: 'Add DSC and eSign ASP',
     title: 'Guide for Adding DSC and eSign ASP Details',
     intro: 'Steps for a licensed CA to submit monthly DSC and eSign figures and add its Application Service Providers (ASPs) on the CCALMS Portal.',
@@ -141,3 +165,6 @@ export const dscAspGuide = {
     ],
     note: 'Submit DSC and eSign data every month. Each LDIF file can be up to 50 MB, with a total limit of 500 MB. ASP audit reports must be PDF or Word files of up to 5 MB each, and the reports and their dates must be updated every year.',
 };
+
+// Tabs under the hero, in the order of the How To Apply menu
+export const guideTabs = [intentGuide, becomingCAGuide, esignGuide, annualAuditGuide, dscAspGuide];

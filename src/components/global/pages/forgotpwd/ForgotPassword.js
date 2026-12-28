@@ -1,3 +1,4 @@
+import PageBanner from '../../common/PageBanner';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
@@ -144,8 +145,9 @@ const ForgotPassword = () =>{
 
     <LoaderProgress open={isLoading} />
 
+        <PageBanner title="Forgot Password" intro="Enter the email ID registered on the portal. We will send you the steps to reset your password." crumbs={[['Home', '/login'], ['Forgot Password']]} />
 
-        <Box sx={{ maxWidth: 460, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: { xs: 3, sm: 6 } }}>
+        <Box sx={{ maxWidth: 520, mx: 'auto', px: { xs: 1.5, sm: 2 }, py: { xs: 3, sm: 5 } }}>
             <FormWrapper wrapperWidth="100%" headingText="Forgot Password">
                     <Box component="form"  noValidate sx={{ mt: 2 }} onSubmit={handleFormSubmit}>
 

@@ -126,8 +126,10 @@ const ChangePassword = forwardRef(({username}, ref) => {
                             confirmText: 'Ok',
                             closeParent: true,
                             onConfirm: () => {
-                                dispatch(clearCredentials())
-                                window.location.href= '/login';
+                                AuthService.logout().catch(() => {}).finally(() => {
+                                    dispatch(clearCredentials())
+                                    window.location.href= '/login';
+                                });
                             },
                             enableHeaderCloseBtn:false,
                             disableOutsideKeyDown:true,

@@ -7,7 +7,7 @@ import tinycolor from "tinycolor2";
 
 
 //Basic Color Combination
-const primaryColorDark =  "#212631";
+const primaryColorDark =  "#574b4b";
 const lightenRate = 20;
 const darkenRate = 10;
 
@@ -36,7 +36,7 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
                         // Gives checkboxes, icons, placeholders and menus readable defaults in dark mode
                         mode: isDarkMode ? 'dark' : 'light',
                         background: {
-                                default: isDarkMode ? darkModeColor : "#EEF3F8",
+                                default: isDarkMode ? darkModeColor : "#ebeaea",
                                 paper: isDarkMode ? tinycolor(darkModeColor).lighten(4).toHexString() : "#FFFFFF",
                         },
 
@@ -45,6 +45,8 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
                                 text: isDarkMode? "#FFFFFF" : tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
                                 tabletext: isDarkMode ? "#FFFFFF" : tinycolor(colorMode).darken(30).toHexString(),
                                 light: isDarkMode? tinycolor(darkModeColor).lighten(50).toHexString(): tinycolor(colorMode).lighten(50).toHexString(),
+                                dark: isDarkMode? tinycolor(darkModeColor).lighten(20).toHexString(): tinycolor(colorMode).darken(15).toHexString(),
+                                contrastText: isDarkMode? "#FFFFFF" : tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
 
                         },
                         gcolor:{
@@ -53,18 +55,22 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
                         },
                         
                         tablecolor:{
-                                main: isDarkMode? tinycolor(darkModeColor).lighten(10).toHexString():  colorMode,
+                                // MeitY style: light tint of the main colour with dark text
+                                main: isDarkMode? tinycolor(darkModeColor).lighten(10).toHexString(): tinycolor.mix('#FFFFFF', colorMode, 13).toHexString(),
+                                accent: isDarkMode? tinycolor(darkModeColor).lighten(30).toHexString(): colorMode,
+                                stripe: isDarkMode? tinycolor(darkModeColor).lighten(6).toHexString(): '#faf7f7',
+                                hover: isDarkMode? tinycolor(darkModeColor).lighten(12).toHexString(): tinycolor.mix('#FFFFFF', colorMode, 7).toHexString(),
                                 body: isDarkMode? tinycolor(darkModeColor).lighten(4).toHexString(): "#FFFFFF",
-                                bodytext: isDarkMode? "#FFFFFF": "#18304D",
-                                border: isDarkMode? tinycolor(darkModeColor).lighten(20).toHexString(): "#DBE3ED",
-                                text: isDarkMode? "#FFFFFF": tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
-                                toolbar: isDarkMode? "#FFFFFF": tinycolor(colorMode).isLight()? "#000000" : "#FFFFFF",
+                                bodytext: isDarkMode? "#FFFFFF": "#150202",
+                                border: isDarkMode? tinycolor(darkModeColor).lighten(20).toHexString(): "#d6d1d1",
+                                text: isDarkMode? "#FFFFFF": "#150202",
+                                toolbar: isDarkMode? "#FFFFFF": "#150202",
                                 toolbarsearch: isDarkMode? "#FFFFFF": "#000000"
                         },
 
                        
                         bodycolor:{
-                                main: isDarkMode ? darkModeColor : "#EEF3F8", 
+                                main: isDarkMode ? darkModeColor : "#ebeaea", 
                                 text: isDarkMode? "#FFFFFF" : "#000000",
                                 
                         },
@@ -117,17 +123,17 @@ const Palette = (colorMode, footerColor, isDarkMode, sidebarColor, appbarColor) 
 
                         success:{
 
-                                main: "#4BB543",
-                                dark: tinycolor("#4BB543").darken(darkenRate).toHexString(),
-                                light: tinycolor("#4BB543").lighten(lightenRate).toHexString(),
+                                main: "#17603a",
+                                dark: tinycolor("#17603a").darken(darkenRate).toHexString(),
+                                light: tinycolor("#17603a").lighten(lightenRate).toHexString(),
                                 text: "#FFFFFF"
 
                         },
                         error:{
 
-                                main: "#FF0033",
-                                dark: tinycolor("#FF0033").darken(darkenRate).toHexString(),
-                                light: tinycolor("#FF0033").lighten(lightenRate).toHexString(),
+                                main: "#b3261e",
+                                dark: tinycolor("#b3261e").darken(darkenRate).toHexString(),
+                                light: tinycolor("#b3261e").lighten(lightenRate).toHexString(),
                                 text: "#FFFFFF"
 
                         },
